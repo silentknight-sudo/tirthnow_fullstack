@@ -9,6 +9,7 @@ import path from 'node:path';
 import { Prisma, PrismaClient, type RoleKey, type VehicleClass } from '@prisma/client';
 import argon2 from 'argon2';
 import { config as loadEnv } from 'dotenv';
+import { BRIJYA_PRODUCTS } from './brijya-catalogue';
 import { type AartiSeed, CITIES, POIS, TEMPLES } from './catalog-data';
 import { COMMON_PROHIBITED, TEMPLE_FACTS } from './temple-facts';
 
@@ -537,6 +538,54 @@ async function seedDharamshalaAndStore(adminId: string, password: string): Promi
     create: { id: couponId, ...coupon },
     update: coupon,
   });
+  await seedBrijya(password, adminId);
+}
+
+/** Brijya, Vrindavan: the partner's full poshak and murti catalogue (prisma/seed/brijya-catalogue.ts). */
+async function seedBrijya(password: string, adminId: string): Promise<void> {
+  const owner = await upsertPortalUser({
+    key: 'brijya-owner',
+    email: 'brijya.owner@tirthnow.local',
+    password,
+    displayName: 'Brijya Vrindavan',
+    phone: '+919876500066',
+    roles: [{ key: 'user' }],
+  });
+  const vendorId = await upsertVendor('brijya', {
+    ownerUserId: owner,
+    type: 'store',
+    legalName: 'Brijya',
+    displayName: 'Brijya — Thakur Ji Poshak',
+    cityId: sid('city:vrindavan'),
+    status: 'active',
+    approvedAt: new Date(),
+    approvedById: adminId,
+  });
+  await grantRoles(owner, [{ key: 'vendor_owner', vendorId }]);
+  const rupees = (p: number): string => `₹${(p / 100).toLocaleString('en-IN')}`;
+  for (const [
+    i,
+    [name, category, subcategory, price, priceMax, mrp],
+  ] of BRIJYA_PRODUCTS.entries()) {
+    const n = String(i + 1).padStart(3, '0');
+    const id = sid(`product:brijya:${n}`);
+    const data = {
+      vendorId,
+      cityId: sid('city:vrindavan'),
+      name,
+      description: priceMax
+        ? `Price shown is for the smallest size; larger sizes go up to ${rupees(priceMax)}. Made in Vrindavan.`
+        : 'Made in Vrindavan.',
+      category,
+      subcategory,
+      pricePaise: price,
+      mrpPaise: mrp && mrp > price ? mrp : null,
+      stock: 20,
+      imageUrls: [`/demo-media/products/brijya/b${n}.jpg`],
+      isPublished: true,
+    };
+    await prisma.product.upsert({ where: { id }, create: { id, ...data }, update: data });
+  }
 }
 
 async function seedTransportAndFoodVendor(adminId: string, password: string): Promise<void> {

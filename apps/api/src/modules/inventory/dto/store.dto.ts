@@ -114,6 +114,21 @@ export class ProductQueryDto {
   @IsOptional()
   @IsUUID()
   vendorId?: string;
+
+  @ApiPropertyOptional({ minimum: 1, maximum: 1000, default: 100, description: 'Page size' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(1000)
+  limit?: number;
+
+  @ApiPropertyOptional({ minimum: 0, default: 0, description: 'Rows to skip' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  offset?: number;
 }
 
 export class ProductResponse {

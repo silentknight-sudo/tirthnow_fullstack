@@ -10226,6 +10226,10 @@ export interface operations {
         /** @description Search in name */
         q?: string;
         vendorId?: string;
+        /** @description Page size */
+        limit?: number;
+        /** @description Rows to skip */
+        offset?: number;
       };
       header?: never;
       path?: never;

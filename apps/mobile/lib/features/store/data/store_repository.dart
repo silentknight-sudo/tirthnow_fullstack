@@ -16,7 +16,7 @@ class StoreRepository {
     String? q,
   }) async => (await _api.getList(
     '/store/products',
-    query: {'category': category, 'subcategory': subcategory, 'q': q},
+    query: {'category': category, 'subcategory': subcategory, 'q': q, 'limit': '1000'},
   )).map(ProductResponse.fromJson).toList();
 
   Future<List<CategoryResponse>> categories() async =>

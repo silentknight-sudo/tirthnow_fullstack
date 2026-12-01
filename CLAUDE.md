@@ -141,6 +141,7 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 - Temple `facts` (built, famousFor, highlights, visitorsPerYear, prohibited) from `temples.facts_i18n`; seed in `prisma/seed/temple-facts.ts`. The temple page shows only the next aarti (no multi-day list — the product is live) and a Prohibited list instead of dress code.
 - Aarti start push: `PUT/DELETE /v1/aarti-alerts/:templeId`; `AartiLiveService` (recurring 1 min) pushes `aarti_live` to temple followers and that aarti's reminder holders, once per occurrence (Redis claim).
 - Planner: every stop gets a description (model note → temple facts → defaults), and each night except the last gets a `stay` item (cheapest listed hotel, dharamshala as the budget option, via `InventoryFacade.stayOptions`). PDF has arrival/departure/local-travel cards.
+- Brijya catalogue: store vendor `brijya` (brijya.owner@ / +919876500066) with 618 seeded poshak and murti products (`prisma/seed/brijya-catalogue.ts`, images `assets/demo-reels/products/brijya/`). `GET /v1/store/products` takes `limit` (≤1000, default 100) and `offset`; the app loads the whole catalogue.
 - Cabs: pickup defaults to GPS; drop is searched among temples and popular places (free-text address needs a maps key, CLIENT_SETUP_TODO).
 
 ## Pandit Ji (26 Nov 2026)

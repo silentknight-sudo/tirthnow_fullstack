@@ -272,6 +272,26 @@ describe('temple store and v2 pricing', () => {
     );
   });
 
+  it('pages the catalogue with limit and offset', async () => {
+    const v = await storeVendor();
+    for (const name of ['Poshak A', 'Poshak B', 'Poshak C']) {
+      await t.http
+        .post(`/v1/vendors/${v.vendorId}/products`)
+        .set(...bearer(v.token))
+        .send({ name, category: 'krishna_shringar', pricePaise: 10_000, stock: 5 })
+        .expect(201);
+    }
+    const all = (await t.http.get('/v1/store/products?limit=1000').expect(200)).body as {
+      id: string;
+    }[];
+    expect(all).toHaveLength(3);
+    const page = (await t.http.get('/v1/store/products?limit=2&offset=1').expect(200)).body as {
+      id: string;
+    }[];
+    expect(page.map((p) => p.id)).toEqual(all.slice(1, 3).map((p) => p.id));
+    await t.http.get('/v1/store/products?limit=1001').expect(400);
+  });
+
   it('separates dharamshalas from hotels under Stay', async () => {
     const owner = await signInMobile(t, 'dharam-1', '+919811100003');
     const vendor = await t.http

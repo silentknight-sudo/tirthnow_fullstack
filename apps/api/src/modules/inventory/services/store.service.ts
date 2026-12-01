@@ -61,8 +61,9 @@ export class StoreService {
         ...(q.q ? { name: { contains: q.q, mode: 'insensitive' as const } } : {}),
       },
       include: { vendor: { select: { displayName: true } } },
-      orderBy: [{ soldCount: 'desc' }, { createdAt: 'desc' }],
-      take: 100,
+      orderBy: [{ soldCount: 'desc' }, { createdAt: 'desc' }, { id: 'asc' }],
+      take: q.limit ?? 100,
+      skip: q.offset ?? 0,
     });
     return Promise.all(rows.map((p) => this.toResponse(p)));
   }

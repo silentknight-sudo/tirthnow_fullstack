@@ -99,3 +99,10 @@ Rough cost: ₹2–10 per check. Send the chosen provider's sandbox keys and we 
 - **Cab destinations**: today pickup is the phone's GPS and drop is a temple or a popular place
   (stations, bus stands, ghats). Typing any street address needs a maps key — Google Places
   Autocomplete or Ola Maps / MapmyIndia — to be added as a `core/providers/maps` adapter.
+
+## Brijya catalogue (Dec 2026)
+
+- The 618 Brijya products (names, prices, photos) were imported from the catalogue PDF the client sent
+  (source: brijya.com). Confirm Brijya has agreed to list on TirthNow and to the use of its photos, and
+  have Brijya check prices, stock and sizes from the partner app. Prices are the smallest size; the size
+  range is in each description until size variants are added.
