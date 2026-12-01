@@ -2480,4 +2480,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get panditPromiseNoFree => 'Pandit Ji will call you after booking with the samagri list.';
+
+  @override
+  String get chantRadhe => 'Radhe Radhe';
+
+  @override
+  String get chantRam => 'Ram Ram';
+
+  @override
+  String get chantTap => 'Tap to chant';
+
+  @override
+  String get chantReset => 'Reset';
+
+  @override
+  String chantMalas(int count) {
+    return '$count mala';
+  }
 }

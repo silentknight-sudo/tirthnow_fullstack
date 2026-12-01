@@ -2472,4 +2472,21 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get panditPromiseNoFree => 'बुकिंग के बाद पंडित जी सामग्री सूची के साथ फ़ोन करेंगे।';
+
+  @override
+  String get chantRadhe => 'राधे राधे';
+
+  @override
+  String get chantRam => 'राम राम';
+
+  @override
+  String get chantTap => 'जप के लिए टैप करें';
+
+  @override
+  String get chantReset => 'रीसेट';
+
+  @override
+  String chantMalas(int count) {
+    return '$count माला';
+  }
 }

@@ -16,6 +16,7 @@ import '../../catalog/presentation/temples_screen.dart' show TempleCard, crowdLa
 import '../../content/presentation/people_screen.dart' show DemoBadge;
 import '../../reels/data/reels_repository.dart';
 import '../../trips/data/trips_repository.dart';
+import 'chant_counter.dart';
 
 /// Home: guide search, at-a-glance cards (weather, crowd, next aarti, darshan),
 /// quick access grid, trip planner banner, popular temples and festivals.
@@ -923,7 +924,7 @@ class _HeroCarouselState extends State<_HeroCarousel> {
     _startAuto();
   }
 
-  /// Banners slide on their own every few seconds; a swipe or tab tap restarts the timer.
+  /// Banners slide on their own every few seconds.
   void _startAuto() {
     _auto?.cancel();
     _auto = Timer.periodic(const Duration(seconds: 4), (_) {
@@ -944,14 +945,6 @@ class _HeroCarouselState extends State<_HeroCarousel> {
     _auto?.cancel();
     _pages.dispose();
     super.dispose();
-  }
-
-  void _select(int i) {
-    setState(() => _index = i);
-    _startAuto();
-    unawaited(
-      _pages.animateToPage(i, duration: const Duration(milliseconds: 350), curve: Curves.easeOut),
-    );
   }
 
   @override
@@ -1127,39 +1120,7 @@ class _HeroCarouselState extends State<_HeroCarousel> {
     ];
     return Column(
       children: [
-        SizedBox(
-          height: 42,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: tabs.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 8),
-            itemBuilder: (_, i) {
-              final on = i == _index;
-              return GestureDetector(
-                onTap: () => _select(i),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: on ? TnColors.navy : Colors.white,
-                    borderRadius: BorderRadius.circular(22),
-                    border: Border.all(color: on ? TnColors.navy : TnColors.line),
-                  ),
-                  child: Text(
-                    tabs[i].tab,
-                    style: TextStyle(
-                      color: on ? Colors.white : TnColors.navy,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13.5,
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
+        const ChantCounters(),
         const SizedBox(height: 10),
         SizedBox(
           height: 236,

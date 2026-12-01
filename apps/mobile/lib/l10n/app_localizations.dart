@@ -4796,6 +4796,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pandit Ji will call you after booking with the samagri list.'**
   String get panditPromiseNoFree;
+
+  /// No description provided for @chantRadhe.
+  ///
+  /// In en, this message translates to:
+  /// **'Radhe Radhe'**
+  String get chantRadhe;
+
+  /// No description provided for @chantRam.
+  ///
+  /// In en, this message translates to:
+  /// **'Ram Ram'**
+  String get chantRam;
+
+  /// No description provided for @chantTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to chant'**
+  String get chantTap;
+
+  /// No description provided for @chantReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get chantReset;
+
+  /// No description provided for @chantMalas.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} mala'**
+  String chantMalas(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

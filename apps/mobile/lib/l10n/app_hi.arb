@@ -783,5 +783,10 @@
   "panditBack": "पीछे",
   "panditContinue": "आगे",
   "panditPayBook": "भुगतान करें और बुक करें",
-  "panditPromiseNoFree": "बुकिंग के बाद पंडित जी सामग्री सूची के साथ फ़ोन करेंगे।"
+  "panditPromiseNoFree": "बुकिंग के बाद पंडित जी सामग्री सूची के साथ फ़ोन करेंगे।",
+  "chantRadhe": "राधे राधे",
+  "chantRam": "राम राम",
+  "chantTap": "जप के लिए टैप करें",
+  "chantReset": "रीसेट",
+  "chantMalas": "{count} माला"
 }
