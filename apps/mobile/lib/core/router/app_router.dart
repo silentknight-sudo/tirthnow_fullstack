@@ -181,10 +181,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/reels',
-        builder: (_, _) => const ReelsScreen(),
+        builder: (_, _) => const _CreatorGate(child: ReelsScreen()),
         routes: [
           GoRoute(path: 'saved', builder: (_, _) => const ReelsScreen(saved: true)),
-          GoRoute(path: 'new', builder: (_, _) => const ReelComposerScreen()),
+          GoRoute(
+            path: 'new',
+            builder: (_, _) => const _CreatorGate(child: ReelComposerScreen()),
+          ),
           GoRoute(path: 'mine', builder: (_, _) => const MyReelsScreen()),
           GoRoute(
             path: 'creator',
@@ -309,14 +312,16 @@ class _Splash extends StatelessWidget {
 }
 
 /// Bottom navigation. SOS lives in the home header and the guide's app bar.
-class _Shell extends StatelessWidget {
+class _Shell extends ConsumerWidget {
   const _Shell({required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    // New accounts (and guests) see Create Profile in the centre until they have a creator profile.
+    final creator = ref.watch(hasCreatorProfileProvider).value ?? false;
     return Scaffold(
       body: shell,
       // Home · AI Guide · Reels · My Trips · Profile. Temples and Book
@@ -334,7 +339,7 @@ class _Shell extends StatelessWidget {
             case 1:
               shell.goBranch(3, initialLocation: shell.currentIndex == 3);
             case 2:
-              unawaited(context.push('/reels'));
+              unawaited(context.push(creator ? '/reels' : '/creator/create'));
             case 3:
               unawaited(context.push('/trips'));
             default:
@@ -344,7 +349,10 @@ class _Shell extends StatelessWidget {
         items: [
           (Icons.home_outlined, Icons.home_rounded, l.navHome),
           (Icons.smart_toy_outlined, Icons.smart_toy_rounded, l.aiGuide),
-          (Icons.slow_motion_video_rounded, Icons.slow_motion_video_rounded, l.reels),
+          if (creator)
+            (Icons.slow_motion_video_rounded, Icons.slow_motion_video_rounded, l.reels)
+          else
+            (Icons.person_add_alt_1_rounded, Icons.person_add_alt_1_rounded, l.createProfile),
           (Icons.luggage_outlined, Icons.luggage, l.myTrips),
           (Icons.person_outline_rounded, Icons.person_rounded, l.navProfile),
         ],
@@ -462,4 +470,20 @@ class _BottomBar extends StatelessWidget {
       ),
     ],
   );
+}
+
+/// Reels (watching and posting) need a creator profile; until then show the create flow.
+class _CreatorGate extends ConsumerWidget {
+  const _CreatorGate({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => ref
+      .watch(hasCreatorProfileProvider)
+      .when(
+        data: (ok) => ok ? child : const CreateCreatorScreen(),
+        loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
+        error: (_, _) => const CreateCreatorScreen(),
+      );
 }

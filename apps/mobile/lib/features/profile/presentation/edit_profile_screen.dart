@@ -19,6 +19,13 @@ final myProfileProvider = FutureProvider<ProfileResponse>((ref) async {
   return ProfileResponse.fromJson(await ref.watch(apiClientProvider).getJson('/me/profile'));
 });
 
+/// True once the signed-in user has a creator profile (a username). Reels need one.
+final hasCreatorProfileProvider = Provider<AsyncValue<bool>>((ref) {
+  final s = ref.watch(sessionProvider);
+  if (!s.signedIn || s.isGuest) return const AsyncData(false);
+  return ref.watch(myProfileProvider).whenData((p) => (p.creator.username ?? '').trim().isNotEmpty);
+});
+
 /// Create or edit your profile: photo, name, language and home city.
 class EditProfileScreen extends ConsumerStatefulWidget {
   const EditProfileScreen({super.key});
