@@ -892,6 +892,7 @@ class _HeroTab {
     required this.tiles,
     required this.icon,
     required this.photos,
+    this.artAlign = Alignment.centerRight,
   });
   final String tab;
   final String title;
@@ -902,6 +903,9 @@ class _HeroTab {
   final List<_HeroTile> tiles;
   final IconData icon;
   final List<String> photos;
+
+  /// Which part of the art stays in view (the art box is narrower than the picture).
+  final Alignment artAlign;
 }
 
 /// Four tabs under the AI Voice bar (Traveling, Pooja, Place, Temple), each
@@ -1068,6 +1072,7 @@ class _HeroCarouselState extends State<_HeroCarousel> {
         title: l.heroPanditTitle,
         subtitle: l.heroPanditSub,
         image: 'assets/images/pandit/hero.jpg',
+        artAlign: const Alignment(-0.15, 0),
         icon: Icons.self_improvement_rounded,
         photos: const ['temple', 'banke-bihari', 'prem-mandir'],
         cta: l.panditJi,
@@ -1201,16 +1206,29 @@ class _HeroPanel extends StatelessWidget {
             final art = box.maxWidth * 0.46;
             return Stack(
               children: [
-                // Canva art: already fades to white on its left edge.
+                // Every banner's art fades into the white card on its left edge, so no
+                // picture shows a hard square border whatever its own background is.
                 Positioned(
                   right: 0,
                   top: 0,
                   bottom: 0,
                   width: art,
-                  child: Image.asset(
-                    tab.image,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.centerRight,
+                  child: Image.asset(tab.image, fit: BoxFit.cover, alignment: tab.artAlign),
+                ),
+                // White wash from the card's colour to clear over the art's left part. It
+                // starts a few pixels left of the art so no edge line shows on any renderer.
+                Positioned(
+                  left: box.maxWidth - art - 3,
+                  top: 0,
+                  bottom: 0,
+                  width: art * 0.42,
+                  child: const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [Colors.white, Colors.white, Color(0x66FFFFFF), Color(0x00FFFFFF)],
+                        stops: [0, 0.18, 0.55, 1],
+                      ),
+                    ),
                   ),
                 ),
                 photo(tab.photos[0], -0.14, box.maxWidth - art + 38, 8),
@@ -1221,37 +1239,47 @@ class _HeroPanel extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              tab.title,
-                              maxLines: 1,
+                      // Title and subtitle stop where the art begins, so text never runs
+                      // over the picture.
+                      Padding(
+                        padding: const EdgeInsets.only(right: 30),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    tab.title,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontFamily: 'Cormorant',
+                                      color: TnColors.navy,
+                                      fontSize: 23,
+                                      fontWeight: FontWeight.w800,
+                                      height: 1.1,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
+                                Icon(tab.icon, color: TnColors.saffron, size: 20),
+                              ],
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              tab.subtitle,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                 fontFamily: 'Cormorant',
-                                color: TnColors.navy,
-                                fontSize: 23,
-                                fontWeight: FontWeight.w800,
-                                height: 1.1,
+                                color: TnColors.ink,
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w600,
+                                height: 1.15,
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 6),
-                          Icon(tab.icon, color: TnColors.saffron, size: 20),
-                        ],
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        tab.subtitle,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontFamily: 'Cormorant',
-                          color: TnColors.ink,
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w600,
-                          height: 1.15,
+                          ],
                         ),
                       ),
                       const Spacer(),
