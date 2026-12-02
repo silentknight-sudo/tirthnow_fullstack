@@ -23,3 +23,7 @@ generated in Canva for this project.
 ## Mathura temple photos (Dec 2026)
 
 `apps/mobile/assets/images/temples/` — the ten Mathura temples (shri-krishna-janmabhoomi, dwarkadhish-temple, kesava-deo-temple, gita-mandir, rangeshwar-mahadev, bhuteshwar-mahadev, gayatri-tapobhumi, dirgh-vishnu-temple, adi-varah-temple, kali-mata-mandir-cantt) use photos from the client's Mathura mandir guide PDF. Rights to be confirmed (docs/CLIENT_SETUP_TODO.md).
+
+## Jaap deity art (Dec 2026)
+
+`apps/mobile/assets/images/chant/` — Canva AI images (Radha Krishna, Hanuman, Ram, Shiv, Ganesh, Durga, Laxmi, Saraswati). Vishnu, Gayatri and Shani use the Om tile until their art is added.

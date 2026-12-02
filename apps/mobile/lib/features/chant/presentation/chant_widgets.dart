@@ -8,11 +8,18 @@ import '../data/chants.dart';
 /// Deity art for a chant (`assets/images/chant/<deity>.jpg`), with a navy-saffron Om tile
 /// when a picture is missing.
 class ChantArt extends StatelessWidget {
-  const ChantArt({required this.chant, super.key, this.radius = 16, this.fit = BoxFit.cover});
+  const ChantArt({
+    required this.chant,
+    super.key,
+    this.radius = 16,
+    this.fit = BoxFit.cover,
+    this.alignment = const Alignment(0, -0.5),
+  });
 
   final Chant chant;
   final double radius;
   final BoxFit fit;
+  final Alignment alignment;
 
   @override
   Widget build(BuildContext context) => ClipRRect(
@@ -20,6 +27,7 @@ class ChantArt extends StatelessWidget {
     child: Image.asset(
       'assets/images/chant/${chant.deity}.jpg',
       fit: fit,
+      alignment: alignment,
       errorBuilder: (_, _, _) => const DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
