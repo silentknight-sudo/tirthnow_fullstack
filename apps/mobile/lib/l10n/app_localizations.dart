@@ -4826,6 +4826,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} mala'**
   String chantMalas(int count);
+
+  /// No description provided for @chantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jaap'**
+  String get chantTitle;
+
+  /// No description provided for @chantGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Jai Shri Radhe Krishna'**
+  String get chantGreeting;
+
+  /// No description provided for @chantHubSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily jaap companion'**
+  String get chantHubSub;
+
+  /// No description provided for @chantCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Chant Counter'**
+  String get chantCounter;
+
+  /// No description provided for @chantCounterSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your jaap with a mala counter'**
+  String get chantCounterSub;
+
+  /// No description provided for @chantAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All Chants'**
+  String get chantAll;
+
+  /// No description provided for @chantMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My Japa'**
+  String get chantMine;
+
+  /// No description provided for @chantFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get chantFavourites;
+
+  /// No description provided for @chantContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue your sadhana'**
+  String get chantContinue;
+
+  /// No description provided for @chantRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s recommended'**
+  String get chantRecommended;
+
+  /// No description provided for @chantPopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular'**
+  String get chantPopular;
+
+  /// No description provided for @chantSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search mantra or deity'**
+  String get chantSearch;
+
+  /// No description provided for @chantCatAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get chantCatAll;
+
+  /// No description provided for @chantCatNaam.
+  ///
+  /// In en, this message translates to:
+  /// **'Naam jaap'**
+  String get chantCatNaam;
+
+  /// No description provided for @chantCatMantra.
+  ///
+  /// In en, this message translates to:
+  /// **'Mantra'**
+  String get chantCatMantra;
+
+  /// No description provided for @chantCatVedic.
+  ///
+  /// In en, this message translates to:
+  /// **'Vedic'**
+  String get chantCatVedic;
+
+  /// No description provided for @chantCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get chantCount;
+
+  /// No description provided for @chantSetTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Set target'**
+  String get chantSetTarget;
+
+  /// No description provided for @chantAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Chant aloud'**
+  String get chantAuto;
+
+  /// No description provided for @chantAloudOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Chanting aloud — each recitation counts'**
+  String get chantAloudOn;
+
+  /// No description provided for @chantTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the mala to count'**
+  String get chantTapHint;
+
+  /// No description provided for @chantTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get chantTimer;
+
+  /// No description provided for @chantTimerOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get chantTimerOff;
+
+  /// No description provided for @chantVibrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get chantVibrate;
+
+  /// No description provided for @chantShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get chantShare;
+
+  /// No description provided for @chantMalaComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'One mala complete. Radhe Radhe!'**
+  String get chantMalaComplete;
+
+  /// No description provided for @chantToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get chantToday;
+
+  /// No description provided for @chantTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get chantTotal;
+
+  /// No description provided for @chantStreakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Day streak'**
+  String get chantStreakLabel;
+
+  /// No description provided for @chantLast7.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get chantLast7;
+
+  /// No description provided for @chantNoFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on a chant to keep it here.'**
+  String get chantNoFavourites;
+
+  /// No description provided for @chantNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No chant found.'**
+  String get chantNoResults;
+
+  /// No description provided for @chantNoJapa.
+  ///
+  /// In en, this message translates to:
+  /// **'Your jaap history will appear here.'**
+  String get chantNoJapa;
+
+  /// No description provided for @chantAllLink.
+  ///
+  /// In en, this message translates to:
+  /// **'All chants'**
+  String get chantAllLink;
+
+  /// No description provided for @chantProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Target {target} · Done {count}'**
+  String chantProgress(int target, int count);
+
+  /// No description provided for @chantMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String chantMinutes(int n);
+
+  /// No description provided for @chantShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'I have chanted {mantra} {count} times on TirthNow.'**
+  String chantShareText(String mantra, int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

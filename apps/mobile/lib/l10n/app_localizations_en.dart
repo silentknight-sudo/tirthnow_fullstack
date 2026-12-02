@@ -2497,4 +2497,121 @@ class AppLocalizationsEn extends AppLocalizations {
   String chantMalas(int count) {
     return '$count mala';
   }
+
+  @override
+  String get chantTitle => 'Jaap';
+
+  @override
+  String get chantGreeting => 'Jai Shri Radhe Krishna';
+
+  @override
+  String get chantHubSub => 'Your daily jaap companion';
+
+  @override
+  String get chantCounter => 'Chant Counter';
+
+  @override
+  String get chantCounterSub => 'Start your jaap with a mala counter';
+
+  @override
+  String get chantAll => 'All Chants';
+
+  @override
+  String get chantMine => 'My Japa';
+
+  @override
+  String get chantFavourites => 'Favourites';
+
+  @override
+  String get chantContinue => 'Continue your sadhana';
+
+  @override
+  String get chantRecommended => 'Today\'s recommended';
+
+  @override
+  String get chantPopular => 'Popular';
+
+  @override
+  String get chantSearch => 'Search mantra or deity';
+
+  @override
+  String get chantCatAll => 'All';
+
+  @override
+  String get chantCatNaam => 'Naam jaap';
+
+  @override
+  String get chantCatMantra => 'Mantra';
+
+  @override
+  String get chantCatVedic => 'Vedic';
+
+  @override
+  String get chantCount => 'Count';
+
+  @override
+  String get chantSetTarget => 'Set target';
+
+  @override
+  String get chantAuto => 'Chant aloud';
+
+  @override
+  String get chantAloudOn => 'Chanting aloud — each recitation counts';
+
+  @override
+  String get chantTapHint => 'Tap the mala to count';
+
+  @override
+  String get chantTimer => 'Timer';
+
+  @override
+  String get chantTimerOff => 'Off';
+
+  @override
+  String get chantVibrate => 'Vibration';
+
+  @override
+  String get chantShare => 'Share';
+
+  @override
+  String get chantMalaComplete => 'One mala complete. Radhe Radhe!';
+
+  @override
+  String get chantToday => 'Today';
+
+  @override
+  String get chantTotal => 'Total';
+
+  @override
+  String get chantStreakLabel => 'Day streak';
+
+  @override
+  String get chantLast7 => 'Last 7 days';
+
+  @override
+  String get chantNoFavourites => 'Tap the heart on a chant to keep it here.';
+
+  @override
+  String get chantNoResults => 'No chant found.';
+
+  @override
+  String get chantNoJapa => 'Your jaap history will appear here.';
+
+  @override
+  String get chantAllLink => 'All chants';
+
+  @override
+  String chantProgress(int target, int count) {
+    return 'Target $target · Done $count';
+  }
+
+  @override
+  String chantMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String chantShareText(String mantra, int count) {
+    return 'I have chanted $mantra $count times on TirthNow.';
+  }
 }

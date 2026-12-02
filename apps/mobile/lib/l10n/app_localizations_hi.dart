@@ -2489,4 +2489,121 @@ class AppLocalizationsHi extends AppLocalizations {
   String chantMalas(int count) {
     return '$count माला';
   }
+
+  @override
+  String get chantTitle => 'जाप';
+
+  @override
+  String get chantGreeting => 'जय श्री राधे कृष्ण';
+
+  @override
+  String get chantHubSub => 'आपका रोज़ का जाप साथी';
+
+  @override
+  String get chantCounter => 'जाप काउंटर';
+
+  @override
+  String get chantCounterSub => 'माला काउंटर से जाप शुरू करें';
+
+  @override
+  String get chantAll => 'सभी मंत्र';
+
+  @override
+  String get chantMine => 'मेरा जाप';
+
+  @override
+  String get chantFavourites => 'पसंदीदा';
+
+  @override
+  String get chantContinue => 'अपनी साधना जारी रखें';
+
+  @override
+  String get chantRecommended => 'आज का सुझाव';
+
+  @override
+  String get chantPopular => 'लोकप्रिय';
+
+  @override
+  String get chantSearch => 'मंत्र या देवता खोजें';
+
+  @override
+  String get chantCatAll => 'सभी';
+
+  @override
+  String get chantCatNaam => 'नाम जाप';
+
+  @override
+  String get chantCatMantra => 'मंत्र';
+
+  @override
+  String get chantCatVedic => 'वैदिक';
+
+  @override
+  String get chantCount => 'गिनती';
+
+  @override
+  String get chantSetTarget => 'लक्ष्य';
+
+  @override
+  String get chantAuto => 'बोलकर जाप';
+
+  @override
+  String get chantAloudOn => 'बोलकर जाप चालू — हर पाठ गिना जा रहा है';
+
+  @override
+  String get chantTapHint => 'गिनने के लिए माला पर टैप करें';
+
+  @override
+  String get chantTimer => 'टाइमर';
+
+  @override
+  String get chantTimerOff => 'बंद';
+
+  @override
+  String get chantVibrate => 'कंपन';
+
+  @override
+  String get chantShare => 'साझा करें';
+
+  @override
+  String get chantMalaComplete => 'एक माला पूर्ण। राधे राधे!';
+
+  @override
+  String get chantToday => 'आज';
+
+  @override
+  String get chantTotal => 'कुल';
+
+  @override
+  String get chantStreakLabel => 'लगातार दिन';
+
+  @override
+  String get chantLast7 => 'पिछले 7 दिन';
+
+  @override
+  String get chantNoFavourites => 'किसी मंत्र पर दिल दबाएँ, वह यहाँ दिखेगा।';
+
+  @override
+  String get chantNoResults => 'कोई मंत्र नहीं मिला।';
+
+  @override
+  String get chantNoJapa => 'आपका जाप इतिहास यहाँ दिखेगा।';
+
+  @override
+  String get chantAllLink => 'सभी मंत्र';
+
+  @override
+  String chantProgress(int target, int count) {
+    return 'लक्ष्य $target · पूर्ण $count';
+  }
+
+  @override
+  String chantMinutes(int n) {
+    return '$n मिनट';
+  }
+
+  @override
+  String chantShareText(String mantra, int count) {
+    return 'मैंने TirthNow पर $mantra का $count बार जाप किया।';
+  }
 }

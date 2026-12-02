@@ -598,6 +598,13 @@ class _QuickAccess extends StatelessWidget {
     // (icon, label, route, icon colour, soft disc)
     final items = <(IconData, String, String, Color, Color)>[
       (
+        Icons.radio_button_checked_rounded,
+        l.chantTitle,
+        '/chant',
+        const Color(0xFFC9692A),
+        const Color(0xFFFFF1E2),
+      ),
+      (
         Icons.temple_hindu_rounded,
         l.navTemples,
         '/temples',

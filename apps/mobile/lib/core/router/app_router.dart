@@ -16,6 +16,10 @@ import '../../features/bookings/presentation/hotels_screens.dart';
 import '../../features/bookings/presentation/orders_screens.dart';
 import '../../features/catalog/presentation/temple_detail_screen.dart';
 import '../../features/catalog/presentation/temples_screen.dart';
+import '../../features/chant/presentation/chant_counter_screen.dart';
+import '../../features/chant/presentation/chant_hub_screen.dart';
+import '../../features/chant/presentation/chant_list_screen.dart';
+import '../../features/chant/presentation/my_japa_screen.dart';
 import '../../features/content/presentation/aarti_screen.dart';
 import '../../features/content/presentation/people_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
@@ -210,6 +214,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(path: '/pooja', builder: (_, _) => const StoreScreen()),
+      GoRoute(path: '/chant', builder: (_, _) => const ChantHubScreen()),
+      GoRoute(
+        path: '/chant/all',
+        builder: (_, s) => ChantListScreen(favourites: s.uri.queryParameters['fav'] == '1'),
+      ),
+      GoRoute(path: '/chant/mine', builder: (_, _) => const MyJapaScreen()),
+      GoRoute(
+        path: '/chant/c/:id',
+        builder: (_, s) => ChantCounterScreen(chantId: s.pathParameters['id']!),
+      ),
       GoRoute(
         path: '/pandit',
         builder: (_, _) => const PanditScreen(),

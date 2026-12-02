@@ -1076,5 +1076,75 @@
   "chantTap": "Tap to chant",
   "chantReset": "Reset",
   "chantMalas": "{count} mala",
-  "@chantMalas": {"placeholders": {"count": {"type": "int"}}}
+  "@chantMalas": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chantTitle": "Jaap",
+  "chantGreeting": "Jai Shri Radhe Krishna",
+  "chantHubSub": "Your daily jaap companion",
+  "chantCounter": "Chant Counter",
+  "chantCounterSub": "Start your jaap with a mala counter",
+  "chantAll": "All Chants",
+  "chantMine": "My Japa",
+  "chantFavourites": "Favourites",
+  "chantContinue": "Continue your sadhana",
+  "chantRecommended": "Today's recommended",
+  "chantPopular": "Popular",
+  "chantSearch": "Search mantra or deity",
+  "chantCatAll": "All",
+  "chantCatNaam": "Naam jaap",
+  "chantCatMantra": "Mantra",
+  "chantCatVedic": "Vedic",
+  "chantCount": "Count",
+  "chantSetTarget": "Set target",
+  "chantAuto": "Chant aloud",
+  "chantAloudOn": "Chanting aloud — each recitation counts",
+  "chantTapHint": "Tap the mala to count",
+  "chantTimer": "Timer",
+  "chantTimerOff": "Off",
+  "chantVibrate": "Vibration",
+  "chantShare": "Share",
+  "chantMalaComplete": "One mala complete. Radhe Radhe!",
+  "chantToday": "Today",
+  "chantTotal": "Total",
+  "chantStreakLabel": "Day streak",
+  "chantLast7": "Last 7 days",
+  "chantNoFavourites": "Tap the heart on a chant to keep it here.",
+  "chantNoResults": "No chant found.",
+  "chantNoJapa": "Your jaap history will appear here.",
+  "chantAllLink": "All chants",
+  "chantProgress": "Target {target} · Done {count}",
+  "@chantProgress": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chantMinutes": "{n} min",
+  "@chantMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chantShareText": "I have chanted {mantra} {count} times on TirthNow.",
+  "@chantShareText": {
+    "placeholders": {
+      "mantra": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

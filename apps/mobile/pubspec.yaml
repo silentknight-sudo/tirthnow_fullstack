@@ -51,6 +51,7 @@ flutter:
     - assets/images/pooja/
     - assets/images/store/
     - assets/images/pandit/
+    - assets/images/chant/
     - assets/aarti/
     - assets/journey/
   fonts:
