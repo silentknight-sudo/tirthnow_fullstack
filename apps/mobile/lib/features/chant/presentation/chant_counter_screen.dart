@@ -50,6 +50,12 @@ class _ChantCounterScreenState extends ConsumerState<ChantCounterScreen>
   }
 
   @override
+  void didUpdateWidget(ChantCounterScreen old) {
+    super.didUpdateWidget(old);
+    if (old.chantId != widget.chantId) _chant = chantById(widget.chantId);
+  }
+
+  @override
   void dispose() {
     _timer?.cancel();
     unawaited(_tts.stop());
@@ -192,7 +198,7 @@ class _ChantCounterScreenState extends ConsumerState<ChantCounterScreen>
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         foregroundColor: Colors.white,
-        title: Text(l.chantCounter),
+        title: Text(l.chantCounter, style: const TextStyle(color: Colors.white)),
         actions: [
           IconButton(
             tooltip: l.chantFavourites,

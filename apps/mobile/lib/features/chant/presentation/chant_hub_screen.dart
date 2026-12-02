@@ -30,7 +30,7 @@ class ChantHubScreen extends ConsumerWidget {
             expandedHeight: 230,
             backgroundColor: TnColors.navy,
             foregroundColor: Colors.white,
-            title: Text(l.chantTitle),
+            title: Text(l.chantTitle, style: const TextStyle(color: Colors.white)),
             flexibleSpace: FlexibleSpaceBar(
               background: Stack(
                 fit: StackFit.expand,
