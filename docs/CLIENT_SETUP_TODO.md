@@ -106,3 +106,11 @@ Rough cost: ₹2–10 per check. Send the chosen provider's sandbox keys and we 
   (source: brijya.com). Confirm Brijya has agreed to list on TirthNow and to the use of its photos, and
   have Brijya check prices, stock and sizes from the partner app. Prices are the smallest size; the size
   range is in each description until size variants are added.
+
+## Mathura mandir guide (Dec 2026)
+
+- Ten Mathura temples now use the text and photos from the client's "Mathura ke Pramukh Mandir" guide.
+  Confirm we may use those photos (source not stated in the guide).
+- Five temples were added from the guide: Rangeshwar Mahadev, Gayatri Tapobhumi, Dirgh Vishnu,
+  Adi Varah and Kali Mata (Cantt). Their map coordinates are approximate and they have no aarti
+  times yet — send verified coordinates and aarti times (or add them in the admin panel).

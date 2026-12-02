@@ -17,7 +17,8 @@ const _templeAssets = {
   'yashoda-kund': 'radha-kund',
 };
 
-/// Per-temple images generated in Canva (`assets/images/temples/<slug>.jpg`).
+/// Per-temple photos (`assets/images/temples/<slug>.jpg`): Canva images, and real photos from
+/// the client's Mathura mandir guide for the Mathura temples.
 const _templePhotos = {
   'shri-krishna-janmabhoomi',
   'dwarkadhish-temple',
@@ -40,6 +41,11 @@ const _templePhotos = {
   'maan-mandir',
   'mor-kuti',
   'gokulnath-ji-temple',
+  'rangeshwar-mahadev',
+  'gayatri-tapobhumi',
+  'dirgh-vishnu-temple',
+  'adi-varah-temple',
+  'kali-mata-mandir-cantt',
 };
 
 String templeImage(String slug) => _templePhotos.contains(slug)

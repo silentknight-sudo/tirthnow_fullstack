@@ -19,3 +19,7 @@ the other seven categories use the bundled `assets/images/pooja/` photos (mappin
 
 `apps/mobile/assets/images/pandit/*.jpg` (hero, puja, path, jyotish, palmistry, astrology) were
 generated in Canva for this project.
+
+## Mathura temple photos (Dec 2026)
+
+`apps/mobile/assets/images/temples/` — the ten Mathura temples (shri-krishna-janmabhoomi, dwarkadhish-temple, kesava-deo-temple, gita-mandir, rangeshwar-mahadev, bhuteshwar-mahadev, gayatri-tapobhumi, dirgh-vishnu-temple, adi-varah-temple, kali-mata-mandir-cantt) use photos from the client's Mathura mandir guide PDF. Rights to be confirmed (docs/CLIENT_SETUP_TODO.md).

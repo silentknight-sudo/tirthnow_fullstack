@@ -9,7 +9,7 @@ export interface TempleFactsSeed {
   built: Pair;
   famous: Pair;
   highlights: Pair[];
-  visitors: Pair;
+  visitors?: Pair;
   prohibited?: Pair[];
 }
 

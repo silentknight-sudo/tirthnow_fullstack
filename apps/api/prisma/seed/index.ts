@@ -11,6 +11,7 @@ import argon2 from 'argon2';
 import { config as loadEnv } from 'dotenv';
 import { BRIJYA_PRODUCTS } from './brijya-catalogue';
 import { type AartiSeed, CITIES, POIS, TEMPLES } from './catalog-data';
+import { GUIDE_DETAILS, GUIDE_FACTS, GUIDE_TEMPLES } from './mathura-guide';
 import { COMMON_PROHIBITED, TEMPLE_FACTS } from './temple-facts';
 
 loadEnv({ path: path.resolve(__dirname, '../../../../.env'), quiet: true });
@@ -31,14 +32,14 @@ const timeOf = (hhmm: string): Date => {
 };
 
 function templeFacts(slug: string): Prisma.InputJsonValue | typeof Prisma.DbNull {
-  const f = TEMPLE_FACTS[slug];
+  const f = GUIDE_FACTS[slug] ?? TEMPLE_FACTS[slug];
   if (!f) return Prisma.DbNull;
   const prohibited = f.prohibited ?? COMMON_PROHIBITED;
   const lang = (i: 0 | 1) => ({
     built: f.built[i],
     famousFor: f.famous[i],
     highlights: f.highlights.map((h) => h[i]),
-    visitorsPerYear: f.visitors[i],
+    visitorsPerYear: f.visitors?.[i] ?? null,
     prohibited: prohibited.map((p) => p[i]),
   });
   return { en: lang(0), hi: lang(1) };
@@ -63,13 +64,15 @@ async function seedCatalog(): Promise<void> {
     });
   }
 
-  for (const t of TEMPLES) {
+  for (const t of [...TEMPLES, ...GUIDE_TEMPLES]) {
     const id = sid(`temple:${t.slug}`);
+    const g = GUIDE_DETAILS[t.slug];
     const data = {
       cityId: sid(`city:${t.city}`),
       slug: t.slug,
       nameI18n: i18n(t.en, t.hi),
-      descriptionI18n: i18n(t.description),
+      descriptionI18n: g ? i18n(...g.description) : i18n(t.description),
+      ...(g ? { historyI18n: i18n(...g.history), address: g.address } : {}),
       lat: t.lat,
       lng: t.lng,
       tags: t.tags,
