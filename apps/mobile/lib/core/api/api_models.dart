@@ -175,6 +175,31 @@ class AddBankAccountDto {
 }
 
 @immutable
+class AddChantsDto {
+  const AddChantsDto({required this.count});
+
+  factory AddChantsDto.fromJson(Map<String, dynamic> json) =>
+      AddChantsDto(count: json['count'] as num);
+
+  /// Chants counted since the last sync
+  final num count;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{'count': count};
+}
+
+@immutable
+class AddChantsResponse {
+  const AddChantsResponse({required this.total});
+
+  factory AddChantsResponse.fromJson(Map<String, dynamic> json) =>
+      AddChantsResponse(total: json['total'] as num);
+
+  final num total;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{'total': total};
+}
+
+@immutable
 class AddKycDocumentDto {
   const AddKycDocumentDto({required this.docType, required this.mediaId});
 
@@ -896,6 +921,25 @@ class CommissionRuleDto {
     'priority': ?priority,
     'vendorId': ?vendorId,
   };
+}
+
+@immutable
+class CommunityChantResponse {
+  const CommunityChantResponse({required this.goal, required this.key, required this.total});
+
+  factory CommunityChantResponse.fromJson(Map<String, dynamic> json) => CommunityChantResponse(
+    goal: json['goal'] as num,
+    key: json['key'] as String,
+    total: json['total'] as num,
+  );
+
+  final num goal;
+
+  /// One of: radhe, ram.
+  final String key;
+  final num total;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{'goal': goal, 'key': key, 'total': total};
 }
 
 @immutable

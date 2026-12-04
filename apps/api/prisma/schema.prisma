@@ -1949,3 +1949,12 @@ model TempleAartiAlert {
   @@index([templeId])
   @@map("temple_aarti_alerts")
 }
+
+/// Community jaap totals shown on the Home chant banner (one row per chant key).
+model CommunityChant {
+  key       String   @id
+  total     BigInt   @default(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("community_chants")
+}

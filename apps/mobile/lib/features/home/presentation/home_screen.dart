@@ -17,7 +17,7 @@ import '../../catalog/presentation/temples_screen.dart' show TempleCard, crowdLa
 import '../../content/presentation/people_screen.dart' show DemoBadge;
 import '../../reels/data/reels_repository.dart';
 import '../../trips/data/trips_repository.dart';
-import 'chant_counter.dart';
+import 'chant_banner.dart';
 
 /// Home: guide search, at-a-glance cards (weather, crowd, next aarti, darshan),
 /// quick access grid, trip planner banner, popular temples and festivals.
@@ -1137,7 +1137,7 @@ class _HeroCarouselState extends State<_HeroCarousel> {
     ];
     return Column(
       children: [
-        const ChantCounters(),
+        const ChantBanner(),
         const SizedBox(height: 10),
         SizedBox(
           height: 236,

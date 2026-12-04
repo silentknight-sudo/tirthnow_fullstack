@@ -2666,4 +2666,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aartiAudioUnavailable => 'Licensed temple recordings of this aarti are coming soon.';
+
+  @override
+  String chantContribute(String name, String goal) {
+    return 'Kindly contribute towards $name chants to reach $goal chants.';
+  }
+
+  @override
+  String chantYourTotal(int count) {
+    return 'Your chants: $count';
+  }
+
+  @override
+  String get chantTodays => 'Today\'s chants';
+
+  @override
+  String get chantTapAnywhere => 'Tap anywhere to chant';
+
+  @override
+  String get chantStartBtn => 'Start';
+
+  @override
+  String get chantStopBtn => 'Stop';
 }

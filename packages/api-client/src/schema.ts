@@ -1369,6 +1369,39 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/chants/community': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Community jaap totals (Radhe Radhe, Ram) and the shared goal */
+    get: operations['CommunityChantController_totals'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/chants/community/{key}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['CommunityChantController_add'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/cities': {
     parameters: {
       query?: never;
@@ -3455,6 +3488,13 @@ export interface components {
       /** @example HDFC0001234 */
       ifsc: string;
     };
+    AddChantsDto: {
+      /** @description Chants counted since the last sync */
+      count: number;
+    };
+    AddChantsResponse: {
+      total: number;
+    };
     AddKycDocumentDto: {
       /** @enum {string} */
       docType:
@@ -3700,6 +3740,12 @@ export interface components {
       priority?: number;
       /** Format: uuid */
       vendorId?: string;
+    };
+    CommunityChantResponse: {
+      goal: number;
+      /** @enum {string} */
+      key: 'radhe' | 'ram';
+      total: number;
     };
     ConfigDto: {
       endsAt?: string;
@@ -8410,6 +8456,50 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['CabQuoteResponse'][];
+        };
+      };
+    };
+  };
+  CommunityChantController_totals: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CommunityChantResponse'][];
+        };
+      };
+    };
+  };
+  CommunityChantController_add: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        key: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AddChantsDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AddChantsResponse'];
         };
       };
     };

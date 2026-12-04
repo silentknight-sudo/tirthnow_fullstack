@@ -12,6 +12,8 @@ class JapaProgress {
     this.malas = 0,
     this.total = 0,
     this.lastAt,
+    this.day = '',
+    this.dayCount = 0,
   });
 
   final int count;
@@ -20,14 +22,30 @@ class JapaProgress {
   final int total;
   final DateTime? lastAt;
 
-  JapaProgress copyWith({int? count, int? target, int? malas, int? total, DateTime? lastAt}) =>
-      JapaProgress(
-        count: count ?? this.count,
-        target: target ?? this.target,
-        malas: malas ?? this.malas,
-        total: total ?? this.total,
-        lastAt: lastAt ?? this.lastAt,
-      );
+  /// Local day (`yyyy-mm-dd`) [dayCount] belongs to.
+  final String day;
+  final int dayCount;
+
+  /// Chants of this mantra today.
+  int get today => day == JapaState.dayKey(DateTime.now()) ? dayCount : 0;
+
+  JapaProgress copyWith({
+    int? count,
+    int? target,
+    int? malas,
+    int? total,
+    DateTime? lastAt,
+    String? day,
+    int? dayCount,
+  }) => JapaProgress(
+    count: count ?? this.count,
+    target: target ?? this.target,
+    malas: malas ?? this.malas,
+    total: total ?? this.total,
+    lastAt: lastAt ?? this.lastAt,
+    day: day ?? this.day,
+    dayCount: dayCount ?? this.dayCount,
+  );
 
   Map<String, Object?> toJson() => {
     'c': count,
@@ -35,6 +53,8 @@ class JapaProgress {
     'm': malas,
     'n': total,
     'at': lastAt?.toIso8601String(),
+    'd': day,
+    'dc': dayCount,
   };
 
   static JapaProgress fromJson(Map<String, dynamic> j) => JapaProgress(
@@ -43,6 +63,8 @@ class JapaProgress {
     malas: (j['m'] as num?)?.toInt() ?? 0,
     total: (j['n'] as num?)?.toInt() ?? 0,
     lastAt: DateTime.tryParse(j['at'] as String? ?? ''),
+    day: j['d'] as String? ?? '',
+    dayCount: (j['dc'] as num?)?.toInt() ?? 0,
   );
 }
 
@@ -160,6 +182,8 @@ class JapaStore extends Notifier<JapaState> {
           malas: malas,
           total: (p.total + by).clamp(0, 1 << 30),
           lastAt: now,
+          day: key,
+          dayCount: (p.today + by).clamp(0, 1 << 30),
         ),
       },
       daily: daily,

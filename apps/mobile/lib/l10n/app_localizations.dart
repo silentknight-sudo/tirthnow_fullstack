@@ -5132,6 +5132,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Licensed temple recordings of this aarti are coming soon.'**
   String get aartiAudioUnavailable;
+
+  /// No description provided for @chantContribute.
+  ///
+  /// In en, this message translates to:
+  /// **'Kindly contribute towards {name} chants to reach {goal} chants.'**
+  String chantContribute(String name, String goal);
+
+  /// No description provided for @chantYourTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chants: {count}'**
+  String chantYourTotal(int count);
+
+  /// No description provided for @chantTodays.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s chants'**
+  String get chantTodays;
+
+  /// No description provided for @chantTapAnywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere to chant'**
+  String get chantTapAnywhere;
+
+  /// No description provided for @chantStartBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get chantStartBtn;
+
+  /// No description provided for @chantStopBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get chantStopBtn;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

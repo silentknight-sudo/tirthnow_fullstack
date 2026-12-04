@@ -155,6 +155,31 @@
         ],
         "type": "object"
       },
+      "AddChantsDto": {
+        "properties": {
+          "count": {
+            "description": "Chants counted since the last sync",
+            "maximum": 500,
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "type": "object"
+      },
+      "AddChantsResponse": {
+        "properties": {
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "total"
+        ],
+        "type": "object"
+      },
       "AddKycDocumentDto": {
         "properties": {
           "docType": {
@@ -882,6 +907,29 @@
         "required": [
           "name",
           "percentBps"
+        ],
+        "type": "object"
+      },
+      "CommunityChantResponse": {
+        "properties": {
+          "goal": {
+            "type": "number"
+          },
+          "key": {
+            "enum": [
+              "radhe",
+              "ram"
+            ],
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "total",
+          "goal"
         ],
         "type": "object"
       },
@@ -11511,6 +11559,71 @@
         "summary": "Fare estimate per vehicle class (cheapest active vendor per class)",
         "tags": [
           "listings"
+        ]
+      }
+    },
+    "/v1/chants/community": {
+      "get": {
+        "operationId": "CommunityChantController_totals",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CommunityChantResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Community jaap totals (Radhe Radhe, Ram) and the shared goal",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/v1/chants/community/{key}": {
+      "post": {
+        "operationId": "CommunityChantController_add",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddChantsDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddChantsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "catalog"
         ]
       }
     },
