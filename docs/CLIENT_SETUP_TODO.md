@@ -124,9 +124,9 @@ FSSAI licence check before food listings, morpankh wildlife declaration, and rel
 (`SEED_DEMO_CONTENT=false`, `--dart-define=DEMO_CONTENT=false`) that remove demo and unlicensed content.
 
 Needs the client:
-- Fill `docs/legal/operator.json`: legal entity name, registered address, support email, Grievance Officer
+- Fill `docs/legal/operator.json`: legal entity name, registered address, support email (e.g. a tirthnow.com mailbox), Grievance Officer
   name and email, then regenerate and have a lawyer review `docs/legal/legal.json`.
-- Host the website (or a static page) so the policy URLs are public for the Play listing and Data Safety form.
+- Policy URLs are live on the website: https://tirthnow.com/legal/privacy/, /terms/, /refund/, /grievance/, /deletion/ — use them in the Play listing, Data Safety form and account-deletion URL field.
 - Written licences (or replacements) for the Brijya catalogue, the Mathura guide photos, aarti audio, the
   demo reel voice-overs and the promo video voice and music.
 - GST registration and Section 52 TCS set-up with a CA; Razorpay Route KYC; TRAI DLT registration.

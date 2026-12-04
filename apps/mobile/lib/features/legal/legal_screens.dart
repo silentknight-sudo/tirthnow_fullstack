@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 import 'legal_texts.dart';
+
+/// Public copy of each policy on the website (used in the Play listing and Data Safety form).
+String legalUrl(String doc) => 'https://tirthnow.com/legal/$doc/';
 
 /// Policies, grievance contact, account deletion info and open-source licences.
 class LegalScreen extends StatelessWidget {
@@ -58,7 +62,17 @@ class LegalDocScreen extends StatelessWidget {
     final d = legalDocs[docKey] ?? legalDocs['privacy']!;
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(d.title)),
+      appBar: AppBar(
+        title: Text(d.title),
+        actions: [
+          IconButton(
+            tooltip: legalUrl(docKey),
+            icon: const Icon(Icons.open_in_new_rounded),
+            onPressed: () =>
+                launchUrl(Uri.parse(legalUrl(docKey)), mode: LaunchMode.externalApplication),
+          ),
+        ],
+      ),
       body: SelectionArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(18, 8, 18, 40),
