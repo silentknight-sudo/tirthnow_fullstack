@@ -2018,6 +2018,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Video call'**
   String get pandModeOnline;
+
+  /// No description provided for @wildlifeDeclaration.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm these peacock feathers are naturally shed and not from any protected wildlife.'**
+  String get wildlifeDeclaration;
+
+  /// No description provided for @fssaiNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload your FSSAI licence in Business & KYC to sell prasad and other food.'**
+  String get fssaiNeeded;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

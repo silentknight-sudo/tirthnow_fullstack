@@ -23,6 +23,9 @@ import {
   type UpdateProductDto,
 } from '../dto/store.dto';
 import { STORE_CATALOGUE, subcategoryFits } from '../store-catalogue';
+
+/** Categories whose products are food under the FSS Act. */
+const FSSAI_CATEGORIES = new Set(['prasad_bhog', 'panchagavya']);
 import { assertCanPublish } from './listing-guard';
 
 type Tx = Prisma.TransactionClient;
@@ -121,6 +124,7 @@ export class StoreService {
   ): Promise<ProductResponse> {
     await this.assertStoreVendor(vendorId);
     this.assertSubcategory(dto.category, dto.subcategory);
+    await this.assertCompliance(vendorId, dto.category, dto.wildlifeDeclaration);
     await assertCanPublish(this.vendors, vendorId, dto.isPublished ?? true);
     await this.assertMedia(actor, dto.mediaIds);
     const p = await this.prisma.product.create({
@@ -159,6 +163,9 @@ export class StoreService {
     const before = await this.ownedProduct(vendorId, id);
     if (dto.category !== undefined || dto.subcategory !== undefined) {
       this.assertSubcategory(dto.category ?? before.category, dto.subcategory ?? null);
+    }
+    if (dto.category !== undefined && dto.category !== before.category) {
+      await this.assertCompliance(vendorId, dto.category, dto.wildlifeDeclaration);
     }
     await assertCanPublish(this.vendors, vendorId, dto.isPublished);
     await this.assertMedia(actor, dto.mediaIds);
@@ -457,6 +464,27 @@ export class StoreService {
   ): void {
     if (kind === 'percent' && !percentBps) throw AppException.badRequest('Set the percent off');
     if (kind === 'flat' && !flatPaise) throw AppException.badRequest('Set the amount off');
+  }
+
+  /**
+   * Food (prasad, panchagavya) needs the vendor's FSSAI licence on file; peacock-feather
+   * items need the vendor to declare they are naturally shed (Wildlife Protection Act, 1972).
+   */
+  private async assertCompliance(
+    vendorId: string,
+    category: string,
+    wildlifeDeclaration: boolean | undefined,
+  ): Promise<void> {
+    if (FSSAI_CATEGORIES.has(category) && !(await this.vendors.hasKycDocument(vendorId, 'fssai'))) {
+      throw AppException.badRequest(
+        'Upload your FSSAI licence under Business & KYC before listing food items',
+      );
+    }
+    if (category === 'morpankh_braj' && wildlifeDeclaration !== true) {
+      throw AppException.badRequest(
+        'Confirm that peacock feathers are naturally shed and not from any protected wildlife',
+      );
+    }
   }
 
   private assertSubcategory(category: string, subcategory: string | null | undefined): void {

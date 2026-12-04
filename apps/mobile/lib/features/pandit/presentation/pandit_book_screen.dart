@@ -7,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../bookings/data/bookings_repository.dart';
 import '../../bookings/presentation/checkout_flow.dart';
+import '../../legal/legal_screens.dart';
 import '../../reviews/presentation/reviews_section.dart';
 import 'pandit_screen.dart';
 
@@ -311,6 +312,7 @@ class _PanditBookScreenState extends ConsumerState<PanditBookScreen> {
             ],
           ),
         ),
+        Disclaimer(t.disclaimerPandit),
       ],
     );
   }

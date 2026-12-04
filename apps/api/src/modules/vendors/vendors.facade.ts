@@ -42,6 +42,14 @@ export class VendorsFacade {
     return v?.type ?? null;
   }
 
+  /** True when the vendor has submitted this KYC document and it was not rejected. */
+  async hasKycDocument(vendorId: string, docType: 'fssai'): Promise<boolean> {
+    const n = await this.prisma.vendorKycDocument.count({
+      where: { vendorId, docType, status: { not: 'rejected' } },
+    });
+    return n > 0;
+  }
+
   get(vendorId: string): Promise<Vendor | null> {
     return this.prisma.vendor.findFirst({ where: { id: vendorId, deletedAt: null } });
   }

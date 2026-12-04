@@ -1842,6 +1842,10 @@
           "unit": {
             "example": "piece",
             "type": "string"
+          },
+          "wildlifeDeclaration": {
+            "description": "Required true for morpankh_braj: the vendor confirms feathers are naturally shed (Wildlife Protection Act, 1972)",
+            "type": "boolean"
           }
         },
         "required": [
@@ -7060,6 +7064,10 @@
           "unit": {
             "example": "piece",
             "type": "string"
+          },
+          "wildlifeDeclaration": {
+            "description": "Required true for morpankh_braj: the vendor confirms feathers are naturally shed (Wildlife Protection Act, 1972)",
+            "type": "boolean"
           }
         },
         "type": "object"

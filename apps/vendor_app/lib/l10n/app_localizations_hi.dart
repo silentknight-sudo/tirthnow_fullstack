@@ -1021,4 +1021,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pandModeOnline => 'वीडियो कॉल';
+
+  @override
+  String get wildlifeDeclaration =>
+      'मैं पुष्टि करता/करती हूँ कि ये मोरपंख प्राकृतिक रूप से गिरे हुए हैं और किसी संरक्षित वन्यजीव से नहीं हैं।';
+
+  @override
+  String get fssaiNeeded =>
+      'प्रसाद और अन्य खाद्य बेचने के लिए बिज़नेस और KYC में अपना FSSAI लाइसेंस अपलोड करें।';
 }

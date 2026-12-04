@@ -132,7 +132,8 @@ export class VendorsService {
     dto: AddKycDocumentDto,
   ): Promise<KycDocumentResponse> {
     const vendor = await this.load(vendorId);
-    if (!EDITABLE_LEGAL.has(vendor.status)) {
+    // An FSSAI licence can be added later by a live store that starts selling food.
+    if (!EDITABLE_LEGAL.has(vendor.status) && dto.docType !== 'fssai') {
       throw new AppException(
         ERROR_CODES.VENDOR_INVALID_STATE,
         409,

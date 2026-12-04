@@ -11,6 +11,7 @@ import '../../../core/widgets/common.dart';
 import '../../../core/widgets/place_images.dart';
 import '../../auth/data/session_controller.dart';
 import '../../bookings/presentation/checkout_flow.dart';
+import '../../legal/legal_screens.dart';
 import '../../reviews/presentation/reviews_section.dart';
 import '../data/catalog_repository.dart';
 import 'aarti_widgets.dart';
@@ -144,6 +145,7 @@ class _Body extends ConsumerWidget {
               SectionTitle(l.prohibited),
               _Prohibited(items: facts.prohibited),
             ],
+            Disclaimer(l.disclaimerTemple),
             ReviewsSection(targetType: 'temple', targetId: temple.id),
             const SizedBox(height: 96),
           ]),

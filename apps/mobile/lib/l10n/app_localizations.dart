@@ -5048,6 +5048,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I have chanted {mantra} {count} times on TirthNow.'**
   String chantShareText(String mantra, int count);
+
+  /// No description provided for @legalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal & policies'**
+  String get legalTitle;
+
+  /// No description provided for @legalLicences.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licences'**
+  String get legalLicences;
+
+  /// No description provided for @legalUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: {date}'**
+  String legalUpdated(String date);
+
+  /// No description provided for @legalNotAffiliated.
+  ///
+  /// In en, this message translates to:
+  /// **'TirthNow is not affiliated with, or endorsed by, any temple or temple trust. Temple names and information are shown for pilgrim guidance.'**
+  String get legalNotAffiliated;
+
+  /// No description provided for @disclaimerSos.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS alerts your chosen contacts. It does not replace calling 112 or local emergency services, and delivery depends on your network.'**
+  String get disclaimerSos;
+
+  /// No description provided for @disclaimerAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI answers can be incomplete or wrong. Aarti times come from the temple database and may change; please confirm locally.'**
+  String get disclaimerAi;
+
+  /// No description provided for @disclaimerPandit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit, jyotish and astrology services are offered by independent pandits for spiritual guidance. No particular outcome is promised.'**
+  String get disclaimerPandit;
+
+  /// No description provided for @disclaimerTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Information is for guidance and may change. TirthNow is not affiliated with this temple or its trust.'**
+  String get disclaimerTemple;
+
+  /// No description provided for @disclaimerMarketplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold and fulfilled by {partner}, an independent partner. Price includes GST and the TirthNow platform fee.'**
+  String disclaimerMarketplace(String partner);
+
+  /// No description provided for @locationDisclosureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your live location?'**
+  String get locationDisclosureTitle;
+
+  /// No description provided for @locationDisclosureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'While this trip is active, TirthNow collects your location and shows it to the family groups you have allowed, and in the tracking link you share. Sharing stops when you end the trip or turn it off. Location is not used for ads.'**
+  String get locationDisclosureBody;
+
+  /// No description provided for @locationAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow and start'**
+  String get locationAllow;
+
+  /// No description provided for @locationNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Start without sharing'**
+  String get locationNotNow;
+
+  /// No description provided for @aartiAudioUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Licensed temple recordings of this aarti are coming soon.'**
+  String get aartiAudioUnavailable;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

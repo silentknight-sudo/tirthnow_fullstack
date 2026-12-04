@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 
@@ -191,6 +192,7 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
   }
 
   Future<void> _toggle(Aarti a) async {
+    if (!kDemoContent) return showSnack(context, context.l10n.aartiAudioUnavailable);
     if (_state == PlayerState.playing) {
       await _player.pause();
     } else if (_state == PlayerState.paused) {
@@ -201,6 +203,7 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
   }
 
   Future<void> _replay(Aarti a) async {
+    if (!kDemoContent) return showSnack(context, context.l10n.aartiAudioUnavailable);
     await _player.stop();
     await _player.play(AssetSource(a.audio));
   }

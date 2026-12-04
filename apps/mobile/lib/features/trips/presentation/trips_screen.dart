@@ -143,6 +143,22 @@ class _StartTripState extends ConsumerState<_StartTrip> {
   Future<void> _start() async {
     if (!requireSignedIn(context, ref)) return;
     final l = context.l10n;
+    if (_share) {
+      // Prominent disclosure before any location is collected for sharing.
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l.locationDisclosureTitle),
+          content: Text(l.locationDisclosureBody),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.locationNotNow)),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.locationAllow)),
+          ],
+        ),
+      );
+      if (ok == null || !mounted) return;
+      if (!ok) setState(() => _share = false);
+    }
     setState(() => _busy = true);
     try {
       await ref

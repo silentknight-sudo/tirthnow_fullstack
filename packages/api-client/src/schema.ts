@@ -4129,6 +4129,8 @@ export interface components {
         | 'eco_artisan';
       /** @example piece */
       unit?: string;
+      /** @description Required true for morpankh_braj: the vendor confirms feathers are naturally shed (Wildlife Protection Act, 1972) */
+      wildlifeDeclaration?: boolean;
     };
     CreateReelDto: {
       caption?: string;
@@ -5870,6 +5872,8 @@ export interface components {
         | 'eco_artisan';
       /** @example piece */
       unit?: string;
+      /** @description Required true for morpankh_braj: the vendor confirms feathers are naturally shed (Wildlife Protection Act, 1972) */
+      wildlifeDeclaration?: boolean;
     };
     UpdateProfileDto: {
       accessibility?: components['schemas']['AccessibilityDto'];

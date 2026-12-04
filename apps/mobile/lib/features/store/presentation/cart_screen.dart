@@ -149,6 +149,10 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                 ),
               ],
             ),
+            Text(
+              context.l10n.disclaimerMarketplace(cart.vendorName ?? ''),
+              style: const TextStyle(fontSize: 11.5, color: TnColors.muted),
+            ),
             const SizedBox(height: 8),
             _Card(
               child: Column(

@@ -14,6 +14,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../auth/data/session_controller.dart';
 import '../../catalog/data/catalog_repository.dart';
+import '../../legal/legal_screens.dart';
 import '../data/location_service.dart';
 
 /// Active SOS for this app session (survives leaving the screen).
@@ -150,6 +151,7 @@ class _SosScreenState extends ConsumerState<SosScreen> with SingleTickerProvider
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         children: [
+          Disclaimer(l.disclaimerSos, dark: true),
           if (sos == null) ...[
             const SizedBox(height: 16),
             Center(

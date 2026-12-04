@@ -233,6 +233,7 @@ Future<void> _productForm(BuildContext context, WidgetRef ref, String vid, Produ
   var category = p?.category ?? (catalogue.isEmpty ? 'other' : catalogue.first.key);
   String? subcategory = p?.subcategory;
   var published = p?.isPublished ?? true;
+  var wildlife = p?.category == 'morpankh_braj';
   String? mediaId;
   var uploading = false;
   return showFormSheet<void>(
@@ -377,6 +378,21 @@ Future<void> _productForm(BuildContext context, WidgetRef ref, String vid, Produ
                 ),
               ],
             ),
+            if (category == 'prasad_bhog' || category == 'panchagavya')
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  l.fssaiNeeded,
+                  style: const TextStyle(fontSize: 12, color: TnColors.saffron),
+                ),
+              ),
+            if (category == 'morpankh_braj')
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: wildlife,
+                onChanged: (v) => setState(() => wildlife = v ?? false),
+                title: Text(l.wildlifeDeclaration, style: const TextStyle(fontSize: 13)),
+              ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               value: published,
@@ -387,7 +403,12 @@ Future<void> _productForm(BuildContext context, WidgetRef ref, String vid, Produ
             FilledButton(
               onPressed: () {
                 if (!form.currentState!.validate()) return;
+                if (category == 'morpankh_braj' && !wildlife) {
+                  showSnack(context, l.wildlifeDeclaration);
+                  return;
+                }
                 final body = <String, dynamic>{
+                  'wildlifeDeclaration': ?(category == 'morpankh_braj' ? true : null),
                   'name': name.text.trim(),
                   'description': desc.text.trim().isEmpty ? null : desc.text.trim(),
                   'category': category,

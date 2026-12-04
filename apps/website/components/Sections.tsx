@@ -794,6 +794,11 @@ export function Footer({ c }: { c: Content }) {
       <p className="muted">
         © {new Date().getFullYear()} Tirth Now. {c.footer.rights} · {c.footer.made}
       </p>
+      <p className="muted">
+        <a href="legal/privacy/">Privacy</a> · <a href="legal/terms/">Terms</a> ·{' '}
+        <a href="legal/refund/">Refunds</a> · <a href="legal/grievance/">Grievance</a> ·{' '}
+        <a href="legal/deletion/">Delete account</a> · Not affiliated with any temple trust.
+      </p>
     </footer>
   );
 }

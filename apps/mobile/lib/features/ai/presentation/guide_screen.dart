@@ -749,6 +749,11 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
                                 color: TnColors.muted,
                               ),
                             ),
+                            const SizedBox(height: 6),
+                            Text(
+                              l.disclaimerAi,
+                              style: const TextStyle(fontSize: 11, color: TnColors.muted),
+                            ),
                           ],
                         ),
                       ),

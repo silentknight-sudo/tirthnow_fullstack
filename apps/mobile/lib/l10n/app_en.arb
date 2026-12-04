@@ -1146,5 +1146,33 @@
         "type": "int"
       }
     }
-  }
+  },
+  "legalTitle": "Legal & policies",
+  "legalLicences": "Open-source licences",
+  "legalUpdated": "Last updated: {date}",
+  "@legalUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "legalNotAffiliated": "TirthNow is not affiliated with, or endorsed by, any temple or temple trust. Temple names and information are shown for pilgrim guidance.",
+  "disclaimerSos": "SOS alerts your chosen contacts. It does not replace calling 112 or local emergency services, and delivery depends on your network.",
+  "disclaimerAi": "AI answers can be incomplete or wrong. Aarti times come from the temple database and may change; please confirm locally.",
+  "disclaimerPandit": "Pandit, jyotish and astrology services are offered by independent pandits for spiritual guidance. No particular outcome is promised.",
+  "disclaimerTemple": "Information is for guidance and may change. TirthNow is not affiliated with this temple or its trust.",
+  "disclaimerMarketplace": "Sold and fulfilled by {partner}, an independent partner. Price includes GST and the TirthNow platform fee.",
+  "@disclaimerMarketplace": {
+    "placeholders": {
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
+  "locationDisclosureTitle": "Share your live location?",
+  "locationDisclosureBody": "While this trip is active, TirthNow collects your location and shows it to the family groups you have allowed, and in the tracking link you share. Sharing stops when you end the trip or turn it off. Location is not used for ads.",
+  "locationAllow": "Allow and start",
+  "locationNotNow": "Start without sharing",
+  "aartiAudioUnavailable": "Licensed temple recordings of this aarti are coming soon."
 }

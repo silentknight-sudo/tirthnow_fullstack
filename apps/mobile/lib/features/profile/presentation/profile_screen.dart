@@ -185,6 +185,13 @@ class ProfileScreen extends ConsumerWidget {
           _Group(
             children: [
               _Row(
+                icon: Icons.gavel_rounded,
+                label: l.legalTitle,
+                color: TnColors.navy,
+                tint: const Color(0xFFEAF0F8),
+                onTap: () => context.push('/legal'),
+              ),
+              _Row(
                 icon: Icons.logout_rounded,
                 label: l.signOut,
                 color: TnColors.muted,

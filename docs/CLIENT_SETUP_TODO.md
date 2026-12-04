@@ -114,3 +114,20 @@ Rough cost: ₹2–10 per check. Send the chosen provider's sandbox keys and we 
 - Five temples were added from the guide: Rangeshwar Mahadev, Gayatri Tapobhumi, Dirgh Vishnu,
   Adi Varah and Kali Mata (Cantt). Their map coordinates are approximate and they have no aarti
   times yet — send verified coordinates and aarti times (or add them in the admin panel).
+
+## Legal and Play Store (Dec 2026)
+
+Done in code: privacy policy, terms, refund policy, grievance and account-deletion pages (app → Profile →
+Legal & policies, and website `/legal/...`), in-app account deletion, SOS / AI / temple / pandit /
+marketplace disclaimers, a prominent location disclosure before trip sharing, open-source licences screen,
+FSSAI licence check before food listings, morpankh wildlife declaration, and release switches
+(`SEED_DEMO_CONTENT=false`, `--dart-define=DEMO_CONTENT=false`) that remove demo and unlicensed content.
+
+Needs the client:
+- Fill `docs/legal/operator.json`: legal entity name, registered address, support email, Grievance Officer
+  name and email, then regenerate and have a lawyer review `docs/legal/legal.json`.
+- Host the website (or a static page) so the policy URLs are public for the Play listing and Data Safety form.
+- Written licences (or replacements) for the Brijya catalogue, the Mathura guide photos, aarti audio, the
+  demo reel voice-overs and the promo video voice and music.
+- GST registration and Section 52 TCS set-up with a CA; Razorpay Route KYC; TRAI DLT registration.
+- Release keystore, AAB build with `DEMO_CONTENT=false`, `AUTH_PROVIDER=firebase`, `PAYMENT_PROVIDER=razorpay`.

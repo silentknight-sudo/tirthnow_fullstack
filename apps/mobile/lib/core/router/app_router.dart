@@ -24,6 +24,7 @@ import '../../features/content/presentation/aarti_screen.dart';
 import '../../features/content/presentation/people_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/journey/presentation/journey_screen.dart';
+import '../../features/legal/legal_screens.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/pandit/presentation/pandit_book_screen.dart';
 import '../../features/pandit/presentation/pandit_screen.dart';
@@ -215,6 +216,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/pooja', builder: (_, _) => const StoreScreen()),
       GoRoute(path: '/chant', builder: (_, _) => const ChantHubScreen()),
+      GoRoute(path: '/legal', builder: (_, _) => const LegalScreen()),
+      GoRoute(
+        path: '/legal/:doc',
+        builder: (_, s) => LegalDocScreen(docKey: s.pathParameters['doc']!),
+      ),
       GoRoute(
         path: '/chant/all',
         builder: (_, s) => ChantListScreen(favourites: s.uri.queryParameters['fav'] == '1'),

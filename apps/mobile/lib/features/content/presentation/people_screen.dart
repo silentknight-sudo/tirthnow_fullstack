@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_models.dart';
+import '../../../core/config/app_config.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../reels/data/reels_repository.dart';
@@ -117,38 +118,40 @@ class PeopleScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 10),
           ],
-          Row(
-            children: [
-              Text(l.pilgrimsInBraj, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(width: 8),
-              const DemoBadge(),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(l.demoPeopleNote, style: const TextStyle(color: TnColors.muted, fontSize: 12)),
-          const SizedBox(height: 8),
-          for (final p in demoPilgrims)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: CircleAvatar(
-                radius: 24,
-                backgroundImage: AssetImage('assets/images/demo-people/${p.photo}.jpg'),
-              ),
-              title: Row(
-                children: [
-                  Text(p.name, style: const TextStyle(fontWeight: FontWeight.w700)),
-                  const SizedBox(width: 6),
-                  const DemoBadge(),
-                ],
-              ),
-              subtitle: Text('${p.city} · ${l.atPlace(p.place)}'),
+          if (kDemoContent) ...[
+            Row(
+              children: [
+                Text(l.pilgrimsInBraj, style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(width: 8),
+                const DemoBadge(),
+              ],
             ),
-          const SizedBox(height: 12),
-          OutlinedButton.icon(
-            onPressed: () => context.push('/account/edit'),
-            icon: const Icon(Icons.person_add_alt_1_rounded),
-            label: Text(l.createProfile),
-          ),
+            const SizedBox(height: 4),
+            Text(l.demoPeopleNote, style: const TextStyle(color: TnColors.muted, fontSize: 12)),
+            const SizedBox(height: 8),
+            for (final p in demoPilgrims)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: CircleAvatar(
+                  radius: 24,
+                  backgroundImage: AssetImage('assets/images/demo-people/${p.photo}.jpg'),
+                ),
+                title: Row(
+                  children: [
+                    Text(p.name, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    const SizedBox(width: 6),
+                    const DemoBadge(),
+                  ],
+                ),
+                subtitle: Text('${p.city} · ${l.atPlace(p.place)}'),
+              ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: () => context.push('/account/edit'),
+              icon: const Icon(Icons.person_add_alt_1_rounded),
+              label: Text(l.createProfile),
+            ),
+          ],
         ],
       ),
     );

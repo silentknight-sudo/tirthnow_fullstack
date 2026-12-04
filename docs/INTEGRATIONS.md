@@ -111,3 +111,14 @@ Raw bodies are preserved for these routes (Nest `rawBody: true`).
 | `SALE_GST_BPS` | `1800` | GST added on the vendor's base price (basis points) |
 | `PLATFORM_FEE_BPS` | `500` | Platform charge added on the base price (basis points) |
 | `VENDOR_AUTO_APPROVE` | `true` | List vendors on KYC submit until the admin panel can approve them |
+
+## Release content switches (Dec 2026)
+
+| Setting | Where | Default | Release value | Effect |
+|---|---|---|---|---|
+| `SEED_DEMO_CONTENT` | API env (seed) | `true` | `false` | Skips and unpublishes the Brijya catalogue, the demo creator's reels (non-commercial voice-over) and the demo pilgrim account |
+| `DEMO_CONTENT` | `--dart-define` (customer app) | `true` | `false` | Hides sample pilgrims and crowd counts, the People demo list and the aarti recitations |
+
+Legal texts live in `docs/legal/legal.json` with operator details in `docs/legal/operator.json`; run
+`node apps/mobile/tool/gen_legal.mjs` to regenerate the app (`features/legal/legal_texts.dart`) and the
+website (`apps/website/lib/legal.ts`, pages under `/legal/<doc>/`).

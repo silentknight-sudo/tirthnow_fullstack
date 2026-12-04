@@ -1787,6 +1787,7 @@ class CreateProductDto {
     required this.stock,
     this.subcategory,
     this.unit,
+    this.wildlifeDeclaration,
   });
 
   factory CreateProductDto.fromJson(Map<String, dynamic> json) => CreateProductDto(
@@ -1803,6 +1804,9 @@ class CreateProductDto {
     stock: json['stock'] as num,
     subcategory: json['subcategory'] == null ? null : json['subcategory'] as String,
     unit: json['unit'] == null ? null : json['unit'] as String,
+    wildlifeDeclaration: json['wildlifeDeclaration'] == null
+        ? null
+        : json['wildlifeDeclaration'] as bool,
   );
 
   /// One of: krishna_shringar, morpankh_braj, mala_beads, idols_murtis, puja_samagri, puja_utensils, havan_yagya, gomaya, panchagavya, prasad_bhog, flowers_garland, clothing_textiles, home_mandir, books_music, festival_kits, gifts_hampers, yatra_essentials, temple_supplies, regional, eco_handmade, other.
@@ -1824,6 +1828,9 @@ class CreateProductDto {
   final String? subcategory;
   final String? unit;
 
+  /// Required true for morpankh_braj: the vendor confirms feathers are naturally shed (Wildlife Protection Act, 1972)
+  final bool? wildlifeDeclaration;
+
   Map<String, dynamic> toJson() => <String, dynamic>{
     'category': category,
     'cityId': ?cityId,
@@ -1836,6 +1843,7 @@ class CreateProductDto {
     'stock': stock,
     'subcategory': ?subcategory,
     'unit': ?unit,
+    'wildlifeDeclaration': ?wildlifeDeclaration,
   };
 }
 
@@ -7018,6 +7026,7 @@ class UpdateProductDto {
     this.stock,
     this.subcategory,
     this.unit,
+    this.wildlifeDeclaration,
   });
 
   factory UpdateProductDto.fromJson(Map<String, dynamic> json) => UpdateProductDto(
@@ -7034,6 +7043,9 @@ class UpdateProductDto {
     stock: json['stock'] == null ? null : json['stock'] as num,
     subcategory: json['subcategory'] == null ? null : json['subcategory'] as String,
     unit: json['unit'] == null ? null : json['unit'] as String,
+    wildlifeDeclaration: json['wildlifeDeclaration'] == null
+        ? null
+        : json['wildlifeDeclaration'] as bool,
   );
 
   /// One of: krishna_shringar, morpankh_braj, mala_beads, idols_murtis, puja_samagri, puja_utensils, havan_yagya, gomaya, panchagavya, prasad_bhog, flowers_garland, clothing_textiles, home_mandir, books_music, festival_kits, gifts_hampers, yatra_essentials, temple_supplies, regional, eco_handmade, other.
@@ -7055,6 +7067,9 @@ class UpdateProductDto {
   final String? subcategory;
   final String? unit;
 
+  /// Required true for morpankh_braj: the vendor confirms feathers are naturally shed (Wildlife Protection Act, 1972)
+  final bool? wildlifeDeclaration;
+
   Map<String, dynamic> toJson() => <String, dynamic>{
     'category': ?category,
     'cityId': ?cityId,
@@ -7067,6 +7082,7 @@ class UpdateProductDto {
     'stock': ?stock,
     'subcategory': ?subcategory,
     'unit': ?unit,
+    'wildlifeDeclaration': ?wildlifeDeclaration,
   };
 }
 

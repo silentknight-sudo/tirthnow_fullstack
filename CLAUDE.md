@@ -115,6 +115,13 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 - Theme tokens in `core/theme/app_theme.dart` (`TnColors`: navy, accent/saffron on warm white, ADR-0018), same palette as the website; fonts bundled in `assets/fonts`.
 - Installable APK: `.github/workflows/mobile-apk.yml` (repo variable `MOBILE_API_BASE_URL` sets the API origin).
 
+## Legal and release switches (Dec 2026)
+
+- Policies: `docs/legal/legal.json` + `operator.json` → `node apps/mobile/tool/gen_legal.mjs` writes `features/legal/legal_texts.dart` and `apps/website/lib/legal.ts`. App routes `/legal`, `/legal/:doc`; website `/legal/<doc>/`. Never hand-edit the generated files.
+- Disclaimers use `Disclaimer` from `features/legal/legal_screens.dart` (SOS, temple, pandit); trip sharing shows a location disclosure dialog first.
+- `kDemoContent` (`--dart-define=DEMO_CONTENT`) and `SEED_DEMO_CONTENT` strip demo and not-yet-licensed content for release.
+- Store compliance: food categories (`prasad_bhog`, `panchagavya`) need an FSSAI KYC document (can be added to a live vendor); `morpankh_braj` needs `wildlifeDeclaration: true`.
+
 ## Deployment
 
 - API demo on Render via `render.yaml` (Blueprint; all resources in one region). Guide: `docs/DEPLOY_RENDER.md`.

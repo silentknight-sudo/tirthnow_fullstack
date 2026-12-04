@@ -90,6 +90,14 @@ export class CreateProductDto {
   @IsOptional()
   @IsBoolean()
   isPublished?: boolean;
+
+  @ApiPropertyOptional({
+    description:
+      'Required true for morpankh_braj: the vendor confirms feathers are naturally shed (Wildlife Protection Act, 1972)',
+  })
+  @IsOptional()
+  @IsBoolean()
+  wildlifeDeclaration?: boolean;
 }
 export class UpdateProductDto extends PartialType(CreateProductDto) {}
 

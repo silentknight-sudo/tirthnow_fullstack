@@ -1,5 +1,9 @@
 import 'package:flutter/foundation.dart';
 
+/// Demo build (default). `--dart-define=DEMO_CONTENT=false` for release: hides sample
+/// pilgrims and crowd counts and the aarti recitations that carry a non-commercial voice licence.
+const kDemoContent = bool.fromEnvironment('DEMO_CONTENT', defaultValue: true);
+
 /// Which identity backend proves who the user is (ADR-0002).
 enum AuthProviderKind { mock, firebase }
 

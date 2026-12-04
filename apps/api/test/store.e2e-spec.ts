@@ -272,6 +272,32 @@ describe('temple store and v2 pricing', () => {
     );
   });
 
+  it('requires an FSSAI licence for food and a wildlife declaration for morpankh', async () => {
+    const v = await storeVendor();
+    const post = (body: Record<string, unknown>) =>
+      t.http
+        .post(`/v1/vendors/${v.vendorId}/products`)
+        .set(...bearer(v.token))
+        .send({ pricePaise: 10_000, stock: 5, ...body });
+    await post({ name: 'Mathura peda', category: 'prasad_bhog' }).expect(400);
+    await post({ name: 'Mor pankh', category: 'morpankh_braj' }).expect(400);
+    await post({ name: 'Mor pankh', category: 'morpankh_braj', wildlifeDeclaration: true }).expect(
+      201,
+    );
+    const { mediaId } = await uploadFile(t, v.token, {
+      purpose: 'kyc_document',
+      mimeType: 'application/pdf',
+      body: PDF_BYTES,
+    });
+    await drainQueue(t, 'media', MediaProcessor);
+    await t.http
+      .post(`/v1/vendors/${v.vendorId}/kyc-documents`)
+      .set(...bearer(v.token))
+      .send({ docType: 'fssai', mediaId })
+      .expect(201);
+    await post({ name: 'Mathura peda', category: 'prasad_bhog' }).expect(201);
+  });
+
   it('pages the catalogue with limit and offset', async () => {
     const v = await storeVendor();
     for (const name of ['Poshak A', 'Poshak B', 'Poshak C']) {

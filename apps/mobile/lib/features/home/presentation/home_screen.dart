@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_models.dart';
+import '../../../core/config/app_config.dart';
 import '../../../core/format/formatters.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
@@ -278,7 +279,7 @@ class _GlanceCards extends ConsumerWidget {
             Expanded(
               child: _GlanceCard(
                 border: const Color(0xFFF2D9A8),
-                onTap: () => context.push('/people'),
+                onTap: () => context.push(kDemoContent ? '/people' : '/temples'),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -290,49 +291,53 @@ class _GlanceCards extends ConsumerWidget {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    SizedBox(
-                      height: 34,
-                      child: Stack(
-                        children: [
-                          for (var k = 0; k < 3; k++)
-                            Positioned(
-                              left: k * 20.0,
-                              child: Container(
-                                padding: const EdgeInsets.all(1.5),
-                                decoration: const BoxDecoration(
-                                  color: Colors.white,
-                                  shape: BoxShape.circle,
+                    if (kDemoContent)
+                      SizedBox(
+                        height: 34,
+                        child: Stack(
+                          children: [
+                            for (var k = 0; k < 3; k++)
+                              Positioned(
+                                left: k * 20.0,
+                                child: Container(
+                                  padding: const EdgeInsets.all(1.5),
+                                  decoration: const BoxDecoration(
+                                    color: Colors.white,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: CircleAvatar(
+                                    radius: 15,
+                                    backgroundImage: AssetImage(
+                                      'assets/images/demo-people/p${k + 1}.jpg',
+                                    ),
+                                  ),
                                 ),
-                                child: CircleAvatar(
-                                  radius: 15,
-                                  backgroundImage: AssetImage(
-                                    'assets/images/demo-people/p${k + 1}.jpg',
+                              ),
+                            Positioned(
+                              left: 60,
+                              child: Container(
+                                height: 33,
+                                padding: const EdgeInsets.symmetric(horizontal: 6),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(17),
+                                  boxShadow: const [
+                                    BoxShadow(color: Color(0x1A000000), blurRadius: 4),
+                                  ],
+                                ),
+                                child: Text(
+                                  '+$demoCount',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 11.5,
                                   ),
                                 ),
                               ),
                             ),
-                          Positioned(
-                            left: 60,
-                            child: Container(
-                              height: 33,
-                              padding: const EdgeInsets.symmetric(horizontal: 6),
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(17),
-                                boxShadow: const [
-                                  BoxShadow(color: Color(0x1A000000), blurRadius: 4),
-                                ],
-                              ),
-                              child: Text(
-                                '+$demoCount',
-                                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 11.5),
-                              ),
-                            ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
                     const Spacer(),
                     Row(
                       children: [
@@ -363,7 +368,7 @@ class _GlanceCards extends ConsumerWidget {
                           style: const TextStyle(fontSize: 10, color: TnColors.muted),
                         ),
                         const Spacer(),
-                        const DemoBadge(),
+                        if (kDemoContent) const DemoBadge(),
                       ],
                     ),
                   ],

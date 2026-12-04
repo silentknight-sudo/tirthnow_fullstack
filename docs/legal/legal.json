@@ -1,0 +1,243 @@
+{
+  "privacy": {
+    "title": "Privacy Policy",
+    "intro": "This policy explains how {{company}} (\"TirthNow\", \"we\") collects, uses and protects personal data when you use the TirthNow app, partner app, websites and related services, in line with the Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000.",
+    "sections": [
+      {
+        "h": "1. Data we collect",
+        "p": [
+          "Account data: mobile number, name, email (if given), language and home city.",
+          "Profile data you choose to add: photo, username, bio, date of birth, gender and interests.",
+          "Location: your device location when you use SOS, start a trip with live sharing, look up nearby services or book a cab. Location is collected only while the feature is in use or a trip is being shared, and only with your permission.",
+          "Bookings and orders: items, dates, addresses for delivery or at-home services, notes such as sankalp or birth details you enter for a pandit service.",
+          "Payments: processed by our payment partner (Razorpay). We receive the payment status and reference; we do not store card, UPI PIN or bank credentials.",
+          "Content you post: reels, photos, captions, comments and reviews.",
+          "Emergency contacts you add for SOS, and family-group membership you accept.",
+          "Device and usage data: device model, app version, push token, crash logs and basic usage events used to keep the service working."
+        ]
+      },
+      {
+        "h": "2. Why we use it",
+        "p": [
+          "To create your account and sign you in.",
+          "To show temples, aarti times, stays, food, cabs, store items and pandit services, and to complete bookings and orders you place.",
+          "To share your booking details with the partner who fulfils it (name, phone, date, address where needed).",
+          "To send SOS alerts and live-location links to the contacts and family members you choose.",
+          "To answer questions in the AI Guide and plan trips. Your question text is sent to our AI provider to generate the answer.",
+          "To send notifications you enable (aarti alerts, booking updates, trip updates).",
+          "To prevent fraud, moderate content, meet legal obligations and improve the service."
+        ]
+      },
+      {
+        "h": "3. Consent and withdrawal",
+        "p": [
+          "We process personal data on the basis of your consent or for purposes permitted under the DPDP Act, 2023 (such as completing a booking you request or complying with law).",
+          "You can withdraw consent at any time: turn off location sharing in the app or device settings, disable notifications, leave a family group, remove emergency contacts, or delete your account. Withdrawal does not affect processing done before it."
+        ]
+      },
+      {
+        "h": "4. Who we share data with",
+        "p": [
+          "Partners (hotels, dharamshalas, restaurants, cab operators, stores, pandits) only for the booking or order you place.",
+          "Service providers acting on our behalf: cloud hosting and storage, authentication (Firebase), payments (Razorpay), SMS and WhatsApp messaging, maps, speech and AI services. They may process data only on our instructions.",
+          "People you choose: emergency contacts and family-group members receive your location only when you trigger SOS or share a trip.",
+          "Authorities, when required by law or to protect someone's life or safety.",
+          "We do not sell personal data."
+        ]
+      },
+      {
+        "h": "5. Retention",
+        "p": [
+          "We keep account data while your account is active. Location shared during a trip is deleted when the trip ends, except the trip summary you can see in My Trips.",
+          "Booking, invoice and payment records are kept for the period required by tax and accounting law (generally eight years).",
+          "When you delete your account, profile data, reels and contacts are removed within 30 days, except records we must keep by law."
+        ]
+      },
+      {
+        "h": "6. Your rights",
+        "p": [
+          "You may access, correct or update your data in the app, ask for erasure, withdraw consent, nominate another person to exercise your rights, and raise a grievance with our Grievance Officer. You may also approach the Data Protection Board of India."
+        ]
+      },
+      {
+        "h": "7. Children",
+        "p": [
+          "TirthNow is meant for users aged 18 and above. Users under 18 may use it only with the consent and supervision of a parent or guardian. We do not track children or show them targeted advertising."
+        ]
+      },
+      {
+        "h": "8. Security",
+        "p": [
+          "Data is encrypted in transit, access is limited to authorised staff and service providers, and payment data is handled by a PCI-DSS compliant processor. No system is fully secure; we will notify you and the Board of a personal data breach as required by law."
+        ]
+      },
+      {
+        "h": "9. Changes and contact",
+        "p": [
+          "We will post updates here and notify you in the app for material changes.",
+          "Contact: {{email}} · Grievance Officer: {{grievanceName}}, {{grievanceEmail}} · {{address}}."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Use",
+    "intro": "These terms govern your use of the TirthNow app, partner app and websites operated by {{company}}. By using TirthNow you agree to them.",
+    "sections": [
+      {
+        "h": "1. The service",
+        "p": [
+          "TirthNow provides information about temples and pilgrimage in Braj, an AI guide and trip planner, devotional content, safety tools, and a marketplace where independent partners offer stays, food, cabs, store items and pandit services."
+        ]
+      },
+      {
+        "h": "2. Marketplace role",
+        "p": [
+          "Partners are independent businesses responsible for the services and goods they list, their quality, licences (including FSSAI for food) and compliance with law. TirthNow acts as an intermediary that lists offers and collects payment on the partner's behalf.",
+          "Each listing shows the partner's name. Prices shown include GST and the TirthNow platform fee."
+        ]
+      },
+      {
+        "h": "3. Accounts",
+        "p": [
+          "You must give accurate details and keep your phone and account secure. You are responsible for activity on your account. You must be 18 or older, or use the app with a parent's or guardian's consent."
+        ]
+      },
+      {
+        "h": "4. Bookings, payments and cancellations",
+        "p": [
+          "A booking is confirmed when payment succeeds and the partner accepts it. Cancellation, refunds and penalties follow the policy shown on the listing and our Refund & Cancellation Policy."
+        ]
+      },
+      {
+        "h": "5. Your content",
+        "p": [
+          "You keep ownership of reels, photos and reviews you post. You give TirthNow a non-exclusive, royalty-free licence to host, display and distribute them within the service.",
+          "Do not post content that is unlawful, obscene, defamatory, hateful, hurts religious sentiments, infringes copyright (including music you do not have rights to), impersonates others, or contains personal data of others without consent.",
+          "We may remove content and suspend accounts that break these rules or on lawful orders. You can report any reel, profile or review in the app."
+        ]
+      },
+      {
+        "h": "6. Information, AI Guide and temple details",
+        "p": [
+          "Temple history, darshan and aarti times, crowd levels and other information are provided for guidance and may change; please confirm locally.",
+          "AI Guide answers are generated automatically and may be incomplete or wrong. Do not rely on them for safety, medical, legal or financial decisions.",
+          "TirthNow is not affiliated with, or endorsed by, any temple or temple trust unless stated."
+        ]
+      },
+      {
+        "h": "7. SOS and safety features",
+        "p": [
+          "SOS sends alerts to the contacts you choose and shows emergency numbers. It is a supplementary tool and does not replace calling 112 or local emergency services. Delivery depends on network, device settings and third-party messaging services."
+        ]
+      },
+      {
+        "h": "8. Pandit, jyotish and astrology services",
+        "p": [
+          "Puja, path, jyotish, palmistry and astrology services are offered by independent pandits for spiritual and cultural purposes. They are not a substitute for professional advice and no particular outcome is promised."
+        ]
+      },
+      {
+        "h": "9. Intellectual property",
+        "p": [
+          "The TirthNow name, logo, app and content created by us are our property. You may not copy, scrape or reuse them without permission."
+        ]
+      },
+      {
+        "h": "10. Liability",
+        "p": [
+          "To the extent permitted by law, TirthNow is not liable for indirect or consequential loss, or for acts and omissions of partners. Our total liability for a claim is limited to the amount you paid for the booking concerned. Nothing limits rights you have under consumer protection law."
+        ]
+      },
+      {
+        "h": "11. Suspension and termination",
+        "p": [
+          "You may stop using TirthNow and delete your account at any time. We may suspend accounts for misuse, fraud or legal reasons."
+        ]
+      },
+      {
+        "h": "12. Law and disputes",
+        "p": [
+          "These terms are governed by the laws of India. Courts at {{jurisdiction}} have jurisdiction, subject to your rights under the Consumer Protection Act, 2019.",
+          "Grievances: {{grievanceName}}, {{grievanceEmail}}."
+        ]
+      }
+    ]
+  },
+  "refund": {
+    "title": "Refund & Cancellation Policy",
+    "intro": "This policy applies to bookings and orders paid through TirthNow.",
+    "sections": [
+      {
+        "h": "1. Stays, cabs, darshan and pandit services",
+        "p": [
+          "Each listing shows its free-cancellation window (for example, 24 hours before the service). Cancel within it for a full refund.",
+          "After the window, the cancellation charge shown on the listing applies and the rest is refunded.",
+          "No-shows are not refunded unless the partner agrees.",
+          "If a partner cancels or cannot provide the service, you get a full refund, including GST and the platform fee."
+        ]
+      },
+      {
+        "h": "2. Food orders",
+        "p": [
+          "Orders can be cancelled free of charge until the restaurant accepts them. After acceptance, refunds are given only if the order is not delivered or is materially wrong."
+        ]
+      },
+      {
+        "h": "3. Temple Store",
+        "p": [
+          "Report damaged, wrong or missing items within 48 hours of delivery with photos, from My Bookings. We will arrange a replacement or refund.",
+          "Prasad, sweets and other perishable items cannot be returned for change of mind.",
+          "Unused non-perishable items in original packing may be returned within 7 days if the partner's listing allows returns."
+        ]
+      },
+      {
+        "h": "4. How refunds are paid",
+        "p": [
+          "Refunds go to the original payment method, generally within 5 to 7 working days after approval, depending on your bank.",
+          "For help, write to {{email}}."
+        ]
+      }
+    ]
+  },
+  "grievance": {
+    "title": "Grievance Officer",
+    "intro": "Under the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, the Consumer Protection (E-Commerce) Rules, 2020 and the DPDP Act, 2023, you can contact our Grievance Officer for complaints about content, data, bookings or partners.",
+    "sections": [
+      {
+        "h": "Contact",
+        "p": ["Name: {{grievanceName}}", "Email: {{grievanceEmail}}", "Address: {{address}}"]
+      },
+      {
+        "h": "Timelines",
+        "p": [
+          "We acknowledge complaints within 24 hours and resolve them within 15 days. Requests to remove content that exposes private areas, shows nudity or impersonates a person are acted on within 24 hours.",
+          "Include your registered mobile number, the booking or content link, and a short description."
+        ]
+      }
+    ]
+  },
+  "deletion": {
+    "title": "Delete your account",
+    "intro": "You can delete your TirthNow account and its data at any time.",
+    "sections": [
+      {
+        "h": "In the app",
+        "p": ["Open Profile, tap Delete account and confirm. You are signed out immediately."]
+      },
+      {
+        "h": "Without the app",
+        "p": [
+          "Write to {{email}} from your registered email, or with your registered mobile number, asking to delete your account. We verify the request and delete the account within 30 days."
+        ]
+      },
+      {
+        "h": "What is deleted and kept",
+        "p": [
+          "Deleted: profile, photo, reels, comments, emergency contacts, family groups, saved items, location history and notification settings.",
+          "Kept: booking, invoice and payment records required by tax and accounting law (generally eight years), stored without your profile details where possible."
+        ]
+      }
+    ]
+  }
+}

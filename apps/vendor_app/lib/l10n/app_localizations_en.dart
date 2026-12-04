@@ -1020,4 +1020,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pandModeOnline => 'Video call';
+
+  @override
+  String get wildlifeDeclaration =>
+      'I confirm these peacock feathers are naturally shed and not from any protected wildlife.';
+
+  @override
+  String get fssaiNeeded =>
+      'Upload your FSSAI licence in Business & KYC to sell prasad and other food.';
 }

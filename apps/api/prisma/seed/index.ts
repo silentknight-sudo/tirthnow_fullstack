@@ -541,7 +541,8 @@ async function seedDharamshalaAndStore(adminId: string, password: string): Promi
     create: { id: couponId, ...coupon },
     update: coupon,
   });
-  await seedBrijya(password, adminId);
+  if (DEMO_CONTENT) await seedBrijya(password, adminId);
+  else await hideBrijya();
 }
 
 /** Brijya, Vrindavan: the partner's full poshak and murti catalogue (prisma/seed/brijya-catalogue.ts). */
@@ -1254,6 +1255,7 @@ async function seedDemoCreator(): Promise<void> {
       playbackUrl: `/demo-media/${r.key}.mp4`,
       posterUrl: `/demo-media/${r.key}.jpg`,
       status: 'published' as const,
+      deletedAt: null,
       moderationStatus: 'approved' as const,
       likeCount: r.likes,
       viewCount: r.views,
@@ -1267,6 +1269,27 @@ async function seedDemoCreator(): Promise<void> {
     where: { followerId_followeeId: { followerId: sid('user:demo'), followeeId: userId } },
     create: { followerId: sid('user:demo'), followeeId: userId },
     update: {},
+  });
+}
+
+/**
+ * SEED_DEMO_CONTENT=false (release): skip content that is demo-only or not yet licensed for
+ * commercial use — the Brijya catalogue, the demo creator and its reels (non-commercial
+ * voice-over) and the demo pilgrim account — and unpublish anything an earlier seed created.
+ */
+const DEMO_CONTENT = process.env.SEED_DEMO_CONTENT !== 'false';
+
+async function hideBrijya(): Promise<void> {
+  await prisma.product.updateMany({
+    where: { vendorId: sid('vendor:brijya') },
+    data: { isPublished: false },
+  });
+}
+
+async function hideDemoReels(): Promise<void> {
+  await prisma.reel.updateMany({
+    where: { userId: sid('user:adiyogi') },
+    data: { deletedAt: new Date() },
   });
 }
 
@@ -1292,8 +1315,12 @@ async function main(): Promise<void> {
   await seedDharamshalaAndStore(adminId, vendorPassword);
   await seedPandits(adminId, vendorPassword);
   await seedPlatform();
-  await seedDemoUser();
-  await seedDemoCreator();
+  if (DEMO_CONTENT) {
+    await seedDemoUser();
+    await seedDemoCreator();
+  } else {
+    await hideDemoReels();
+  }
 
   const counts = {
     cities: await prisma.city.count(),

@@ -2606,4 +2606,56 @@ class AppLocalizationsHi extends AppLocalizations {
   String chantShareText(String mantra, int count) {
     return 'मैंने TirthNow पर $mantra का $count बार जाप किया।';
   }
+
+  @override
+  String get legalTitle => 'कानूनी जानकारी और नीतियाँ';
+
+  @override
+  String get legalLicences => 'ओपन-सोर्स लाइसेंस';
+
+  @override
+  String legalUpdated(String date) {
+    return 'अंतिम अपडेट: $date';
+  }
+
+  @override
+  String get legalNotAffiliated =>
+      'TirthNow किसी मंदिर या मंदिर ट्रस्ट से संबद्ध या उनके द्वारा अनुमोदित नहीं है। मंदिरों के नाम और जानकारी यात्रियों के मार्गदर्शन के लिए दिखाए गए हैं।';
+
+  @override
+  String get disclaimerSos =>
+      'SOS आपके चुने हुए संपर्कों को सूचना भेजता है। यह 112 या स्थानीय आपातकालीन सेवाओं का विकल्प नहीं है, और सूचना पहुँचना नेटवर्क पर निर्भर है।';
+
+  @override
+  String get disclaimerAi =>
+      'AI के उत्तर अधूरे या गलत हो सकते हैं। आरती के समय मंदिर डेटाबेस से आते हैं और बदल सकते हैं; कृपया स्थानीय रूप से पुष्टि करें।';
+
+  @override
+  String get disclaimerPandit =>
+      'पंडित, ज्योतिष और एस्ट्रोलॉजी सेवाएँ स्वतंत्र पंडितों द्वारा आध्यात्मिक मार्गदर्शन के लिए दी जाती हैं। किसी विशेष परिणाम का वादा नहीं किया जाता।';
+
+  @override
+  String get disclaimerTemple =>
+      'जानकारी मार्गदर्शन के लिए है और बदल सकती है। TirthNow इस मंदिर या इसके ट्रस्ट से संबद्ध नहीं है।';
+
+  @override
+  String disclaimerMarketplace(String partner) {
+    return '$partner द्वारा बेचा और पूरा किया गया, जो एक स्वतंत्र पार्टनर है। कीमत में GST और TirthNow प्लेटफ़ॉर्म शुल्क शामिल है।';
+  }
+
+  @override
+  String get locationDisclosureTitle => 'अपनी लाइव लोकेशन साझा करें?';
+
+  @override
+  String get locationDisclosureBody =>
+      'जब तक यह यात्रा चालू है, TirthNow आपकी लोकेशन लेता है और उन परिवार समूहों को दिखाता है जिन्हें आपने अनुमति दी है, और आपके द्वारा साझा किए गए ट्रैकिंग लिंक में भी। यात्रा खत्म करने या इसे बंद करने पर साझा करना रुक जाता है। लोकेशन का उपयोग विज्ञापनों के लिए नहीं होता।';
+
+  @override
+  String get locationAllow => 'अनुमति दें और शुरू करें';
+
+  @override
+  String get locationNotNow => 'बिना साझा किए शुरू करें';
+
+  @override
+  String get aartiAudioUnavailable => 'इस आरती की मंदिर की अधिकृत रिकॉर्डिंग जल्द आ रही है।';
 }

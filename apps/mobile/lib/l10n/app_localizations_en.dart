@@ -2614,4 +2614,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String chantShareText(String mantra, int count) {
     return 'I have chanted $mantra $count times on TirthNow.';
   }
+
+  @override
+  String get legalTitle => 'Legal & policies';
+
+  @override
+  String get legalLicences => 'Open-source licences';
+
+  @override
+  String legalUpdated(String date) {
+    return 'Last updated: $date';
+  }
+
+  @override
+  String get legalNotAffiliated =>
+      'TirthNow is not affiliated with, or endorsed by, any temple or temple trust. Temple names and information are shown for pilgrim guidance.';
+
+  @override
+  String get disclaimerSos =>
+      'SOS alerts your chosen contacts. It does not replace calling 112 or local emergency services, and delivery depends on your network.';
+
+  @override
+  String get disclaimerAi =>
+      'AI answers can be incomplete or wrong. Aarti times come from the temple database and may change; please confirm locally.';
+
+  @override
+  String get disclaimerPandit =>
+      'Pandit, jyotish and astrology services are offered by independent pandits for spiritual guidance. No particular outcome is promised.';
+
+  @override
+  String get disclaimerTemple =>
+      'Information is for guidance and may change. TirthNow is not affiliated with this temple or its trust.';
+
+  @override
+  String disclaimerMarketplace(String partner) {
+    return 'Sold and fulfilled by $partner, an independent partner. Price includes GST and the TirthNow platform fee.';
+  }
+
+  @override
+  String get locationDisclosureTitle => 'Share your live location?';
+
+  @override
+  String get locationDisclosureBody =>
+      'While this trip is active, TirthNow collects your location and shows it to the family groups you have allowed, and in the tracking link you share. Sharing stops when you end the trip or turn it off. Location is not used for ads.';
+
+  @override
+  String get locationAllow => 'Allow and start';
+
+  @override
+  String get locationNotNow => 'Start without sharing';
+
+  @override
+  String get aartiAudioUnavailable => 'Licensed temple recordings of this aarti are coming soon.';
 }
