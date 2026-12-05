@@ -2660,11 +2660,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get aartiAudioUnavailable => 'इस आरती की मंदिर की अधिकृत रिकॉर्डिंग जल्द आ रही है।';
 
   @override
-  String chantContribute(String name, String goal) {
-    return '$goal जाप तक पहुँचने के लिए कृपया $name जाप में योगदान दें।';
-  }
-
-  @override
   String chantYourTotal(int count) {
     return 'आपके जाप: $count';
   }
@@ -2673,11 +2668,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chantTodays => 'आज के जाप';
 
   @override
-  String get chantTapAnywhere => 'जाप के लिए कहीं भी टैप करें';
-
-  @override
   String get chantStartBtn => 'शुरू करें';
 
   @override
   String get chantStopBtn => 'रोकें';
+
+  @override
+  String get chantAutoOn => 'जाप चालू… अपने आप गिनती';
 }

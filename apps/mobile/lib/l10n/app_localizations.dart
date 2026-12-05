@@ -5133,12 +5133,6 @@ abstract class AppLocalizations {
   /// **'Licensed temple recordings of this aarti are coming soon.'**
   String get aartiAudioUnavailable;
 
-  /// No description provided for @chantContribute.
-  ///
-  /// In en, this message translates to:
-  /// **'Kindly contribute towards {name} chants to reach {goal} chants.'**
-  String chantContribute(String name, String goal);
-
   /// No description provided for @chantYourTotal.
   ///
   /// In en, this message translates to:
@@ -5151,12 +5145,6 @@ abstract class AppLocalizations {
   /// **'Today\'s chants'**
   String get chantTodays;
 
-  /// No description provided for @chantTapAnywhere.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap anywhere to chant'**
-  String get chantTapAnywhere;
-
   /// No description provided for @chantStartBtn.
   ///
   /// In en, this message translates to:
@@ -5168,6 +5156,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop'**
   String get chantStopBtn;
+
+  /// No description provided for @chantAutoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Chanting… auto count'**
+  String get chantAutoOn;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

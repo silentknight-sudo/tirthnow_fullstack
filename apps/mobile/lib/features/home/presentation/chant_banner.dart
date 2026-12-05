@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_theme.dart';
@@ -11,7 +12,8 @@ import '../../chant/data/community_chants.dart';
 import '../../chant/data/japa_store.dart';
 
 /// Home jaap banner: Radhe Radhe / Ram tabs with the community total, your total and
-/// today's count. Start turns the banner into a counter (tap anywhere), Stop ends it.
+/// today's count. Start chants aloud with the phone's voice and counts each recitation
+/// automatically (a steady timer keeps counting if the device has no voice); Stop ends it.
 class ChantBanner extends ConsumerStatefulWidget {
   const ChantBanner({super.key});
 
@@ -20,16 +22,17 @@ class ChantBanner extends ConsumerStatefulWidget {
 }
 
 class _Mode {
-  const _Mode(this.key, this.chantId, this.art, this.place);
+  const _Mode(this.key, this.chantId, this.art, this.place, this.spoken);
   final String key;
+  final String spoken;
   final String chantId;
   final String art;
   final String place;
 }
 
 const _modes = [
-  _Mode('radhe', 'radhe-radhe', 'assets/images/chant/radha-krishna.jpg', 'वृंदावन'),
-  _Mode('ram', 'ram-ram', 'assets/images/chant/ram.jpg', 'अयोध्या'),
+  _Mode('radhe', 'radhe-radhe', 'assets/images/chant/radha-krishna.jpg', 'वृंदावन', 'राधे राधे'),
+  _Mode('ram', 'ram-ram', 'assets/images/chant/ram.jpg', 'अयोध्या', 'राम राम'),
 ];
 
 class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProviderStateMixin {
@@ -43,10 +46,74 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
     value: 1,
   );
 
+  final _tts = FlutterTts();
+  Timer? _fallback;
+  Timer? _watchdog;
+
+  @override
+  void initState() {
+    super.initState();
+    _tts
+      ..setCompletionHandler(_recited)
+      ..setErrorHandler((_) => _useTimer());
+  }
+
   @override
   void dispose() {
+    _fallback?.cancel();
+    _watchdog?.cancel();
+    unawaited(_tts.stop());
     _pulse.dispose();
     super.dispose();
+  }
+
+  Future<void> _speak() async {
+    _watchdog?.cancel();
+    // No completion within 5 s means the device cannot speak: keep counting on a timer.
+    _watchdog = Timer(const Duration(seconds: 5), _useTimer);
+    try {
+      await _tts.speak(_modes[_tab].spoken);
+    } on Object {
+      _useTimer();
+    }
+  }
+
+  void _recited() {
+    if (!mounted || !_active || _fallback != null) return;
+    _watchdog?.cancel();
+    _chant();
+    Future<void>.delayed(const Duration(milliseconds: 200), () {
+      if (mounted && _active && _fallback == null) unawaited(_speak());
+    });
+  }
+
+  void _useTimer() {
+    if (!mounted || !_active || _fallback != null) return;
+    _watchdog?.cancel();
+    _fallback = Timer.periodic(const Duration(milliseconds: 1500), (_) {
+      if (mounted && _active) _chant();
+    });
+  }
+
+  Future<void> _start() async {
+    setState(() => _active = true);
+    try {
+      final ok = await _tts.isLanguageAvailable('hi-IN');
+      await _tts.setLanguage(ok == true ? 'hi-IN' : 'en-IN');
+      await _tts.setSpeechRate(0.45);
+    } on Object {
+      // Default voice.
+    }
+    await _speak();
+  }
+
+  void _stop() {
+    _fallback?.cancel();
+    _fallback = null;
+    _watchdog?.cancel();
+    unawaited(_tts.stop());
+    if (mounted) setState(() => _active = false);
+    unawaited(ref.read(communityChantsProvider.notifier).flush());
   }
 
   void _chant() {
@@ -57,16 +124,12 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
     unawaited(_pulse.reverse().then((_) => _pulse.forward()));
   }
 
-  void _toggle() {
-    setState(() => _active = !_active);
-    if (!_active) unawaited(ref.read(communityChantsProvider.notifier).flush());
-  }
+  void _toggle() => _active ? _stop() : unawaited(_start());
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final community = ref.watch(communityChantsProvider);
-    final goal = ref.read(communityChantsProvider.notifier).goal;
     final japa = ref.watch(japaProvider);
     final m = _modes[_tab];
     final mine = japa.of(m.chantId, 108);
@@ -74,18 +137,18 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: GestureDetector(
-        onTap: _active ? _chant : null,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
+          padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(22),
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFFF0A04B), TnColors.saffron, Color(0xFFC0561B)],
+              colors: [TnColors.navy, TnColors.night],
             ),
+            border: Border.all(color: TnColors.accentSoft.withValues(alpha: 0.45)),
             boxShadow: const [
-              BoxShadow(color: Color(0x40C0561B), blurRadius: 14, offset: Offset(0, 6)),
+              BoxShadow(color: Color(0x331C3C6B), blurRadius: 12, offset: Offset(0, 5)),
             ],
           ),
           child: Column(
@@ -104,26 +167,26 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                     for (var i = 0; i < _modes.length; i++)
                       Expanded(
                         child: GestureDetector(
-                          onTap: () => setState(() {
-                            _tab = i;
-                            _active = false;
-                          }),
+                          onTap: () {
+                            if (_active) _stop();
+                            setState(() => _tab = i);
+                          },
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 200),
-                            padding: const EdgeInsets.symmetric(vertical: 9),
+                            padding: const EdgeInsets.symmetric(vertical: 7),
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: i == _tab ? Colors.white : Colors.transparent,
+                              color: i == _tab ? TnColors.saffron : Colors.transparent,
                               borderRadius: BorderRadius.circular(26),
                             ),
                             child: Text(
                               '${names[i]} (${compactCount(community[_modes[i].key] ?? 0)})',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: i == _tab ? const Color(0xFFC0561B) : Colors.white,
+                              style: const TextStyle(
+                                color: Colors.white,
                                 fontWeight: FontWeight.w800,
-                                fontSize: 13,
+                                fontSize: 12.5,
                               ),
                             ),
                           ),
@@ -133,23 +196,8 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                 ),
               ),
               const SizedBox(height: 8),
-              Text(
-                l.chantContribute(names[_tab], compactCount(goal)),
-                style: const TextStyle(color: Colors.white, fontSize: 11.5),
-              ),
-              const SizedBox(height: 4),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(6),
-                child: LinearProgressIndicator(
-                  minHeight: 5,
-                  value: goal == 0 ? 0 : ((community[m.key] ?? 0) / goal).clamp(0, 1).toDouble(),
-                  backgroundColor: const Color(0x40FFFFFF),
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 10),
               SizedBox(
-                height: 150,
+                height: 104,
                 child: Row(
                   children: [
                     // Art with the place name.
@@ -169,7 +217,7 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                                 gradient: LinearGradient(
                                   begin: Alignment.topCenter,
                                   end: Alignment.bottomCenter,
-                                  colors: [Color(0x00000000), Color(0xB3803010)],
+                                  colors: [Color(0x00000000), Color(0xB30C1A30)],
                                   stops: [0.45, 1],
                                 ),
                               ),
@@ -181,7 +229,7 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                                 m.place,
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 26,
+                                  fontSize: 20,
                                   fontWeight: FontWeight.w800,
                                   shadows: [Shadow(color: Color(0x80000000), blurRadius: 6)],
                                 ),
@@ -200,7 +248,7 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                           GestureDetector(
                             onTap: () => context.push('/chant/c/${m.chantId}'),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                               decoration: BoxDecoration(
                                 color: const Color(0x33FFFFFF),
                                 borderRadius: BorderRadius.circular(20),
@@ -237,7 +285,7 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                               '${mine.today}',
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 34,
+                                fontSize: 26,
                                 fontWeight: FontWeight.w800,
                                 height: 1,
                                 fontFeatures: [FontFeature.tabularFigures()],
@@ -245,7 +293,7 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                             ),
                           ),
                           Text(
-                            _active ? l.chantTapAnywhere : l.chantTodays,
+                            _active ? l.chantAutoOn : l.chantTodays,
                             textAlign: TextAlign.center,
                             style: const TextStyle(color: Color(0xE6FFFFFF), fontSize: 11.5),
                           ),
@@ -254,9 +302,10 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                             child: FilledButton(
                               onPressed: _toggle,
                               style: FilledButton.styleFrom(
-                                backgroundColor: _active ? TnColors.navy : Colors.white,
-                                foregroundColor: _active ? Colors.white : const Color(0xFFC0561B),
-                                padding: const EdgeInsets.symmetric(vertical: 10),
+                                backgroundColor: _active ? Colors.white : TnColors.saffron,
+                                foregroundColor: _active ? TnColors.navy : Colors.white,
+                                padding: const EdgeInsets.symmetric(vertical: 6),
+                                minimumSize: const Size(0, 34),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(14),
                                 ),

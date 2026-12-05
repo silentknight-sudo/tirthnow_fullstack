@@ -1175,17 +1175,6 @@
   "locationAllow": "Allow and start",
   "locationNotNow": "Start without sharing",
   "aartiAudioUnavailable": "Licensed temple recordings of this aarti are coming soon.",
-  "chantContribute": "Kindly contribute towards {name} chants to reach {goal} chants.",
-  "@chantContribute": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "goal": {
-        "type": "String"
-      }
-    }
-  },
   "chantYourTotal": "Your chants: {count}",
   "@chantYourTotal": {
     "placeholders": {
@@ -1195,7 +1184,7 @@
     }
   },
   "chantTodays": "Today's chants",
-  "chantTapAnywhere": "Tap anywhere to chant",
   "chantStartBtn": "Start",
-  "chantStopBtn": "Stop"
+  "chantStopBtn": "Stop",
+  "chantAutoOn": "Chanting… auto count"
 }

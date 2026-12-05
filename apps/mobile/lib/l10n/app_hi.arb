@@ -840,10 +840,9 @@
   "locationAllow": "अनुमति दें और शुरू करें",
   "locationNotNow": "बिना साझा किए शुरू करें",
   "aartiAudioUnavailable": "इस आरती की मंदिर की अधिकृत रिकॉर्डिंग जल्द आ रही है।",
-  "chantContribute": "{goal} जाप तक पहुँचने के लिए कृपया {name} जाप में योगदान दें।",
   "chantYourTotal": "आपके जाप: {count}",
   "chantTodays": "आज के जाप",
-  "chantTapAnywhere": "जाप के लिए कहीं भी टैप करें",
   "chantStartBtn": "शुरू करें",
-  "chantStopBtn": "रोकें"
+  "chantStopBtn": "रोकें",
+  "chantAutoOn": "जाप चालू… अपने आप गिनती"
 }
