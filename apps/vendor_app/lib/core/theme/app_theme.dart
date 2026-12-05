@@ -21,14 +21,15 @@ abstract final class TnColors {
 /// Cormorant's default old-style numerals make times like 07:45 hard to scan.
 const liningFigures = [FontFeature.liningFigures(), FontFeature.tabularFigures()];
 
-/// Partner app palette: deep night-blue chrome, gold actions, lavender canvas.
+/// Partner app palette: the customer app's navy and saffron.
 abstract final class PColors {
-  static const night = Color(0xFF0E1433);
-  static const indigo = Color(0xFF232C6B);
-  static const violet = Color(0xFF4B3C9E);
-  static const gold = Color(0xFFF2B544);
-  static const goldDeep = Color(0xFFE08A1E);
-  static const canvas = Color(0xFFF4F2FB);
+  // Same palette as the customer app (ADR-0018): navy chrome, saffron actions, warm paper.
+  static const night = TnColors.night;
+  static const indigo = TnColors.navy;
+  static const violet = Color(0xFF2B5291);
+  static const gold = TnColors.accentSoft;
+  static const goldDeep = TnColors.saffron;
+  static const canvas = TnColors.paper;
   static const up = Color(0xFF1E9E5A);
   static const goldGradient = LinearGradient(colors: [gold, goldDeep]);
   static const nightGradient = LinearGradient(

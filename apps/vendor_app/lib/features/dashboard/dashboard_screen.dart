@@ -643,7 +643,7 @@ class _TipsCarouselState extends State<_TipsCarousel> {
   int _page = 0;
 
   static const _grads = [
-    [Color(0xFF6A4FD8), Color(0xFF3B2F8F)],
+    [Color(0xFF2B5291), TnColors.navy],
     [Color(0xFFD9467A), Color(0xFF7A2A6E)],
     [Color(0xFF1F9E8F), Color(0xFF1B4F72)],
   ];

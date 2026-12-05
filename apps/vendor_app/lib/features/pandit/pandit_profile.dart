@@ -280,7 +280,7 @@ class _KindChoice extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: selected ? PColors.gold : const Color(0x22232C6B),
+              color: selected ? PColors.gold : const Color(0x221C3C6B),
               width: selected ? 2 : 1,
             ),
           ),

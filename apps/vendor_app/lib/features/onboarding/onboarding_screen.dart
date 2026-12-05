@@ -164,7 +164,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Color(0x000E1433), Color(0xCC0E1433)],
+                        colors: [Color(0x000E1433), Color(0xCC0C1A30)],
                       ),
                     ),
                   ),
@@ -270,12 +270,12 @@ class _ServiceOption extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: selected ? PColors.violet : const Color(0x14232C6B),
+          color: selected ? PColors.violet : const Color(0x141C3C6B),
           width: selected ? 2 : 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: selected ? const Color(0x337B5CFF) : const Color(0x14232C6B),
+            color: selected ? const Color(0x332B5291) : const Color(0x141C3C6B),
             blurRadius: selected ? 18 : 8,
             offset: const Offset(0, 4),
           ),

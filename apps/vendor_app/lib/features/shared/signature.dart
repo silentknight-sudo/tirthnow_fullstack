@@ -9,9 +9,9 @@ import '../../core/theme/app_theme.dart';
 
 /// Deep dusk background colours.
 abstract final class Dusk {
-  static const top = Color(0xFF0B0F2B);
-  static const mid = Color(0xFF1A1550);
-  static const low = Color(0xFF2D1B5E);
+  static const top = Color(0xFF0C1A30);
+  static const mid = Color(0xFF16305A);
+  static const low = Color(0xFF1C3C6B);
   static const card = Color(0x1AFFFFFF);
   static const stroke = Color(0x26FFFFFF);
   static const text2 = Color(0xB3FFFFFF);
@@ -380,7 +380,7 @@ class FloatingNav extends StatelessWidget {
                 top: 8,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: const Color(0xF20E1233),
+                    color: const Color(0xF20C1A30),
                     borderRadius: BorderRadius.circular(26),
                     border: Border.all(color: Dusk.stroke),
                     boxShadow: const [

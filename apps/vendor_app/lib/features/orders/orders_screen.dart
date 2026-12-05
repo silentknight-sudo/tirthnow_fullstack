@@ -231,7 +231,7 @@ class _OrderCardState extends ConsumerState<_OrderCard> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(22),
         boxShadow: const [
-          BoxShadow(color: Color(0x1A232C6B), blurRadius: 18, offset: Offset(0, 8)),
+          BoxShadow(color: Color(0x1A1C3C6B), blurRadius: 18, offset: Offset(0, 8)),
         ],
       ),
       clipBehavior: Clip.antiAlias,
@@ -277,7 +277,7 @@ class _OrderCardState extends ConsumerState<_OrderCard> {
                               height: 26,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF4F2FB),
+                                color: TnColors.paper2,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
@@ -309,7 +309,7 @@ class _OrderCardState extends ConsumerState<_OrderCard> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF7F5FD),
+                        color: const Color(0xFFF7F6F1),
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: Row(
@@ -385,7 +385,7 @@ class _ActionButton extends StatelessWidget {
         gradient: PColors.goldGradient,
         borderRadius: BorderRadius.circular(14),
         boxShadow: const [
-          BoxShadow(color: Color(0x40E08A1E), blurRadius: 10, offset: Offset(0, 4)),
+          BoxShadow(color: Color(0x40E07A2E), blurRadius: 10, offset: Offset(0, 4)),
         ],
       ),
       child: Text(

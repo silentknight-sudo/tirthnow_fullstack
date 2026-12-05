@@ -213,7 +213,7 @@ class PanelCard extends StatelessWidget {
     color: TnColors.card,
     borderRadius: BorderRadius.circular(18),
     elevation: 3,
-    shadowColor: const Color(0x22232C6B),
+    shadowColor: const Color(0x221C3C6B),
     clipBehavior: Clip.antiAlias,
     child: InkWell(
       onTap: onTap,
@@ -221,7 +221,7 @@ class PanelCard extends StatelessWidget {
         padding: padding,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0x14232C6B)),
+          border: Border.all(color: const Color(0x141C3C6B)),
         ),
         child: child,
       ),
@@ -275,7 +275,7 @@ class GoldButton extends StatelessWidget {
           gradient: PColors.goldGradient,
           borderRadius: BorderRadius.circular(16),
           boxShadow: const [
-            BoxShadow(color: Color(0x55E08A1E), blurRadius: 14, offset: Offset(0, 6)),
+            BoxShadow(color: Color(0x55E07A2E), blurRadius: 14, offset: Offset(0, 6)),
           ],
         ),
         child: Material(
@@ -338,14 +338,14 @@ class NightBackground extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0x330E1433), Color(0xCC0E1433), PColors.night],
+                colors: [Color(0x330C1A30), Color(0xCC0C1A30), PColors.night],
                 stops: [0, 0.55, 0.85],
               ),
             ),
           ),
         ],
         // Soft glows.
-        const Positioned(top: -80, right: -60, child: _Glow(color: Color(0x557B5CFF), size: 260)),
+        const Positioned(top: -80, right: -60, child: _Glow(color: Color(0x552B5291), size: 260)),
         const Positioned(
           top: 30,
           left: -120,
@@ -355,7 +355,7 @@ class NightBackground extends StatelessWidget {
         const Positioned(
           bottom: -100,
           left: -80,
-          child: _Glow(color: Color(0x44F2B544), size: 280),
+          child: _Glow(color: Color(0x44E9A15F), size: 280),
         ),
         child,
       ],
@@ -569,7 +569,7 @@ class _AreaPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final grid = Paint()
-      ..color = onDark ? const Color(0x14FFFFFF) : const Color(0x14232C6B)
+      ..color = onDark ? const Color(0x14FFFFFF) : const Color(0x141C3C6B)
       ..strokeWidth = 1;
     for (var i = 1; i <= 3; i++) {
       final y = size.height * i / 4;
@@ -657,7 +657,7 @@ class ActionTile extends StatelessWidget {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: const [
-                    BoxShadow(color: Color(0x1F232C6B), blurRadius: 10, offset: Offset(0, 4)),
+                    BoxShadow(color: Color(0x1F1C3C6B), blurRadius: 10, offset: Offset(0, 4)),
                   ],
                 ),
                 child: Icon(icon, color: PColors.violet),
