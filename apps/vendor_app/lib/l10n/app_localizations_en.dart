@@ -1028,4 +1028,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fssaiNeeded =>
       'Upload your FSSAI licence in Business & KYC to sell prasad and other food.';
+
+  @override
+  String get svcExperience => 'Experiences';
+
+  @override
+  String get svcExperienceSub => 'Boat rides, darshan tours, parikrama guides';
+
+  @override
+  String get expServicesTitle => 'Your experiences';
+
+  @override
+  String get ekBoat => 'Boat ride';
+
+  @override
+  String get ekTour => 'Darshan tour';
+
+  @override
+  String get ekParikrama => 'Parikrama guide';
+
+  @override
+  String get ekCooking => 'Cooking class';
+
+  @override
+  String get ekWorkshop => 'Workshop';
+
+  @override
+  String get ekOther => 'Other';
+
+  @override
+  String get docsTitle => 'Business documents';
+
+  @override
+  String get docsAddFssai => 'Add FSSAI licence';
+
+  @override
+  String get docsFssaiHint => 'Needed to list prasad, sweets and other food in the Temple Store.';
+
+  @override
+  String get docsNone => 'No documents yet.';
 }

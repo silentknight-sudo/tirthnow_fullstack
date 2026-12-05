@@ -14,6 +14,23 @@ const panditLanguages = ['hi', 'braj', 'sa', 'en', 'bn', 'gu', 'mr', 'pa', 'ta',
 /// Pandit Ji service kinds (= experience kinds).
 const panditKinds = ['puja', 'path', 'jyotish', 'palmistry', 'astrology'];
 
+/// Darshan, boat rides and other Braj experiences (vendor type `experience`).
+const experienceKinds = [
+  'boat_ride',
+  'guided_tour',
+  'parikrama_guide',
+  'cooking',
+  'workshop',
+  'other',
+];
+
+/// Kinds a partner can list: experiences, or the pandit's chosen specialities.
+List<String> kindsFor(VendorResponse v) => v.type == 'experience'
+    ? experienceKinds
+    : (v.panditProfile?.specialities.isNotEmpty ?? false)
+    ? v.panditProfile!.specialities
+    : panditKinds;
+
 String panditLanguageName(String c) => switch (c) {
   'hi' => 'हिंदी',
   'braj' => 'ब्रज भाषा',
@@ -33,6 +50,12 @@ String panditKindName(AppLocalizations l, String k) => switch (k) {
   'path' => l.pkPath,
   'jyotish' => l.pkJyotish,
   'palmistry' => l.pkPalmistry,
+  'boat_ride' => l.ekBoat,
+  'guided_tour' => l.ekTour,
+  'parikrama_guide' => l.ekParikrama,
+  'cooking' => l.ekCooking,
+  'workshop' => l.ekWorkshop,
+  'other' => l.ekOther,
   _ => l.pkAstrology,
 };
 

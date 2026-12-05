@@ -127,7 +127,7 @@ class _KycScreenState extends ConsumerState<KycScreen> {
               _HowItWorks(),
               const SizedBox(height: 12),
               for (final t in docTypes)
-                _DocTile(
+                DocTile(
                   docType: t,
                   doc: v.kycDocuments.where((d) => d.docType == t).firstOrNull,
                   busy: _uploading == t,
@@ -199,8 +199,9 @@ class _KycScreenState extends ConsumerState<KycScreen> {
   }
 }
 
-class _DocTile extends StatelessWidget {
-  const _DocTile({
+class DocTile extends StatelessWidget {
+  const DocTile({
+    super.key,
     required this.docType,
     required this.doc,
     required this.busy,

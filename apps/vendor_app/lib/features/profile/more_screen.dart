@@ -10,6 +10,7 @@ import '../coupons/coupons_screen.dart';
 import '../growth/analytics_screen.dart';
 import '../growth/marketing_screen.dart';
 import '../growth/support_screen.dart';
+import '../onboarding/documents_screen.dart';
 import '../pandit/pandit_profile.dart';
 import '../shared/partner_ui.dart';
 import '../shared/signature.dart';
@@ -128,6 +129,7 @@ class MoreScreen extends ConsumerWidget {
                     if (vendor.gstin != null) 'GSTIN ${vendor.gstin}',
                     '${vendor.kycDocuments.length} ✓',
                   ].join(' · '),
+                  onTap: () => open(const DocumentsScreen()),
                 ),
                 _Tile(
                   icon: Icons.translate_rounded,

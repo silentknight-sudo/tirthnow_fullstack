@@ -469,5 +469,18 @@
   "pandModeTemple": "At temple",
   "pandModeOnline": "Video call",
   "wildlifeDeclaration": "I confirm these peacock feathers are naturally shed and not from any protected wildlife.",
-  "fssaiNeeded": "Upload your FSSAI licence in Business & KYC to sell prasad and other food."
+  "fssaiNeeded": "Upload your FSSAI licence in Business & KYC to sell prasad and other food.",
+  "svcExperience": "Experiences",
+  "svcExperienceSub": "Boat rides, darshan tours, parikrama guides",
+  "expServicesTitle": "Your experiences",
+  "ekBoat": "Boat ride",
+  "ekTour": "Darshan tour",
+  "ekParikrama": "Parikrama guide",
+  "ekCooking": "Cooking class",
+  "ekWorkshop": "Workshop",
+  "ekOther": "Other",
+  "docsTitle": "Business documents",
+  "docsAddFssai": "Add FSSAI licence",
+  "docsFssaiHint": "Needed to list prasad, sweets and other food in the Temple Store.",
+  "docsNone": "No documents yet."
 }

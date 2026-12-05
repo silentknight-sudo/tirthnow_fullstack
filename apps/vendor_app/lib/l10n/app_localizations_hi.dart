@@ -1029,4 +1029,44 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get fssaiNeeded =>
       'प्रसाद और अन्य खाद्य बेचने के लिए बिज़नेस और KYC में अपना FSSAI लाइसेंस अपलोड करें।';
+
+  @override
+  String get svcExperience => 'अनुभव / दर्शन';
+
+  @override
+  String get svcExperienceSub => 'नौका विहार, दर्शन टूर, परिक्रमा गाइड';
+
+  @override
+  String get expServicesTitle => 'आपके अनुभव';
+
+  @override
+  String get ekBoat => 'नौका विहार';
+
+  @override
+  String get ekTour => 'दर्शन टूर';
+
+  @override
+  String get ekParikrama => 'परिक्रमा गाइड';
+
+  @override
+  String get ekCooking => 'कुकिंग क्लास';
+
+  @override
+  String get ekWorkshop => 'वर्कशॉप';
+
+  @override
+  String get ekOther => 'अन्य';
+
+  @override
+  String get docsTitle => 'व्यवसाय के दस्तावेज़';
+
+  @override
+  String get docsAddFssai => 'FSSAI लाइसेंस जोड़ें';
+
+  @override
+  String get docsFssaiHint =>
+      'टेम्पल स्टोर में प्रसाद, मिठाई और अन्य खाद्य सूचीबद्ध करने के लिए ज़रूरी।';
+
+  @override
+  String get docsNone => 'अभी कोई दस्तावेज़ नहीं।';
 }

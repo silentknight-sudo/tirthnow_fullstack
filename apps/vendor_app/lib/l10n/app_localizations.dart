@@ -2030,6 +2030,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Upload your FSSAI licence in Business & KYC to sell prasad and other food.'**
   String get fssaiNeeded;
+
+  /// No description provided for @svcExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experiences'**
+  String get svcExperience;
+
+  /// No description provided for @svcExperienceSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Boat rides, darshan tours, parikrama guides'**
+  String get svcExperienceSub;
+
+  /// No description provided for @expServicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your experiences'**
+  String get expServicesTitle;
+
+  /// No description provided for @ekBoat.
+  ///
+  /// In en, this message translates to:
+  /// **'Boat ride'**
+  String get ekBoat;
+
+  /// No description provided for @ekTour.
+  ///
+  /// In en, this message translates to:
+  /// **'Darshan tour'**
+  String get ekTour;
+
+  /// No description provided for @ekParikrama.
+  ///
+  /// In en, this message translates to:
+  /// **'Parikrama guide'**
+  String get ekParikrama;
+
+  /// No description provided for @ekCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking class'**
+  String get ekCooking;
+
+  /// No description provided for @ekWorkshop.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshop'**
+  String get ekWorkshop;
+
+  /// No description provided for @ekOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get ekOther;
+
+  /// No description provided for @docsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Business documents'**
+  String get docsTitle;
+
+  /// No description provided for @docsAddFssai.
+  ///
+  /// In en, this message translates to:
+  /// **'Add FSSAI licence'**
+  String get docsAddFssai;
+
+  /// No description provided for @docsFssaiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed to list prasad, sweets and other food in the Temple Store.'**
+  String get docsFssaiHint;
+
+  /// No description provided for @docsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No documents yet.'**
+  String get docsNone;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

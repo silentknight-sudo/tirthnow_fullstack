@@ -97,6 +97,48 @@ const _templates = [
     900,
     'Rashi, gochar and numerology with gemstone and mantra remedies.',
   ),
+  _Template(
+    'boat_ride',
+    'Yamuna Nauka Vihar (Keshi Ghat)',
+    45,
+    300,
+    'Shared boat ride along the Vrindavan ghats at sunset. Life jackets provided.',
+  ),
+  _Template(
+    'boat_ride',
+    'Vishram Ghat Yamuna Aarti by Boat',
+    60,
+    500,
+    'Watch the evening Yamuna aarti from the boat at Vishram Ghat, Mathura.',
+  ),
+  _Template(
+    'guided_tour',
+    'Vrindavan Temple Darshan Tour',
+    240,
+    800,
+    'Banke Bihari, Radha Raman, ISKCON and Prem Mandir with a local guide.',
+  ),
+  _Template(
+    'parikrama_guide',
+    'Govardhan Parikrama with Guide',
+    360,
+    1500,
+    '21 km parikrama with stops at Daan Ghati, Radha Kund and Kusum Sarovar.',
+  ),
+  _Template(
+    'cooking',
+    'Braj Satvik Cooking Class',
+    120,
+    900,
+    'Cook makhan-mishri, peda and a satvik thali with a local family.',
+  ),
+  _Template(
+    'workshop',
+    'Sanjhi Art Workshop',
+    90,
+    600,
+    'Learn Vrindavan\'s traditional paper-stencil Sanjhi art.',
+  ),
 ];
 
 /// Pandit Ji: services (puja, path, jyotish…) with dakshina and open dates/times.
@@ -117,12 +159,13 @@ class _PanditListingsState extends ConsumerState<PanditListings> {
     final vid = widget.vendor.id;
     final list = ref.watch(_servicesProvider(vid));
     final items = list.value ?? const <ExperienceResponse>[];
-    final offered = widget.vendor.panditProfile?.specialities ?? panditKinds;
+    final offered = kindsFor(widget.vendor);
+    final exp = widget.vendor.type == 'experience';
     return Scaffold(
       body: Column(
         children: [
           DuskHeader(
-            title: l.pandServicesTitle,
+            title: exp ? l.expServicesTitle : l.pandServicesTitle,
             subtitle: l.pandServicesSub('${items.length}'),
             bottom: SizedBox(
               height: 40,
@@ -138,7 +181,7 @@ class _PanditListingsState extends ConsumerState<PanditListings> {
                       onSelected: (_) => setState(() => _kind = null),
                     ),
                   ),
-                  for (final k in panditKinds.where(offered.contains))
+                  for (final k in offered)
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
@@ -257,7 +300,12 @@ class _ServiceCard extends ConsumerWidget {
           const SizedBox(height: 8),
           Row(
             children: [
-              Expanded(child: _Fact(l.pandDakshina, formatRupees(x.pricePaise))),
+              Expanded(
+                child: _Fact(
+                  vendor.type == 'experience' ? l.basePrice : l.pandDakshina,
+                  formatRupees(x.pricePaise),
+                ),
+              ),
               Expanded(child: _Fact(l.pandPilgrimPays, formatRupees(x.displayPricePaise))),
               Expanded(child: _Fact(l.pandOpenTimes, '$open')),
               Expanded(child: _Fact(l.pandBooked, '$booked')),
@@ -319,7 +367,7 @@ Future<void> _serviceForm(
   final minutes = TextEditingController(text: '${x?.durationMin ?? 120}');
   final price = TextEditingController(text: x == null ? '' : rupeesText(x.pricePaise));
   final desc = TextEditingController(text: x?.description);
-  final offered = vendor.panditProfile?.specialities ?? panditKinds;
+  final offered = kindsFor(vendor);
   var kind = x?.kind ?? offered.first;
   var published = x?.isPublished ?? true;
   return showFormSheet<void>(
@@ -366,7 +414,7 @@ Future<void> _serviceForm(
               initialValue: kind,
               decoration: InputDecoration(labelText: l.category),
               items: [
-                for (final k in panditKinds)
+                for (final k in offered)
                   DropdownMenuItem(value: k, child: Text(panditKindName(l, k))),
               ],
               onChanged: (v) => setState(() => kind = v ?? kind),
@@ -390,7 +438,9 @@ Future<void> _serviceForm(
                   child: TextFormField(
                     controller: price,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    decoration: InputDecoration(labelText: l.pandDakshinaRs),
+                    decoration: InputDecoration(
+                      labelText: vendor.type == 'experience' ? l.basePrice : l.pandDakshinaRs,
+                    ),
                     validator: (v) => rupeesField(l, v),
                   ),
                 ),

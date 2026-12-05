@@ -24,6 +24,7 @@ class Service {
     'dharamshala' => l.svcDharamshala,
     'restaurant' => l.svcRestaurant,
     'pandit' => l.svcPandit,
+    'experience' => l.svcExperience,
     _ => l.svcStore,
   };
 
@@ -33,6 +34,7 @@ class Service {
     'dharamshala' => l.svcDharamshalaSub,
     'restaurant' => l.svcRestaurantSub,
     'pandit' => l.svcPanditSub,
+    'experience' => l.svcExperienceSub,
     _ => l.svcStoreSub,
   };
 }
@@ -44,6 +46,7 @@ const services = [
   Service('restaurant', 'assets/images/services/restaurant.jpg', Icons.restaurant_rounded),
   Service('store', 'assets/images/services/store.jpg', Icons.storefront_rounded),
   Service('pandit', 'assets/images/services/pandit.jpg', Icons.self_improvement_rounded),
+  Service('experience', 'assets/images/services/experience.jpg', Icons.sailing_rounded),
 ];
 
 Service serviceFor(String type) =>

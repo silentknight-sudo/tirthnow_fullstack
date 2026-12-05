@@ -38,7 +38,7 @@ class ListingsScreen extends StatelessWidget {
     'cab' => _CabListings(vendor: vendor),
     'hotel' || 'dharamshala' => _StayListings(vendor: vendor),
     'restaurant' => _FoodListings(vendor: vendor),
-    'pandit' => PanditListings(vendor: vendor),
+    'pandit' || 'experience' => PanditListings(vendor: vendor),
     _ => _StoreListings(vendor: vendor),
   };
 }
