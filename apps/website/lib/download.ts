@@ -5,7 +5,12 @@
  */
 export const APK_URL =
   process.env.NEXT_PUBLIC_APK_URL ??
-  'https://github.com/silentknight-sudo/tirthnow_fullstack/releases/latest/download/tirthnow.apk';
+  'https://github.com/silentknight-sudo/tirthnow_fullstack/releases/download/app-latest/tirthnow.apk';
+
+/** TirthNow Partner app for vendors (published by .github/workflows/vendor-apk.yml). */
+export const PARTNER_APK_URL =
+  process.env.NEXT_PUBLIC_PARTNER_APK_URL ??
+  'https://github.com/silentknight-sudo/tirthnow_fullstack/releases/download/partner-latest/tirthnow-partner.apk';
 
 /** Store pages; empty until the listings are live. */
 export const PLAY_URL = process.env.NEXT_PUBLIC_PLAY_URL ?? '';

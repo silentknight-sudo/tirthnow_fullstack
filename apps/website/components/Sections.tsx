@@ -12,7 +12,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import type { Content, Lang } from '@/lib/content';
 import { Icon } from './Icon';
-import { APK_URL, APPSTORE_URL, PLAY_URL } from '@/lib/download';
+import { APK_URL, APPSTORE_URL, PARTNER_APK_URL, PLAY_URL } from '@/lib/download';
 import { CountUp, Reveal, SectionHead } from './motion';
 
 /* ---------- Nav ---------- */
@@ -750,15 +750,26 @@ export function Download({ c }: { c: Content }) {
     <section className="download" id="download" ref={ref}>
       <motion.img src="/logo.png" alt="" width={180} height={180} style={{ rotate, scale }} />
       <SectionHead kicker="" title={c.download.title} sub={c.download.sub} />
-      <a className="apk" href={APK_URL}>
-        <span className="apk-ic" aria-hidden>
-          ⬇
-        </span>
-        <span>
-          <small>{c.download.apkSmall}</small>
-          <strong>{c.download.apk}</strong>
-        </span>
-      </a>
+      <div className="apks">
+        <a className="apk" href={APK_URL}>
+          <span className="apk-ic" aria-hidden>
+            ⬇
+          </span>
+          <span>
+            <small>{c.download.apkSmall}</small>
+            <strong>{c.download.apk}</strong>
+          </span>
+        </a>
+        <a className="apk apk-partner" href={PARTNER_APK_URL}>
+          <span className="apk-ic" aria-hidden>
+            ⬇
+          </span>
+          <span>
+            <small>{c.download.partnerSmall}</small>
+            <strong>{c.download.partner}</strong>
+          </span>
+        </a>
+      </div>
       <div className="stores">
         {stores.map((s) =>
           s.url ? (

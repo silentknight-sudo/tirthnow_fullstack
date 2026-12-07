@@ -102,6 +102,8 @@ export interface Content {
     getIt: string;
     apk: string;
     apkSmall: string;
+    partner: string;
+    partnerSmall: string;
     note: string;
   };
   footer: { tagline: string; rights: string; made: string };
@@ -403,6 +405,8 @@ const en: Content = {
     getIt: 'Get it on',
     apk: 'Download for Android',
     apkSmall: 'Free · APK',
+    partner: 'Partner app',
+    partnerSmall: 'For vendors, pandits & drivers · APK',
     note: 'Opening the APK on your phone? Allow “Install from this source” when Android asks.',
   },
   footer: {
@@ -708,6 +712,8 @@ const hi: Content = {
     getIt: 'यहाँ से पाएँ',
     apk: 'Android के लिए डाउनलोड करें',
     apkSmall: 'मुफ़्त · APK',
+    partner: 'पार्टनर ऐप',
+    partnerSmall: 'विक्रेता, पंडित और ड्राइवर के लिए · APK',
     note: 'फ़ोन पर APK खोलते समय Android पूछे तो “इस स्रोत से इंस्टॉल” की अनुमति दें।',
   },
   footer: {
