@@ -144,3 +144,19 @@ Needs the client:
   `TTS_PROVIDER=elevenlabs`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` (optional `ELEVENLABS_VOICE_ID_HI`).
 - Used by the AI Guide's spoken answers and the Yatra Journey narration. Audio is cached per text,
   so repeated lines cost nothing. The jaap banner keeps the phone's voice (it repeats every few seconds).
+
+## Firebase hookup (step by step)
+
+1. Firebase console → new project. Authentication → Sign-in method → enable **Phone**.
+2. Add two Android apps: `com.tirthnow.tirth_now` (customer) and `app.tirthnow.tirth_now_vendor` (partner).
+3. Release key: create one keystore once (`keytool -genkey -v -keystore release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias tirthnow`)
+   and keep it safe. Add its SHA-1 and SHA-256 (`keytool -list -v -keystore release.jks`) to both Android apps.
+4. Download `google-services.json` (after both apps are added it covers both).
+5. GitHub → repo Settings → Secrets → Actions: `GOOGLE_SERVICES_JSON` (file contents),
+   `ANDROID_KEYSTORE_BASE64` (`base64 -w0 release.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`,
+   `ANDROID_KEY_PASSWORD`. The APK workflows then build with Firebase sign-in and the stable key.
+6. Firebase → Project settings → Service accounts → Generate new private key. On Render set
+   `FIREBASE_AUTH_PROVIDER=firebase`, `PUSH_PROVIDER=fcm`, `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`,
+   `FIREBASE_PRIVATE_KEY` from that JSON, then deploy. Do steps 5 and 6 together: a Firebase app with a
+   mock API (or the reverse) cannot sign in.
+7. Phones with the old debug-signed APK must uninstall it once; later updates install over it.
