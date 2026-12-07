@@ -2695,7 +2695,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get walletCoins => 'TirthNow coins';
 
   @override
-  String get walletSpendSoon => 'Use coins for discounts on bookings — coming soon.';
+  String get walletSpendSoon => 'Use coins at checkout: 1 coin = 1 paisa off the platform fee.';
 
   @override
   String get walletDaily => 'Daily check-in';
@@ -2788,4 +2788,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chantPaused => 'Paused';
+
+  @override
+  String walletUseCoinsTitle(int coins) {
+    return 'Use your $coins coins?';
+  }
+
+  @override
+  String get walletUseCoinsBody =>
+      'Coins pay part of the platform fee (1 coin = 1 paisa). The final amount is shown at payment.';
+
+  @override
+  String get walletUseCoinsYes => 'Use coins';
+
+  @override
+  String get walletUseCoinsNo => 'Pay without coins';
 }

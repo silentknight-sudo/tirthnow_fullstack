@@ -138,7 +138,7 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 ## Rewards wallet (Dec 2026)
 
 - `rewards` module owns `reward_accounts`, `reward_transactions` (unique `(user, kind, ref)` = each reward once) and `referrals`. `GET /v1/rewards/me`, `POST /v1/rewards/check-in` (once per IST day, streak bonus every 7th day), `POST /v1/rewards/referral` (new users, within `REWARD_REFERRAL_WINDOW_DAYS`). Welcome bonus is credited on the first wallet read by a non-guest. Amounts from `REWARD_*` env.
-- App: `/wallet` (`features/rewards`), coin chip in the Home header (red dot until today's check-in), Profile → Wallet & rewards. Coins are not yet spendable at checkout.
+- App: `/wallet` (`features/rewards`), coin chip in the Home header (red dot until today's check-in), Profile → Wallet & rewards. Checkout: `useCoins` on order create spends coins (1 coin = `REWARD_COIN_VALUE_PAISE`, default 1 paisa) against the platform fee only, so vendor share and GST are unchanged; coins come back on cancel (`RewardsFacade`). The app asks in `placeOrder` when the wallet has coins.
 
 ## Checkout pricing, Temple Store and vendor onboarding (Nov 2026)
 

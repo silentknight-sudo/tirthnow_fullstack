@@ -848,7 +848,7 @@
   "walletTitle": "वॉलेट और इनाम",
   "walletSignIn": "TirthNow सिक्के कमाने के लिए साइन इन करें: स्वागत बोनस, रोज़ चेक-इन और रेफ़रल।",
   "walletCoins": "TirthNow सिक्के",
-  "walletSpendSoon": "बुकिंग पर छूट के लिए सिक्कों का उपयोग — जल्द आ रहा है।",
+  "walletSpendSoon": "चेकआउट पर कॉइन इस्तेमाल करें: 1 कॉइन = प्लेटफ़ॉर्म फ़ीस में 1 पैसा छूट।",
   "walletDaily": "रोज़ का चेक-इन",
   "walletDailySub": "हर दिन +{coins} सिक्के, 7वें दिन +{bonus} बोनस",
   "walletDay": "दिन {n}",
@@ -872,5 +872,9 @@
   "chantPause": "रोकें",
   "chantResume": "चलाएँ",
   "chantSwitch": "बदलें",
-  "chantPaused": "रुका हुआ"
+  "chantPaused": "रुका हुआ",
+  "walletUseCoinsTitle": "अपने {coins} कॉइन इस्तेमाल करें?",
+  "walletUseCoinsBody": "कॉइन प्लेटफ़ॉर्म फ़ीस का हिस्सा चुकाते हैं (1 कॉइन = 1 पैसा)। अंतिम राशि भुगतान पर दिखेगी।",
+  "walletUseCoinsYes": "कॉइन इस्तेमाल करें",
+  "walletUseCoinsNo": "बिना कॉइन के भुगतान"
 }

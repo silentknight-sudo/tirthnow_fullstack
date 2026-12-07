@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { InventoryModule } from '../inventory';
 import { PaymentsModule } from '../payments';
+import { RewardsModule } from '../rewards';
 import { VendorsModule } from '../vendors';
 import { OrdersAdminController } from './controllers/orders-admin.controller';
 import { OrdersController } from './controllers/orders.controller';
@@ -13,7 +14,7 @@ import { OrderTransitionService } from './services/order-transition.service';
 import { OrdersService } from './services/orders.service';
 
 @Module({
-  imports: [InventoryModule, PaymentsModule, VendorsModule],
+  imports: [InventoryModule, PaymentsModule, VendorsModule, RewardsModule],
   controllers: [OrdersController, VendorOrdersController, OrdersAdminController],
   providers: [
     CabTrackingService,

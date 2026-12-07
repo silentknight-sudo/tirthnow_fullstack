@@ -1694,6 +1694,10 @@
               "product"
             ],
             "type": "string"
+          },
+          "useCoins": {
+            "description": "Pay part of the platform fee with wallet coins (1 coin = REWARD_COIN_VALUE_PAISE)",
+            "type": "boolean"
           }
         },
         "required": [
@@ -3819,6 +3823,10 @@
           "code": {
             "type": "string"
           },
+          "coinsDiscountPaise": {
+            "description": "Paid with wallet coins (already taken off feePaise)",
+            "type": "number"
+          },
           "createdAt": {
             "type": "string"
           },
@@ -3919,6 +3927,7 @@
           "taxPaise",
           "feePaise",
           "discountPaise",
+          "coinsDiscountPaise",
           "totalPaise",
           "serviceStartsAt",
           "serviceEndsAt",

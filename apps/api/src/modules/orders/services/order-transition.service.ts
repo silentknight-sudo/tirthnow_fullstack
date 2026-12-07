@@ -6,6 +6,7 @@ import { AppException } from '../../../core/http';
 import { PrismaService } from '../../../core/prisma';
 import { InventoryFacade } from '../../inventory';
 import { PaymentsFacade } from '../../payments';
+import { RewardsFacade } from '../../rewards';
 import { quoteCancellation } from '../cancellation';
 import { ORDER_EVENTS, type OrderEvent } from '../events';
 import { canTransition } from '../order-machine';
@@ -49,6 +50,7 @@ export class OrderTransitionService {
     private readonly inventory: InventoryFacade,
     private readonly payments: PaymentsFacade,
     private readonly events: EventEmitter2,
+    private readonly rewards: RewardsFacade,
   ) {}
 
   async transition(
@@ -157,6 +159,8 @@ export class OrderTransitionService {
 
       case 'cancelled': {
         await this.releaseHolds(tx, order);
+        if (details.coinsDiscountPaise)
+          await this.rewards.returnForOrder(tx, order.userId, order.code);
         const saleRecorded = order.status !== 'pending' && order.totalPaise > 0;
         const { refundablePaise } = await this.payments.refundableBalance(tx, order.id);
         const quote = quoteCancellation({

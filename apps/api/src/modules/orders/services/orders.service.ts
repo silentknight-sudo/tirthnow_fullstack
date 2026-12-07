@@ -31,6 +31,7 @@ import {
   type OrderResponse,
   type PaymentIntentResponse,
 } from '../dto/orders.dto';
+import { RewardsFacade } from '../../rewards';
 import { ORDER_EVENTS } from '../events';
 import { type OrderDetails, readDetails, toJson } from './order-details';
 import { type Actor, OrderTransitionService } from './order-transition.service';
@@ -76,6 +77,7 @@ export class OrdersService {
     private readonly transitions: OrderTransitionService,
     private readonly settings: SettingsService,
     private readonly audit: AuditService,
+    private readonly rewards: RewardsFacade,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
@@ -106,6 +108,16 @@ export class OrdersService {
           ? await this.inventory.redeemCoupon(tx, draft.vendorId, dto.couponCode, subtotal)
           : 0;
         const price = priceBreakdown(subtotal, discount, saleGstBps, platformFeeBps);
+        // Coins pay only the platform's fee, so the vendor share and GST stay as quoted.
+        const coins =
+          v2 && dto.useCoins && !user.isGuest && price.feePaise > 0
+            ? await this.rewards.redeemForOrder(tx, user.userId, code, price.feePaise)
+            : 0;
+        if (coins > 0) {
+          draft.details.coinsDiscountPaise = coins;
+          price.feePaise -= coins;
+          price.totalPaise -= coins;
+        }
         const created = await tx.order.create({
           data: {
             code,
@@ -868,6 +880,7 @@ export class OrdersService {
       taxPaise: o.taxPaise,
       feePaise: o.feePaise,
       discountPaise: o.discountPaise,
+      coinsDiscountPaise: details.coinsDiscountPaise ?? 0,
       totalPaise: o.totalPaise,
       serviceStartsAt: o.serviceStartsAt?.toISOString() ?? null,
       serviceEndsAt: o.serviceEndsAt?.toISOString() ?? null,

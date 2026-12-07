@@ -80,6 +80,7 @@ export const envSchema = z
     REWARD_REFERRER_COINS: z.coerce.number().int().min(0).max(10_000).default(100),
     REWARD_REFEREE_COINS: z.coerce.number().int().min(0).max(10_000).default(50),
     REWARD_REFERRAL_WINDOW_DAYS: z.coerce.number().int().min(1).max(90).default(7),
+    REWARD_COIN_VALUE_PAISE: z.coerce.number().int().min(1).max(100).default(1),
     /** List vendors as soon as they submit KYC, until the admin panel can approve them. */
     VENDOR_AUTO_APPROVE: z
       .enum(['true', 'false'])

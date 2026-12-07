@@ -52,6 +52,8 @@ export interface OrderDetails {
   /** 'v2' = base + GST + platform fee (ADR-0021); absent on older orders. */
   pricing?: 'v2';
   couponCode?: string | null;
+  /** Wallet coins spent on this order (their value is already taken off the platform fee). */
+  coinsDiscountPaise?: number;
   experience?: {
     experienceId: string;
     title: string;

@@ -1190,7 +1190,7 @@
   "walletTitle": "Wallet & rewards",
   "walletSignIn": "Sign in to earn TirthNow coins: welcome bonus, daily check-in and referrals.",
   "walletCoins": "TirthNow coins",
-  "walletSpendSoon": "Use coins for discounts on bookings — coming soon.",
+  "walletSpendSoon": "Use coins at checkout: 1 coin = 1 paisa off the platform fee.",
   "walletDaily": "Daily check-in",
   "walletDailySub": "+{coins} coins every day, +{bonus} bonus on day 7",
   "@walletDailySub": {
@@ -1296,5 +1296,16 @@
   "chantPause": "Pause",
   "chantResume": "Play",
   "chantSwitch": "Switch",
-  "chantPaused": "Paused"
+  "chantPaused": "Paused",
+  "walletUseCoinsTitle": "Use your {coins} coins?",
+  "@walletUseCoinsTitle": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "walletUseCoinsBody": "Coins pay part of the platform fee (1 coin = 1 paisa). The final amount is shown at payment.",
+  "walletUseCoinsYes": "Use coins",
+  "walletUseCoinsNo": "Pay without coins"
 }

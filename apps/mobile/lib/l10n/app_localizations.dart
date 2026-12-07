@@ -5184,7 +5184,7 @@ abstract class AppLocalizations {
   /// No description provided for @walletSpendSoon.
   ///
   /// In en, this message translates to:
-  /// **'Use coins for discounts on bookings — coming soon.'**
+  /// **'Use coins at checkout: 1 coin = 1 paisa off the platform fee.'**
   String get walletSpendSoon;
 
   /// No description provided for @walletDaily.
@@ -5330,6 +5330,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paused'**
   String get chantPaused;
+
+  /// No description provided for @walletUseCoinsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your {coins} coins?'**
+  String walletUseCoinsTitle(int coins);
+
+  /// No description provided for @walletUseCoinsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins pay part of the platform fee (1 coin = 1 paisa). The final amount is shown at payment.'**
+  String get walletUseCoinsBody;
+
+  /// No description provided for @walletUseCoinsYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Use coins'**
+  String get walletUseCoinsYes;
+
+  /// No description provided for @walletUseCoinsNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay without coins'**
+  String get walletUseCoinsNo;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

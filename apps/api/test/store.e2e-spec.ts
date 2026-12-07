@@ -272,6 +272,67 @@ describe('temple store and v2 pricing', () => {
     );
   });
 
+  it('pays part of the platform fee with wallet coins and returns them on cancel', async () => {
+    const v = await storeVendor();
+    const product = await t.http
+      .post(`/v1/vendors/${v.vendorId}/products`)
+      .set(...bearer(v.token))
+      .send({ name: 'Chandan tika', category: 'puja_samagri', pricePaise: 20_000, stock: 5 })
+      .expect(201);
+    const user = await signInMobile(t, 'buyer-coins', '+919811100009');
+    const wallet = async () =>
+      (
+        await t.http
+          .get('/v1/rewards/me')
+          .set(...bearer(user.token))
+          .expect(200)
+      ).body as { balance: number };
+    expect((await wallet()).balance).toBe(50); // welcome bonus
+    const book = () =>
+      t.http
+        .post('/v1/orders')
+        .set(...bearer(user.token))
+        .set('Idempotency-Key', key())
+        .send({
+          type: 'product',
+          useCoins: true,
+          product: { items: [{ productId: product.body.id, quantity: 1 }], mode: 'pickup' },
+        })
+        .expect(201);
+
+    // 200 + GST 36 + fee 10; 50 coins (₹0.50) come off the fee.
+    const first = await book();
+    expect(first.body.order).toMatchObject({
+      feePaise: 950,
+      coinsDiscountPaise: 50,
+      totalPaise: 24_550,
+    });
+    expect((await wallet()).balance).toBe(0);
+    await pay(first.body.payment.providerOrderId as string);
+    expect(await ledgerFor(first.body.order.id as string)).toEqual({
+      platform_clearing: -24_550,
+      vendor_pending: 23_600,
+      platform_revenue: 950,
+    });
+
+    // Empty wallet: full price. Cancelling an order that used coins gives them back.
+    const second = await book();
+    expect(second.body.order.coinsDiscountPaise).toBe(0);
+    await t.prisma.rewardAccount.update({
+      where: { userId: user.userId },
+      data: { balance: 30 },
+    });
+    const third = await book();
+    expect(third.body.order.coinsDiscountPaise).toBe(30);
+    await t.http
+      .post(`/v1/orders/${third.body.order.id as string}/cancel`)
+      .set(...bearer(user.token))
+      .set('Idempotency-Key', key())
+      .send({ reasonCode: 'change_of_plans' })
+      .expect(200);
+    expect((await wallet()).balance).toBe(30);
+  });
+
   it('requires an FSSAI licence for food and a wildlife declaration for morpankh', async () => {
     const v = await storeVendor();
     const post = (body: Record<string, unknown>) =>

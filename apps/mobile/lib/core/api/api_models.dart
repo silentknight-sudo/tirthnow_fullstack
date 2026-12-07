@@ -1721,6 +1721,7 @@ class CreateOrderDto {
     this.hotel,
     this.product,
     required this.type,
+    this.useCoins,
   });
 
   factory CreateOrderDto.fromJson(Map<String, dynamic> json) => CreateOrderDto(
@@ -1733,6 +1734,7 @@ class CreateOrderDto {
     hotel: json['hotel'] == null ? null : HotelOrderDto.fromJson(_map(json['hotel'])),
     product: json['product'] == null ? null : ProductOrderDto.fromJson(_map(json['product'])),
     type: json['type'] as String,
+    useCoins: json['useCoins'] == null ? null : json['useCoins'] as bool,
   );
 
   final CabOrderDto? cab;
@@ -1747,6 +1749,9 @@ class CreateOrderDto {
   /// One of: hotel, cab, food, experience, product.
   final String type;
 
+  /// Pay part of the platform fee with wallet coins (1 coin = REWARD_COIN_VALUE_PAISE)
+  final bool? useCoins;
+
   Map<String, dynamic> toJson() => <String, dynamic>{
     'cab': ?cab?.toJson(),
     'couponCode': ?couponCode,
@@ -1755,6 +1760,7 @@ class CreateOrderDto {
     'hotel': ?hotel?.toJson(),
     'product': ?product?.toJson(),
     'type': type,
+    'useCoins': ?useCoins,
   };
 }
 
@@ -3869,6 +3875,7 @@ class OrderPageResponse {
 class OrderResponse {
   const OrderResponse({
     required this.code,
+    required this.coinsDiscountPaise,
     required this.createdAt,
     required this.details,
     required this.discountPaise,
@@ -3892,6 +3899,7 @@ class OrderResponse {
 
   factory OrderResponse.fromJson(Map<String, dynamic> json) => OrderResponse(
     code: json['code'] as String,
+    coinsDiscountPaise: json['coinsDiscountPaise'] as num,
     createdAt: json['createdAt'] as String,
     details: _map(json['details']),
     discountPaise: json['discountPaise'] as num,
@@ -3920,6 +3928,9 @@ class OrderResponse {
   );
 
   final String code;
+
+  /// Paid with wallet coins (already taken off feePaise)
+  final num coinsDiscountPaise;
   final String createdAt;
   final Map<String, dynamic> details;
   final num discountPaise;
@@ -3948,6 +3959,7 @@ class OrderResponse {
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     'code': code,
+    'coinsDiscountPaise': coinsDiscountPaise,
     'createdAt': createdAt,
     'details': details,
     'discountPaise': discountPaise,

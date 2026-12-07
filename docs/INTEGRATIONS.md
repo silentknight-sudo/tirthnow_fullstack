@@ -133,5 +133,6 @@ website (`apps/website/lib/legal.ts`, pages under `/legal/<doc>/`).
 | `REWARD_REFERRER_COINS` | 100 | To the inviter when a friend applies their code |
 | `REWARD_REFEREE_COINS` | 50 | To the new user who applies a code |
 | `REWARD_REFERRAL_WINDOW_DAYS` | 7 | How long after sign-up a code can be applied |
+| `REWARD_COIN_VALUE_PAISE` | 1 | Value of one coin at checkout; coins pay at most the platform fee |
 
 Coins cannot yet be spent at checkout; redemption needs a rule for coin value and a ledger entry funded by the platform (see CLIENT_SETUP_TODO).

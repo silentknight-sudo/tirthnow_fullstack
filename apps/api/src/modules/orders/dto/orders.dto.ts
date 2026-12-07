@@ -6,6 +6,7 @@ import {
   IsArray,
   IsDateString,
   IsEnum,
+  IsBoolean,
   IsIn,
   IsInt,
   IsLatitude,
@@ -165,6 +166,14 @@ export class CreateOrderDto {
   @Matches(/^[A-Z0-9]{4,16}$/)
   couponCode?: string;
 
+  @ApiPropertyOptional({
+    description:
+      'Pay part of the platform fee with wallet coins (1 coin = REWARD_COIN_VALUE_PAISE)',
+  })
+  @IsOptional()
+  @IsBoolean()
+  useCoins?: boolean;
+
   @ApiPropertyOptional({ type: ProductOrderDto })
   @ValidateIf((o: CreateOrderDto) => o.type === 'product')
   @ValidateNested()
@@ -272,6 +281,8 @@ export class OrderResponse {
   @ApiProperty() taxPaise!: number;
   @ApiProperty() feePaise!: number;
   @ApiProperty() discountPaise!: number;
+  @ApiProperty({ description: 'Paid with wallet coins (already taken off feePaise)' })
+  coinsDiscountPaise!: number;
   @ApiProperty() totalPaise!: number;
   @ApiProperty({ type: String, nullable: true }) serviceStartsAt!: string | null;
   @ApiProperty({ type: String, nullable: true }) serviceEndsAt!: string | null;

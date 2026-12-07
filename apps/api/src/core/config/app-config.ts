@@ -61,6 +61,7 @@ export interface AppConfig {
     referrerCoins: number;
     refereeCoins: number;
     referralWindowDays: number;
+    coinValuePaise: number;
   };
   maps: { provider: Env['MAPS_PROVIDER']; googleApiKey: string | undefined };
   messaging: {
@@ -201,6 +202,7 @@ export function loadConfig(source: NodeJS.ProcessEnv): AppConfig {
       referrerCoins: e.REWARD_REFERRER_COINS,
       refereeCoins: e.REWARD_REFEREE_COINS,
       referralWindowDays: e.REWARD_REFERRAL_WINDOW_DAYS,
+      coinValuePaise: e.REWARD_COIN_VALUE_PAISE,
     },
     maps: { provider: e.MAPS_PROVIDER, googleApiKey: e.GOOGLE_MAPS_API_KEY },
     messaging: {

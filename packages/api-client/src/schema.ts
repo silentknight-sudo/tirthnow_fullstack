@@ -4098,6 +4098,8 @@ export interface components {
       product?: components['schemas']['ProductOrderDto'];
       /** @enum {string} */
       type: 'hotel' | 'cab' | 'food' | 'experience' | 'product';
+      /** @description Pay part of the platform fee with wallet coins (1 coin = REWARD_COIN_VALUE_PAISE) */
+      useCoins?: boolean;
     };
     CreateOrderResponse: {
       order: components['schemas']['OrderResponse'];
@@ -4880,6 +4882,8 @@ export interface components {
     };
     OrderResponse: {
       code: string;
+      /** @description Paid with wallet coins (already taken off feePaise) */
+      coinsDiscountPaise: number;
       createdAt: string;
       details: Record<string, never>;
       discountPaise: number;

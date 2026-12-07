@@ -2687,7 +2687,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get walletCoins => 'TirthNow सिक्के';
 
   @override
-  String get walletSpendSoon => 'बुकिंग पर छूट के लिए सिक्कों का उपयोग — जल्द आ रहा है।';
+  String get walletSpendSoon =>
+      'चेकआउट पर कॉइन इस्तेमाल करें: 1 कॉइन = प्लेटफ़ॉर्म फ़ीस में 1 पैसा छूट।';
 
   @override
   String get walletDaily => 'रोज़ का चेक-इन';
@@ -2780,4 +2781,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chantPaused => 'रुका हुआ';
+
+  @override
+  String walletUseCoinsTitle(int coins) {
+    return 'अपने $coins कॉइन इस्तेमाल करें?';
+  }
+
+  @override
+  String get walletUseCoinsBody =>
+      'कॉइन प्लेटफ़ॉर्म फ़ीस का हिस्सा चुकाते हैं (1 कॉइन = 1 पैसा)। अंतिम राशि भुगतान पर दिखेगी।';
+
+  @override
+  String get walletUseCoinsYes => 'कॉइन इस्तेमाल करें';
+
+  @override
+  String get walletUseCoinsNo => 'बिना कॉइन के भुगतान';
 }

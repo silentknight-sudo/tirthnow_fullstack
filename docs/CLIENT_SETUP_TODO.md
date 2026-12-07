@@ -134,5 +134,5 @@ Needs the client:
 
 ## Coins and referrals (Dec 2026)
 
-- Decide coin amounts (`REWARD_*` env) and a coin value before coins can be redeemed. Redemption at checkout needs a
-  platform-funded discount rule and ledger account (not built yet), plus T&C for the rewards programme.
+- Coin value decided: 1 coin = 1 paisa (`REWARD_COIN_VALUE_PAISE=1`); coins pay at most the platform fee. Still needed:
+  final coin amounts (`REWARD_*` env) and T&C for the rewards programme.
