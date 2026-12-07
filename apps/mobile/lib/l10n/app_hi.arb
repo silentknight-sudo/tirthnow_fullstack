@@ -876,5 +876,7 @@
   "walletUseCoinsTitle": "अपने {coins} कॉइन इस्तेमाल करें?",
   "walletUseCoinsBody": "कॉइन प्लेटफ़ॉर्म फ़ीस का हिस्सा चुकाते हैं (1 कॉइन = 1 पैसा)। अंतिम राशि भुगतान पर दिखेगी।",
   "walletUseCoinsYes": "कॉइन इस्तेमाल करें",
-  "walletUseCoinsNo": "बिना कॉइन के भुगतान"
+  "walletUseCoinsNo": "बिना कॉइन के भुगतान",
+  "chantPrev": "पिछला जाप",
+  "chantNext": "अगला जाप"
 }

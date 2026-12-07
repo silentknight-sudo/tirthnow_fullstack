@@ -5354,6 +5354,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pay without coins'**
   String get walletUseCoinsNo;
+
+  /// No description provided for @chantPrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous chant'**
+  String get chantPrev;
+
+  /// No description provided for @chantNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next chant'**
+  String get chantNext;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -2796,4 +2796,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get walletUseCoinsNo => 'बिना कॉइन के भुगतान';
+
+  @override
+  String get chantPrev => 'पिछला जाप';
+
+  @override
+  String get chantNext => 'अगला जाप';
 }

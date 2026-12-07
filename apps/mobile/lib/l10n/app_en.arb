@@ -1307,5 +1307,7 @@
   },
   "walletUseCoinsBody": "Coins pay part of the platform fee (1 coin = 1 paisa). The final amount is shown at payment.",
   "walletUseCoinsYes": "Use coins",
-  "walletUseCoinsNo": "Pay without coins"
+  "walletUseCoinsNo": "Pay without coins",
+  "chantPrev": "Previous chant",
+  "chantNext": "Next chant"
 }

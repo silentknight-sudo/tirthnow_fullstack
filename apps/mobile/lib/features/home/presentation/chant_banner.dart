@@ -8,8 +8,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
+import '../../chant/data/chants.dart';
 import '../../chant/data/community_chants.dart';
 import '../../chant/data/japa_store.dart';
+import '../../chant/presentation/chant_widgets.dart';
 
 /// Home jaap banner: Radhe Radhe / Ram tabs with the community total, your total and
 /// today's count. Start chants aloud with the phone's voice and counts each recitation
@@ -21,22 +23,21 @@ class ChantBanner extends ConsumerStatefulWidget {
   ConsumerState<ChantBanner> createState() => _ChantBannerState();
 }
 
-class _Mode {
-  const _Mode(this.key, this.chantId, this.art, this.place, this.spoken);
-  final String key;
-  final String spoken;
-  final String chantId;
-  final String art;
-  final String place;
-}
-
-const _modes = [
-  _Mode('radhe', 'radhe-radhe', 'assets/images/chant/radha-krishna.jpg', 'वृंदावन', 'राधे राधे'),
-  _Mode('ram', 'ram-ram', 'assets/images/chant/ram.jpg', 'अयोध्या', 'राम राम'),
+/// The banner's playlist: every jaap in the catalogue, Radhe Radhe and Ram first.
+/// Previous / Next move through it like tracks in a music player.
+final List<Chant> _playlist = [
+  for (final id in ['radhe-radhe', 'ram-ram']) chants.firstWhere((c) => c.id == id),
+  ...chants.where((c) => c.id != 'radhe-radhe' && c.id != 'ram-ram'),
 ];
 
+/// Community totals exist for these two chants only.
+const _communityKey = {'radhe-radhe': 'radhe', 'ram-ram': 'ram'};
+const _place = {'radhe-radhe': 'वृंदावन', 'ram-ram': 'अयोध्या'};
+const _tabs = ['radhe-radhe', 'ram-ram'];
+
 class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProviderStateMixin {
-  int _tab = 0;
+  int _idx = 0;
+  Chant get _cur => _playlist[_idx];
   bool _active = false;
   bool _paused = false;
 
@@ -73,9 +74,11 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
   Future<void> _speak() async {
     _watchdog?.cancel();
     // No completion within 5 s means the device cannot speak: keep counting on a timer.
-    _watchdog = Timer(const Duration(seconds: 5), _useTimer);
+    // Long mantras get more time before falling back.
+    final spoken = _cur.text.replaceAll('\n', ' ');
+    _watchdog = Timer(Duration(milliseconds: (spoken.length * 220).clamp(5000, 30000)), _useTimer);
     try {
-      await _tts.speak(_modes[_tab].spoken);
+      await _tts.speak(spoken);
     } on Object {
       _useTimer();
     }
@@ -142,19 +145,24 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
     unawaited(ref.read(communityChantsProvider.notifier).flush());
   }
 
-  /// Switches between Radhe Radhe and Ram; a running session carries on with the new chant.
-  void _switchChant() {
+  /// Moves to another chant in the playlist; a running session carries on with it.
+  void _go(int index) {
     unawaited(ref.read(communityChantsProvider.notifier).flush());
-    setState(() => _tab = (_tab + 1) % _modes.length);
+    setState(() => _idx = index % _playlist.length);
+    unawaited(HapticFeedback.lightImpact());
     if (_running && _fallback == null) {
       unawaited(_tts.stop().then((_) => _speak()));
     }
   }
 
+  void _next() => _go(_idx + 1);
+  void _prev() => _go(_idx - 1 + _playlist.length);
+
   void _chant() {
-    final m = _modes[_tab];
-    ref.read(japaProvider.notifier).step(m.chantId, 108);
-    ref.read(communityChantsProvider.notifier).add(m.key);
+    final c = _cur;
+    ref.read(japaProvider.notifier).step(c.id, c.target);
+    final key = _communityKey[c.id];
+    if (key != null) ref.read(communityChantsProvider.notifier).add(key);
     unawaited(HapticFeedback.selectionClick());
     unawaited(_pulse.reverse().then((_) => _pulse.forward()));
   }
@@ -166,8 +174,8 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
     final l = context.l10n;
     final community = ref.watch(communityChantsProvider);
     final japa = ref.watch(japaProvider);
-    final m = _modes[_tab];
-    final mine = japa.of(m.chantId, 108);
+    final c = _cur;
+    final mine = japa.of(c.id, c.target);
     final names = [l.chantRadhe, l.chantRam];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -199,22 +207,23 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                 ),
                 child: Row(
                   children: [
-                    for (var i = 0; i < _modes.length; i++)
+                    for (var i = 0; i < _tabs.length; i++)
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
-                            if (i != _tab) _switchChant();
+                            final at = _playlist.indexWhere((x) => x.id == _tabs[i]);
+                            if (at != _idx) _go(at);
                           },
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 200),
                             padding: const EdgeInsets.symmetric(vertical: 7),
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: i == _tab ? TnColors.saffron : Colors.transparent,
+                              color: c.id == _tabs[i] ? TnColors.saffron : Colors.transparent,
                               borderRadius: BorderRadius.circular(26),
                             ),
                             child: Text(
-                              '${names[i]} (${compactCount(community[_modes[i].key] ?? 0)})',
+                              '${names[i]} (${compactCount(community[_communityKey[_tabs[i]]] ?? 0)})',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
@@ -236,40 +245,76 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                   children: [
                     // Art with the place name.
                     Expanded(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            Image.asset(
-                              m.art,
-                              fit: BoxFit.cover,
-                              alignment: const Alignment(0, -0.6),
-                            ),
-                            const DecoratedBox(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [Color(0x00000000), Color(0xB30C1A30)],
-                                  stops: [0.45, 1],
+                      child: GestureDetector(
+                        // Swipe the art to change chant, like skipping a track.
+                        onHorizontalDragEnd: (d) {
+                          final v = d.primaryVelocity ?? 0;
+                          if (v < -150) _next();
+                          if (v > 150) _prev();
+                        },
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 250),
+                                layoutBuilder: (cur, prev) =>
+                                    Stack(fit: StackFit.expand, children: [...prev, ?cur]),
+                                child: SizedBox.expand(
+                                  key: ValueKey(c.id),
+                                  child: ChantArt(
+                                    chant: c,
+                                    radius: 0,
+                                    alignment: const Alignment(0, -0.6),
+                                  ),
                                 ),
                               ),
-                            ),
-                            Positioned(
-                              left: 10,
-                              bottom: 6,
-                              child: Text(
-                                m.place,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w800,
-                                  shadows: [Shadow(color: Color(0x80000000), blurRadius: 6)],
+                              Positioned(
+                                right: 8,
+                                top: 6,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0x99000000),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Text(
+                                    '${_idx + 1}/${_playlist.length}',
+                                    style: const TextStyle(color: Colors.white, fontSize: 10.5),
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                              const DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [Color(0x00000000), Color(0xB30C1A30)],
+                                    stops: [0.45, 1],
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                left: 10,
+                                right: 8,
+                                bottom: 6,
+                                child: Text(
+                                  _place[c.id] ?? c.roman.split('\n').first,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: _place.containsKey(c.id) ? 20 : 14,
+                                    fontWeight: FontWeight.w800,
+                                    shadows: [
+                                      const Shadow(color: Color(0x80000000), blurRadius: 6),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -280,7 +325,7 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           GestureDetector(
-                            onTap: () => context.push('/chant/c/${m.chantId}'),
+                            onTap: () => context.push('/chant/c/${c.id}'),
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                               decoration: BoxDecoration(
@@ -335,45 +380,34 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                             textAlign: TextAlign.center,
                             style: const TextStyle(color: Color(0xE6FFFFFF), fontSize: 11.5),
                           ),
-                          if (!_active)
-                            SizedBox(
-                              width: double.infinity,
-                              child: FilledButton(
-                                onPressed: _toggle,
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: TnColors.saffron,
-                                  foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(vertical: 6),
-                                  minimumSize: const Size(0, 34),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(14),
-                                  ),
-                                ),
-                                child: Text(
-                                  l.chantStartBtn,
-                                  style: const TextStyle(fontWeight: FontWeight.w800),
-                                ),
+                          Row(
+                            children: [
+                              _Ctl(
+                                icon: Icons.skip_previous_rounded,
+                                label: l.chantPrev,
+                                onTap: _prev,
                               ),
-                            )
-                          else
-                            Row(
-                              children: [
-                                _Ctl(
-                                  icon: _paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
-                                  label: _paused ? l.chantResume : l.chantPause,
-                                  primary: true,
-                                  onTap: _pauseOrPlay,
-                                ),
-                                const SizedBox(width: 6),
-                                _Ctl(
-                                  icon: Icons.swap_horiz_rounded,
-                                  label: l.chantSwitch,
-                                  onTap: _switchChant,
-                                ),
-                                const SizedBox(width: 6),
+                              const SizedBox(width: 5),
+                              _Ctl(
+                                icon: !_active || _paused
+                                    ? Icons.play_arrow_rounded
+                                    : Icons.pause_rounded,
+                                label: !_active
+                                    ? l.chantStartBtn
+                                    : _paused
+                                    ? l.chantResume
+                                    : l.chantPause,
+                                primary: true,
+                                onTap: _active ? _pauseOrPlay : _toggle,
+                              ),
+                              const SizedBox(width: 5),
+                              _Ctl(icon: Icons.skip_next_rounded, label: l.chantNext, onTap: _next),
+                              if (_active) ...[
+                                const SizedBox(width: 5),
                                 _Ctl(icon: Icons.stop_rounded, label: l.chantStopBtn, onTap: _stop),
                               ],
-                            ),
+                            ],
+                          ),
                         ],
                       ),
                     ),

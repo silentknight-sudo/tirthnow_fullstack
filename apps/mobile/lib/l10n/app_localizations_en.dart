@@ -2803,4 +2803,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walletUseCoinsNo => 'Pay without coins';
+
+  @override
+  String get chantPrev => 'Previous chant';
+
+  @override
+  String get chantNext => 'Next chant';
 }
