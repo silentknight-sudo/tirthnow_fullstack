@@ -216,11 +216,16 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     } on Object {
       spoken = text;
     }
-    if (await _speakOnDevice(spoken, lang)) return;
+    // Human voice (ElevenLabs) when the server has it; otherwise the phone's
+    // own voice first, and the server voice only if the phone has none.
+    final human = await ref.read(humanVoiceProvider.future);
+    if (!human && await _speakOnDevice(spoken, lang)) return;
     try {
       final url = await _ai.speak(spoken, lang);
+      _ttsActive = false;
       await _player.play(UrlSource(url));
     } on Object catch (e) {
+      if (human && await _speakOnDevice(spoken, lang)) return;
       if (mounted) {
         setState(() => _speaking = false);
         showSnack(context, errorText(context, e));

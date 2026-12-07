@@ -130,7 +130,12 @@ export const envSchema = z
       .refine((n) => n === 1536, 'knowledge_chunks.embedding is vector(1536)')
       .default(1536),
     STT_PROVIDER: z.enum(['mock', 'google']).default('mock'),
-    TTS_PROVIDER: z.enum(['mock', 'google']).default('mock'),
+    TTS_PROVIDER: z.enum(['mock', 'google', 'elevenlabs']).default('mock'),
+    ELEVENLABS_API_KEY: optionalString,
+    /** Voice used for English (and Hindi too unless ELEVENLABS_VOICE_ID_HI is set). */
+    ELEVENLABS_VOICE_ID: optionalString,
+    ELEVENLABS_VOICE_ID_HI: optionalString,
+    ELEVENLABS_MODEL: z.string().default('eleven_multilingual_v2'),
     VISION_PROVIDER: z.enum(['mock', 'google']).default('mock'),
     GOOGLE_CLOUD_API_KEY: optionalString,
     AI_DAILY_QUOTA_GUEST: z.coerce.number().int().min(0).default(10),
@@ -231,6 +236,11 @@ export const envSchema = z
       [env.EMBEDDING_PROVIDER === 'openai', 'EMBEDDING_PROVIDER=openai', ['OPENAI_API_KEY']],
       [env.STT_PROVIDER === 'google', 'STT_PROVIDER=google', ['GOOGLE_CLOUD_API_KEY']],
       [env.TTS_PROVIDER === 'google', 'TTS_PROVIDER=google', ['GOOGLE_CLOUD_API_KEY']],
+      [
+        env.TTS_PROVIDER === 'elevenlabs',
+        'TTS_PROVIDER=elevenlabs',
+        ['ELEVENLABS_API_KEY', 'ELEVENLABS_VOICE_ID'],
+      ],
       [env.VISION_PROVIDER === 'google', 'VISION_PROVIDER=google', ['GOOGLE_CLOUD_API_KEY']],
       [env.SMS_PROVIDER === 'msg91', 'SMS_PROVIDER=msg91', ['MSG91_AUTH_KEY', 'MSG91_SENDER_ID']],
       [

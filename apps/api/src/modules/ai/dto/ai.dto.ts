@@ -251,3 +251,8 @@ export class LandmarkDto {
   @ApiPropertyOptional() @IsOptional() @IsLatitude() lat?: number;
   @ApiPropertyOptional() @IsOptional() @IsLongitude() lng?: number;
 }
+
+export class VoiceConfigResponse {
+  @ApiProperty({ description: 'True when spoken answers use a natural human voice (ElevenLabs)' })
+  humanVoice!: boolean;
+}

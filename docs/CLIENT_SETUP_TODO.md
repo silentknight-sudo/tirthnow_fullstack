@@ -136,3 +136,11 @@ Needs the client:
 
 - Coin value decided: 1 coin = 1 paisa (`REWARD_COIN_VALUE_PAISE=1`); coins pay at most the platform fee. Still needed:
   final coin amounts (`REWARD_*` env) and T&C for the rewards programme.
+
+## ElevenLabs (human voice)
+
+- Create an ElevenLabs account, pick a plan (credits are per character) and an API key.
+- Choose the voice(s): copy the Voice ID of a Hindi-capable voice. Set on Render:
+  `TTS_PROVIDER=elevenlabs`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` (optional `ELEVENLABS_VOICE_ID_HI`).
+- Used by the AI Guide's spoken answers and the Yatra Journey narration. Audio is cached per text,
+  so repeated lines cost nothing. The jaap banner keeps the phone's voice (it repeats every few seconds).

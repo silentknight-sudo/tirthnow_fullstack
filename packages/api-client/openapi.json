@@ -7976,6 +7976,18 @@
         ],
         "type": "object"
       },
+      "VoiceConfigResponse": {
+        "properties": {
+          "humanVoice": {
+            "description": "True when spoken answers use a natural human voice (ElevenLabs)",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "humanVoice"
+        ],
+        "type": "object"
+      },
       "WeatherAdvisoryResponse": {
         "properties": {
           "code": {
@@ -11276,6 +11288,33 @@
             "bearer": []
           }
         ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/v1/ai/voice/config": {
+      "get": {
+        "operationId": "AiController_voiceConfig",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoiceConfigResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Whether the app should play server voice (human) instead of device TTS",
         "tags": [
           "ai"
         ]

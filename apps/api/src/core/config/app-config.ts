@@ -105,6 +105,12 @@ export interface AppConfig {
     embeddingDimensions: number;
     sttProvider: Env['STT_PROVIDER'];
     ttsProvider: Env['TTS_PROVIDER'];
+    elevenlabs: {
+      apiKey: string | undefined;
+      voiceId: string | undefined;
+      voiceIdHi: string | undefined;
+      model: string;
+    };
     visionProvider: Env['VISION_PROVIDER'];
     googleApiKey: string | undefined;
     quotaGuest: number;
@@ -246,6 +252,12 @@ export function loadConfig(source: NodeJS.ProcessEnv): AppConfig {
       embeddingDimensions: e.EMBEDDING_DIMENSIONS,
       sttProvider: e.STT_PROVIDER,
       ttsProvider: e.TTS_PROVIDER,
+      elevenlabs: {
+        apiKey: e.ELEVENLABS_API_KEY,
+        voiceId: e.ELEVENLABS_VOICE_ID,
+        voiceIdHi: e.ELEVENLABS_VOICE_ID_HI,
+        model: e.ELEVENLABS_MODEL,
+      },
       visionProvider: e.VISION_PROVIDER,
       googleApiKey: e.GOOGLE_CLOUD_API_KEY,
       quotaGuest: e.AI_DAILY_QUOTA_GUEST,

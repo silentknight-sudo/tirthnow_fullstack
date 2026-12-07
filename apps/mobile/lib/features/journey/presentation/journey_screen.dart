@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +11,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import '../../../core/format/formatters.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
+import '../../ai/data/ai_repository.dart';
 
 // ───────────────────────────── data ─────────────────────────────
 // Same routes and stop details as the website's Yatra Journey
@@ -208,6 +210,7 @@ class JourneyScreen extends ConsumerStatefulWidget {
 class _JourneyScreenState extends ConsumerState<JourneyScreen> with SingleTickerProviderStateMixin {
   late final AnimationController _leg = AnimationController(vsync: this);
   final _tts = FlutterTts();
+  final _player = AudioPlayer();
   int _yatra = 0;
   int _vehicle = 0;
   int _idx = 0;
@@ -234,6 +237,7 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> with SingleTicker
   void dispose() {
     _token++;
     unawaited(_tts.stop());
+    unawaited(_player.dispose());
     _leg.dispose();
     super.dispose();
   }
@@ -250,6 +254,10 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> with SingleTicker
       return;
     }
     setState(() => _narrating = true);
+    if (await _sayHuman(text)) {
+      if (mounted) setState(() => _narrating = false);
+      return;
+    }
     try {
       await _tts.setLanguage(_hi ? 'hi-IN' : 'en-IN');
       await _tts.setSpeechRate((0.48 + (_mult - 1) * 0.08).clamp(0.3, 0.7));
@@ -261,9 +269,27 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> with SingleTicker
     }
   }
 
+  /// Narrates with the server's human voice (ElevenLabs) when it has one;
+  /// false means the phone's own voice should speak instead.
+  Future<bool> _sayHuman(String text) async {
+    try {
+      if (!await ref.read(humanVoiceProvider.future)) return false;
+      final url = await ref.read(aiRepositoryProvider).speak(text, _hi ? 'hi' : 'en');
+      if (!mounted) return true;
+      await _player.setPlaybackRate(_mult.clamp(0.5, 2.0));
+      final done = _player.onPlayerComplete.first;
+      await _player.play(UrlSource(url));
+      await done.timeout(const Duration(seconds: 60), onTimeout: () {});
+      return true;
+    } on Object {
+      return false;
+    }
+  }
+
   void _reset() {
     _token++;
     unawaited(_tts.stop());
+    unawaited(_player.stop());
     _leg.stop();
     setState(() {
       _idx = 0;
@@ -323,6 +349,7 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> with SingleTicker
     if (_auto) {
       _token++;
       unawaited(_tts.stop());
+      unawaited(_player.stop());
       setState(() => _auto = false);
       return;
     }
@@ -555,7 +582,10 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> with SingleTicker
                     Switch(
                       value: _voiceOn,
                       onChanged: (on) {
-                        if (!on) unawaited(_tts.stop());
+                        if (!on) {
+                          unawaited(_tts.stop());
+                          unawaited(_player.stop());
+                        }
                         setState(() => _voiceOn = on);
                       },
                     ),

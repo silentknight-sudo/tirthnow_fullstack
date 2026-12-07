@@ -1,4 +1,5 @@
 import {
+  Inject,
   Body,
   Controller,
   Delete,
@@ -16,6 +17,7 @@ import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swa
 import { type Lang } from '@tirth-now/shared-types';
 import { type AuthPrincipal, CurrentUser, NoGuests, Public } from '../../../core/auth';
 import { CursorQueryDto } from '../../../core/http';
+import { APP_CONFIG, type AppConfig } from '../../../core/config';
 import { ReqLang } from '../../../core/i18n';
 import {
   CreateItineraryDto,
@@ -24,6 +26,7 @@ import {
   TranscribeDto,
   TranslateDto,
   TranslateResponse,
+  VoiceConfigResponse,
   UpdateItineraryDto,
 } from '../dto/ai.dto';
 import { ItinerariesService } from '../services/itineraries.service';
@@ -42,6 +45,7 @@ export class AiController {
     private readonly itineraries: ItinerariesService,
     private readonly media: MediaAiService,
     private readonly quota: QuotaService,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
   @Get('quota')
@@ -114,6 +118,16 @@ export class AiController {
   @HttpCode(200)
   transcribe(@CurrentUser() u: AuthPrincipal, @Body() dto: TranscribeDto) {
     return this.media.transcribe(u, dto);
+  }
+
+  @Public()
+  @Get('voice/config')
+  @ApiOperation({
+    summary: 'Whether the app should play server voice (human) instead of device TTS',
+  })
+  @ApiOkResponse({ type: VoiceConfigResponse })
+  voiceConfig(): VoiceConfigResponse {
+    return { humanVoice: this.config.ai.ttsProvider === 'elevenlabs' };
   }
 
   @Post('voice/speak')

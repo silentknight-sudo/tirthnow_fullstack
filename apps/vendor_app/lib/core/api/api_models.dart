@@ -8076,6 +8076,19 @@ class VerifyPaymentDto {
 }
 
 @immutable
+class VoiceConfigResponse {
+  const VoiceConfigResponse({required this.humanVoice});
+
+  factory VoiceConfigResponse.fromJson(Map<String, dynamic> json) =>
+      VoiceConfigResponse(humanVoice: json['humanVoice'] as bool);
+
+  /// True when spoken answers use a natural human voice (ElevenLabs)
+  final bool humanVoice;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{'humanVoice': humanVoice};
+}
+
+@immutable
 class WeatherAdvisoryResponse {
   const WeatherAdvisoryResponse({
     required this.code,

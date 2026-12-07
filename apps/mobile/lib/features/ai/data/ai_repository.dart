@@ -109,6 +109,15 @@ class AiRepository {
   Future<String> share(String id) async =>
       asJson(await _api.post('/ai/itineraries/$id/share'))['shareUrl'] as String;
 
+  /// True when the server speaks with a natural human voice (ElevenLabs).
+  Future<bool> humanVoice() async {
+    try {
+      return (await _api.getJson('/ai/voice/config'))['humanVoice'] == true;
+    } on Object {
+      return false;
+    }
+  }
+
   Future<String> speak(String text, String lang) async =>
       asJson(
             await _api.post(
@@ -155,4 +164,9 @@ class AiRepository {
 
 final aiRepositoryProvider = Provider<AiRepository>(
   (ref) => AiRepository(ref.watch(apiClientProvider)),
+);
+
+/// Whether to prefer the server's human voice over the phone's own TTS.
+final humanVoiceProvider = FutureProvider<bool>(
+  (ref) => ref.watch(aiRepositoryProvider).humanVoice(),
 );

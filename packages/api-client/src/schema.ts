@@ -1167,6 +1167,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/ai/voice/config': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Whether the app should play server voice (human) instead of device TTS */
+    get: operations['AiController_voiceConfig'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/ai/voice/speak': {
     parameters: {
       query?: never;
@@ -6270,6 +6287,10 @@ export interface components {
       providerPaymentId: string;
       signature: string;
     };
+    VoiceConfigResponse: {
+      /** @description True when spoken answers use a natural human voice (ElevenLabs) */
+      humanVoice: boolean;
+    };
     WeatherAdvisoryResponse: {
       /** @enum {string} */
       code: 'heat' | 'cold' | 'rain' | 'fog' | 'storm';
@@ -8194,6 +8215,25 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  AiController_voiceConfig: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['VoiceConfigResponse'];
+        };
       };
     };
   };
