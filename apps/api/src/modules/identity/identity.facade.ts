@@ -74,6 +74,15 @@ export class IdentityFacade {
     return out;
   }
 
+  /** When the account was created (null if it does not exist). */
+  async userCreatedAt(userId: string): Promise<Date | null> {
+    const u = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { createdAt: true },
+    });
+    return u?.createdAt ?? null;
+  }
+
   async userStatus(userId: string): Promise<string | null> {
     return (
       (await this.prisma.user.findUnique({ where: { id: userId }, select: { status: true } }))

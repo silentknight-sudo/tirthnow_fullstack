@@ -19,6 +19,7 @@ import { RealtimeModule } from './modules/realtime';
 import { ReelsModule } from './modules/reels';
 import { ReviewsModule } from './modules/reviews';
 import { SafetyModule } from './modules/safety';
+import { RewardsModule } from './modules/rewards';
 import { TripsModule } from './modules/trips';
 import { TransitModule } from './modules/transit';
 import { VendorsModule } from './modules/vendors';
@@ -53,6 +54,7 @@ export class AppModule {
         WeatherModule,
         TransitModule,
         TripsModule,
+        RewardsModule,
         ...(config.isProduction ? [] : [DevModule]),
       ],
     };

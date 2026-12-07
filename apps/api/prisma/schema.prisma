@@ -1958,3 +1958,52 @@ model CommunityChant {
 
   @@map("community_chants")
 }
+
+enum RewardKind {
+  signup_bonus
+  daily_checkin
+  referral_inviter
+  referral_invitee
+  redeem
+  adjust
+
+  @@map("reward_kind")
+}
+
+/// TirthNow coins wallet, one per user (rewards module).
+model RewardAccount {
+  userId       String   @id @map("user_id") @db.Uuid
+  balance      Int      @default(0)
+  referralCode String   @unique @map("referral_code")
+  streak       Int      @default(0)
+  lastCheckIn  String?  @map("last_check_in")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("reward_accounts")
+}
+
+/// Every coin credit or debit. `(userId, kind, ref)` is unique so each reward is given once.
+model RewardTransaction {
+  id        String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String     @map("user_id") @db.Uuid
+  kind      RewardKind
+  coins     Int
+  ref       String
+  note      String?
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([userId, kind, ref])
+  @@index([userId, createdAt])
+  @@map("reward_transactions")
+}
+
+/// Who invited whom (one inviter per invitee).
+model Referral {
+  inviteeUserId String   @id @map("invitee_user_id") @db.Uuid
+  inviterUserId String   @map("inviter_user_id") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([inviterUserId])
+  @@map("referrals")
+}

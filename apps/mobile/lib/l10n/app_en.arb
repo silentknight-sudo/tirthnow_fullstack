@@ -1186,5 +1186,115 @@
   "chantTodays": "Today's chants",
   "chantStartBtn": "Start",
   "chantStopBtn": "Stop",
-  "chantAutoOn": "Chanting… auto count"
+  "chantAutoOn": "Chanting… auto count",
+  "walletTitle": "Wallet & rewards",
+  "walletSignIn": "Sign in to earn TirthNow coins: welcome bonus, daily check-in and referrals.",
+  "walletCoins": "TirthNow coins",
+  "walletSpendSoon": "Use coins for discounts on bookings — coming soon.",
+  "walletDaily": "Daily check-in",
+  "walletDailySub": "+{coins} coins every day, +{bonus} bonus on day 7",
+  "@walletDailySub": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      },
+      "bonus": {
+        "type": "int"
+      }
+    }
+  },
+  "walletDay": "Day {n}",
+  "@walletDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "walletCheckIn": "Check in · +{coins}",
+  "@walletCheckIn": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "walletCheckedIn": "+{coins} coins added. Radhe Radhe!",
+  "@walletCheckedIn": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "walletCheckedInToday": "Checked in today · {streak}-day streak",
+  "@walletCheckedInToday": {
+    "placeholders": {
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
+  "walletRefer": "Refer & earn",
+  "walletReferSub": "You get {inviter} coins, your friend gets {friend}",
+  "@walletReferSub": {
+    "placeholders": {
+      "inviter": {
+        "type": "int"
+      },
+      "friend": {
+        "type": "int"
+      }
+    }
+  },
+  "walletInvited": "{count} friends joined with your code",
+  "@walletInvited": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "walletInvite": "Invite",
+  "walletShareText": "Join me on TirthNow for your Braj yatra — live aarti, stays, Pandit Ji and more. Use my code {code} to get {coins} coins: https://tirthnow.com",
+  "@walletShareText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "walletHaveCode": "Have a friend's code?",
+  "walletHaveCodeSub": "Get {coins} coins. Valid within {days} days of sign-up.",
+  "@walletHaveCodeSub": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "walletCodeHint": "Referral code",
+  "walletApply": "Apply",
+  "walletCodeApplied": "Code applied: +{coins} coins",
+  "@walletCodeApplied": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "walletHistory": "Coin history",
+  "walletNoHistory": "No coins yet.",
+  "copy": "Copy",
+  "copied": "Copied",
+  "chantPause": "Pause",
+  "chantResume": "Play",
+  "chantSwitch": "Switch",
+  "chantPaused": "Paused"
 }

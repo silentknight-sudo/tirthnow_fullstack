@@ -131,3 +131,8 @@ Needs the client:
   demo reel voice-overs and the promo video voice and music.
 - GST registration and Section 52 TCS set-up with a CA; Razorpay Route KYC; TRAI DLT registration.
 - Release keystore, AAB build with `DEMO_CONTENT=false`, `AUTH_PROVIDER=firebase`, `PAYMENT_PROVIDER=razorpay`.
+
+## Coins and referrals (Dec 2026)
+
+- Decide coin amounts (`REWARD_*` env) and a coin value before coins can be redeemed. Redemption at checkout needs a
+  platform-funded discount rule and ledger account (not built yet), plus T&C for the rewards programme.

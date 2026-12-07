@@ -2271,6 +2271,57 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/rewards/check-in': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Daily check-in (once per India day, streak bonus every 7 days) */
+    post: operations['RewardsController_checkIn'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/rewards/me': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Coin wallet: balance, referral code, check-in state and history */
+    get: operations['RewardsController_me'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/rewards/referral': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Apply a friend's referral code (new users only) */
+    post: operations['RewardsController_applyReferral'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/safety/directory': {
     parameters: {
       query?: never;
@@ -3517,6 +3568,10 @@ export interface components {
       /** @example 50000 */
       amountPaise: number;
       reason: string;
+    };
+    ApplyReferralDto: {
+      /** @example RADHE7K */
+      code: string;
     };
     AuthResultResponse: {
       accessToken: string;
@@ -5248,6 +5303,43 @@ export interface components {
       vendorRepliedAt: string | null;
       vendorReply: string | null;
       verifiedStay: boolean;
+    };
+    RewardRulesResponse: {
+      dailyCoins: number;
+      refereeCoins: number;
+      referralWindowDays: number;
+      referrerCoins: number;
+      signupCoins: number;
+      streakBonusCoins: number;
+    };
+    RewardSummaryResponse: {
+      balance: number;
+      /** @description True while a new user may still enter a friend's code */
+      canApplyReferral: boolean;
+      checkedInToday: boolean;
+      invitedCount: number;
+      referralCode: string;
+      rules: components['schemas']['RewardRulesResponse'];
+      /** @description Days in a row with a check-in */
+      streak: number;
+      transactions: components['schemas']['RewardTransactionResponse'][];
+    };
+    RewardTransactionResponse: {
+      /** @description Positive = earned, negative = spent */
+      coins: number;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: uuid */
+      id: string;
+      /** @enum {string} */
+      kind:
+        | 'signup_bonus'
+        | 'daily_checkin'
+        | 'referral_inviter'
+        | 'referral_invitee'
+        | 'redeem'
+        | 'adjust';
+      note: string | null;
     };
     RoomTypeResponse: {
       amenities: string[];
@@ -10051,6 +10143,67 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  RewardsController_checkIn: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RewardSummaryResponse'];
+        };
+      };
+    };
+  };
+  RewardsController_me: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RewardSummaryResponse'];
+        };
+      };
+    };
+  };
+  RewardsController_applyReferral: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ApplyReferralDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RewardSummaryResponse'];
+        };
       };
     };
   };

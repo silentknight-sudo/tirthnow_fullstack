@@ -73,6 +73,13 @@ export const envSchema = z
     SALE_GST_BPS: z.coerce.number().int().min(0).max(5000).default(1800),
     /** Platform charge added on the vendor's base price at checkout (ADR-0021). */
     PLATFORM_FEE_BPS: z.coerce.number().int().min(0).max(5000).default(500),
+    /** TirthNow coins (rewards module). */
+    REWARD_SIGNUP_COINS: z.coerce.number().int().min(0).max(10_000).default(50),
+    REWARD_DAILY_COINS: z.coerce.number().int().min(0).max(1_000).default(5),
+    REWARD_STREAK_BONUS_COINS: z.coerce.number().int().min(0).max(1_000).default(20),
+    REWARD_REFERRER_COINS: z.coerce.number().int().min(0).max(10_000).default(100),
+    REWARD_REFEREE_COINS: z.coerce.number().int().min(0).max(10_000).default(50),
+    REWARD_REFERRAL_WINDOW_DAYS: z.coerce.number().int().min(1).max(90).default(7),
     /** List vendors as soon as they submit KYC, until the admin panel can approve them. */
     VENDOR_AUTO_APPROVE: z
       .enum(['true', 'false'])

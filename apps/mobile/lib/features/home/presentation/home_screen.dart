@@ -16,6 +16,7 @@ import '../../catalog/data/catalog_repository.dart';
 import '../../catalog/presentation/temples_screen.dart' show TempleCard, crowdLabel;
 import '../../content/presentation/people_screen.dart' show DemoBadge;
 import '../../reels/data/reels_repository.dart';
+import '../../rewards/presentation/wallet_screen.dart';
 import '../../trips/data/trips_repository.dart';
 import 'chant_banner.dart';
 
@@ -142,6 +143,7 @@ class _Header extends StatelessWidget {
               ],
             ),
           ),
+          const CoinChip(),
           Tooltip(
             message: l.sosTitle,
             child: InkWell(

@@ -229,6 +229,18 @@ class AdminRefundDto {
 }
 
 @immutable
+class ApplyReferralDto {
+  const ApplyReferralDto({required this.code});
+
+  factory ApplyReferralDto.fromJson(Map<String, dynamic> json) =>
+      ApplyReferralDto(code: json['code'] as String);
+
+  final String code;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{'code': code};
+}
+
+@immutable
 class AuthResultResponse {
   const AuthResultResponse({
     required this.accessToken,
@@ -5241,6 +5253,131 @@ class ReviewResponse {
     'vendorRepliedAt': ?vendorRepliedAt,
     'vendorReply': ?vendorReply,
     'verifiedStay': verifiedStay,
+  };
+}
+
+@immutable
+class RewardRulesResponse {
+  const RewardRulesResponse({
+    required this.dailyCoins,
+    required this.refereeCoins,
+    required this.referralWindowDays,
+    required this.referrerCoins,
+    required this.signupCoins,
+    required this.streakBonusCoins,
+  });
+
+  factory RewardRulesResponse.fromJson(Map<String, dynamic> json) => RewardRulesResponse(
+    dailyCoins: json['dailyCoins'] as num,
+    refereeCoins: json['refereeCoins'] as num,
+    referralWindowDays: json['referralWindowDays'] as num,
+    referrerCoins: json['referrerCoins'] as num,
+    signupCoins: json['signupCoins'] as num,
+    streakBonusCoins: json['streakBonusCoins'] as num,
+  );
+
+  final num dailyCoins;
+  final num refereeCoins;
+  final num referralWindowDays;
+  final num referrerCoins;
+  final num signupCoins;
+  final num streakBonusCoins;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'dailyCoins': dailyCoins,
+    'refereeCoins': refereeCoins,
+    'referralWindowDays': referralWindowDays,
+    'referrerCoins': referrerCoins,
+    'signupCoins': signupCoins,
+    'streakBonusCoins': streakBonusCoins,
+  };
+}
+
+@immutable
+class RewardSummaryResponse {
+  const RewardSummaryResponse({
+    required this.balance,
+    required this.canApplyReferral,
+    required this.checkedInToday,
+    required this.invitedCount,
+    required this.referralCode,
+    required this.rules,
+    required this.streak,
+    required this.transactions,
+  });
+
+  factory RewardSummaryResponse.fromJson(Map<String, dynamic> json) => RewardSummaryResponse(
+    balance: json['balance'] as num,
+    canApplyReferral: json['canApplyReferral'] as bool,
+    checkedInToday: json['checkedInToday'] as bool,
+    invitedCount: json['invitedCount'] as num,
+    referralCode: json['referralCode'] as String,
+    rules: RewardRulesResponse.fromJson(_map(json['rules'])),
+    streak: json['streak'] as num,
+    transactions: (json['transactions'] as List<dynamic>)
+        .map((dynamic x) => RewardTransactionResponse.fromJson(_map(x)))
+        .toList(),
+  );
+
+  final num balance;
+
+  /// True while a new user may still enter a friend's code
+  final bool canApplyReferral;
+  final bool checkedInToday;
+  final num invitedCount;
+  final String referralCode;
+  final RewardRulesResponse rules;
+
+  /// Days in a row with a check-in
+  final num streak;
+  final List<RewardTransactionResponse> transactions;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'balance': balance,
+    'canApplyReferral': canApplyReferral,
+    'checkedInToday': checkedInToday,
+    'invitedCount': invitedCount,
+    'referralCode': referralCode,
+    'rules': rules.toJson(),
+    'streak': streak,
+    'transactions': transactions.map((x) => x.toJson()).toList(),
+  };
+}
+
+@immutable
+class RewardTransactionResponse {
+  const RewardTransactionResponse({
+    required this.coins,
+    required this.createdAt,
+    required this.id,
+    required this.kind,
+    this.note,
+  });
+
+  factory RewardTransactionResponse.fromJson(Map<String, dynamic> json) =>
+      RewardTransactionResponse(
+        coins: json['coins'] as num,
+        createdAt: json['createdAt'] as String,
+        id: json['id'] as String,
+        kind: json['kind'] as String,
+        note: json['note'] == null ? null : json['note'] as String,
+      );
+
+  /// Positive = earned, negative = spent
+  final num coins;
+  final String createdAt;
+  final String id;
+
+  /// One of: signup_bonus, daily_checkin, referral_inviter, referral_invitee, redeem, adjust.
+  final String kind;
+  final String? note;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'coins': coins,
+    'createdAt': createdAt,
+    'id': id,
+    'kind': kind,
+    'note': ?note,
   };
 }
 

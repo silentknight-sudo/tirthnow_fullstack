@@ -185,6 +185,13 @@ class ProfileScreen extends ConsumerWidget {
           _Group(
             children: [
               _Row(
+                icon: Icons.account_balance_wallet_rounded,
+                label: l.walletTitle,
+                color: TnColors.saffron,
+                tint: const Color(0xFFFFF1E2),
+                onTap: () => context.push('/wallet'),
+              ),
+              _Row(
                 icon: Icons.gavel_rounded,
                 label: l.legalTitle,
                 color: TnColors.navy,

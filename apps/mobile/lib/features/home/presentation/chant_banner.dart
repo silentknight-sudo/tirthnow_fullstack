@@ -38,6 +38,9 @@ const _modes = [
 class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProviderStateMixin {
   int _tab = 0;
   bool _active = false;
+  bool _paused = false;
+
+  bool get _running => _active && !_paused;
   late final AnimationController _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 140),
@@ -79,24 +82,27 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
   }
 
   void _recited() {
-    if (!mounted || !_active || _fallback != null) return;
+    if (!mounted || !_running || _fallback != null) return;
     _watchdog?.cancel();
     _chant();
     Future<void>.delayed(const Duration(milliseconds: 200), () {
-      if (mounted && _active && _fallback == null) unawaited(_speak());
+      if (mounted && _running && _fallback == null) unawaited(_speak());
     });
   }
 
   void _useTimer() {
-    if (!mounted || !_active || _fallback != null) return;
+    if (!mounted || !_running || _fallback != null) return;
     _watchdog?.cancel();
     _fallback = Timer.periodic(const Duration(milliseconds: 1500), (_) {
-      if (mounted && _active) _chant();
+      if (mounted && _running) _chant();
     });
   }
 
   Future<void> _start() async {
-    setState(() => _active = true);
+    setState(() {
+      _active = true;
+      _paused = false;
+    });
     try {
       final ok = await _tts.isLanguageAvailable('hi-IN');
       await _tts.setLanguage(ok == true ? 'hi-IN' : 'en-IN');
@@ -112,8 +118,37 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
     _fallback = null;
     _watchdog?.cancel();
     unawaited(_tts.stop());
-    if (mounted) setState(() => _active = false);
+    if (mounted) {
+      setState(() {
+        _active = false;
+        _paused = false;
+      });
+    }
     unawaited(ref.read(communityChantsProvider.notifier).flush());
+  }
+
+  /// Pause keeps the session (and today's count); Play continues where it stopped.
+  void _pauseOrPlay() {
+    if (_paused) {
+      setState(() => _paused = false);
+      unawaited(_speak());
+      return;
+    }
+    _fallback?.cancel();
+    _fallback = null;
+    _watchdog?.cancel();
+    unawaited(_tts.stop());
+    setState(() => _paused = true);
+    unawaited(ref.read(communityChantsProvider.notifier).flush());
+  }
+
+  /// Switches between Radhe Radhe and Ram; a running session carries on with the new chant.
+  void _switchChant() {
+    unawaited(ref.read(communityChantsProvider.notifier).flush());
+    setState(() => _tab = (_tab + 1) % _modes.length);
+    if (_running && _fallback == null) {
+      unawaited(_tts.stop().then((_) => _speak()));
+    }
   }
 
   void _chant() {
@@ -168,8 +203,7 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
-                            if (_active) _stop();
-                            setState(() => _tab = i);
+                            if (i != _tab) _switchChant();
                           },
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 200),
@@ -293,29 +327,53 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                             ),
                           ),
                           Text(
-                            _active ? l.chantAutoOn : l.chantTodays,
+                            !_active
+                                ? l.chantTodays
+                                : _paused
+                                ? l.chantPaused
+                                : l.chantAutoOn,
                             textAlign: TextAlign.center,
                             style: const TextStyle(color: Color(0xE6FFFFFF), fontSize: 11.5),
                           ),
-                          SizedBox(
-                            width: double.infinity,
-                            child: FilledButton(
-                              onPressed: _toggle,
-                              style: FilledButton.styleFrom(
-                                backgroundColor: _active ? Colors.white : TnColors.saffron,
-                                foregroundColor: _active ? TnColors.navy : Colors.white,
-                                padding: const EdgeInsets.symmetric(vertical: 6),
-                                minimumSize: const Size(0, 34),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(14),
+                          if (!_active)
+                            SizedBox(
+                              width: double.infinity,
+                              child: FilledButton(
+                                onPressed: _toggle,
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: TnColors.saffron,
+                                  foregroundColor: Colors.white,
+                                  padding: const EdgeInsets.symmetric(vertical: 6),
+                                  minimumSize: const Size(0, 34),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                ),
+                                child: Text(
+                                  l.chantStartBtn,
+                                  style: const TextStyle(fontWeight: FontWeight.w800),
                                 ),
                               ),
-                              child: Text(
-                                _active ? l.chantStopBtn : l.chantStartBtn,
-                                style: const TextStyle(fontWeight: FontWeight.w800),
-                              ),
+                            )
+                          else
+                            Row(
+                              children: [
+                                _Ctl(
+                                  icon: _paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+                                  label: _paused ? l.chantResume : l.chantPause,
+                                  primary: true,
+                                  onTap: _pauseOrPlay,
+                                ),
+                                const SizedBox(width: 6),
+                                _Ctl(
+                                  icon: Icons.swap_horiz_rounded,
+                                  label: l.chantSwitch,
+                                  onTap: _switchChant,
+                                ),
+                                const SizedBox(width: 6),
+                                _Ctl(icon: Icons.stop_rounded, label: l.chantStopBtn, onTap: _stop),
+                              ],
                             ),
-                          ),
                         ],
                       ),
                     ),
@@ -328,4 +386,29 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
       ),
     );
   }
+}
+
+/// Compact control under the count while a session runs.
+class _Ctl extends StatelessWidget {
+  const _Ctl({required this.icon, required this.label, required this.onTap, this.primary = false});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool primary;
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+    child: Tooltip(
+      message: label,
+      child: Material(
+        color: primary ? TnColors.saffron : const Color(0x26FFFFFF),
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: SizedBox(height: 34, child: Icon(icon, color: Colors.white, size: 22)),
+        ),
+      ),
+    ),
+  );
 }

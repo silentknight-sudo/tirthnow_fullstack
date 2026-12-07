@@ -2675,4 +2675,109 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chantAutoOn => 'जाप चालू… अपने आप गिनती';
+
+  @override
+  String get walletTitle => 'वॉलेट और इनाम';
+
+  @override
+  String get walletSignIn =>
+      'TirthNow सिक्के कमाने के लिए साइन इन करें: स्वागत बोनस, रोज़ चेक-इन और रेफ़रल।';
+
+  @override
+  String get walletCoins => 'TirthNow सिक्के';
+
+  @override
+  String get walletSpendSoon => 'बुकिंग पर छूट के लिए सिक्कों का उपयोग — जल्द आ रहा है।';
+
+  @override
+  String get walletDaily => 'रोज़ का चेक-इन';
+
+  @override
+  String walletDailySub(int coins, int bonus) {
+    return 'हर दिन +$coins सिक्के, 7वें दिन +$bonus बोनस';
+  }
+
+  @override
+  String walletDay(int n) {
+    return 'दिन $n';
+  }
+
+  @override
+  String walletCheckIn(int coins) {
+    return 'चेक-इन करें · +$coins';
+  }
+
+  @override
+  String walletCheckedIn(int coins) {
+    return '+$coins सिक्के जुड़ गए। राधे राधे!';
+  }
+
+  @override
+  String walletCheckedInToday(int streak) {
+    return 'आज चेक-इन हो गया · $streak दिन लगातार';
+  }
+
+  @override
+  String get walletRefer => 'रेफ़र करें और कमाएँ';
+
+  @override
+  String walletReferSub(int inviter, int friend) {
+    return 'आपको $inviter सिक्के, आपके मित्र को $friend';
+  }
+
+  @override
+  String walletInvited(int count) {
+    return '$count मित्र आपके कोड से जुड़े';
+  }
+
+  @override
+  String get walletInvite => 'आमंत्रित करें';
+
+  @override
+  String walletShareText(String code, int coins) {
+    return 'ब्रज यात्रा के लिए TirthNow पर जुड़ें — लाइव आरती, ठहरना, पंडित जी और बहुत कुछ। मेरा कोड $code डालें और $coins सिक्के पाएँ: https://tirthnow.com';
+  }
+
+  @override
+  String get walletHaveCode => 'मित्र का कोड है?';
+
+  @override
+  String walletHaveCodeSub(int coins, int days) {
+    return '$coins सिक्के पाएँ। साइन-अप के $days दिनों के भीतर मान्य।';
+  }
+
+  @override
+  String get walletCodeHint => 'रेफ़रल कोड';
+
+  @override
+  String get walletApply => 'लागू करें';
+
+  @override
+  String walletCodeApplied(int coins) {
+    return 'कोड लागू: +$coins सिक्के';
+  }
+
+  @override
+  String get walletHistory => 'सिक्कों का इतिहास';
+
+  @override
+  String get walletNoHistory => 'अभी कोई सिक्का नहीं।';
+
+  @override
+  String get copy => 'कॉपी करें';
+
+  @override
+  String get copied => 'कॉपी हो गया';
+
+  @override
+  String get chantPause => 'रोकें';
+
+  @override
+  String get chantResume => 'चलाएँ';
+
+  @override
+  String get chantSwitch => 'बदलें';
+
+  @override
+  String get chantPaused => 'रुका हुआ';
 }

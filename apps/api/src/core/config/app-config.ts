@@ -54,6 +54,14 @@ export interface AppConfig {
     platformFeeBps: number;
     vendorAutoApprove: boolean;
   };
+  rewards: {
+    signupCoins: number;
+    dailyCoins: number;
+    streakBonusCoins: number;
+    referrerCoins: number;
+    refereeCoins: number;
+    referralWindowDays: number;
+  };
   maps: { provider: Env['MAPS_PROVIDER']; googleApiKey: string | undefined };
   messaging: {
     pushProvider: Env['PUSH_PROVIDER'];
@@ -185,6 +193,14 @@ export function loadConfig(source: NodeJS.ProcessEnv): AppConfig {
       saleGstBps: e.SALE_GST_BPS,
       platformFeeBps: e.PLATFORM_FEE_BPS,
       vendorAutoApprove: e.VENDOR_AUTO_APPROVE,
+    },
+    rewards: {
+      signupCoins: e.REWARD_SIGNUP_COINS,
+      dailyCoins: e.REWARD_DAILY_COINS,
+      streakBonusCoins: e.REWARD_STREAK_BONUS_COINS,
+      referrerCoins: e.REWARD_REFERRER_COINS,
+      refereeCoins: e.REWARD_REFEREE_COINS,
+      referralWindowDays: e.REWARD_REFERRAL_WINDOW_DAYS,
     },
     maps: { provider: e.MAPS_PROVIDER, googleApiKey: e.GOOGLE_MAPS_API_KEY },
     messaging: {

@@ -5162,6 +5162,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Chanting… auto count'**
   String get chantAutoOn;
+
+  /// No description provided for @walletTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet & rewards'**
+  String get walletTitle;
+
+  /// No description provided for @walletSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to earn TirthNow coins: welcome bonus, daily check-in and referrals.'**
+  String get walletSignIn;
+
+  /// No description provided for @walletCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'TirthNow coins'**
+  String get walletCoins;
+
+  /// No description provided for @walletSpendSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Use coins for discounts on bookings — coming soon.'**
+  String get walletSpendSoon;
+
+  /// No description provided for @walletDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily check-in'**
+  String get walletDaily;
+
+  /// No description provided for @walletDailySub.
+  ///
+  /// In en, this message translates to:
+  /// **'+{coins} coins every day, +{bonus} bonus on day 7'**
+  String walletDailySub(int coins, int bonus);
+
+  /// No description provided for @walletDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {n}'**
+  String walletDay(int n);
+
+  /// No description provided for @walletCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in · +{coins}'**
+  String walletCheckIn(int coins);
+
+  /// No description provided for @walletCheckedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'+{coins} coins added. Radhe Radhe!'**
+  String walletCheckedIn(int coins);
+
+  /// No description provided for @walletCheckedInToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in today · {streak}-day streak'**
+  String walletCheckedInToday(int streak);
+
+  /// No description provided for @walletRefer.
+  ///
+  /// In en, this message translates to:
+  /// **'Refer & earn'**
+  String get walletRefer;
+
+  /// No description provided for @walletReferSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You get {inviter} coins, your friend gets {friend}'**
+  String walletReferSub(int inviter, int friend);
+
+  /// No description provided for @walletInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} friends joined with your code'**
+  String walletInvited(int count);
+
+  /// No description provided for @walletInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get walletInvite;
+
+  /// No description provided for @walletShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join me on TirthNow for your Braj yatra — live aarti, stays, Pandit Ji and more. Use my code {code} to get {coins} coins: https://tirthnow.com'**
+  String walletShareText(String code, int coins);
+
+  /// No description provided for @walletHaveCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a friend\'s code?'**
+  String get walletHaveCode;
+
+  /// No description provided for @walletHaveCodeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Get {coins} coins. Valid within {days} days of sign-up.'**
+  String walletHaveCodeSub(int coins, int days);
+
+  /// No description provided for @walletCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral code'**
+  String get walletCodeHint;
+
+  /// No description provided for @walletApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get walletApply;
+
+  /// No description provided for @walletCodeApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code applied: +{coins} coins'**
+  String walletCodeApplied(int coins);
+
+  /// No description provided for @walletHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Coin history'**
+  String get walletHistory;
+
+  /// No description provided for @walletNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No coins yet.'**
+  String get walletNoHistory;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @chantPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get chantPause;
+
+  /// No description provided for @chantResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get chantResume;
+
+  /// No description provided for @chantSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get chantSwitch;
+
+  /// No description provided for @chantPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get chantPaused;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

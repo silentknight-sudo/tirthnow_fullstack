@@ -35,6 +35,7 @@ import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/reels/presentation/my_reels_screen.dart';
 import '../../features/reels/presentation/reel_composer_screen.dart';
 import '../../features/reels/presentation/reels_screen.dart';
+import '../../features/rewards/presentation/wallet_screen.dart';
 import '../../features/safety/presentation/sos_screen.dart';
 import '../../features/store/presentation/cart_screen.dart';
 import '../../features/store/presentation/store_screen.dart';
@@ -216,6 +217,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/pooja', builder: (_, _) => const StoreScreen()),
       GoRoute(path: '/chant', builder: (_, _) => const ChantHubScreen()),
+      GoRoute(path: '/wallet', builder: (_, _) => const WalletScreen()),
       GoRoute(path: '/legal', builder: (_, _) => const LegalScreen()),
       GoRoute(
         path: '/legal/:doc',

@@ -224,6 +224,18 @@
         ],
         "type": "object"
       },
+      "ApplyReferralDto": {
+        "properties": {
+          "code": {
+            "example": "RADHE7K",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
       "AuthResultResponse": {
         "properties": {
           "accessToken": {
@@ -5284,6 +5296,120 @@
           "moderationStatus",
           "createdAt",
           "updatedAt"
+        ],
+        "type": "object"
+      },
+      "RewardRulesResponse": {
+        "properties": {
+          "dailyCoins": {
+            "type": "number"
+          },
+          "refereeCoins": {
+            "type": "number"
+          },
+          "referralWindowDays": {
+            "type": "number"
+          },
+          "referrerCoins": {
+            "type": "number"
+          },
+          "signupCoins": {
+            "type": "number"
+          },
+          "streakBonusCoins": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "signupCoins",
+          "dailyCoins",
+          "streakBonusCoins",
+          "referrerCoins",
+          "refereeCoins",
+          "referralWindowDays"
+        ],
+        "type": "object"
+      },
+      "RewardSummaryResponse": {
+        "properties": {
+          "balance": {
+            "type": "number"
+          },
+          "canApplyReferral": {
+            "description": "True while a new user may still enter a friend's code",
+            "type": "boolean"
+          },
+          "checkedInToday": {
+            "type": "boolean"
+          },
+          "invitedCount": {
+            "type": "number"
+          },
+          "referralCode": {
+            "type": "string"
+          },
+          "rules": {
+            "$ref": "#/components/schemas/RewardRulesResponse"
+          },
+          "streak": {
+            "description": "Days in a row with a check-in",
+            "type": "number"
+          },
+          "transactions": {
+            "items": {
+              "$ref": "#/components/schemas/RewardTransactionResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "balance",
+          "referralCode",
+          "checkedInToday",
+          "streak",
+          "canApplyReferral",
+          "invitedCount",
+          "rules",
+          "transactions"
+        ],
+        "type": "object"
+      },
+      "RewardTransactionResponse": {
+        "properties": {
+          "coins": {
+            "description": "Positive = earned, negative = spent",
+            "type": "number"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "signup_bonus",
+              "daily_checkin",
+              "referral_inviter",
+              "referral_invitee",
+              "redeem",
+              "adjust"
+            ],
+            "type": "string"
+          },
+          "note": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "coins",
+          "note",
+          "createdAt"
         ],
         "type": "object"
       },
@@ -14494,6 +14620,82 @@
         ],
         "tags": [
           "reviews"
+        ]
+      }
+    },
+    "/v1/rewards/check-in": {
+      "post": {
+        "operationId": "RewardsController_checkIn",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardSummaryResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Daily check-in (once per India day, streak bonus every 7 days)",
+        "tags": [
+          "rewards"
+        ]
+      }
+    },
+    "/v1/rewards/me": {
+      "get": {
+        "operationId": "RewardsController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardSummaryResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Coin wallet: balance, referral code, check-in state and history",
+        "tags": [
+          "rewards"
+        ]
+      }
+    },
+    "/v1/rewards/referral": {
+      "post": {
+        "operationId": "RewardsController_applyReferral",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyReferralDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardSummaryResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Apply a friend's referral code (new users only)",
+        "tags": [
+          "rewards"
         ]
       }
     },

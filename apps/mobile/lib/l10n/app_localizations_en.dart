@@ -2683,4 +2683,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chantAutoOn => 'Chanting… auto count';
+
+  @override
+  String get walletTitle => 'Wallet & rewards';
+
+  @override
+  String get walletSignIn =>
+      'Sign in to earn TirthNow coins: welcome bonus, daily check-in and referrals.';
+
+  @override
+  String get walletCoins => 'TirthNow coins';
+
+  @override
+  String get walletSpendSoon => 'Use coins for discounts on bookings — coming soon.';
+
+  @override
+  String get walletDaily => 'Daily check-in';
+
+  @override
+  String walletDailySub(int coins, int bonus) {
+    return '+$coins coins every day, +$bonus bonus on day 7';
+  }
+
+  @override
+  String walletDay(int n) {
+    return 'Day $n';
+  }
+
+  @override
+  String walletCheckIn(int coins) {
+    return 'Check in · +$coins';
+  }
+
+  @override
+  String walletCheckedIn(int coins) {
+    return '+$coins coins added. Radhe Radhe!';
+  }
+
+  @override
+  String walletCheckedInToday(int streak) {
+    return 'Checked in today · $streak-day streak';
+  }
+
+  @override
+  String get walletRefer => 'Refer & earn';
+
+  @override
+  String walletReferSub(int inviter, int friend) {
+    return 'You get $inviter coins, your friend gets $friend';
+  }
+
+  @override
+  String walletInvited(int count) {
+    return '$count friends joined with your code';
+  }
+
+  @override
+  String get walletInvite => 'Invite';
+
+  @override
+  String walletShareText(String code, int coins) {
+    return 'Join me on TirthNow for your Braj yatra — live aarti, stays, Pandit Ji and more. Use my code $code to get $coins coins: https://tirthnow.com';
+  }
+
+  @override
+  String get walletHaveCode => 'Have a friend\'s code?';
+
+  @override
+  String walletHaveCodeSub(int coins, int days) {
+    return 'Get $coins coins. Valid within $days days of sign-up.';
+  }
+
+  @override
+  String get walletCodeHint => 'Referral code';
+
+  @override
+  String get walletApply => 'Apply';
+
+  @override
+  String walletCodeApplied(int coins) {
+    return 'Code applied: +$coins coins';
+  }
+
+  @override
+  String get walletHistory => 'Coin history';
+
+  @override
+  String get walletNoHistory => 'No coins yet.';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get chantPause => 'Pause';
+
+  @override
+  String get chantResume => 'Play';
+
+  @override
+  String get chantSwitch => 'Switch';
+
+  @override
+  String get chantPaused => 'Paused';
 }

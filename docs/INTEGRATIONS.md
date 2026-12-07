@@ -122,3 +122,16 @@ Raw bodies are preserved for these routes (Nest `rawBody: true`).
 Legal texts live in `docs/legal/legal.json` with operator details in `docs/legal/operator.json`; run
 `node apps/mobile/tool/gen_legal.mjs` to regenerate the app (`features/legal/legal_texts.dart`) and the
 website (`apps/website/lib/legal.ts`, pages under `/legal/<doc>/`).
+
+## Rewards (TirthNow coins)
+
+| Env | Default | Meaning |
+|---|---|---|
+| `REWARD_SIGNUP_COINS` | 50 | Welcome bonus for a registered (non-guest) user, given once |
+| `REWARD_DAILY_COINS` | 5 | Daily check-in, once per India day |
+| `REWARD_STREAK_BONUS_COINS` | 20 | Extra coins on every 7th consecutive check-in |
+| `REWARD_REFERRER_COINS` | 100 | To the inviter when a friend applies their code |
+| `REWARD_REFEREE_COINS` | 50 | To the new user who applies a code |
+| `REWARD_REFERRAL_WINDOW_DAYS` | 7 | How long after sign-up a code can be applied |
+
+Coins cannot yet be spent at checkout; redemption needs a rule for coin value and a ledger entry funded by the platform (see CLIENT_SETUP_TODO).
