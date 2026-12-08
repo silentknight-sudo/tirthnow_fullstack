@@ -124,7 +124,11 @@ export class AuthService {
       }
       const match = matches[0];
       if (match) {
-        if (match.firebaseUid)
+        // A phone number Firebase just verified by OTP proves ownership, so it may move an
+        // account off an older uid (e.g. one created in mock auth mode or a deleted Firebase
+        // user). An email match alone never re-links an account that already has a uid.
+        const phoneProven = !!id.phoneE164 && match.phoneE164 === id.phoneE164;
+        if (match.firebaseUid && !phoneProven)
           throw AppException.conflict('This phone or email is linked to another sign-in');
         return tx.user.update({
           where: { id: match.id },

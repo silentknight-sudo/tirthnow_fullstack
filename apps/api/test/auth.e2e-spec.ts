@@ -140,6 +140,23 @@ describe('auth', () => {
       expect(linked.firebaseUid).toBe('new-uid');
     });
 
+    it('moves an account to a new uid when its phone is verified again', async () => {
+      const first = await firebase('mock:old-uid:+919833333333');
+      const again = await firebase('mock:fresh-uid:+919833333333');
+      expect(again.body.user.id).toBe(first.body.user.id);
+      const user = await t.prisma.user.findUniqueOrThrow({ where: { id: first.body.user.id } });
+      expect(user.firebaseUid).toBe('fresh-uid');
+    });
+
+    it('does not re-link an account with a uid by email alone', async () => {
+      await firebase('mock:mail-a:seeker@example.com');
+      const res = await t.http
+        .post('/v1/auth/firebase')
+        .send({ idToken: 'mock:mail-b:seeker@example.com' })
+        .expect(409);
+      expect(res.body.error.message).toMatch(/linked to another sign-in/);
+    });
+
     it('rejects invalid Firebase tokens', async () => {
       const res = await t.http
         .post('/v1/auth/firebase')
