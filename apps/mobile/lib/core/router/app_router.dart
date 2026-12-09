@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
@@ -270,11 +271,16 @@ class _Splash extends StatefulWidget {
 }
 
 /// Logo pops in with a soft glow while a gentle "Radhe Radhe" welcome plays.
-class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
+class _SplashState extends State<_Splash> with TickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1600),
   )..forward();
+  // Marigold petals drifting down onto the joined hands (phool chadhana).
+  late final AnimationController _petals = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2600),
+  )..repeat();
   AudioPlayer? _player;
 
   @override
@@ -294,6 +300,7 @@ class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
   @override
   void dispose() {
     _c.dispose();
+    _petals.dispose();
     _player?.dispose();
     super.dispose();
   }
@@ -375,7 +382,19 @@ class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
                         stops: [0, 0.7, 1],
                       ).createShader(r),
                       blendMode: BlendMode.dstIn,
-                      child: Image.asset('assets/images/pranam.png', height: 150, semanticLabel: 'Pranam'),
+                      child: SizedBox(
+                        height: 190,
+                        width: 300,
+                        child: Stack(
+                          alignment: Alignment.bottomCenter,
+                          children: [
+                            Image.asset('assets/images/pranam.png', height: 150, semanticLabel: 'Pranam'),
+                            Positioned.fill(
+                              child: CustomPaint(painter: _PetalsPainter(_petals)),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -593,4 +612,37 @@ class _CreatorGate extends ConsumerWidget {
         loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
         error: (_, _) => const CreateCreatorScreen(),
       );
+}
+
+/// Petals fall from above, sway, spin and settle at the hands' base.
+class _PetalsPainter extends CustomPainter {
+  _PetalsPainter(this.t) : super(repaint: t);
+  final Animation<double> t;
+
+  static const _colors = [Color(0xFFFF9F1C), Color(0xFFFFB627), Color(0xFFE85D04), Color(0xFFFFD166)];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const n = 14;
+    for (var i = 0; i < n; i++) {
+      final phase = (t.value + i / n) % 1.0;
+      final seed = (i * 37 % 100) / 100;
+      // Start spread above, end gathered near the centre bottom (the offering).
+      final startX = size.width * (0.15 + 0.7 * seed);
+      final endX = size.width * (0.42 + 0.16 * ((i * 53 % 100) / 100));
+      final x = startX + (endX - startX) * phase + math.sin((phase * 3 + seed) * math.pi * 2) * 10;
+      final y = -10 + (size.height * 0.92) * Curves.easeIn.transform(phase);
+      final opacity = phase < 0.1 ? phase * 10 : (phase > 0.85 ? (1 - phase) / 0.15 : 1.0);
+      final paint = Paint()..color = _colors[i % _colors.length].withValues(alpha: opacity);
+      canvas
+        ..save()
+        ..translate(x, y)
+        ..rotate(phase * math.pi * 4 * (i.isEven ? 1 : -1));
+      canvas.drawOval(Rect.fromCenter(center: Offset.zero, width: 7 + seed * 4, height: 11 + seed * 5), paint);
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PetalsPainter old) => false;
 }
