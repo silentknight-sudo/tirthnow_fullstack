@@ -33,7 +33,6 @@ final List<Chant> _playlist = [
 /// Community totals exist for these two chants only.
 const _communityKey = {'radhe-radhe': 'radhe', 'ram-ram': 'ram'};
 const _place = {'radhe-radhe': 'वृंदावन', 'ram-ram': 'अयोध्या'};
-const _tabs = ['radhe-radhe', 'ram-ram'];
 
 class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProviderStateMixin {
   int _idx = 0;
@@ -176,7 +175,6 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
     final japa = ref.watch(japaProvider);
     final c = _cur;
     final mine = japa.of(c.id, c.target);
-    final names = [l.chantRadhe, l.chantRam];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: GestureDetector(
@@ -197,46 +195,39 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Tabs with community totals.
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: const Color(0x33FFFFFF),
-                  borderRadius: BorderRadius.circular(30),
-                  border: Border.all(color: const Color(0x66FFFFFF)),
-                ),
-                child: Row(
-                  children: [
-                    for (var i = 0; i < _tabs.length; i++)
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            final at = _playlist.indexWhere((x) => x.id == _tabs[i]);
-                            if (at != _idx) _go(at);
-                          },
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            padding: const EdgeInsets.symmetric(vertical: 7),
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: c.id == _tabs[i] ? TnColors.saffron : Colors.transparent,
-                              borderRadius: BorderRadius.circular(26),
-                            ),
-                            child: Text(
-                              '${names[i]} (${compactCount(community[_communityKey[_tabs[i]]] ?? 0)})',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 12.5,
-                              ),
-                            ),
-                          ),
+              // Only the chant that is playing, with its community total when it has one.
+              Builder(
+                builder: (_) {
+                  final key = _communityKey[c.id];
+                  final name = switch (c.id) {
+                    'radhe-radhe' => l.chantRadhe,
+                    'ram-ram' => l.chantRam,
+                    _ => c.roman.split('\n').first,
+                  };
+                  return Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 12),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: TnColors.saffron,
+                      borderRadius: BorderRadius.circular(26),
+                    ),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 200),
+                      child: Text(
+                        key == null ? name : '$name (${compactCount(community[key] ?? 0)})',
+                        key: ValueKey(c.id),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 12.5,
                         ),
                       ),
-                  ],
-                ),
+                    ),
+                  );
+                },
               ),
               const SizedBox(height: 8),
               SizedBox(
