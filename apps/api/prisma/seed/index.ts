@@ -543,6 +543,158 @@ async function seedDharamshalaAndStore(adminId: string, password: string): Promi
   });
   if (DEMO_CONTENT) await seedBrijya(password, adminId);
   else await hideBrijya();
+  if (DEMO_CONTENT) await seedChadhava(password, adminId);
+}
+
+/**
+ * Chadhava seva: offerings a sample seva partner places at the chosen temple on the
+ * pilgrim's behalf (temple + sankalp name travel in the order notes). Demo vendor.
+ */
+async function seedChadhava(password: string, adminId: string): Promise<void> {
+  const owner = await upsertPortalUser({
+    key: 'chadhava-owner',
+    email: 'chadhava.owner@tirthnow.local',
+    password,
+    displayName: 'Braj Chadhava Seva',
+    phone: '+919876500055',
+    roles: [{ key: 'user' }],
+  });
+  const vendorId = await upsertVendor('chadhava-seva', {
+    ownerUserId: owner,
+    type: 'store',
+    legalName: 'Braj Chadhava Seva',
+    displayName: 'Braj Chadhava Seva',
+    cityId: sid('city:vrindavan'),
+    status: 'active',
+    approvedAt: new Date(),
+    approvedById: adminId,
+  });
+  await grantRoles(owner, [{ key: 'vendor_owner', vendorId }]);
+  // [key, name, subcategory, pricePaise, mrpPaise, description]
+  const items: [string, string, string, number, number | null, string][] = [
+    [
+      'marigold-mala',
+      'Genda phool mala',
+      'phool_mala',
+      5100,
+      null,
+      'Fresh marigold garland offered at the sanctum with your name in the sankalp.',
+    ],
+    [
+      'rose-mala',
+      'Gulab phool mala',
+      'phool_mala',
+      10100,
+      12100,
+      'Fragrant rose garland offered to Thakur Ji.',
+    ],
+    [
+      'tulsi-mala',
+      'Tulsi dal & mala',
+      'phool_mala',
+      3100,
+      null,
+      'Tulsi leaves and a tulsi garland, dear to Shri Krishna.',
+    ],
+    [
+      'makhan-mishri',
+      'Makhan mishri bhog',
+      'bhog_prasad',
+      11100,
+      null,
+      "Thakur Ji's favourite bhog, offered during the aarti.",
+    ],
+    [
+      'peda-bhog',
+      'Mathura peda bhog (500 g)',
+      'bhog_prasad',
+      25100,
+      30100,
+      'Pure-khoya Mathura peda offered as bhog; prasad shared with sevaks.',
+    ],
+    [
+      'laddoo-bhog',
+      'Besan laddoo bhog (1 kg)',
+      'bhog_prasad',
+      45100,
+      null,
+      'Desi-ghee besan laddoo bhog; prasad distributed at the temple.',
+    ],
+    [
+      'chunri',
+      'Radha Rani chunri',
+      'chunri_shringar',
+      21100,
+      25100,
+      'Red-gold gota chunri offered to Shri Radha Rani.',
+    ],
+    [
+      'shringar-set',
+      'Shringar seva set',
+      'chunri_shringar',
+      51100,
+      60100,
+      'Chunri, ittar, bangles and flowers for the deity shringar.',
+    ],
+    [
+      'deep-11',
+      '11 ghee diya deep daan',
+      'deep_daan',
+      5100,
+      null,
+      'Eleven pure-ghee diyas lit at the temple in your name.',
+    ],
+    [
+      'akhand-jyoti',
+      'Akhand jyoti (1 day)',
+      'deep_daan',
+      21100,
+      null,
+      'A ghee lamp kept burning for a full day.',
+    ],
+    [
+      'full-thali',
+      'Sampoorna chadhava thali',
+      'seva_combo',
+      110100,
+      125100,
+      'Garland, chunri, bhog, 11 diyas and tulsi: the complete offering.',
+    ],
+    [
+      'gau-seva',
+      'Gau seva (feed 11 cows)',
+      'seva_combo',
+      25100,
+      null,
+      'Green fodder and gur for eleven cows at a Braj gaushala.',
+    ],
+    [
+      'annadaan',
+      'Annadaan (feed 21 sadhus)',
+      'seva_combo',
+      110100,
+      null,
+      'A sattvik meal served to twenty-one sadhus and pilgrims.',
+    ],
+  ];
+  for (const [key, name, subcategory, price, mrp, description] of items) {
+    const id = sid(`product:chadhava:${key}`);
+    const data = {
+      vendorId,
+      cityId: sid('city:vrindavan'),
+      name,
+      description,
+      category: 'chadhava',
+      subcategory,
+      unit: 'seva',
+      pricePaise: price,
+      mrpPaise: mrp,
+      stock: 999,
+      imageUrls: [] as string[],
+      isPublished: true,
+    };
+    await prisma.product.upsert({ where: { id }, create: { id, ...data }, update: data });
+  }
 }
 
 /** Brijya, Vrindavan: the partner's full poshak and murti catalogue (prisma/seed/brijya-catalogue.ts). */

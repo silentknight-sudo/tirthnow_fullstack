@@ -126,7 +126,7 @@ describe('temple store and v2 pricing', () => {
       count: number;
       subcategories: { key: string; count: number }[];
     }[];
-    expect(cats).toHaveLength(21);
+    expect(cats).toHaveLength(22);
     expect(cats.find((c) => c.key === 'puja_utensils')?.count).toBe(1);
     expect(cats.find((c) => c.key === 'krishna_shringar')?.subcategories.length).toBeGreaterThan(0);
 

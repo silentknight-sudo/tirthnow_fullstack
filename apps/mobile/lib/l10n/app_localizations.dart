@@ -5366,6 +5366,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next chant'**
   String get chantNext;
+
+  /// No description provided for @chadhavaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chadhava'**
+  String get chadhavaTitle;
+
+  /// No description provided for @chadhavaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer flowers, bhog and diya at a Braj temple in your name'**
+  String get chadhavaSub;
+
+  /// No description provided for @chadhavaStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose temple'**
+  String get chadhavaStep1;
+
+  /// No description provided for @chadhavaStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick offerings'**
+  String get chadhavaStep2;
+
+  /// No description provided for @chadhavaStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalp in your name'**
+  String get chadhavaStep3;
+
+  /// No description provided for @chadhavaTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Where should we offer?'**
+  String get chadhavaTemple;
+
+  /// No description provided for @chadhavaOfferings.
+  ///
+  /// In en, this message translates to:
+  /// **'Offerings'**
+  String get chadhavaOfferings;
+
+  /// No description provided for @chadhavaAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get chadhavaAll;
+
+  /// No description provided for @chadhavaSankalp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalp details'**
+  String get chadhavaSankalp;
+
+  /// No description provided for @chadhavaName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name for the sankalp'**
+  String get chadhavaName;
+
+  /// No description provided for @chadhavaGotra.
+  ///
+  /// In en, this message translates to:
+  /// **'Gotra (optional)'**
+  String get chadhavaGotra;
+
+  /// No description provided for @chadhavaWish.
+  ///
+  /// In en, this message translates to:
+  /// **'Your prayer (optional)'**
+  String get chadhavaWish;
+
+  /// No description provided for @chadhavaOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer chadhava'**
+  String get chadhavaOffer;
+
+  /// No description provided for @chadhavaItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 offering} other{{n} offerings}}'**
+  String chadhavaItems(int n);
+
+  /// No description provided for @chadhavaNeedTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a temple first'**
+  String get chadhavaNeedTemple;
+
+  /// No description provided for @chadhavaNeedItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one offering'**
+  String get chadhavaNeedItem;
+
+  /// No description provided for @chadhavaNeedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name for the sankalp'**
+  String get chadhavaNeedName;
+
+  /// No description provided for @chadhavaNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Our seva partner places the offering at the temple with your sankalp; prasad is shared with sevaks there.'**
+  String get chadhavaNote;
+
+  /// No description provided for @chadhavaEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No offerings are listed yet. Please check back soon.'**
+  String get chadhavaEmpty;
+
+  /// No description provided for @chadhavaAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get chadhavaAdd;
+
+  /// No description provided for @panchangTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Panchang'**
+  String get panchangTitle;
+
+  /// No description provided for @panchangSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tithi, nakshatra and muhurat for Braj'**
+  String get panchangSub;
+
+  /// No description provided for @panchangToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get panchangToday;
+
+  /// No description provided for @panchangTithi.
+  ///
+  /// In en, this message translates to:
+  /// **'Tithi'**
+  String get panchangTithi;
+
+  /// No description provided for @panchangNakshatra.
+  ///
+  /// In en, this message translates to:
+  /// **'Nakshatra'**
+  String get panchangNakshatra;
+
+  /// No description provided for @panchangYoga.
+  ///
+  /// In en, this message translates to:
+  /// **'Yoga'**
+  String get panchangYoga;
+
+  /// No description provided for @panchangKarana.
+  ///
+  /// In en, this message translates to:
+  /// **'Karana'**
+  String get panchangKarana;
+
+  /// No description provided for @panchangVara.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaar'**
+  String get panchangVara;
+
+  /// No description provided for @panchangShukla.
+  ///
+  /// In en, this message translates to:
+  /// **'Shukla Paksha'**
+  String get panchangShukla;
+
+  /// No description provided for @panchangKrishna.
+  ///
+  /// In en, this message translates to:
+  /// **'Krishna Paksha'**
+  String get panchangKrishna;
+
+  /// No description provided for @panchangSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get panchangSunrise;
+
+  /// No description provided for @panchangSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get panchangSunset;
+
+  /// No description provided for @panchangUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'until {time}'**
+  String panchangUntil(String time);
+
+  /// No description provided for @panchangMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} · Vikram Samvat {year}'**
+  String panchangMonth(String month, int year);
+
+  /// No description provided for @panchangGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Auspicious times'**
+  String get panchangGood;
+
+  /// No description provided for @panchangAvoid.
+  ///
+  /// In en, this message translates to:
+  /// **'Times to avoid'**
+  String get panchangAvoid;
+
+  /// No description provided for @panchangAbhijit.
+  ///
+  /// In en, this message translates to:
+  /// **'Abhijit muhurat'**
+  String get panchangAbhijit;
+
+  /// No description provided for @panchangBrahma.
+  ///
+  /// In en, this message translates to:
+  /// **'Brahma muhurat'**
+  String get panchangBrahma;
+
+  /// No description provided for @panchangRahu.
+  ///
+  /// In en, this message translates to:
+  /// **'Rahu kaal'**
+  String get panchangRahu;
+
+  /// No description provided for @panchangYama.
+  ///
+  /// In en, this message translates to:
+  /// **'Yamaganda'**
+  String get panchangYama;
+
+  /// No description provided for @panchangGulika.
+  ///
+  /// In en, this message translates to:
+  /// **'Gulika kaal'**
+  String get panchangGulika;
+
+  /// No description provided for @panchangNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated on your phone for Mathura–Vrindavan; times can differ by a few minutes. Ask a pandit before fixing a muhurat.'**
+  String get panchangNote;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

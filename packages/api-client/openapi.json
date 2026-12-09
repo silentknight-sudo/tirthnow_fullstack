@@ -755,6 +755,7 @@
               "temple_supplies",
               "regional",
               "eco_handmade",
+              "chadhava",
               "other"
             ],
             "type": "string"
@@ -1802,6 +1803,7 @@
               "temple_supplies",
               "regional",
               "eco_handmade",
+              "chadhava",
               "other"
             ],
             "type": "string"
@@ -1899,7 +1901,12 @@
               "temple_equipment",
               "braj_collection",
               "other_regional",
-              "eco_artisan"
+              "eco_artisan",
+              "phool_mala",
+              "bhog_prasad",
+              "chunri_shringar",
+              "deep_daan",
+              "seva_combo"
             ],
             "type": "string"
           },
@@ -4583,6 +4590,7 @@
               "temple_supplies",
               "regional",
               "eco_handmade",
+              "chadhava",
               "other"
             ],
             "type": "string"
@@ -7143,6 +7151,7 @@
               "temple_supplies",
               "regional",
               "eco_handmade",
+              "chadhava",
               "other"
             ],
             "type": "string"
@@ -7240,7 +7249,12 @@
               "temple_equipment",
               "braj_collection",
               "other_regional",
-              "eco_artisan"
+              "eco_artisan",
+              "phool_mala",
+              "bhog_prasad",
+              "chunri_shringar",
+              "deep_daan",
+              "seva_combo"
             ],
             "type": "string"
           },
@@ -15102,6 +15116,7 @@
                 "temple_supplies",
                 "regional",
                 "eco_handmade",
+                "chadhava",
                 "other"
               ],
               "type": "string"
@@ -15168,7 +15183,12 @@
                 "temple_equipment",
                 "braj_collection",
                 "other_regional",
-                "eco_artisan"
+                "eco_artisan",
+                "phool_mala",
+                "bhog_prasad",
+                "chunri_shringar",
+                "deep_daan",
+                "seva_combo"
               ],
               "type": "string"
             }

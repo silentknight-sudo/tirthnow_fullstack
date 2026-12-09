@@ -18,6 +18,7 @@ import '../../features/bookings/presentation/hotels_screens.dart';
 import '../../features/bookings/presentation/orders_screens.dart';
 import '../../features/catalog/presentation/temple_detail_screen.dart';
 import '../../features/catalog/presentation/temples_screen.dart';
+import '../../features/chadhava/presentation/chadhava_screen.dart';
 import '../../features/chant/presentation/chant_counter_screen.dart';
 import '../../features/chant/presentation/chant_hub_screen.dart';
 import '../../features/chant/presentation/chant_list_screen.dart';
@@ -28,6 +29,7 @@ import '../../features/home/presentation/home_screen.dart';
 import '../../features/journey/presentation/journey_screen.dart';
 import '../../features/legal/legal_screens.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
+import '../../features/panchang/presentation/panchang_screen.dart';
 import '../../features/pandit/presentation/pandit_book_screen.dart';
 import '../../features/pandit/presentation/pandit_screen.dart';
 import '../../features/profile/presentation/contacts_screen.dart';
@@ -218,6 +220,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(path: '/pooja', builder: (_, _) => const StoreScreen()),
+      GoRoute(path: '/chadhava', builder: (_, _) => const ChadhavaScreen()),
+      GoRoute(path: '/panchang', builder: (_, _) => const PanchangScreen()),
       GoRoute(path: '/chant', builder: (_, _) => const ChantHubScreen()),
       GoRoute(path: '/wallet', builder: (_, _) => const WalletScreen()),
       GoRoute(path: '/legal', builder: (_, _) => const LegalScreen()),
@@ -308,9 +312,18 @@ class _SplashState extends State<_Splash> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final scale = CurvedAnimation(parent: _c, curve: const Interval(0, 0.7, curve: Curves.elasticOut));
-    final fade = CurvedAnimation(parent: _c, curve: const Interval(0, 0.35, curve: Curves.easeOut));
-    final tag = CurvedAnimation(parent: _c, curve: const Interval(0.45, 1, curve: Curves.easeOut));
+    final scale = CurvedAnimation(
+      parent: _c,
+      curve: const Interval(0, 0.7, curve: Curves.elasticOut),
+    );
+    final fade = CurvedAnimation(
+      parent: _c,
+      curve: const Interval(0, 0.35, curve: Curves.easeOut),
+    );
+    final tag = CurvedAnimation(
+      parent: _c,
+      curve: const Interval(0.45, 1, curve: Curves.easeOut),
+    );
     return Scaffold(
       body: Stack(
         fit: StackFit.expand,
@@ -347,7 +360,11 @@ class _SplashState extends State<_Splash> with TickerProviderStateMixin {
                         ),
                         child: child,
                       ),
-                      child: Image.asset('assets/images/logo_full.png', height: 190, semanticLabel: 'TirthNow'),
+                      child: Image.asset(
+                        'assets/images/logo_full.png',
+                        height: 190,
+                        semanticLabel: 'TirthNow',
+                      ),
                     ),
                   ),
                 ),
@@ -371,7 +388,10 @@ class _SplashState extends State<_Splash> with TickerProviderStateMixin {
                   opacity: tag,
                   child: ScaleTransition(
                     scale: Tween<double>(begin: 0.4, end: 1).animate(
-                      CurvedAnimation(parent: _c, curve: const Interval(0.4, 1, curve: Curves.elasticOut)),
+                      CurvedAnimation(
+                        parent: _c,
+                        curve: const Interval(0.4, 1, curve: Curves.elasticOut),
+                      ),
                     ),
                     child: ShaderMask(
                       // Fade the cut-off wrists into the background.
@@ -388,10 +408,12 @@ class _SplashState extends State<_Splash> with TickerProviderStateMixin {
                         child: Stack(
                           alignment: Alignment.bottomCenter,
                           children: [
-                            Image.asset('assets/images/pranam.png', height: 150, semanticLabel: 'Pranam'),
-                            Positioned.fill(
-                              child: CustomPaint(painter: _PetalsPainter(_petals)),
+                            Image.asset(
+                              'assets/images/pranam.png',
+                              height: 150,
+                              semanticLabel: 'Pranam',
                             ),
+                            Positioned.fill(child: CustomPaint(painter: _PetalsPainter(_petals))),
                           ],
                         ),
                       ),
@@ -403,7 +425,11 @@ class _SplashState extends State<_Splash> with TickerProviderStateMixin {
                   opacity: tag,
                   child: const Text(
                     'राधे राधे',
-                    style: TextStyle(color: TnColors.navy, fontSize: 26, fontWeight: FontWeight.w700),
+                    style: TextStyle(
+                      color: TnColors.navy,
+                      fontSize: 26,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 const Spacer(),
@@ -619,7 +645,12 @@ class _PetalsPainter extends CustomPainter {
   _PetalsPainter(this.t) : super(repaint: t);
   final Animation<double> t;
 
-  static const _colors = [Color(0xFFFF9F1C), Color(0xFFFFB627), Color(0xFFE85D04), Color(0xFFFFD166)];
+  static const _colors = [
+    Color(0xFFFF9F1C),
+    Color(0xFFFFB627),
+    Color(0xFFE85D04),
+    Color(0xFFFFD166),
+  ];
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -638,7 +669,10 @@ class _PetalsPainter extends CustomPainter {
         ..save()
         ..translate(x, y)
         ..rotate(phase * math.pi * 4 * (i.isEven ? 1 : -1));
-      canvas.drawOval(Rect.fromCenter(center: Offset.zero, width: 7 + seed * 4, height: 11 + seed * 5), paint);
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset.zero, width: 7 + seed * 4, height: 11 + seed * 5),
+        paint,
+      );
       canvas.restore();
     }
   }

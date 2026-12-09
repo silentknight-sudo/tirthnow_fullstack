@@ -153,7 +153,7 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 
 ## Client round: store catalogue, temple page, aarti push, planner (26 Nov 2026)
 
-- Store categories = the client's master catalogue (`inventory/store-catalogue.ts`): 20 categories + `other`, optional `subcategory` on products (must belong to the category). `GET /v1/store/categories` returns the whole catalogue (names en/hi, sub-categories, example items, live counts); apps read names from it, never hard-code them.
+- Store categories = the client's master catalogue (`inventory/store-catalogue.ts`): 21 categories (incl. `chadhava`) + `other`, optional `subcategory` on products (must belong to the category). `GET /v1/store/categories` returns the whole catalogue (names en/hi, sub-categories, example items, live counts); apps read names from it, never hard-code them.
 - Temple `facts` (built, famousFor, highlights, visitorsPerYear, prohibited) from `temples.facts_i18n`; seed in `prisma/seed/temple-facts.ts`. The temple page shows only the next aarti (no multi-day list — the product is live) and a Prohibited list instead of dress code.
 - Aarti start push: `PUT/DELETE /v1/aarti-alerts/:templeId`; `AartiLiveService` (recurring 1 min) pushes `aarti_live` to temple followers and that aarti's reminder holders, once per occurrence (Redis claim).
 - Planner: every stop gets a description (model note → temple facts → defaults), and each night except the last gets a `stay` item (cheapest listed hotel, dharamshala as the budget option, via `InventoryFacade.stayOptions`). PDF has arrival/departure/local-travel cards.
@@ -213,3 +213,10 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 - **No AI attribution anywhere**: no `Co-Authored-By` trailers, no "Generated with" lines, no claude.ai/claude.com links in commits, PRs, code or docs.
 - `.claude/` is gitignored; locally `.claude/settings.json` sets `"includeCoAuthoredBy": false`.
 - Run lint, typecheck and tests before every commit (Husky + lint-staged from Phase 1).
+
+## Chadhava, Panchang and guide speed (9 Dec 2026)
+
+- Quick access: Create Profile removed; Chadhava (`/chadhava`) and Panchang (`/panchang`) added.
+- Chadhava = Temple Store category `chadhava` (subs phool_mala, bhog_prasad, chunri_shringar, deep_daan, seva_combo); demo vendor `chadhava-seva` (seeded with DEMO_CONTENT). The app orders a `product` order in `pickup` mode; temple, sankalp name, gotra and prayer go in `notes`. Art per sub-category in `assets/images/chadhava/`.
+- Panchang is computed on the phone (`features/panchang/data/panchang.dart`: Meeus sun/moon, Lahiri ayanamsa, NOAA sunrise for Mathura, purnimanta month, Vikram Samvat); tested in `test/panchang`. The screen says times may differ by minutes.
+- AI guide: the topic check, knowledge search, history and message count run in parallel; Gemini requests send `thinkingLevel` (default `low`) so the first token comes sooner.

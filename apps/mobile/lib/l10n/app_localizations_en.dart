@@ -2809,4 +2809,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chantNext => 'Next chant';
+
+  @override
+  String get chadhavaTitle => 'Chadhava';
+
+  @override
+  String get chadhavaSub => 'Offer flowers, bhog and diya at a Braj temple in your name';
+
+  @override
+  String get chadhavaStep1 => 'Choose temple';
+
+  @override
+  String get chadhavaStep2 => 'Pick offerings';
+
+  @override
+  String get chadhavaStep3 => 'Sankalp in your name';
+
+  @override
+  String get chadhavaTemple => 'Where should we offer?';
+
+  @override
+  String get chadhavaOfferings => 'Offerings';
+
+  @override
+  String get chadhavaAll => 'All';
+
+  @override
+  String get chadhavaSankalp => 'Sankalp details';
+
+  @override
+  String get chadhavaName => 'Name for the sankalp';
+
+  @override
+  String get chadhavaGotra => 'Gotra (optional)';
+
+  @override
+  String get chadhavaWish => 'Your prayer (optional)';
+
+  @override
+  String get chadhavaOffer => 'Offer chadhava';
+
+  @override
+  String chadhavaItems(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n offerings',
+      one: '1 offering',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chadhavaNeedTemple => 'Choose a temple first';
+
+  @override
+  String get chadhavaNeedItem => 'Add at least one offering';
+
+  @override
+  String get chadhavaNeedName => 'Enter a name for the sankalp';
+
+  @override
+  String get chadhavaNote =>
+      'Our seva partner places the offering at the temple with your sankalp; prasad is shared with sevaks there.';
+
+  @override
+  String get chadhavaEmpty => 'No offerings are listed yet. Please check back soon.';
+
+  @override
+  String get chadhavaAdd => 'Add';
+
+  @override
+  String get panchangTitle => 'Panchang';
+
+  @override
+  String get panchangSub => 'Tithi, nakshatra and muhurat for Braj';
+
+  @override
+  String get panchangToday => 'Today';
+
+  @override
+  String get panchangTithi => 'Tithi';
+
+  @override
+  String get panchangNakshatra => 'Nakshatra';
+
+  @override
+  String get panchangYoga => 'Yoga';
+
+  @override
+  String get panchangKarana => 'Karana';
+
+  @override
+  String get panchangVara => 'Vaar';
+
+  @override
+  String get panchangShukla => 'Shukla Paksha';
+
+  @override
+  String get panchangKrishna => 'Krishna Paksha';
+
+  @override
+  String get panchangSunrise => 'Sunrise';
+
+  @override
+  String get panchangSunset => 'Sunset';
+
+  @override
+  String panchangUntil(String time) {
+    return 'until $time';
+  }
+
+  @override
+  String panchangMonth(String month, int year) {
+    return '$month · Vikram Samvat $year';
+  }
+
+  @override
+  String get panchangGood => 'Auspicious times';
+
+  @override
+  String get panchangAvoid => 'Times to avoid';
+
+  @override
+  String get panchangAbhijit => 'Abhijit muhurat';
+
+  @override
+  String get panchangBrahma => 'Brahma muhurat';
+
+  @override
+  String get panchangRahu => 'Rahu kaal';
+
+  @override
+  String get panchangYama => 'Yamaganda';
+
+  @override
+  String get panchangGulika => 'Gulika kaal';
+
+  @override
+  String get panchangNote =>
+      'Calculated on your phone for Mathura–Vrindavan; times can differ by a few minutes. Ask a pandit before fixing a muhurat.';
 }

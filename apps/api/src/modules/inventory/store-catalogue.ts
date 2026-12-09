@@ -599,6 +599,34 @@ export const STORE_CATALOGUE: readonly CatalogueCategory[] = [
     ],
   },
   {
+    key: 'chadhava',
+    en: 'Chadhava (temple offerings)',
+    hi: 'चढ़ावा',
+    subcategories: [
+      sub('phool_mala', 'Phool & mala', 'फूल और माला', [
+        'Marigold garland',
+        'Rose garland',
+        'Tulsi mala',
+      ]),
+      sub('bhog_prasad', 'Bhog & prasad', 'भोग और प्रसाद', [
+        'Makhan mishri',
+        'Peda',
+        'Besan laddoo',
+      ]),
+      sub('chunri_shringar', 'Chunri & shringar', 'चुनरी और श्रृंगार', [
+        'Chunri',
+        'Poshak',
+        'Shringar set',
+      ]),
+      sub('deep_daan', 'Deep daan', 'दीप दान', ['Ghee diya', '11 diya', 'Akhand jyoti']),
+      sub('seva_combo', 'Seva combos', 'सेवा कॉम्बो', [
+        'Full chadhava thali',
+        'Gau seva',
+        'Annadaan',
+      ]),
+    ],
+  },
+  {
     key: 'other',
     en: 'Other',
     hi: 'अन्य',

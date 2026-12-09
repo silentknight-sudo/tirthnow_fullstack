@@ -160,3 +160,5 @@ Needs the client:
    `FIREBASE_PRIVATE_KEY` from that JSON, then deploy. Do steps 5 and 6 together: a Firebase app with a
    mock API (or the reverse) cannot sign in.
 7. Phones with the old debug-signed APK must uninstall it once; later updates install over it.
+
+- **Chadhava seva partner**: the seeded "Braj Chadhava Seva" vendor is a demo. Onboard a real seva partner (store vendor, category `chadhava`) who places offerings at the temples and shares proof with pilgrims.

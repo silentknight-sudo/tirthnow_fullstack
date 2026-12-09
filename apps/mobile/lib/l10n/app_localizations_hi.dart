@@ -2802,4 +2802,144 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chantNext => 'अगला जाप';
+
+  @override
+  String get chadhavaTitle => 'चढ़ावा';
+
+  @override
+  String get chadhavaSub => 'ब्रज के मंदिर में आपके नाम से फूल, भोग और दीप चढ़ाएँ';
+
+  @override
+  String get chadhavaStep1 => 'मंदिर चुनें';
+
+  @override
+  String get chadhavaStep2 => 'चढ़ावा चुनें';
+
+  @override
+  String get chadhavaStep3 => 'आपके नाम से संकल्प';
+
+  @override
+  String get chadhavaTemple => 'कहाँ चढ़ाएँ?';
+
+  @override
+  String get chadhavaOfferings => 'चढ़ावा';
+
+  @override
+  String get chadhavaAll => 'सभी';
+
+  @override
+  String get chadhavaSankalp => 'संकल्प विवरण';
+
+  @override
+  String get chadhavaName => 'संकल्प के लिए नाम';
+
+  @override
+  String get chadhavaGotra => 'गोत्र (वैकल्पिक)';
+
+  @override
+  String get chadhavaWish => 'आपकी प्रार्थना (वैकल्पिक)';
+
+  @override
+  String get chadhavaOffer => 'चढ़ावा अर्पित करें';
+
+  @override
+  String chadhavaItems(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n चढ़ावे',
+      one: '1 चढ़ावा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chadhavaNeedTemple => 'पहले मंदिर चुनें';
+
+  @override
+  String get chadhavaNeedItem => 'कम से कम एक चढ़ावा जोड़ें';
+
+  @override
+  String get chadhavaNeedName => 'संकल्प के लिए नाम लिखें';
+
+  @override
+  String get chadhavaNote =>
+      'हमारे सेवा साथी आपके संकल्प के साथ मंदिर में चढ़ावा अर्पित करते हैं; प्रसाद वहीं सेवकों में बाँटा जाता है।';
+
+  @override
+  String get chadhavaEmpty => 'अभी कोई चढ़ावा उपलब्ध नहीं है। कृपया जल्द फिर देखें।';
+
+  @override
+  String get chadhavaAdd => 'जोड़ें';
+
+  @override
+  String get panchangTitle => 'पंचांग';
+
+  @override
+  String get panchangSub => 'ब्रज के लिए तिथि, नक्षत्र और मुहूर्त';
+
+  @override
+  String get panchangToday => 'आज';
+
+  @override
+  String get panchangTithi => 'तिथि';
+
+  @override
+  String get panchangNakshatra => 'नक्षत्र';
+
+  @override
+  String get panchangYoga => 'योग';
+
+  @override
+  String get panchangKarana => 'करण';
+
+  @override
+  String get panchangVara => 'वार';
+
+  @override
+  String get panchangShukla => 'शुक्ल पक्ष';
+
+  @override
+  String get panchangKrishna => 'कृष्ण पक्ष';
+
+  @override
+  String get panchangSunrise => 'सूर्योदय';
+
+  @override
+  String get panchangSunset => 'सूर्यास्त';
+
+  @override
+  String panchangUntil(String time) {
+    return '$time तक';
+  }
+
+  @override
+  String panchangMonth(String month, int year) {
+    return '$month · विक्रम संवत $year';
+  }
+
+  @override
+  String get panchangGood => 'शुभ समय';
+
+  @override
+  String get panchangAvoid => 'वर्जित समय';
+
+  @override
+  String get panchangAbhijit => 'अभिजीत मुहूर्त';
+
+  @override
+  String get panchangBrahma => 'ब्रह्म मुहूर्त';
+
+  @override
+  String get panchangRahu => 'राहु काल';
+
+  @override
+  String get panchangYama => 'यमगंड';
+
+  @override
+  String get panchangGulika => 'गुलिक काल';
+
+  @override
+  String get panchangNote =>
+      'मथुरा–वृंदावन के लिए आपके फ़ोन पर गणना की गई; समय में कुछ मिनट का अंतर हो सकता है। मुहूर्त तय करने से पहले पंडित जी से पूछें।';
 }

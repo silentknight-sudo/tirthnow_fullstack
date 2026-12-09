@@ -1309,5 +1309,71 @@
   "walletUseCoinsYes": "Use coins",
   "walletUseCoinsNo": "Pay without coins",
   "chantPrev": "Previous chant",
-  "chantNext": "Next chant"
+  "chantNext": "Next chant",
+  "chadhavaTitle": "Chadhava",
+  "chadhavaSub": "Offer flowers, bhog and diya at a Braj temple in your name",
+  "chadhavaStep1": "Choose temple",
+  "chadhavaStep2": "Pick offerings",
+  "chadhavaStep3": "Sankalp in your name",
+  "chadhavaTemple": "Where should we offer?",
+  "chadhavaOfferings": "Offerings",
+  "chadhavaAll": "All",
+  "chadhavaSankalp": "Sankalp details",
+  "chadhavaName": "Name for the sankalp",
+  "chadhavaGotra": "Gotra (optional)",
+  "chadhavaWish": "Your prayer (optional)",
+  "chadhavaOffer": "Offer chadhava",
+  "chadhavaItems": "{n, plural, =1{1 offering} other{{n} offerings}}",
+  "@chadhavaItems": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chadhavaNeedTemple": "Choose a temple first",
+  "chadhavaNeedItem": "Add at least one offering",
+  "chadhavaNeedName": "Enter a name for the sankalp",
+  "chadhavaNote": "Our seva partner places the offering at the temple with your sankalp; prasad is shared with sevaks there.",
+  "chadhavaEmpty": "No offerings are listed yet. Please check back soon.",
+  "chadhavaAdd": "Add",
+  "panchangTitle": "Panchang",
+  "panchangSub": "Tithi, nakshatra and muhurat for Braj",
+  "panchangToday": "Today",
+  "panchangTithi": "Tithi",
+  "panchangNakshatra": "Nakshatra",
+  "panchangYoga": "Yoga",
+  "panchangKarana": "Karana",
+  "panchangVara": "Vaar",
+  "panchangShukla": "Shukla Paksha",
+  "panchangKrishna": "Krishna Paksha",
+  "panchangSunrise": "Sunrise",
+  "panchangSunset": "Sunset",
+  "panchangUntil": "until {time}",
+  "@panchangUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "panchangMonth": "{month} · Vikram Samvat {year}",
+  "@panchangMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "panchangGood": "Auspicious times",
+  "panchangAvoid": "Times to avoid",
+  "panchangAbhijit": "Abhijit muhurat",
+  "panchangBrahma": "Brahma muhurat",
+  "panchangRahu": "Rahu kaal",
+  "panchangYama": "Yamaganda",
+  "panchangGulika": "Gulika kaal",
+  "panchangNote": "Calculated on your phone for Mathura–Vrindavan; times can differ by a few minutes. Ask a pandit before fixing a muhurat."
 }

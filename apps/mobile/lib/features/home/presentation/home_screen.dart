@@ -284,7 +284,9 @@ class _GlanceCards extends ConsumerWidget {
                 child: _Compact(
                   icon: const Icon(Icons.groups_rounded, color: Color(0xFFE8590C), size: 18),
                   title: l.liveCrowd,
-                  line: kDemoContent ? '+$demoCount · ${busiest?.name ?? 'Banke Bihari Ji'}' : (busiest?.name ?? ''),
+                  line: kDemoContent
+                      ? '+$demoCount · ${busiest?.name ?? 'Banke Bihari Ji'}'
+                      : (busiest?.name ?? ''),
                   dot: const Color(0xFF2F9E44),
                 ),
               ),
@@ -299,7 +301,11 @@ class _GlanceCards extends ConsumerWidget {
                   icon: const Text('🪔', style: TextStyle(fontSize: 15)),
                   title: l.aartiTitle,
                   line: l.liveLyricsAudio,
-                  trailing: const Icon(Icons.play_circle_fill_rounded, color: TnColors.saffron, size: 18),
+                  trailing: const Icon(
+                    Icons.play_circle_fill_rounded,
+                    color: TnColors.saffron,
+                    size: 18,
+                  ),
                 ),
               ),
             ),
@@ -327,7 +333,13 @@ class _GlanceCards extends ConsumerWidget {
 
 /// Half-height glance card body: icon + title, then one info line.
 class _Compact extends StatelessWidget {
-  const _Compact({required this.icon, required this.title, required this.line, this.dot, this.trailing});
+  const _Compact({
+    required this.icon,
+    required this.title,
+    required this.line,
+    this.dot,
+    this.trailing,
+  });
   final Widget icon;
   final String title;
   final String line;
@@ -351,7 +363,11 @@ class _Compact extends StatelessWidget {
       Row(
         children: [
           if (dot != null) ...[
-            Container(width: 6, height: 6, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)),
+            Container(
+              width: 6,
+              height: 6,
+              decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+            ),
             const SizedBox(width: 4),
           ],
           Expanded(
@@ -359,7 +375,12 @@ class _Compact extends StatelessWidget {
               line,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: TnColors.muted, height: 1.2),
+              style: const TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w600,
+                color: TnColors.muted,
+                height: 1.2,
+              ),
             ),
           ),
         ],
@@ -472,6 +493,20 @@ class _QuickAccess extends StatelessWidget {
         const Color(0xFFFFF1E2),
       ),
       (
+        Icons.volunteer_activism_rounded,
+        l.chadhavaTitle,
+        '/chadhava',
+        const Color(0xFFD9480F),
+        const Color(0xFFFFE8D6),
+      ),
+      (
+        Icons.calendar_month_rounded,
+        l.panchangTitle,
+        '/panchang',
+        const Color(0xFF5F3DC4),
+        const Color(0xFFF0EBFF),
+      ),
+      (
         Icons.temple_hindu_rounded,
         l.navTemples,
         '/temples',
@@ -527,13 +562,6 @@ class _QuickAccess extends StatelessWidget {
         '/reels',
         const Color(0xFFE03131),
         const Color(0xFFFFE8E8),
-      ),
-      (
-        Icons.person_add_alt_1_rounded,
-        l.createProfile,
-        '/creator/create',
-        const Color(0xFF7048E8),
-        const Color(0xFFF0EBFF),
       ),
       (
         Icons.groups_2_rounded,

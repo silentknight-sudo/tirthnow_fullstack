@@ -3764,6 +3764,7 @@ export interface components {
         | 'temple_supplies'
         | 'regional'
         | 'eco_handmade'
+        | 'chadhava'
         | 'other';
       name: string;
       nameHi: string;
@@ -4168,6 +4169,7 @@ export interface components {
         | 'temple_supplies'
         | 'regional'
         | 'eco_handmade'
+        | 'chadhava'
         | 'other';
       /** Format: uuid */
       cityId?: string;
@@ -4246,7 +4248,12 @@ export interface components {
         | 'temple_equipment'
         | 'braj_collection'
         | 'other_regional'
-        | 'eco_artisan';
+        | 'eco_artisan'
+        | 'phool_mala'
+        | 'bhog_prasad'
+        | 'chunri_shringar'
+        | 'deep_daan'
+        | 'seva_combo';
       /** @example piece */
       unit?: string;
       /** @description Required true for morpankh_braj: the vendor confirms feathers are naturally shed (Wildlife Protection Act, 1972) */
@@ -5137,6 +5144,7 @@ export interface components {
         | 'temple_supplies'
         | 'regional'
         | 'eco_handmade'
+        | 'chadhava'
         | 'other';
       description: string | null;
       /** @description Price the customer pays (base + GST + platform fee) */
@@ -5950,6 +5958,7 @@ export interface components {
         | 'temple_supplies'
         | 'regional'
         | 'eco_handmade'
+        | 'chadhava'
         | 'other';
       /** Format: uuid */
       cityId?: string;
@@ -6028,7 +6037,12 @@ export interface components {
         | 'temple_equipment'
         | 'braj_collection'
         | 'other_regional'
-        | 'eco_artisan';
+        | 'eco_artisan'
+        | 'phool_mala'
+        | 'bhog_prasad'
+        | 'chunri_shringar'
+        | 'deep_daan'
+        | 'seva_combo';
       /** @example piece */
       unit?: string;
       /** @description Required true for morpankh_braj: the vendor confirms feathers are naturally shed (Wildlife Protection Act, 1972) */
@@ -10456,6 +10470,7 @@ export interface operations {
           | 'temple_supplies'
           | 'regional'
           | 'eco_handmade'
+          | 'chadhava'
           | 'other';
         subcategory?:
           | 'poshak_vastra'
@@ -10513,7 +10528,12 @@ export interface operations {
           | 'temple_equipment'
           | 'braj_collection'
           | 'other_regional'
-          | 'eco_artisan';
+          | 'eco_artisan'
+          | 'phool_mala'
+          | 'bhog_prasad'
+          | 'chunri_shringar'
+          | 'deep_daan'
+          | 'seva_combo';
         /** @description Search in name */
         q?: string;
         vendorId?: string;
