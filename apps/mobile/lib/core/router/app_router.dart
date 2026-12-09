@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -47,7 +48,7 @@ import '../widgets/common.dart';
 
 /// Keeps the splash on screen briefly at launch so it is seen, not flashed.
 final _splashHoldProvider = FutureProvider<void>(
-  (ref) => Future<void>.delayed(const Duration(milliseconds: 1800)),
+  (ref) => Future<void>.delayed(const Duration(milliseconds: 2800)),
 );
 
 /// Re-runs redirects when the session changes or the splash hold ends.
@@ -261,12 +262,48 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   );
 });
 
-class _Splash extends StatelessWidget {
+class _Splash extends StatefulWidget {
   const _Splash();
+
+  @override
+  State<_Splash> createState() => _SplashState();
+}
+
+/// Logo pops in with a soft glow while a gentle "Radhe Radhe" welcome plays.
+class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+  )..forward();
+  AudioPlayer? _player;
+
+  @override
+  void initState() {
+    super.initState();
+    Future<void>.delayed(const Duration(milliseconds: 350), () async {
+      if (!mounted) return;
+      try {
+        final p = _player = AudioPlayer();
+        await p.play(AssetSource('audio/radhe_welcome.mp3'));
+      } catch (_) {
+        // Sound is a nicety; the splash works without it.
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    _player?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final scale = CurvedAnimation(parent: _c, curve: const Interval(0, 0.7, curve: Curves.elasticOut));
+    final fade = CurvedAnimation(parent: _c, curve: const Interval(0, 0.35, curve: Curves.easeOut));
+    final tag = CurvedAnimation(parent: _c, curve: const Interval(0.45, 1, curve: Curves.easeOut));
     return Scaffold(
       body: Stack(
         fit: StackFit.expand,
@@ -292,14 +329,42 @@ class _Splash extends StatelessWidget {
             child: Column(
               children: [
                 const SizedBox(height: 56),
-                Image.asset('assets/images/logo_full.png', height: 190, semanticLabel: 'TirthNow'),
+                FadeTransition(
+                  opacity: fade,
+                  child: ScaleTransition(
+                    scale: Tween<double>(begin: 0.6, end: 1).animate(scale),
+                    child: AnimatedBuilder(
+                      animation: _c,
+                      builder: (_, child) => DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: TnColors.saffron.withValues(alpha: 0.35 * fade.value),
+                              blurRadius: 60,
+                              spreadRadius: 6,
+                            ),
+                          ],
+                        ),
+                        child: child,
+                      ),
+                      child: Image.asset('assets/images/logo_full.png', height: 190, semanticLabel: 'TirthNow'),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 10),
-                Text(
-                  '— ${l.brandTagline} —',
-                  style: const TextStyle(
-                    color: TnColors.navy,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
+                FadeTransition(
+                  opacity: tag,
+                  child: SlideTransition(
+                    position: Tween(begin: const Offset(0, 0.6), end: Offset.zero).animate(tag),
+                    child: Text(
+                      '— ${l.brandTagline} —',
+                      style: const TextStyle(
+                        color: TnColors.navy,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ),
                 const Spacer(),
