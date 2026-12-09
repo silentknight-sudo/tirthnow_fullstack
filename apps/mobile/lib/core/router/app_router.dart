@@ -48,7 +48,7 @@ import '../widgets/common.dart';
 
 /// Keeps the splash on screen briefly at launch so it is seen, not flashed.
 final _splashHoldProvider = FutureProvider<void>(
-  (ref) => Future<void>.delayed(const Duration(milliseconds: 2800)),
+  (ref) => Future<void>.delayed(const Duration(milliseconds: 3200)),
 );
 
 /// Re-runs redirects when the session changes or the splash hold ends.
