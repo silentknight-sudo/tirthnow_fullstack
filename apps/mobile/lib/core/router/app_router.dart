@@ -48,7 +48,7 @@ import '../widgets/common.dart';
 
 /// Keeps the splash on screen briefly at launch so it is seen, not flashed.
 final _splashHoldProvider = FutureProvider<void>(
-  (ref) => Future<void>.delayed(const Duration(milliseconds: 3200)),
+  (ref) => Future<void>.delayed(const Duration(milliseconds: 4800)),
 );
 
 /// Re-runs redirects when the session changes or the splash hold ends.
@@ -280,7 +280,7 @@ class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    Future<void>.delayed(const Duration(milliseconds: 350), () async {
+    Future<void>.delayed(const Duration(milliseconds: 100), () async {
       if (!mounted) return;
       try {
         final p = _player = AudioPlayer();
