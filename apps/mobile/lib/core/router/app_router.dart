@@ -48,7 +48,7 @@ import '../widgets/common.dart';
 
 /// Keeps the splash on screen briefly at launch so it is seen, not flashed.
 final _splashHoldProvider = FutureProvider<void>(
-  (ref) => Future<void>.delayed(const Duration(milliseconds: 4800)),
+  (ref) => Future<void>.delayed(const Duration(milliseconds: 3200)),
 );
 
 /// Re-runs redirects when the session changes or the splash hold ends.
@@ -308,20 +308,12 @@ class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset('assets/images/canva/splash.jpg', fit: BoxFit.cover),
-          // Lighten the sky behind the logo so the navy wordmark reads.
           const DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [
-                  Color(0xCCFFFFFF),
-                  Color(0x00FFFFFF),
-                  Color(0x000C1A30),
-                  Color(0x990C1A30),
-                ],
-                stops: [0, 0.42, 0.7, 1],
+                colors: [Color(0xFFFFFBF4), Color(0xFFFFE7C2), Color(0xFFF7B267)],
               ),
             ),
           ),
@@ -367,11 +359,29 @@ class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
                     ),
                   ),
                 ),
+                const SizedBox(height: 36),
+                FadeTransition(
+                  opacity: tag,
+                  child: ScaleTransition(
+                    scale: Tween<double>(begin: 0.4, end: 1).animate(
+                      CurvedAnimation(parent: _c, curve: const Interval(0.4, 1, curve: Curves.elasticOut)),
+                    ),
+                    child: const Text('🙏', style: TextStyle(fontSize: 84), semanticsLabel: 'Pranam'),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                FadeTransition(
+                  opacity: tag,
+                  child: const Text(
+                    'राधे राधे',
+                    style: TextStyle(color: TnColors.navy, fontSize: 26, fontWeight: FontWeight.w700),
+                  ),
+                ),
                 const Spacer(),
                 Text(
                   l.splashSub,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: TnColors.navy,
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                   ),
@@ -384,7 +394,7 @@ class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
                     child: LinearProgressIndicator(
                       minHeight: 5,
                       color: TnColors.saffron,
-                      backgroundColor: Color(0x66FFFFFF),
+                      backgroundColor: Color(0x33000000),
                     ),
                   ),
                 ),
