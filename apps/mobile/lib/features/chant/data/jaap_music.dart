@@ -14,5 +14,5 @@ class JaapTrack {
 
 const jaapTracks = <String, JaapTrack>{
   'radhe-radhe': JaapTrack('jaap/radhe-radhe.mp3', [3.1, 9, 15, 21.1, 27, 33.1, 39.1, 45.1, 51]),
-  'ram-ram': JaapTrack('jaap/ram-ram.mp3', [5.4, 11.5, 17.6, 23.7, 29.5, 35.5, 41.7, 47.4, 53.6, 59.3]),
+  'ram-ram': JaapTrack('jaap/ram-ram.mp3', [6, 12.1, 18.1, 24.1, 30.1, 36.1, 42.1, 48.1, 54.1]),
 };
