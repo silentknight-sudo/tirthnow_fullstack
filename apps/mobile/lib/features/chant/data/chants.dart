@@ -87,8 +87,8 @@ const chants = <Chant>[
     deity: 'ram',
     deityEn: 'Shri Ram',
     deityHi: 'श्री राम',
-    text: 'राम राम',
-    roman: 'Ram Ram',
+    text: 'सिया राम जय राम जय जय राम',
+    roman: 'Siya Ram Jai Ram Jai Jai Ram',
     category: ChantCategory.naam,
   ),
   Chant(

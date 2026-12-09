@@ -1,6 +1,7 @@
 /// Musical jaap tracks (kirtan made with ElevenLabs Music), bundled in `assets/jaap/`.
 ///
-/// Each track loops; `cues` are the seconds into the track where one recitation is sung,
+/// Each track loops; `cues` are the seconds into the track where one recitation is sung
+/// (Ram: one full "Siya Ram Jai Ram Jai Jai Ram" line),
 /// measured from a transcript of the track, so the counter moves with the singing.
 /// Chants without a track keep using the phone's voice.
 class JaapTrack {
@@ -13,5 +14,5 @@ class JaapTrack {
 
 const jaapTracks = <String, JaapTrack>{
   'radhe-radhe': JaapTrack('jaap/radhe-radhe.mp3', [3.1, 9, 15, 21.1, 27, 33.1, 39.1, 45.1, 51]),
-  'ram-ram': JaapTrack('jaap/ram-ram.mp3', [8.3, 13.5, 19.5, 25.5, 31.5, 37.6, 43.6, 49.6, 55.5]),
+  'ram-ram': JaapTrack('jaap/ram-ram.mp3', [5.4, 11.5, 17.6, 23.7, 29.5, 35.5, 41.7, 47.4, 53.6, 59.3]),
 };

@@ -4806,7 +4806,7 @@ abstract class AppLocalizations {
   /// No description provided for @chantRam.
   ///
   /// In en, this message translates to:
-  /// **'Ram Ram'**
+  /// **'Siya Ram'**
   String get chantRam;
 
   /// No description provided for @chantTap.

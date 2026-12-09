@@ -2485,7 +2485,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chantRadhe => 'Radhe Radhe';
 
   @override
-  String get chantRam => 'Ram Ram';
+  String get chantRam => 'Siya Ram';
 
   @override
   String get chantTap => 'Tap to chant';

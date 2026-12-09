@@ -2477,7 +2477,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chantRadhe => 'राधे राधे';
 
   @override
-  String get chantRam => 'राम राम';
+  String get chantRam => 'सिया राम';
 
   @override
   String get chantTap => 'जप के लिए टैप करें';
