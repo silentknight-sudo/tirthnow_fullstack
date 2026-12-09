@@ -366,7 +366,17 @@ class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
                     scale: Tween<double>(begin: 0.4, end: 1).animate(
                       CurvedAnimation(parent: _c, curve: const Interval(0.4, 1, curve: Curves.elasticOut)),
                     ),
-                    child: const Text('🙏', style: TextStyle(fontSize: 84), semanticsLabel: 'Pranam'),
+                    child: ShaderMask(
+                      // Fade the cut-off wrists into the background.
+                      shaderCallback: (r) => const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Colors.white, Colors.white, Colors.transparent],
+                        stops: [0, 0.7, 1],
+                      ).createShader(r),
+                      blendMode: BlendMode.dstIn,
+                      child: Image.asset('assets/images/pranam.png', height: 150, semanticLabel: 'Pranam'),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 8),

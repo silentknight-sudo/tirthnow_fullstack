@@ -13,8 +13,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../auth/data/session_controller.dart';
 import '../../catalog/data/catalog_repository.dart';
-import '../../catalog/presentation/temples_screen.dart' show TempleCard, crowdLabel;
-import '../../content/presentation/people_screen.dart' show DemoBadge;
+import '../../catalog/presentation/temples_screen.dart' show TempleCard;
 import '../../reels/data/reels_repository.dart';
 import '../../rewards/presentation/wallet_screen.dart';
 import '../../trips/data/trips_repository.dart';
@@ -273,107 +272,20 @@ class _GlanceCards extends ConsumerWidget {
     // Sample count for the demo build, derived from the temple's crowd level.
     final demoCount = 40 + ((busiest?.crowdLevel ?? 2) * 22).round();
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 14, 12, 6),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
       child: SizedBox(
-        height: 158,
+        height: 80,
         child: Row(
           children: [
             Expanded(
               child: _GlanceCard(
                 border: const Color(0xFFF2D9A8),
                 onTap: () => context.push(kDemoContent ? '/people' : '/temples'),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Icon(Icons.groups_rounded, color: Color(0xFFE8590C), size: 22),
-                        const SizedBox(width: 5),
-                        Expanded(child: _CardTitle(l.liveCrowd)),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    if (kDemoContent)
-                      SizedBox(
-                        height: 34,
-                        child: Stack(
-                          children: [
-                            for (var k = 0; k < 3; k++)
-                              Positioned(
-                                left: k * 20.0,
-                                child: Container(
-                                  padding: const EdgeInsets.all(1.5),
-                                  decoration: const BoxDecoration(
-                                    color: Colors.white,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: CircleAvatar(
-                                    radius: 15,
-                                    backgroundImage: AssetImage(
-                                      'assets/images/demo-people/p${k + 1}.jpg',
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            Positioned(
-                              left: 60,
-                              child: Container(
-                                height: 33,
-                                padding: const EdgeInsets.symmetric(horizontal: 6),
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(17),
-                                  boxShadow: const [
-                                    BoxShadow(color: Color(0x1A000000), blurRadius: 4),
-                                  ],
-                                ),
-                                child: Text(
-                                  '+$demoCount',
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 11.5,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    const Spacer(),
-                    Row(
-                      children: [
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: const BoxDecoration(
-                            color: Color(0xFF2F9E44),
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 5),
-                        Expanded(
-                          child: Text(
-                            l.atPlace(busiest?.name ?? 'Banke Bihari Ji'),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Text(
-                          busiest == null ? '' : crowdLabel(context, busiest.crowdLevel),
-                          style: const TextStyle(fontSize: 10, color: TnColors.muted),
-                        ),
-                        const Spacer(),
-                        if (kDemoContent) const DemoBadge(),
-                      ],
-                    ),
-                  ],
+                child: _Compact(
+                  icon: const Icon(Icons.groups_rounded, color: Color(0xFFE8590C), size: 18),
+                  title: l.liveCrowd,
+                  line: kDemoContent ? '+$demoCount · ${busiest?.name ?? 'Banke Bihari Ji'}' : (busiest?.name ?? ''),
+                  dot: const Color(0xFF2F9E44),
                 ),
               ),
             ),
@@ -383,48 +295,11 @@ class _GlanceCards extends ConsumerWidget {
                 border: const Color(0xFFF5C9B0),
                 tint: const Color(0xFFFFF6F1),
                 onTap: () => context.push('/aarti'),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Text('🪔', style: TextStyle(fontSize: 18)),
-                        const SizedBox(width: 4),
-                        Expanded(child: _CardTitle(l.aartiTitle)),
-                      ],
-                    ),
-                    Text(
-                      l.liveLyricsAudio,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 10.5, color: TnColors.muted),
-                    ),
-                    const SizedBox(height: 8),
-                    Expanded(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            Image.asset('assets/images/canva/banke-bihari.jpg', fit: BoxFit.cover),
-                            const ColoredBox(color: Color(0x33000000)),
-                            Center(
-                              child: Container(
-                                width: 34,
-                                height: 34,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  border: Border.all(color: Colors.white, width: 2),
-                                  color: const Color(0x55000000),
-                                ),
-                                child: const Icon(Icons.play_arrow_rounded, color: Colors.white),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
+                child: _Compact(
+                  icon: const Text('🪔', style: TextStyle(fontSize: 15)),
+                  title: l.aartiTitle,
+                  line: l.liveLyricsAudio,
+                  trailing: const Icon(Icons.play_circle_fill_rounded, color: TnColors.saffron, size: 18),
                 ),
               ),
             ),
@@ -433,71 +308,13 @@ class _GlanceCards extends ConsumerWidget {
               child: _GlanceCard(
                 border: const Color(0xFFD7E3D2),
                 onTap: () => context.push(trip == null ? '/guide/planner' : '/trips'),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Icon(Icons.route_rounded, color: Color(0xFF2F9E44), size: 22),
-                        const SizedBox(width: 5),
-                        Expanded(child: _CardTitle(l.myTrip)),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    if (trip != null) ...[
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF2F9E44),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          l.tripInProgress,
-                          maxLines: 1,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        l.startedAt(formatIstTime(DateTime.parse(trip.startedAt))),
-                        style: const TextStyle(fontSize: 11.5),
-                      ),
-                      if (trip.fromPlace != null)
-                        Text(
-                          l.fromPlace(trip.fromPlace!),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
-                        ),
-                    ] else ...[
-                      Text(
-                        l.noActiveTrip,
-                        style: const TextStyle(fontSize: 11.5, color: TnColors.muted),
-                      ),
-                      const Spacer(),
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: TnColors.navy,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          '${l.heroPlanTrip}  →',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
+                child: _Compact(
+                  icon: const Icon(Icons.route_rounded, color: Color(0xFF2F9E44), size: 18),
+                  title: l.myTrip,
+                  line: trip != null
+                      ? l.startedAt(formatIstTime(DateTime.parse(trip.startedAt)))
+                      : '${l.heroPlanTrip} →',
+                  dot: trip != null ? const Color(0xFF2F9E44) : null,
                 ),
               ),
             ),
@@ -506,6 +323,49 @@ class _GlanceCards extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Half-height glance card body: icon + title, then one info line.
+class _Compact extends StatelessWidget {
+  const _Compact({required this.icon, required this.title, required this.line, this.dot, this.trailing});
+  final Widget icon;
+  final String title;
+  final String line;
+  final Color? dot;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      Row(
+        children: [
+          icon,
+          const SizedBox(width: 4),
+          Expanded(child: _CardTitle(title)),
+          ?trailing,
+        ],
+      ),
+      const SizedBox(height: 6),
+      Row(
+        children: [
+          if (dot != null) ...[
+            Container(width: 6, height: 6, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)),
+            const SizedBox(width: 4),
+          ],
+          Expanded(
+            child: Text(
+              line,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: TnColors.muted, height: 1.2),
+            ),
+          ),
+        ],
+      ),
+    ],
+  );
 }
 
 class _CardTitle extends StatelessWidget {

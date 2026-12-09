@@ -31,3 +31,5 @@ generated in Canva for this project.
 ## Jaap audio
 
 - `apps/mobile/assets/jaap/radhe-radhe.mp3`, `ram-ram.mp3`: kirtan loops generated with ElevenLabs Music (eleven_music_v2_5) on the project's ElevenLabs account. Commercial use follows that account's plan terms.
+
+- `apps/mobile/assets/images/pranam.png`: AI-generated (ElevenLabs, Seedream 5.5) for the splash; licence follows the account plan.
