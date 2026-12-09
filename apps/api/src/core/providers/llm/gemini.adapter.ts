@@ -187,6 +187,9 @@ export class GeminiLlmAdapter implements LlmProvider {
         : {}),
       generationConfig: {
         maxOutputTokens: req.maxTokens ?? (req.tier === 'cheap' ? 2_000 : 16_000),
+        // Gemini 3 thinks at "high" by default, which adds seconds before the
+        // first token. Low is plenty for a travel guide; callers can ask for more.
+        thinkingConfig: { thinkingLevel: req.effort ?? 'low' },
         ...(req.jsonSchema
           ? { responseMimeType: 'application/json', responseJsonSchema: req.jsonSchema }
           : {}),

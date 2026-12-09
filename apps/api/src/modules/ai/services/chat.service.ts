@@ -139,14 +139,23 @@ export class ChatService {
     let inputTokens = 0;
     let outputTokens = 0;
     try {
-      const verdict = await this.llm.complete({
-        tier: 'cheap',
-        system: CLASSIFY_SYSTEM,
-        messages: [{ role: 'user', text: question }],
-        jsonSchema: CLASSIFY_SCHEMA,
-        maxTokens: 200,
-        effort: 'low',
-      });
+      // The topic check, knowledge search, prompt and history are independent:
+      // run them together so the first token is not held up by each in turn.
+      const [verdict, sources, history, priorCount] = await Promise.all([
+        this.llm.complete({
+          tier: 'cheap',
+          system: CLASSIFY_SYSTEM,
+          messages: [{ role: 'user', text: question }],
+          jsonSchema: CLASSIFY_SCHEMA,
+          maxTokens: 200,
+          effort: 'low',
+        }),
+        this.knowledge.search(question, { cityId: p.session.cityId }),
+        this.history(p.session.id, p.userMessage.id),
+        this.prisma.chatMessage.count({
+          where: { sessionId: p.session.id, id: { not: p.userMessage.id } },
+        }),
+      ]);
       inputTokens += verdict.usage.inputTokens;
       outputTokens += verdict.usage.outputTokens;
       if (!this.onTopic(verdict.text)) {
@@ -169,9 +178,6 @@ export class ChatService {
         return;
       }
 
-      const priorCount = await this.prisma.chatMessage.count({
-        where: { sessionId: p.session.id, id: { not: p.userMessage.id } },
-      });
       const key = cacheKey(question, p.session.cityId, p.lang);
       if (priorCount === 0 && this.config.ai.responseCacheSeconds > 0) {
         const hit = await this.cache.get<CachedAnswer>(key);
@@ -197,9 +203,7 @@ export class ChatService {
         }
       }
 
-      const sources = await this.knowledge.search(question, { cityId: p.session.cityId });
       const system = await this.systemPrompt(p.session, p.lang, sources);
-      const history = await this.history(p.session.id, p.userMessage.id);
       const messages: LlmMessage[] = [...history, { role: 'user', text: question }];
       const toolLog: { name: string; input: unknown; output: string }[] = [];
       let text = '';
