@@ -27,3 +27,7 @@ generated in Canva for this project.
 ## Jaap deity art (Dec 2026)
 
 `apps/mobile/assets/images/chant/` — Canva AI images (Radha Krishna, Hanuman, Ram, Shiv, Ganesh, Durga, Laxmi, Saraswati). Vishnu, Gayatri and Shani use the Om tile until their art is added.
+
+## Jaap audio
+
+- `apps/mobile/assets/jaap/radhe-radhe.mp3`, `ram-ram.mp3`: kirtan loops generated with ElevenLabs Music (eleven_music_v2_5) on the project's ElevenLabs account. Commercial use follows that account's plan terms.

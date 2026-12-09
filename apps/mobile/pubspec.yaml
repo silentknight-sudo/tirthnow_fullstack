@@ -54,6 +54,7 @@ flutter:
     - assets/images/chant/
     - assets/aarti/
     - assets/journey/
+    - assets/jaap/
   fonts:
     - family: Cormorant
       fonts:

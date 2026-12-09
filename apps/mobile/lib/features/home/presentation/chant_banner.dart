@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +11,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../chant/data/chants.dart';
 import '../../chant/data/community_chants.dart';
+import '../../chant/data/jaap_music.dart';
 import '../../chant/data/japa_store.dart';
 import '../../chant/presentation/chant_widgets.dart';
 
@@ -53,12 +55,52 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
   Timer? _fallback;
   Timer? _watchdog;
 
+  /// Plays a chant's kirtan track when it has one (see jaap_music.dart).
+  final _player = AudioPlayer();
+  StreamSubscription<Duration>? _positionSub;
+  double _lastPos = 0;
+  String? _loaded;
+
   @override
   void initState() {
     super.initState();
     _tts
       ..setCompletionHandler(_recited)
       ..setErrorHandler((_) => _useTimer());
+    unawaited(_player.setReleaseMode(ReleaseMode.loop));
+    _positionSub = _player.onPositionChanged.listen(_onPosition);
+  }
+
+  /// Counts one recitation for each cue the track has passed since the last update,
+  /// including across the loop back to the start.
+  void _onPosition(Duration d) {
+    final track = jaapTracks[_cur.id];
+    if (track == null || !_running) return;
+    final p = d.inMilliseconds / 1000;
+    final from = _lastPos;
+    _lastPos = p;
+    final passed = p >= from
+        ? track.cues.where((c) => c > from && c <= p).length
+        : track.cues.where((c) => c > from).length + track.cues.where((c) => c <= p).length;
+    for (var i = 0; i < passed; i++) {
+      _chant();
+    }
+  }
+
+  Future<void> _playMusic(JaapTrack track) async {
+    _watchdog?.cancel();
+    try {
+      if (_loaded != track.asset) {
+        await _player.stop();
+        _lastPos = 0;
+        await _player.setSource(AssetSource(track.asset));
+        _loaded = track.asset;
+      }
+      await _player.resume();
+    } on Object {
+      _loaded = null;
+      _useTimer();
+    }
   }
 
   @override
@@ -66,11 +108,15 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
     _fallback?.cancel();
     _watchdog?.cancel();
     unawaited(_tts.stop());
+    unawaited(_positionSub?.cancel());
+    unawaited(_player.dispose());
     _pulse.dispose();
     super.dispose();
   }
 
   Future<void> _speak() async {
+    final track = jaapTracks[_cur.id];
+    if (track != null) return _playMusic(track);
     _watchdog?.cancel();
     // No completion within 5 s means the device cannot speak: keep counting on a timer.
     // Long mantras get more time before falling back.
@@ -120,6 +166,9 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
     _fallback = null;
     _watchdog?.cancel();
     unawaited(_tts.stop());
+    unawaited(_player.stop());
+    _loaded = null;
+    _lastPos = 0;
     if (mounted) {
       setState(() {
         _active = false;
@@ -140,6 +189,7 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
     _fallback = null;
     _watchdog?.cancel();
     unawaited(_tts.stop());
+    unawaited(_player.pause());
     setState(() => _paused = true);
     unawaited(ref.read(communityChantsProvider.notifier).flush());
   }
@@ -150,6 +200,7 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
     setState(() => _idx = index % _playlist.length);
     unawaited(HapticFeedback.lightImpact());
     if (_running && _fallback == null) {
+      unawaited(_player.pause());
       unawaited(_tts.stop().then((_) => _speak()));
     }
   }
