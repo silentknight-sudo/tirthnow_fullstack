@@ -1232,10 +1232,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get featMembers => 'सदस्य';
 
   @override
-  String get aartiAudioNote => 'पाठ ऑडियो (डेमो आवाज़)। बोल पारंपरिक हैं।';
+  String get aartiAudioNote => 'गायन ऑडियो (AI से बना)। बोल पारंपरिक हैं।';
 
   @override
-  String get aartiIntro => 'मंदिर के अनुसार पूरी आरती पढ़ें और साथ में सुनें।';
+  String get aartiIntro =>
+      'हर देवता और ब्रज के मंदिरों की आरती: बोल पढ़ें और साथ गाएँ। जो पंक्ति गाई जा रही है, वह हाइलाइट होती है।';
 
   @override
   String get aartiTitle => 'आरती';
@@ -2989,4 +2990,30 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get quickLess => 'कम';
+
+  @override
+  String get nearbyTitle => 'मेरे पास के मंदिर';
+
+  @override
+  String get nearbySub => 'आपके आस-पास के मंदिर: दूरी, लाइव भीड़ और Google Maps से रास्ता';
+
+  @override
+  String get nearbyCta => 'मंदिर खोजें';
+
+  @override
+  String get nearbyLocating => 'आपकी लोकेशन ढूँढ रहे हैं…';
+
+  @override
+  String get nearbyApprox =>
+      'लोकेशन बंद है या अनुमति नहीं मिली, इसलिए वृंदावन के आस-पास के मंदिर दिखा रहे हैं। लोकेशन चालू करके नीचे खींचें।';
+
+  @override
+  String nearbyFound(int count) {
+    return 'आपसे 50 किमी के अंदर $count मंदिर, सबसे पास वाले पहले';
+  }
+
+  @override
+  String kmAway(String km) {
+    return '$km किमी दूर';
+  }
 }

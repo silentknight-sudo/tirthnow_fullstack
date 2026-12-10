@@ -54,7 +54,6 @@ flutter:
     - assets/images/chant/
     - assets/images/chadhava/
     - assets/aarti/
-    - assets/journey/
     - assets/jaap/
     - assets/audio/
   fonts:

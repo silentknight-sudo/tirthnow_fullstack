@@ -6,21 +6,13 @@ import '../../../core/api/api_models.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/place_images.dart';
+import '../../crowd/data/crowd_level.dart';
 import '../data/catalog_repository.dart';
 
-String crowdLabel(BuildContext context, num level) {
-  final l = context.l10n;
-  return switch (level.round()) {
-    0 => l.crowdLevel0,
-    1 => l.crowdLevel1,
-    2 => l.crowdLevel2,
-    3 => l.crowdLevel3,
-    _ => l.crowdLevel4,
-  };
-}
+/// Three-band crowd label (high / moderate / low) from a usual crowd level.
+String crowdLabel(BuildContext context, num level) => crowdBandName(context, crowdBandOf(level));
 
-Color crowdColor(num level) =>
-    level >= 3 ? TnColors.sos : (level >= 2 ? TnColors.saffron : TnColors.success);
+Color crowdColor(num level) => crowdBandColor(crowdBandOf(level));
 
 class TemplesScreen extends ConsumerStatefulWidget {
   const TemplesScreen({super.key});
@@ -115,7 +107,7 @@ class _TemplesScreenState extends ConsumerState<TemplesScreen> {
 }
 
 /// Photo card with a crowd badge, used in the temples grid and on home.
-class TempleCard extends StatelessWidget {
+class TempleCard extends ConsumerWidget {
   const TempleCard({super.key, required this.temple, this.city, this.imageHeight = 100});
 
   final TempleSummaryResponse temple;
@@ -123,8 +115,8 @@ class TempleCard extends StatelessWidget {
   final double imageHeight;
 
   @override
-  Widget build(BuildContext context) {
-    final level = temple.crowdLevel;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final band = liveCrowdBand(ref, temple.id, temple.crowdLevel);
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -146,11 +138,11 @@ class TempleCard extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
-                      color: crowdColor(level),
+                      color: crowdBandColor(band),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
-                      crowdLabel(context, level),
+                      crowdBandName(context, band),
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 10,

@@ -1232,10 +1232,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featMembers => 'Members';
 
   @override
-  String get aartiAudioNote => 'Recitation audio (demo voice). Lyrics are traditional.';
+  String get aartiAudioNote => 'Sung audio (AI-generated). Lyrics are traditional.';
 
   @override
-  String get aartiIntro => 'Read the full aarti and listen along, temple by temple.';
+  String get aartiIntro =>
+      'Aartis for every deity and Braj temple: read the lyrics and sing along. The verse being sung is highlighted.';
 
   @override
   String get aartiTitle => 'Aarti';
@@ -2996,4 +2997,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickLess => 'Less';
+
+  @override
+  String get nearbyTitle => 'Find Temples Near Me';
+
+  @override
+  String get nearbySub => 'Temples around you with distance, live crowd and Google Maps directions';
+
+  @override
+  String get nearbyCta => 'Find temples';
+
+  @override
+  String get nearbyLocating => 'Finding your location…';
+
+  @override
+  String get nearbyApprox =>
+      'Location is off or not allowed, so we are showing temples around Vrindavan. Turn on location and pull down to refresh.';
+
+  @override
+  String nearbyFound(int count) {
+    return '$count temples within 50 km of you, nearest first';
+  }
+
+  @override
+  String kmAway(String km) {
+    return '$km km away';
+  }
 }

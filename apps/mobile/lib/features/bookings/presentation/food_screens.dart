@@ -96,14 +96,50 @@ class _RestaurantDetailScreenState extends ConsumerState<RestaurantDetailScreen>
               for (final entry in byCategory.entries) ...[
                 SectionTitle(entry.key),
                 for (final m in entry.value)
-                  ListTile(
-                    title: Text(m.name),
-                    subtitle: Text(formatRupees(m.displayPricePaise, locale: context.lang)),
-                    trailing: _Qty(
-                      value: _cart[m.id] ?? 0,
-                      onChanged: r.acceptsOrders
-                          ? (v) => setState(() => v == 0 ? _cart.remove(m.id) : _cart[m.id] = v)
-                          : null,
+                  Card(
+                    margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                    child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 84,
+                            height: 84,
+                            child: CoverImage(
+                              m.imageUrl,
+                              height: 84,
+                              radius: 12,
+                              fallbackAsset: foodImage,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  m.name,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  formatRupees(m.displayPricePaise, locale: context.lang),
+                                  style: const TextStyle(color: TnColors.muted),
+                                ),
+                              ],
+                            ),
+                          ),
+                          _Qty(
+                            value: _cart[m.id] ?? 0,
+                            onChanged: r.acceptsOrders
+                                ? (v) =>
+                                      setState(() => v == 0 ? _cart.remove(m.id) : _cart[m.id] = v)
+                                : null,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
               ],

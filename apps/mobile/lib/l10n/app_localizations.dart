@@ -2424,13 +2424,13 @@ abstract class AppLocalizations {
   /// No description provided for @aartiAudioNote.
   ///
   /// In en, this message translates to:
-  /// **'Recitation audio (demo voice). Lyrics are traditional.'**
+  /// **'Sung audio (AI-generated). Lyrics are traditional.'**
   String get aartiAudioNote;
 
   /// No description provided for @aartiIntro.
   ///
   /// In en, this message translates to:
-  /// **'Read the full aarti and listen along, temple by temple.'**
+  /// **'Aartis for every deity and Braj temple: read the lyrics and sing along. The verse being sung is highlighted.'**
   String get aartiIntro;
 
   /// No description provided for @aartiTitle.
@@ -5696,6 +5696,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Less'**
   String get quickLess;
+
+  /// No description provided for @nearbyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Temples Near Me'**
+  String get nearbyTitle;
+
+  /// No description provided for @nearbySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Temples around you with distance, live crowd and Google Maps directions'**
+  String get nearbySub;
+
+  /// No description provided for @nearbyCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Find temples'**
+  String get nearbyCta;
+
+  /// No description provided for @nearbyLocating.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get nearbyLocating;
+
+  /// No description provided for @nearbyApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off or not allowed, so we are showing temples around Vrindavan. Turn on location and pull down to refresh.'**
+  String get nearbyApprox;
+
+  /// No description provided for @nearbyFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} temples within 50 km of you, nearest first'**
+  String nearbyFound(int count);
+
+  /// No description provided for @kmAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String kmAway(String km);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

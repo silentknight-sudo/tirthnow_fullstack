@@ -26,8 +26,8 @@ import '../../features/chant/presentation/my_japa_screen.dart';
 import '../../features/content/presentation/aarti_screen.dart';
 import '../../features/crowd/presentation/live_crowd_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
-import '../../features/journey/presentation/journey_screen.dart';
 import '../../features/legal/legal_screens.dart';
+import '../../features/nearby/presentation/nearby_temples_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/panchang/presentation/panchang_screen.dart';
 import '../../features/pandit/presentation/pandit_book_screen.dart';
@@ -253,7 +253,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const StoreScreen(),
         routes: [GoRoute(path: 'cart', builder: (_, _) => const CartScreen())],
       ),
-      GoRoute(path: '/journey', builder: (_, _) => const JourneyScreen()),
+      GoRoute(path: '/nearby', builder: (_, _) => const NearbyTemplesScreen()),
+      GoRoute(path: '/journey', redirect: (_, _) => '/nearby'),
       GoRoute(path: '/crowd', builder: (_, _) => const LiveCrowdScreen()),
       GoRoute(path: '/people', redirect: (_, _) => '/crowd'),
       GoRoute(

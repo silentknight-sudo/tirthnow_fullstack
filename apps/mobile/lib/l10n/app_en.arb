@@ -498,8 +498,8 @@
   "planGroupYatra": "Plan a group yatra",
   "planGroupYatraSub": "Add your group, stay and travel. Get a day-by-day plan around real aarti times.",
   "featMembers": "Members",
-  "aartiAudioNote": "Recitation audio (demo voice). Lyrics are traditional.",
-  "aartiIntro": "Read the full aarti and listen along, temple by temple.",
+  "aartiAudioNote": "Sung audio (AI-generated). Lyrics are traditional.",
+  "aartiIntro": "Aartis for every deity and Braj temple: read the lyrics and sing along. The verse being sung is highlighted.",
   "aartiTitle": "Aarti",
   "changePhoto": "Change photo",
   "createFamilyGroup": "Create family group",
@@ -1412,5 +1412,26 @@
   "crowdNoteEstimate": "Estimate from a typical temple day and each temple's usual crowd. Live Google Maps data appears once it is connected. People counts are approximate.",
   "crowdNoteGoogle": "Busyness from Google Maps popular times (live where available, otherwise this hour's forecast). People counts are approximate.",
   "quickMore": "More",
-  "quickLess": "Less"
+  "quickLess": "Less",
+  "nearbyTitle": "Find Temples Near Me",
+  "nearbySub": "Temples around you with distance, live crowd and Google Maps directions",
+  "nearbyCta": "Find temples",
+  "nearbyLocating": "Finding your location…",
+  "nearbyApprox": "Location is off or not allowed, so we are showing temples around Vrindavan. Turn on location and pull down to refresh.",
+  "nearbyFound": "{count} temples within 50 km of you, nearest first",
+  "kmAway": "{km} km away",
+  "@nearbyFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@kmAway": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  }
 }

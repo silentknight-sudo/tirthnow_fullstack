@@ -885,24 +885,40 @@ async function seedTransportAndFoodVendor(adminId: string, password: string): Pr
     create: { id: restaurantId, ...restaurant },
     update: restaurant,
   });
-  const menu: [string, string, string, number, boolean][] = [
-    ['thali', 'Braj Satvik Thali', 'ब्रज सात्विक थाली', 220_00, true],
-    ['thali', 'Mini Thali', 'मिनी थाली', 140_00, true],
-    ['breakfast', 'Kachori Sabzi (2 pc)', 'कचौड़ी सब्ज़ी', 60_00, false],
-    ['breakfast', 'Poha', 'पोहा', 50_00, true],
-    ['sweets', 'Mathura Peda (250 g)', 'मथुरा पेड़ा', 150_00, true],
-    ['sweets', 'Rabri (bowl)', 'रबड़ी', 80_00, true],
-    ['drinks', 'Lassi', 'लस्सी', 60_00, true],
-    ['drinks', 'Masala Chai', 'मसाला चाय', 25_00, true],
+  // Last column = photo in assets/demo-reels/food/<key>.jpg (served at /demo-media/food/).
+  const menu: [string, string, string, number, boolean, string][] = [
+    ['thali', 'Braj Satvik Thali', 'ब्रज सात्विक थाली', 220_00, true, 'satvik-thali'],
+    ['thali', 'Mini Thali', 'मिनी थाली', 140_00, true, 'mini-thali'],
+    ['breakfast', 'Kachori Sabzi (2 pc)', 'कचौड़ी सब्ज़ी', 60_00, false, 'kachori'],
+    ['breakfast', 'Poha', 'पोहा', 50_00, true, 'poha'],
+    ['sweets', 'Mathura Peda (250 g)', 'मथुरा पेड़ा', 150_00, true, 'peda'],
+    ['sweets', 'Rabri (bowl)', 'रबड़ी', 80_00, true, 'rabri'],
+    ['drinks', 'Lassi', 'लस्सी', 60_00, true, 'lassi'],
+    ['drinks', 'Masala Chai', 'मसाला चाय', 25_00, true, 'masala-chai'],
   ];
-  for (const [i, [category, en, hi, price, jain]] of menu.entries()) {
+  for (const [i, [category, en, hi, price, jain, photo]] of menu.entries()) {
     const id = sid(`menu:braj-bhojanalaya:${i}`);
+    const mediaId = sid(`media:food:${photo}`);
+    const media = {
+      kind: 'image' as const,
+      storageKey: `demo-reels/food/${photo}.jpg`,
+      mimeType: 'image/jpeg',
+      width: 600,
+      height: 600,
+      status: 'ready' as const,
+    };
+    await prisma.mediaAsset.upsert({
+      where: { id: mediaId },
+      create: { id: mediaId, ...media },
+      update: media,
+    });
     const data = {
       restaurantId,
       category,
       nameI18n: i18n(en, hi),
       pricePaise: price,
       isJain: jain,
+      mediaId,
     };
     await prisma.menuItem.upsert({ where: { id }, create: { id, ...data }, update: data });
   }

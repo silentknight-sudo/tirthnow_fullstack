@@ -58,6 +58,15 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   bool _autoSpeak = true;
   bool _lastWasVoice = false;
   String? _voiceLang;
+  // Speak-as-you-stream: finished sentences are voiced while the rest of the
+  // answer is still arriving. Server audio is requested as soon as a
+  // sentence is queued, so the next clip is usually ready when one ends.
+  final _speechQueue = <({String text, Future<String>? url})>[];
+  int _spokenUpTo = 0;
+  bool _streamSpeak = false;
+  bool _queueRunning = false;
+  bool _human = false;
+  int _speechGen = 0;
   StreamSubscription<GuideEvent>? _sub;
   StreamSubscription<PlayerState>? _playerSub;
 
@@ -147,6 +156,14 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
       _streamCitations.clear();
     });
     _scrollDown();
+    // Voice question in the app language: start talking at the first sentence.
+    _streamSpeak = _autoSpeak && _lastWasVoice && _voiceLang == null;
+    _spokenUpTo = 0;
+    if (_streamSpeak) {
+      _speechGen++;
+      _speechQueue.clear();
+      _human = await ref.read(humanVoiceProvider.future).catchError((_) => false);
+    }
     try {
       await _ensureSession();
       final done = Completer<void>();
@@ -157,6 +174,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
               switch (e) {
                 case GuideToken(:final text):
                   setState(() => _streaming += text);
+                  _feedSpeech();
                   _scrollDown();
                 case GuideCitation(:final citation):
                   _streamCitations.add(citation);
@@ -186,7 +204,11 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
         );
         _meta.add(_Meta(DateTime.now(), place: _placeFor(q, answer)));
         // Spoken reply after a voice question (or always, if chosen).
-        if (_autoSpeak && _lastWasVoice) unawaited(_speak(answer));
+        if (_streamSpeak) {
+          _feedSpeech(flush: true);
+        } else if (_autoSpeak && _lastWasVoice) {
+          unawaited(_speak(answer));
+        }
       }
       _lastWasVoice = false;
     } on Object catch (e) {
@@ -204,6 +226,74 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   void _scrollDown() => WidgetsBinding.instance.addPostFrameCallback((_) {
     if (_scroll.hasClients) _scroll.jumpTo(_scroll.position.maxScrollExtent);
   });
+
+  static final _sentenceEnd = RegExp(r'[.!?।॥\n]');
+
+  /// Queues every finished sentence of the streaming answer (all of it when
+  /// [flush]) and starts the speaker if it is idle.
+  void _feedSpeech({bool flush = false}) {
+    if (!_streamSpeak || _spokenUpTo >= _streaming.length) return;
+    final pending = _streaming.substring(_spokenUpTo);
+    var cut = flush ? pending.length : 0;
+    if (!flush) {
+      for (final m in _sentenceEnd.allMatches(pending)) {
+        // Wait for ~40 chars so very short fragments are not voiced alone.
+        if (m.end >= 40 || cut > 0) cut = m.end;
+      }
+    }
+    if (cut == 0) return;
+    _spokenUpTo += cut;
+    final text = pending
+        .substring(0, cut)
+        .replaceAll(RegExp(r'[*#_`>\[\]]'), '')
+        .replaceAll(RegExp(r'\(https?://[^)]*\)'), '')
+        .trim();
+    if (text.isEmpty) return;
+    final lang = ref.read(localeProvider).languageCode;
+    _speechQueue.add((text: text, url: _human ? _ai.speak(text, lang) : null));
+    _lastSpoken = _streaming;
+    if (!_queueRunning) unawaited(_runSpeechQueue());
+  }
+
+  Future<void> _runSpeechQueue() async {
+    _queueRunning = true;
+    final gen = _speechGen;
+    final lang = ref.read(localeProvider).languageCode;
+    if (mounted) setState(() => _speaking = true);
+    try {
+      while (_speechQueue.isNotEmpty && gen == _speechGen && mounted) {
+        final item = _speechQueue.removeAt(0);
+        var played = false;
+        if (item.url != null) {
+          try {
+            final url = await item.url!;
+            if (gen != _speechGen) break;
+            _ttsActive = false;
+            final done = _player.onPlayerComplete.first;
+            await _player.play(UrlSource(url));
+            await done;
+            played = true;
+          } on Object {
+            played = false;
+          }
+        }
+        if (!played && gen == _speechGen) {
+          final tag = _langTag(lang);
+          final ok = await _tts.isLanguageAvailable(tag);
+          await _tts.setLanguage(ok == true ? tag : 'en-IN');
+          await _tts.setSpeechRate(0.5);
+          await _tts.awaitSpeakCompletion(true);
+          _ttsActive = true;
+          await _tts.speak(item.text);
+        }
+      }
+    } finally {
+      _queueRunning = false;
+      if (gen == _speechGen && mounted && !_busy) {
+        setState(() => _speaking = _paused = false);
+      }
+    }
+  }
 
   Future<void> _speak(String text) async {
     final lang = _voiceLang ?? ref.read(localeProvider).languageCode;
@@ -252,6 +342,9 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   }
 
   Future<void> _stopSpeaking() async {
+    _speechGen++;
+    _speechQueue.clear();
+    _streamSpeak = false;
     await _tts.stop();
     _ttsActive = false;
     await _player.stop();
@@ -712,7 +805,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
                         borderRadius: BorderRadius.circular(14),
                         child: InkWell(
                           borderRadius: BorderRadius.circular(14),
-                          onTap: () => context.push('/journey'),
+                          onTap: () => context.push('/nearby'),
                           child: const Padding(
                             padding: EdgeInsets.all(9),
                             child: Icon(Icons.map_outlined, color: TnColors.navy, size: 26),

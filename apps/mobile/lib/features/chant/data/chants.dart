@@ -35,7 +35,7 @@ class Chant {
 const chants = <Chant>[
   Chant(
     id: 'radhe-radhe',
-    deity: 'radha-krishna',
+    deity: 'radha',
     deityEn: 'Radha Rani',
     deityHi: 'राधा रानी',
     text: 'राधे राधे',

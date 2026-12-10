@@ -913,14 +913,14 @@ class _HeroCarouselState extends State<_HeroCarousel> {
         icon: Icons.place_rounded,
         photos: const ['govardhan', 'janmabhoomi', 'radha-kund'],
         cta: l.heroPlaceCta,
-        route: '/journey',
+        route: '/nearby',
         tiles: [
-          _HeroTile(Icons.place_rounded, l.placeMathura, '/journey', orange),
-          _HeroTile(Icons.place_rounded, l.placeVrindavan, '/journey', purple),
-          _HeroTile(Icons.place_rounded, l.placeGovardhan, '/journey', green),
-          _HeroTile(Icons.place_rounded, l.placeBarsana, '/journey', orange),
-          _HeroTile(Icons.place_rounded, l.placeGokul, '/journey', blue),
-          _HeroTile(Icons.place_rounded, l.placeNandgaon, '/journey', purple),
+          _HeroTile(Icons.place_rounded, l.placeMathura, '/nearby', orange),
+          _HeroTile(Icons.place_rounded, l.placeVrindavan, '/nearby', purple),
+          _HeroTile(Icons.place_rounded, l.placeGovardhan, '/nearby', green),
+          _HeroTile(Icons.place_rounded, l.placeBarsana, '/nearby', orange),
+          _HeroTile(Icons.place_rounded, l.placeGokul, '/nearby', blue),
+          _HeroTile(Icons.place_rounded, l.placeNandgaon, '/nearby', purple),
         ],
       ),
       _HeroTab(
@@ -1495,7 +1495,7 @@ class _GroupYatraCard extends StatelessWidget {
 
 /// Horizontal strip of reel covers; tap opens the reels feed.
 
-/// Entry to the Yatra Journey: ride a yatra stop by stop with a voice guide.
+/// Entry to Find Temples Near Me (replaced the Yatra Journey).
 class _JourneyCard extends StatelessWidget {
   const _JourneyCard();
 
@@ -1503,7 +1503,7 @@ class _JourneyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return GestureDetector(
-      onTap: () => context.push('/journey'),
+      onTap: () => context.push('/nearby'),
       child: Container(
         margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
         height: 112,
@@ -1539,7 +1539,7 @@ class _JourneyCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    l.yatraJourney,
+                    l.nearbyTitle,
                     style: const TextStyle(
                       fontFamily: 'Cormorant',
                       color: Colors.white,
@@ -1549,7 +1549,7 @@ class _JourneyCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    l.yatraJourneySub,
+                    l.nearbySub,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(color: Colors.white70, fontSize: 11.5, height: 1.25),
@@ -1557,10 +1557,10 @@ class _JourneyCard extends StatelessWidget {
                   const Spacer(),
                   Row(
                     children: [
-                      const Text('🛺 🛕 🪔', style: TextStyle(fontSize: 13)),
+                      const Text('🛕 📍 🧭', style: TextStyle(fontSize: 13)),
                       const SizedBox(width: 8),
                       Text(
-                        '${l.journeyStart} →',
+                        '${l.nearbyCta} →',
                         style: const TextStyle(
                           color: TnColors.accentSoft,
                           fontSize: 12,

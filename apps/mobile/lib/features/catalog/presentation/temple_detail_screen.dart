@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -11,11 +12,11 @@ import '../../../core/widgets/common.dart';
 import '../../../core/widgets/place_images.dart';
 import '../../auth/data/session_controller.dart';
 import '../../bookings/presentation/checkout_flow.dart';
+import '../../crowd/data/crowd_level.dart';
 import '../../legal/legal_screens.dart';
 import '../../reviews/presentation/reviews_section.dart';
 import '../data/catalog_repository.dart';
 import 'aarti_widgets.dart';
-import 'temples_screen.dart';
 
 /// Temples whose "aarti has started" push the signed-in user follows.
 final aartiAlertsProvider = FutureProvider.autoDispose<Set<String>>((ref) async {
@@ -122,16 +123,14 @@ class _Body extends ConsumerWidget {
         SliverList(
           delegate: SliverChildListDelegate([
             _Header(temple: temple),
-            if (next != null) ...[
-              SectionTitle(l.nextAarti),
+            if (next != null)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
                 child: NextAartiCard(aarti: next),
               ),
-            ],
             _AlertToggle(templeId: temple.id),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20, 6, 20, 4),
               child: Text(
                 l.timesFromTemple,
                 style: theme.textTheme.bodySmall?.copyWith(color: TnColors.muted),
@@ -191,8 +190,8 @@ class _AlertToggleState extends ConsumerState<_AlertToggle> {
     final l = context.l10n;
     final on = ref.watch(aartiAlertsProvider).value?.contains(widget.templeId) ?? false;
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-      padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+      margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
       decoration: BoxDecoration(
         gradient: const LinearGradient(colors: [Color(0xFFFFF3E0), Color(0xFFFFFBF3)]),
         borderRadius: BorderRadius.circular(16),
@@ -385,26 +384,33 @@ class _Prohibited extends StatelessWidget {
   );
 }
 
-/// Name, crowd and tags, plus round quick actions (directions, share).
-class _Header extends StatelessWidget {
+/// Address, live crowd strip, Directions / Share buttons and tags in one compact card.
+class _Header extends ConsumerWidget {
   const _Header({required this.temple});
 
   final TempleDetailResponse temple;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final mapsUrl =
         'https://www.google.com/maps/dir/?api=1&destination=${temple.lat},${temple.lng}';
+    final feed = ref.watch(crowdProvider).value;
+    TempleCrowdResponse? live;
+    for (final t in feed?.temples ?? const <TempleCrowdResponse>[]) {
+      if (t.templeId == temple.id) live = t;
+    }
+    final band = live?.level ?? crowdBandOf(temple.crowdLevel);
+    final color = crowdBandColor(band);
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: TnColors.line),
         boxShadow: const [
-          BoxShadow(color: Color(0x141C3C6B), blurRadius: 14, offset: Offset(0, 4)),
+          BoxShadow(color: Color(0x101C3C6B), blurRadius: 12, offset: Offset(0, 3)),
         ],
       ),
       child: Column(
@@ -415,104 +421,90 @@ class _Header extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Icon(Icons.place_outlined, size: 16, color: TnColors.muted),
-                const SizedBox(width: 4),
+                const SizedBox(width: 6),
                 Expanded(
                   child: Text(
                     temple.address!,
-                    style: const TextStyle(color: TnColors.muted, fontSize: 13),
+                    style: const TextStyle(color: TnColors.muted, fontSize: 13, height: 1.35),
                   ),
                 ),
               ],
             ),
+            const SizedBox(height: 12),
           ],
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: crowdColor(temple.crowdLevel),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Text(
-                  '${l.crowd}: ${crowdLabel(context, temple.crowdLevel)}',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
+          InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => context.push('/crowd'),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: color.withValues(alpha: 0.35)),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.groups_rounded, color: color, size: 22),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${l.crowd}: ${crowdBandName(context, band)}',
+                          style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 14),
+                        ),
+                        Text(
+                          live == null
+                              ? l.crowdEstimate
+                              : '${l.crowdPeopleApprox('~${live.approxPeople.round()}', '${live.busyPercent.round()}')} · ${live.live ? l.crowdLive : l.crowdEstimate}',
+                          style: const TextStyle(color: TnColors.muted, fontSize: 12),
+                        ),
+                      ],
+                    ),
                   ),
+                  const Icon(Icons.chevron_right_rounded, color: TnColors.muted),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF15803D),
+                    minimumSize: const Size(0, 44),
+                  ),
+                  icon: const Icon(Icons.directions_rounded, size: 20),
+                  label: Text(l.directions),
+                  onPressed: () =>
+                      launchUrl(Uri.parse(mapsUrl), mode: LaunchMode.externalApplication),
                 ),
               ),
-              for (final tag in temple.tags) Pill(tag, color: TnColors.accent),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _Action(
-                icon: Icons.directions_rounded,
-                label: l.directions,
-                color: const Color(0xFF15803D),
-                tint: const Color(0xFFEAF7EE),
-                onTap: () => launchUrl(Uri.parse(mapsUrl), mode: LaunchMode.externalApplication),
-              ),
-              _Action(
-                icon: Icons.ios_share_rounded,
-                label: l.sharePlan,
-                color: const Color(0xFF4338CA),
-                tint: const Color(0xFFEEF0FF),
-                onTap: () =>
-                    SharePlus.instance.share(ShareParams(text: '${temple.name}\n$mapsUrl')),
+              const SizedBox(width: 10),
+              Expanded(
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
+                  icon: const Icon(Icons.ios_share_rounded, size: 20),
+                  label: Text(l.share),
+                  onPressed: () =>
+                      SharePlus.instance.share(ShareParams(text: '${temple.name}\n$mapsUrl')),
+                ),
               ),
             ],
           ),
+          if (temple.tags.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [for (final tag in temple.tags) Pill(tag, color: TnColors.accent)],
+            ),
+          ],
         ],
       ),
     );
   }
-}
-
-class _Action extends StatelessWidget {
-  const _Action({
-    required this.icon,
-    required this.label,
-    required this.color,
-    required this.tint,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final Color color;
-  final Color tint;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => InkResponse(
-    onTap: onTap,
-    radius: 40,
-    child: SizedBox(
-      width: 92,
-      child: Column(
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(color: tint, shape: BoxShape.circle),
-            child: Icon(icon, color: color),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
-          ),
-        ],
-      ),
-    ),
-  );
 }

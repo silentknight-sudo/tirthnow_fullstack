@@ -764,7 +764,7 @@ class _PlannerHero extends StatelessWidget {
                   ),
                   const Spacer(),
                   GestureDetector(
-                    onTap: () => context.push('/journey'),
+                    onTap: () => context.push('/nearby'),
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                       decoration: BoxDecoration(
@@ -774,11 +774,11 @@ class _PlannerHero extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Text('🛺', style: TextStyle(fontSize: 13)),
+                          const Icon(Icons.near_me_rounded, color: Colors.white, size: 14),
                           const SizedBox(width: 5),
                           Flexible(
                             child: Text(
-                              l.rideYatraJourney,
+                              l.nearbyTitle,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(

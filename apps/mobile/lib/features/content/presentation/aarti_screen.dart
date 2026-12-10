@@ -16,8 +16,9 @@ class Aarti {
   const Aarti({
     required this.id,
     required this.title,
-    required this.temple,
-    required this.templeSlug,
+    required this.deity,
+    this.temple,
+    this.templeSlug,
     required this.image,
     required this.audio,
     required this.verses,
@@ -29,8 +30,9 @@ class Aarti {
     return Aarti(
       id: j['id'] as String,
       title: tr(j['title']),
-      temple: tr(j['temple']),
-      templeSlug: j['templeSlug'] as String,
+      deity: tr(j['deity']),
+      temple: j['temple'] == null ? null : tr(j['temple']),
+      templeSlug: j['templeSlug'] as String?,
       image: j['image'] as String,
       audio: j['audio'] as String,
       verses: (j['verses'] as List<dynamic>).cast<String>(),
@@ -39,8 +41,23 @@ class Aarti {
 
   final String id;
   final Map<String, String> title;
-  final Map<String, String> temple;
-  final String templeSlug;
+  final Map<String, String> deity;
+  final Map<String, String>? temple;
+  final String? templeSlug;
+
+  /// Index of the verse being sung at [fraction] (0–1) of the track, assuming
+  /// time is spread over the verses by their length (a close-enough sync for
+  /// a sung aarti without per-line cue times).
+  int verseAt(double fraction) {
+    final lens = [for (final v in verses) v.length + 20];
+    final total = lens.fold<int>(0, (a, b) => a + b);
+    var acc = 0;
+    for (var i = 0; i < lens.length; i++) {
+      acc += lens[i];
+      if (fraction * total < acc) return i;
+    }
+    return verses.length - 1;
+  }
   final String image;
   final String audio;
   final List<String> verses;
@@ -85,7 +102,7 @@ class AartiListScreen extends ConsumerWidget {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      Image.asset(a.image, fit: BoxFit.cover),
+                      Image.asset(a.image, fit: BoxFit.cover, alignment: const Alignment(0, -0.4)),
                       const DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
@@ -112,7 +129,12 @@ class AartiListScreen extends ConsumerWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              a.temple[context.lang] ?? a.temple['en']!,
+                              a.temple == null
+                                  ? a.deity[context.lang] ?? a.deity['en']!
+                                  : '${a.deity[context.lang] ?? a.deity['en']!} · '
+                                        '${a.temple![context.lang] ?? a.temple!['en']!}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: const TextStyle(color: Colors.white70, fontSize: 12.5),
                             ),
                             const SizedBox(height: 10),
@@ -172,6 +194,10 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
   Duration _dur = Duration.zero;
   bool _repeat = false;
   double _fontSize = 19;
+  int _lastVerse = -1;
+  final _keys = <int, GlobalKey>{};
+
+  GlobalKey _keyFor(int i) => _keys.putIfAbsent(i, GlobalKey.new);
 
   @override
   void initState() {
@@ -225,6 +251,25 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     final playing = _state == PlayerState.playing;
+    final started = _state == PlayerState.playing || _state == PlayerState.paused;
+    final active = started && _dur.inMilliseconds > 0
+        ? a.verseAt(_pos.inMilliseconds / _dur.inMilliseconds)
+        : -1;
+    if (active >= 0 && active != _lastVerse) {
+      _lastVerse = active;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final ctx = _keys[active]?.currentContext;
+        if (ctx != null && ctx.mounted) {
+          unawaited(
+            Scrollable.ensureVisible(
+              ctx,
+              alignment: 0.3,
+              duration: const Duration(milliseconds: 500),
+            ),
+          );
+        }
+      });
+    }
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -267,13 +312,22 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
               child: Row(
                 children: [
-                  const Icon(Icons.temple_hindu_rounded, color: TnColors.saffron, size: 18),
+                  Icon(
+                    a.temple == null ? Icons.auto_awesome_rounded : Icons.temple_hindu_rounded,
+                    color: TnColors.saffron,
+                    size: 18,
+                  ),
                   const SizedBox(width: 6),
                   Expanded(
                     child: GestureDetector(
-                      onTap: () => context.push('/temples/${a.templeSlug}'),
+                      onTap: a.templeSlug == null
+                          ? null
+                          : () => context.push('/temples/${a.templeSlug}'),
                       child: Text(
-                        a.temple[context.lang] ?? a.temple['en']!,
+                        a.temple == null
+                            ? a.deity[context.lang] ?? a.deity['en']!
+                            : '${a.deity[context.lang] ?? a.deity['en']!} · '
+                                  '${a.temple![context.lang] ?? a.temple!['en']!}',
                         style: const TextStyle(color: TnColors.navy, fontWeight: FontWeight.w700),
                       ),
                     ),
@@ -292,16 +346,30 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
                   child: Text('❀', style: TextStyle(color: TnColors.accentSoft)),
                 ),
               ),
-              itemBuilder: (_, i) => Text(
-                a.verses[i],
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'TiroDevanagari',
-                  fontSize: _fontSize,
-                  height: 1.7,
-                  color: TnColors.ink,
-                ),
-              ),
+              itemBuilder: (_, i) {
+                final on = active == i;
+                return AnimatedContainer(
+                  key: _keyFor(i),
+                  duration: const Duration(milliseconds: 350),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: on ? const Color(0xFFFFF1E0) : Colors.transparent,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: on ? TnColors.accentSoft : Colors.transparent),
+                  ),
+                  child: Text(
+                    a.verses[i],
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'TiroDevanagari',
+                      fontSize: _fontSize,
+                      height: 1.7,
+                      fontWeight: on ? FontWeight.w700 : FontWeight.w400,
+                      color: on ? const Color(0xFFB34700) : TnColors.ink,
+                    ),
+                  ),
+                );
+              },
             ),
           ),
         ],

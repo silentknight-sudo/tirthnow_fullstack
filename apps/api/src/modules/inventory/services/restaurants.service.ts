@@ -360,10 +360,17 @@ export class RestaurantsService {
       isAvailable: m.isAvailable,
       isJain: m.isJain,
       imageUrl:
-        m.media && m.media.status === 'ready' ? await this.files.url(m.media, 'thumb') : null,
+        !m.media || m.media.status !== 'ready'
+          ? null
+          : m.media.storageKey.startsWith(DEMO_PREFIX)
+            ? // Seeded photos shipped with the repo, served by this API at /demo-media/.
+              `${this.config.publicUrl}/demo-media/${m.media.storageKey.slice(DEMO_PREFIX.length)}`
+            : await this.files.url(m.media, 'thumb'),
     };
   }
 }
+
+const DEMO_PREFIX = 'demo-reels/';
 
 const unavailable = (msg: string) =>
   new AppException(ERROR_CODES.INVENTORY_UNAVAILABLE, HttpStatus.CONFLICT, msg);
