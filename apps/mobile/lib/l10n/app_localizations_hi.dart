@@ -2942,4 +2942,51 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get panchangNote =>
       'मथुरा–वृंदावन के लिए आपके फ़ोन पर गणना की गई; समय में कुछ मिनट का अंतर हो सकता है। मुहूर्त तय करने से पहले पंडित जी से पूछें।';
+
+  @override
+  String get crowdTempleWise => 'मंदिर अनुसार भीड़';
+
+  @override
+  String crowdTotalNow(String count) {
+    return 'अभी ब्रज के मंदिरों में $count लोग';
+  }
+
+  @override
+  String get crowdLive => 'लाइव (Google Maps)';
+
+  @override
+  String get crowdEstimate => 'अनुमान';
+
+  @override
+  String crowdUpdatedAt(String time) {
+    return '$time पर अपडेट';
+  }
+
+  @override
+  String get crowdHigh => 'ज़्यादा';
+
+  @override
+  String get crowdModerate => 'मध्यम';
+
+  @override
+  String get crowdLow => 'कम';
+
+  @override
+  String crowdPeopleApprox(String people, String percent) {
+    return '$people लोग · $percent% भीड़';
+  }
+
+  @override
+  String get crowdNoteEstimate =>
+      'सामान्य दिन और मंदिर की आम भीड़ के आधार पर अनुमान। Google Maps का लाइव डेटा जुड़ने पर दिखेगा। लोगों की संख्या अनुमानित है।';
+
+  @override
+  String get crowdNoteGoogle =>
+      'भीड़ Google Maps के popular times से (जहाँ उपलब्ध हो लाइव, वरना इस घंटे का अनुमान)। लोगों की संख्या अनुमानित है।';
+
+  @override
+  String get quickMore => 'और';
+
+  @override
+  String get quickLess => 'कम';
 }

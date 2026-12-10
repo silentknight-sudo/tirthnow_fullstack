@@ -137,3 +137,33 @@ export class SearchResultResponse {
   @ApiProperty({ type: Number, nullable: true }) lat!: number | null;
   @ApiProperty({ type: Number, nullable: true }) lng!: number | null;
 }
+
+export class TempleCrowdResponse {
+  @ApiProperty({ format: 'uuid' }) templeId!: string;
+  @ApiProperty() slug!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty({ type: String, nullable: true }) city!: string | null;
+  @ApiProperty({ type: String, nullable: true }) coverUrl!: string | null;
+  @ApiProperty({ enum: ['low', 'moderate', 'high'] }) level!: 'low' | 'moderate' | 'high';
+  @ApiProperty({ minimum: 0, maximum: 100, description: 'Busyness vs the busiest hour' })
+  busyPercent!: number;
+  @ApiProperty({ description: 'Approximate people at the temple now' }) approxPeople!: number;
+  @ApiProperty({ description: 'Approximate people at the busiest hour' }) peakCapacity!: number;
+  @ApiProperty({ description: 'true = live reading, false = forecast / estimate' }) live!: boolean;
+}
+
+export class CrowdBandResponse {
+  @ApiProperty({ enum: ['low', 'moderate', 'high'] }) level!: 'low' | 'moderate' | 'high';
+  @ApiProperty() minPercent!: number;
+  @ApiProperty() maxPercent!: number;
+  @ApiProperty({ description: 'Temples in this band right now' }) temples!: number;
+}
+
+export class CrowdOverviewResponse {
+  @ApiProperty({ format: 'date-time' }) updatedAt!: string;
+  @ApiProperty({ description: 'mock = estimate, besttime = Google popular-times data' })
+  source!: string;
+  @ApiProperty({ type: [CrowdBandResponse] }) bands!: CrowdBandResponse[];
+  @ApiProperty({ type: [TempleCrowdResponse], description: 'Busiest first' })
+  temples!: TempleCrowdResponse[];
+}

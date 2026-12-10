@@ -18,6 +18,7 @@ import {
 import {
   AartiInstanceResponse,
   CityResponse,
+  CrowdOverviewResponse,
   ExploreItemResponse,
   FestivalResponse,
   ParikramaRouteResponse,
@@ -28,6 +29,7 @@ import {
   TempleSummaryResponse,
 } from '../dto/catalog-responses.dto';
 import { AartiService } from '../services/aarti.service';
+import { CrowdService } from '../services/crowd.service';
 import { CatalogService } from '../services/catalog.service';
 import { SearchService } from '../services/search.service';
 
@@ -40,6 +42,7 @@ export class CatalogController {
     private readonly aarti: AartiService,
     private readonly searchService: SearchService,
     private readonly settings: SettingsService,
+    private readonly crowd: CrowdService,
   ) {}
 
   @Get('cities')
@@ -54,6 +57,13 @@ export class CatalogController {
   @ApiOkResponse({ type: [TempleSummaryResponse] })
   temples(@Query() q: TempleQueryDto, @ReqLang() lang: Lang): Promise<TempleSummaryResponse[]> {
     return this.catalog.temples(q, lang);
+  }
+
+  @Get('temples/crowd')
+  @ApiOperation({ summary: 'Live crowd per temple: low / moderate / high with approximate people' })
+  @ApiOkResponse({ type: CrowdOverviewResponse })
+  crowdOverview(@ReqLang() lang: Lang): Promise<CrowdOverviewResponse> {
+    return this.crowd.overview(lang);
   }
 
   @Get('temples/:idOrSlug')

@@ -1,13 +1,11 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_models.dart';
-import '../../../core/config/app_config.dart';
 import '../../../core/format/formatters.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
@@ -56,12 +54,6 @@ class HomeScreen extends ConsumerWidget {
               const SizedBox(height: 8),
               const _GroupYatraCard(),
               const _JourneyCard(),
-              _SectionHeader(
-                l.reelsFromBraj,
-                action: l.viewAll,
-                onAction: () => context.push('/reels'),
-              ),
-              const _ReelsStrip(),
               _SectionHeader(
                 l.popularTemples,
                 action: l.viewAll,
@@ -264,13 +256,9 @@ class _GlanceCards extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final temples = ref.watch(templesProvider).value ?? const <TempleSummaryResponse>[];
-    final busiest = temples.isEmpty
-        ? null
-        : temples.reduce((a, b) => b.crowdLevel > a.crowdLevel ? b : a);
+    final crowd = ref.watch(crowdProvider).value;
+    final busiest = (crowd?.temples.isEmpty ?? true) ? null : crowd!.temples.first;
     final trip = ref.watch(activeTripProvider).value;
-    // Sample count for the demo build, derived from the temple's crowd level.
-    final demoCount = 40 + ((busiest?.crowdLevel ?? 2) * 22).round();
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
       child: SizedBox(
@@ -280,14 +268,22 @@ class _GlanceCards extends ConsumerWidget {
             Expanded(
               child: _GlanceCard(
                 border: const Color(0xFFF2D9A8),
-                onTap: () => context.push(kDemoContent ? '/people' : '/temples'),
+                onTap: () => context.push('/crowd'),
                 child: _Compact(
                   icon: const Icon(Icons.groups_rounded, color: Color(0xFFE8590C), size: 18),
                   title: l.liveCrowd,
-                  line: kDemoContent
-                      ? '+$demoCount · ${busiest?.name ?? 'Banke Bihari Ji'}'
-                      : (busiest?.name ?? ''),
-                  dot: const Color(0xFF2F9E44),
+                  line: busiest == null
+                      ? '…'
+                      : '${switch (busiest.level) {
+                          'high' => l.crowdHigh,
+                          'moderate' => l.crowdModerate,
+                          _ => l.crowdLow,
+                        }} · ${busiest.name}',
+                  dot: switch (busiest?.level) {
+                    'high' => const Color(0xFFD9363E),
+                    'moderate' => const Color(0xFFE8890C),
+                    _ => const Color(0xFF2F9E44),
+                  },
                 ),
               ),
             ),
@@ -477,8 +473,15 @@ class _SectionHeader extends StatelessWidget {
   );
 }
 
-class _QuickAccess extends StatelessWidget {
+class _QuickAccess extends StatefulWidget {
   const _QuickAccess();
+
+  @override
+  State<_QuickAccess> createState() => _QuickAccessState();
+}
+
+class _QuickAccessState extends State<_QuickAccess> {
+  bool _open = false;
 
   @override
   Widget build(BuildContext context) {
@@ -556,21 +559,26 @@ class _QuickAccess extends StatelessWidget {
         const Color(0xFF1C3C6B),
         const Color(0xFFE6EEF8),
       ),
-      (
-        Icons.movie_filter_rounded,
-        l.reels,
-        '/reels',
-        const Color(0xFFE03131),
-        const Color(0xFFFFE8E8),
-      ),
-      (
-        Icons.groups_2_rounded,
-        l.people,
-        '/people',
-        const Color(0xFF9C36B5),
-        const Color(0xFFF8E9FB),
-      ),
     ];
+    // First row of five always; the rest (incl. My bookings) behind "More".
+    final shown = _open ? items : items.take(5).toList();
+    return Column(
+      children: [
+        AnimatedSize(
+          duration: const Duration(milliseconds: 220),
+          alignment: Alignment.topCenter,
+          child: _grid(context, shown),
+        ),
+        TextButton.icon(
+          onPressed: () => setState(() => _open = !_open),
+          icon: Icon(_open ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded),
+          label: Text(_open ? l.quickLess : l.quickMore),
+        ),
+      ],
+    );
+  }
+
+  Widget _grid(BuildContext context, List<(IconData, String, String, Color, Color)> items) {
     return GridView.count(
       crossAxisCount: 5,
       shrinkWrap: true,
@@ -1486,93 +1494,6 @@ class _GroupYatraCard extends StatelessWidget {
 }
 
 /// Horizontal strip of reel covers; tap opens the reels feed.
-class _ReelsStrip extends ConsumerWidget {
-  const _ReelsStrip();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final reels = ref.watch(reelsFeedProvider(forYouFeed)).value?.data ?? const <ReelResponse>[];
-    if (reels.isEmpty) return const SizedBox.shrink();
-    return SizedBox(
-      height: 196,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: reels.length.clamp(0, 10),
-        separatorBuilder: (_, _) => const SizedBox(width: 10),
-        itemBuilder: (_, i) {
-          final r = reels[i];
-          return GestureDetector(
-            onTap: () => context.push('/reels'),
-            child: Container(
-              width: 112,
-              decoration: BoxDecoration(
-                color: TnColors.night,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  if (r.posterUrl != null)
-                    Image(
-                      image: CachedNetworkImageProvider(r.posterUrl!),
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                    ),
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment(0, 0.2),
-                        end: Alignment.bottomCenter,
-                        colors: [Colors.transparent, Color(0xCC000000)],
-                      ),
-                    ),
-                  ),
-                  const Positioned(
-                    top: 8,
-                    right: 8,
-                    child: Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: 22),
-                  ),
-                  Positioned(
-                    left: 8,
-                    right: 8,
-                    bottom: 8,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '@${r.creator.displayName}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 12,
-                          ),
-                        ),
-                        Row(
-                          children: [
-                            const Icon(Icons.favorite_rounded, color: Colors.white70, size: 12),
-                            const SizedBox(width: 3),
-                            Text(
-                              '${r.likeCount >= 1000 ? '${(r.likeCount / 1000).toStringAsFixed(1)}K' : r.likeCount}',
-                              style: const TextStyle(color: Colors.white70, fontSize: 11),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
 
 /// Entry to the Yatra Journey: ride a yatra stop by stop with a voice guide.
 class _JourneyCard extends StatelessWidget {

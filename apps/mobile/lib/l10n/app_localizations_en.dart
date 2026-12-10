@@ -2949,4 +2949,51 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get panchangNote =>
       'Calculated on your phone for Mathura–Vrindavan; times can differ by a few minutes. Ask a pandit before fixing a muhurat.';
+
+  @override
+  String get crowdTempleWise => 'Temple-wise crowd';
+
+  @override
+  String crowdTotalNow(String count) {
+    return '$count people at Braj temples now';
+  }
+
+  @override
+  String get crowdLive => 'Live (Google Maps)';
+
+  @override
+  String get crowdEstimate => 'Estimate';
+
+  @override
+  String crowdUpdatedAt(String time) {
+    return 'updated $time';
+  }
+
+  @override
+  String get crowdHigh => 'High';
+
+  @override
+  String get crowdModerate => 'Moderate';
+
+  @override
+  String get crowdLow => 'Low';
+
+  @override
+  String crowdPeopleApprox(String people, String percent) {
+    return '$people people · $percent% busy';
+  }
+
+  @override
+  String get crowdNoteEstimate =>
+      'Estimate from a typical temple day and each temple\'s usual crowd. Live Google Maps data appears once it is connected. People counts are approximate.';
+
+  @override
+  String get crowdNoteGoogle =>
+      'Busyness from Google Maps popular times (live where available, otherwise this hour\'s forecast). People counts are approximate.';
+
+  @override
+  String get quickMore => 'More';
+
+  @override
+  String get quickLess => 'Less';
 }

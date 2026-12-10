@@ -38,6 +38,10 @@ class CatalogRepository {
     return asJsonList(raw).map(TempleSummaryResponse.fromJson).toList();
   }
 
+  Future<CrowdOverviewResponse> crowd() async => CrowdOverviewResponse.fromJson(
+    asJson(await _cached('crowd', () => _api.get('/temples/crowd'))),
+  );
+
   Future<TempleDetailResponse> temple(String idOrSlug) async => TempleDetailResponse.fromJson(
     asJson(await _cached('temple:$idOrSlug', () => _api.get('/temples/$idOrSlug'))),
   );
@@ -135,6 +139,10 @@ final cityFilterProvider = NotifierProvider<CityFilter, String?>(CityFilter.new)
 
 final templesProvider = FutureProvider<List<TempleSummaryResponse>>(
   (ref) => ref.watch(catalogRepositoryProvider).temples(city: ref.watch(cityFilterProvider)),
+);
+
+final crowdProvider = FutureProvider.autoDispose<CrowdOverviewResponse>(
+  (ref) => ref.watch(catalogRepositoryProvider).crowd(),
 );
 
 final templeProvider = FutureProvider.family<TempleDetailResponse, String>(

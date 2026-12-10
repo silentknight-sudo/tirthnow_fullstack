@@ -137,6 +137,16 @@ Needs the client:
 - Coin value decided: 1 coin = 1 paisa (`REWARD_COIN_VALUE_PAISE=1`); coins pay at most the platform fee. Still needed:
   final coin amounts (`REWARD_*` env) and T&C for the rewards programme.
 
+## Live crowd (Dec 2026)
+
+- Google Maps has no official API for "popular times" / live busyness. The app reads it through
+  **BestTime.app** (uses Google's popular-times data): create an account, buy credits, put the
+  private key in `BESTTIME_API_KEY_PRIVATE` and set `CROWD_PROVIDER=besttime` on Render.
+- Until then the Live crowd screen shows an estimate from a typical temple day and each temple's
+  usual crowd level (labelled "Estimate").
+- People counts are approximate: busy % × the temple's peak capacity (`peakCapacity`, from the
+  crowd level). Temple managements can give real peak numbers to make them more accurate.
+
 ## ElevenLabs (human voice)
 
 - Create an ElevenLabs account, pick a plan (credits are per character) and an API key.

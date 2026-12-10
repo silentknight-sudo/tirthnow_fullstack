@@ -1375,5 +1375,42 @@
   "panchangRahu": "Rahu kaal",
   "panchangYama": "Yamaganda",
   "panchangGulika": "Gulika kaal",
-  "panchangNote": "Calculated on your phone for Mathura–Vrindavan; times can differ by a few minutes. Ask a pandit before fixing a muhurat."
+  "panchangNote": "Calculated on your phone for Mathura–Vrindavan; times can differ by a few minutes. Ask a pandit before fixing a muhurat.",
+  "crowdTempleWise": "Temple-wise crowd",
+  "crowdTotalNow": "{count} people at Braj temples now",
+  "@crowdTotalNow": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "crowdLive": "Live (Google Maps)",
+  "crowdEstimate": "Estimate",
+  "crowdUpdatedAt": "updated {time}",
+  "@crowdUpdatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "crowdHigh": "High",
+  "crowdModerate": "Moderate",
+  "crowdLow": "Low",
+  "crowdPeopleApprox": "{people} people · {percent}% busy",
+  "@crowdPeopleApprox": {
+    "placeholders": {
+      "people": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "crowdNoteEstimate": "Estimate from a typical temple day and each temple's usual crowd. Live Google Maps data appears once it is connected. People counts are approximate.",
+  "crowdNoteGoogle": "Busyness from Google Maps popular times (live where available, otherwise this hour's forecast). People counts are approximate.",
+  "quickMore": "More",
+  "quickLess": "Less"
 }

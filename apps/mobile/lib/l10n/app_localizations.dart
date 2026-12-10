@@ -5618,6 +5618,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calculated on your phone for Mathura–Vrindavan; times can differ by a few minutes. Ask a pandit before fixing a muhurat.'**
   String get panchangNote;
+
+  /// No description provided for @crowdTempleWise.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple-wise crowd'**
+  String get crowdTempleWise;
+
+  /// No description provided for @crowdTotalNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} people at Braj temples now'**
+  String crowdTotalNow(String count);
+
+  /// No description provided for @crowdLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live (Google Maps)'**
+  String get crowdLive;
+
+  /// No description provided for @crowdEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get crowdEstimate;
+
+  /// No description provided for @crowdUpdatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'updated {time}'**
+  String crowdUpdatedAt(String time);
+
+  /// No description provided for @crowdHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get crowdHigh;
+
+  /// No description provided for @crowdModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get crowdModerate;
+
+  /// No description provided for @crowdLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get crowdLow;
+
+  /// No description provided for @crowdPeopleApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'{people} people · {percent}% busy'**
+  String crowdPeopleApprox(String people, String percent);
+
+  /// No description provided for @crowdNoteEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate from a typical temple day and each temple\'s usual crowd. Live Google Maps data appears once it is connected. People counts are approximate.'**
+  String get crowdNoteEstimate;
+
+  /// No description provided for @crowdNoteGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Busyness from Google Maps popular times (live where available, otherwise this hour\'s forecast). People counts are approximate.'**
+  String get crowdNoteGoogle;
+
+  /// No description provided for @quickMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get quickMore;
+
+  /// No description provided for @quickLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get quickLess;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

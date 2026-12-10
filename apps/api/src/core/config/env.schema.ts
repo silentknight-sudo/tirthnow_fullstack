@@ -146,6 +146,9 @@ export const envSchema = z
     OPENWEATHER_API_KEY: optionalString,
     WEATHER_CACHE_SECONDS: z.coerce.number().int().min(60).max(3600).default(900),
     TRANSIT_PROVIDER: z.enum(['mock']).default('mock'),
+    CROWD_PROVIDER: z.enum(['mock', 'besttime']).default('mock'),
+    BESTTIME_API_KEY_PRIVATE: optionalString,
+    CROWD_CACHE_SECONDS: z.coerce.number().int().min(60).max(3600).default(600),
 
     FIREBASE_AUTH_PROVIDER: z.enum(['mock', 'firebase']).default('mock'),
     FIREBASE_PROJECT_ID: optionalString,
@@ -192,6 +195,7 @@ export const envSchema = z
       sms: env.SMS_PROVIDER,
       whatsapp: env.WHATSAPP_PROVIDER,
       weather: env.WEATHER_PROVIDER,
+      crowd: env.CROWD_PROVIDER,
       video: env.VIDEO_PROVIDER,
       moderation: env.MODERATION_PROVIDER,
       llm: env.LLM_PROVIDER,
@@ -263,6 +267,7 @@ export const envSchema = z
         'WEATHER_PROVIDER=openweather',
         ['OPENWEATHER_API_KEY'],
       ],
+      [env.CROWD_PROVIDER === 'besttime', 'CROWD_PROVIDER=besttime', ['BESTTIME_API_KEY_PRIVATE']],
       [
         env.PUSH_PROVIDER === 'fcm',
         'PUSH_PROVIDER=fcm',

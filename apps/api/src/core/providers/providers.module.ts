@@ -1,4 +1,5 @@
 import { Global, Module } from '@nestjs/common';
+import { CrowdProviderModule } from './crowd/crowd.module';
 import { EmailModule } from './email/email.module';
 import { EmbeddingModule } from './embedding/embedding.module';
 import { FirebaseAuthModule } from './firebase-auth/firebase-auth.module';
@@ -27,6 +28,7 @@ const MODULES = [
   WhatsAppModule,
   WeatherProviderModule,
   TransitProviderModule,
+  CrowdProviderModule,
   VideoModule,
   ModerationProviderModule,
   LlmModule,

@@ -52,6 +52,7 @@ push, SMS and WhatsApp are visible at `GET /v1/dev/outbox` (non-production).
 | `VisionProvider` | `VISION_PROVIDER=mock\|google` | Google Cloud Vision v1 `LANDMARK_DETECTION` | `GOOGLE_CLOUD_API_KEY` | Always "Banke Bihari Temple" at 0.42; the API combines it with the photo location. |
 | `ModerationProvider` | `MODERATION_PROVIDER=mock\|llm` | Cheap Claude model with a JSON schema; fails open | (LLM vars) | Small word blocklist + phone numbers / link farms as spam. |
 | `WeatherProvider` | `WEATHER_PROVIDER=mock\|openweather` | OpenWeather current + 5-day/3-hour forecast (free tier), aggregated per IST day | `OPENWEATHER_API_KEY` | Monthly climate normals for Mathura–Vrindavan (hot in May, fog in Jan). |
+| `CrowdProvider` | `CROWD_PROVIDER=mock\|besttime` | BestTime.app live / forecast busyness per temple (built on Google Maps popular times; Google has no official busyness API). Cached `CROWD_CACHE_SECONDS` | `BESTTIME_API_KEY_PRIVATE` | Typical Braj temple day curve (morning darshan, sandhya aarti peak) scaled by the temple's admin crowd level. |
 | `TransitProvider` | `TRANSIT_PROVIDER=mock` | Partner API (TBD, ADR-0012) | TBD | Static timetable around Braj with running days and IRCTC deep links. |
 | Error tracking | `SENTRY_DSN` (empty = disabled) | Sentry | `SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `SENTRY_TRACES_SAMPLE_RATE` | Disabled (wired in Phase 6). |
 

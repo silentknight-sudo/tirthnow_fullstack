@@ -2443,6 +2443,68 @@ class CreatorResponse {
 }
 
 @immutable
+class CrowdBandResponse {
+  const CrowdBandResponse({
+    required this.level,
+    required this.maxPercent,
+    required this.minPercent,
+    required this.temples,
+  });
+
+  factory CrowdBandResponse.fromJson(Map<String, dynamic> json) => CrowdBandResponse(
+        level: json['level'] as String,
+        maxPercent: json['maxPercent'] as num,
+        minPercent: json['minPercent'] as num,
+        temples: json['temples'] as num,
+      );
+
+  /// One of: low, moderate, high.
+  final String level;
+  final num maxPercent;
+  final num minPercent;
+  /// Temples in this band right now
+  final num temples;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'level': level,
+        'maxPercent': maxPercent,
+        'minPercent': minPercent,
+        'temples': temples,
+      };
+}
+
+@immutable
+class CrowdOverviewResponse {
+  const CrowdOverviewResponse({
+    required this.bands,
+    required this.source,
+    required this.temples,
+    required this.updatedAt,
+  });
+
+  factory CrowdOverviewResponse.fromJson(Map<String, dynamic> json) => CrowdOverviewResponse(
+        bands: (json['bands'] as List<dynamic>).map((dynamic x) => CrowdBandResponse.fromJson(_map(x))).toList(),
+        source: json['source'] as String,
+        temples: (json['temples'] as List<dynamic>).map((dynamic x) => TempleCrowdResponse.fromJson(_map(x))).toList(),
+        updatedAt: json['updatedAt'] as String,
+      );
+
+  final List<CrowdBandResponse> bands;
+  /// mock = estimate, besttime = Google popular-times data
+  final String source;
+  /// Busiest first
+  final List<TempleCrowdResponse> temples;
+  final String updatedAt;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'bands': bands.map((x) => x.toJson()).toList(),
+        'source': source,
+        'temples': temples.map((x) => x.toJson()).toList(),
+        'updatedAt': updatedAt,
+      };
+}
+
+@immutable
 class CustomStopDto {
   const CustomStopDto({
     required this.dayIndex,
@@ -6018,6 +6080,64 @@ class SubcategoryResponse {
         'key': key,
         'name': name,
         'nameHi': nameHi,
+      };
+}
+
+@immutable
+class TempleCrowdResponse {
+  const TempleCrowdResponse({
+    required this.approxPeople,
+    required this.busyPercent,
+    this.city,
+    this.coverUrl,
+    required this.level,
+    required this.live,
+    required this.name,
+    required this.peakCapacity,
+    required this.slug,
+    required this.templeId,
+  });
+
+  factory TempleCrowdResponse.fromJson(Map<String, dynamic> json) => TempleCrowdResponse(
+        approxPeople: json['approxPeople'] as num,
+        busyPercent: json['busyPercent'] as num,
+        city: json['city'] == null ? null : json['city'] as String,
+        coverUrl: json['coverUrl'] == null ? null : json['coverUrl'] as String,
+        level: json['level'] as String,
+        live: json['live'] as bool,
+        name: json['name'] as String,
+        peakCapacity: json['peakCapacity'] as num,
+        slug: json['slug'] as String,
+        templeId: json['templeId'] as String,
+      );
+
+  /// Approximate people at the temple now
+  final num approxPeople;
+  /// Busyness vs the busiest hour
+  final num busyPercent;
+  final String? city;
+  final String? coverUrl;
+  /// One of: low, moderate, high.
+  final String level;
+  /// true = live reading, false = forecast / estimate
+  final bool live;
+  final String name;
+  /// Approximate people at the busiest hour
+  final num peakCapacity;
+  final String slug;
+  final String templeId;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'approxPeople': approxPeople,
+        'busyPercent': busyPercent,
+        'city': ?city,
+        'coverUrl': ?coverUrl,
+        'level': level,
+        'live': live,
+        'name': name,
+        'peakCapacity': peakCapacity,
+        'slug': slug,
+        'templeId': templeId,
       };
 }
 

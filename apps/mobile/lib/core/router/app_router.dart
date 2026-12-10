@@ -24,7 +24,7 @@ import '../../features/chant/presentation/chant_hub_screen.dart';
 import '../../features/chant/presentation/chant_list_screen.dart';
 import '../../features/chant/presentation/my_japa_screen.dart';
 import '../../features/content/presentation/aarti_screen.dart';
-import '../../features/content/presentation/people_screen.dart';
+import '../../features/crowd/presentation/live_crowd_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/journey/presentation/journey_screen.dart';
 import '../../features/legal/legal_screens.dart';
@@ -254,7 +254,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         routes: [GoRoute(path: 'cart', builder: (_, _) => const CartScreen())],
       ),
       GoRoute(path: '/journey', builder: (_, _) => const JourneyScreen()),
-      GoRoute(path: '/people', builder: (_, _) => const PeopleScreen()),
+      GoRoute(path: '/crowd', builder: (_, _) => const LiveCrowdScreen()),
+      GoRoute(path: '/people', redirect: (_, _) => '/crowd'),
       GoRoute(
         path: '/trips',
         builder: (_, _) => const TripsScreen(),

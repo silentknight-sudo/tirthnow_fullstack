@@ -2590,6 +2590,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/temples/crowd': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Live crowd per temple: low / moderate / high with approximate people */
+    get: operations['CatalogController_crowdOverview'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/transit/search': {
     parameters: {
       query?: never;
@@ -4482,6 +4499,23 @@ export interface components {
       displayName: string;
       id: string;
     };
+    CrowdBandResponse: {
+      /** @enum {string} */
+      level: 'low' | 'moderate' | 'high';
+      maxPercent: number;
+      minPercent: number;
+      /** @description Temples in this band right now */
+      temples: number;
+    };
+    CrowdOverviewResponse: {
+      bands: components['schemas']['CrowdBandResponse'][];
+      /** @description mock = estimate, besttime = Google popular-times data */
+      source: string;
+      /** @description Busiest first */
+      temples: components['schemas']['TempleCrowdResponse'][];
+      /** Format: date-time */
+      updatedAt: string;
+    };
     CustomStopDto: {
       dayIndex: number;
       /** @default 60 */
@@ -5518,6 +5552,24 @@ export interface components {
       key: string;
       name: string;
       nameHi: string;
+    };
+    TempleCrowdResponse: {
+      /** @description Approximate people at the temple now */
+      approxPeople: number;
+      /** @description Busyness vs the busiest hour */
+      busyPercent: number;
+      city: string | null;
+      coverUrl: string | null;
+      /** @enum {string} */
+      level: 'low' | 'moderate' | 'high';
+      /** @description true = live reading, false = forecast / estimate */
+      live: boolean;
+      name: string;
+      /** @description Approximate people at the busiest hour */
+      peakCapacity: number;
+      slug: string;
+      /** Format: uuid */
+      templeId: string;
     };
     TempleDetailResponse: {
       aartiToday: components['schemas']['AartiInstanceResponse'][];
@@ -10696,6 +10748,25 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['TempleDetailResponse'];
+        };
+      };
+    };
+  };
+  CatalogController_crowdOverview: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CrowdOverviewResponse'];
         };
       };
     };

@@ -80,6 +80,11 @@ export interface AppConfig {
     cacheSeconds: number;
   };
   transit: { provider: Env['TRANSIT_PROVIDER'] };
+  crowd: {
+    provider: Env['CROWD_PROVIDER'];
+    bestTimeApiKey: string | undefined;
+    cacheSeconds: number;
+  };
   video: {
     provider: Env['VIDEO_PROVIDER'];
     mockSecret: string;
@@ -227,6 +232,11 @@ export function loadConfig(source: NodeJS.ProcessEnv): AppConfig {
       cacheSeconds: e.WEATHER_CACHE_SECONDS,
     },
     transit: { provider: e.TRANSIT_PROVIDER },
+    crowd: {
+      provider: e.CROWD_PROVIDER,
+      bestTimeApiKey: e.BESTTIME_API_KEY_PRIVATE,
+      cacheSeconds: e.CROWD_CACHE_SECONDS,
+    },
     video: {
       provider: e.VIDEO_PROVIDER,
       mockSecret: e.MOCK_VIDEO_SECRET,

@@ -7,6 +7,7 @@ import { CommunityChantService } from './services/community-chant.service';
 import { CatalogFacade } from './catalog.facade';
 import { AartiService } from './services/aarti.service';
 import { CatalogAdminService } from './services/catalog-admin.service';
+import { CrowdService } from './services/crowd.service';
 import { CatalogService } from './services/catalog.service';
 import { SearchService } from './services/search.service';
 
@@ -16,6 +17,7 @@ import { SearchService } from './services/search.service';
   providers: [
     CommunityChantService,
     CatalogService,
+    CrowdService,
     AartiService,
     SearchService,
     CatalogAdminService,

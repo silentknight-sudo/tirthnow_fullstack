@@ -2479,6 +2479,67 @@
         ],
         "type": "object"
       },
+      "CrowdBandResponse": {
+        "properties": {
+          "level": {
+            "enum": [
+              "low",
+              "moderate",
+              "high"
+            ],
+            "type": "string"
+          },
+          "maxPercent": {
+            "type": "number"
+          },
+          "minPercent": {
+            "type": "number"
+          },
+          "temples": {
+            "description": "Temples in this band right now",
+            "type": "number"
+          }
+        },
+        "required": [
+          "level",
+          "minPercent",
+          "maxPercent",
+          "temples"
+        ],
+        "type": "object"
+      },
+      "CrowdOverviewResponse": {
+        "properties": {
+          "bands": {
+            "items": {
+              "$ref": "#/components/schemas/CrowdBandResponse"
+            },
+            "type": "array"
+          },
+          "source": {
+            "description": "mock = estimate, besttime = Google popular-times data",
+            "type": "string"
+          },
+          "temples": {
+            "description": "Busiest first",
+            "items": {
+              "$ref": "#/components/schemas/TempleCrowdResponse"
+            },
+            "type": "array"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "updatedAt",
+          "source",
+          "bands",
+          "temples"
+        ],
+        "type": "object"
+      },
       "CustomStopDto": {
         "properties": {
           "dayIndex": {
@@ -5963,6 +6024,67 @@
           "nameHi",
           "examples",
           "count"
+        ],
+        "type": "object"
+      },
+      "TempleCrowdResponse": {
+        "properties": {
+          "approxPeople": {
+            "description": "Approximate people at the temple now",
+            "type": "number"
+          },
+          "busyPercent": {
+            "description": "Busyness vs the busiest hour",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          },
+          "city": {
+            "nullable": true,
+            "type": "string"
+          },
+          "coverUrl": {
+            "nullable": true,
+            "type": "string"
+          },
+          "level": {
+            "enum": [
+              "low",
+              "moderate",
+              "high"
+            ],
+            "type": "string"
+          },
+          "live": {
+            "description": "true = live reading, false = forecast / estimate",
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "peakCapacity": {
+            "description": "Approximate people at the busiest hour",
+            "type": "number"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "templeId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "templeId",
+          "slug",
+          "name",
+          "city",
+          "coverUrl",
+          "level",
+          "busyPercent",
+          "approxPeople",
+          "peakCapacity",
+          "live"
         ],
         "type": "object"
       },
@@ -15532,6 +15654,28 @@
             "description": ""
           }
         },
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/v1/temples/crowd": {
+      "get": {
+        "operationId": "CatalogController_crowdOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrowdOverviewResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Live crowd per temple: low / moderate / high with approximate people",
         "tags": [
           "catalog"
         ]
