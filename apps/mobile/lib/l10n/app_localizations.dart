@@ -6482,6 +6482,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Travel • Explore • Devote'**
   String get tripsTagline;
+
+  /// No description provided for @guideCallUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The voice guide is not available right now. Please try again later, or type your question in the AI Guide.'**
+  String get guideCallUnavailable;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

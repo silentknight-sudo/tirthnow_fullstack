@@ -1627,5 +1627,6 @@
   "aartiNoResults": "No aarti found",
   "aartiFilterDeity": "Filter by deity",
   "tripsHeroSub": "Plan your next Braj Yatra",
-  "tripsTagline": "Travel • Explore • Devote"
+  "tripsTagline": "Travel • Explore • Devote",
+  "guideCallUnavailable": "The voice guide is not available right now. Please try again later, or type your question in the AI Guide."
 }

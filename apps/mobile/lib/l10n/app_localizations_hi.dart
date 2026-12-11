@@ -3418,4 +3418,8 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tripsTagline => 'यात्रा • खोज • भक्ति';
+
+  @override
+  String get guideCallUnavailable =>
+      'वॉइस गाइड अभी उपलब्ध नहीं है। कृपया बाद में फिर कोशिश करें, या AI गाइड में अपना सवाल लिखें।';
 }

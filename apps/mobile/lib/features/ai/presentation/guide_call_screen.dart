@@ -31,9 +31,15 @@ class _GuideCallScreenState extends ConsumerState<GuideCallScreen>
   Duration _elapsed = Duration.zero;
   Timer? _ticker;
 
+  /// The agent greets first. If it never says anything, the call did not really start
+  /// (e.g. the voice service is out of credits) even though the audio room connected.
+  Timer? _watchdog;
+  bool _agentHeard = false;
+
   late final ConversationClient _client = ConversationClient(
     callbacks: ConversationCallbacks(
       onMessage: ({required message, required source}) {
+        if (source != Role.user) _agentHeard = true;
         if (!mounted || message.trim().isEmpty) return;
         setState(() => _lines.add((user: source == Role.user, text: message.trim())));
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -57,6 +63,10 @@ class _GuideCallScreenState extends ConsumerState<GuideCallScreen>
   void _changed() {
     if (!mounted) return;
     final live = _client.status == ConversationStatus.connected;
+    if (_client.isSpeaking) _agentHeard = true;
+    if (live && _watchdog == null && !_agentHeard) {
+      _watchdog = Timer(const Duration(seconds: 10), _noAgent);
+    }
     if (live && _ticker == null) {
       final started = DateTime.now();
       _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -67,6 +77,14 @@ class _GuideCallScreenState extends ConsumerState<GuideCallScreen>
       _ticker = null;
     }
     setState(() {});
+  }
+
+  Future<void> _noAgent() async {
+    if (!mounted || _agentHeard) return;
+    if (_client.status != ConversationStatus.disconnected) await _client.endSession();
+    if (!mounted) return;
+    showSnack(context, context.l10n.guideCallUnavailable);
+    context.pop();
   }
 
   @override
@@ -112,6 +130,7 @@ class _GuideCallScreenState extends ConsumerState<GuideCallScreen>
   @override
   void dispose() {
     _ticker?.cancel();
+    _watchdog?.cancel();
     _client
       ..removeListener(_changed)
       ..dispose();

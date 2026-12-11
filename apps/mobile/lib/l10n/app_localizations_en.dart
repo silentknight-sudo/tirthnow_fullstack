@@ -3426,4 +3426,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripsTagline => 'Travel • Explore • Devote';
+
+  @override
+  String get guideCallUnavailable =>
+      'The voice guide is not available right now. Please try again later, or type your question in the AI Guide.';
 }
