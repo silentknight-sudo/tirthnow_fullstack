@@ -289,9 +289,14 @@ class _SplashState extends State<_Splash> with TickerProviderStateMixin {
   )..repeat();
   AudioPlayer? _player;
 
+  /// The welcome greeting plays once per app launch, even if the splash is rebuilt.
+  static bool _greeted = false;
+
   @override
   void initState() {
     super.initState();
+    if (_greeted) return;
+    _greeted = true;
     Future<void>.delayed(const Duration(milliseconds: 100), () async {
       if (!mounted) return;
       try {
