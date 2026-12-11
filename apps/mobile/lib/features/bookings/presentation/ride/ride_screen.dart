@@ -136,7 +136,7 @@ class _RideScreenState extends ConsumerState<RideScreen> {
                   const Spacer(),
                   FilledButton.icon(
                     style: FilledButton.styleFrom(backgroundColor: TnColors.sos),
-                    icon: const Icon(Icons.sos_rounded),
+                    icon: const Icon(Icons.shield_rounded, size: 18),
                     label: Text(l.sosTitle),
                     onPressed: () => context.push('/sos'),
                   ),

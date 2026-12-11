@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' show LatLng;
@@ -16,7 +18,10 @@ import 'ride/ride_map.dart';
 /// Ride booking like Uber / Rapido: map with your GPS pickup, "Where to?",
 /// then vehicle options with pickup ETA, drop time and fare.
 class CabScreen extends ConsumerStatefulWidget {
-  const CabScreen({super.key});
+  const CabScreen({super.key, this.initialDrop});
+
+  /// Opens with the drop already chosen (e.g. "ride here" from a temple).
+  final RidePoint? initialDrop;
 
   @override
   ConsumerState<CabScreen> createState() => _CabScreenState();
@@ -24,7 +29,7 @@ class CabScreen extends ConsumerStatefulWidget {
 
 class _CabScreenState extends ConsumerState<CabScreen> {
   RidePoint? _pickup;
-  RidePoint? _drop;
+  late RidePoint? _drop = widget.initialDrop;
   List<CabQuoteResponse>? _quotes;
   CabQuoteResponse? _selected;
   bool _loading = false;
@@ -42,6 +47,7 @@ class _CabScreenState extends ConsumerState<CabScreen> {
     final fix = await ref.read(locationServiceProvider).current();
     if (!mounted) return;
     setState(() => _pickup = RidePoint(l.currentLocation, '', fix.lat.toDouble(), fix.lng.toDouble()));
+    if (_drop != null && _quotes == null) unawaited(_estimate());
     final address = await ref.read(bookingsRepositoryProvider).reverseGeocode(fix.lat, fix.lng);
     if (!mounted || address.isEmpty) return;
     final p = _pickup;
