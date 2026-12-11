@@ -6374,6 +6374,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} items'**
   String foodItems(int count);
+
+  /// No description provided for @aartiFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Aarti of the day'**
+  String get aartiFeatured;
+
+  /// No description provided for @aartiAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get aartiAll;
+
+  /// No description provided for @aartiListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get aartiListen;
+
+  /// No description provided for @aartiVerseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} verses'**
+  String aartiVerseCount(int count);
+
+  /// No description provided for @aartiNowSinging.
+  ///
+  /// In en, this message translates to:
+  /// **'Now singing'**
+  String get aartiNowSinging;
+
+  /// No description provided for @tripsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More for your yatra'**
+  String get tripsMore;
+
+  /// No description provided for @tripsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} yatras completed'**
+  String tripsDone(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

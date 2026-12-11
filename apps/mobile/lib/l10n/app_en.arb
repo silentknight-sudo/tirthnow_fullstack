@@ -1595,5 +1595,26 @@
         "type": "int"
       }
     }
+  },
+  "aartiFeatured": "Aarti of the day",
+  "aartiAll": "All",
+  "aartiListen": "Listen",
+  "aartiVerseCount": "{count} verses",
+  "@aartiVerseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aartiNowSinging": "Now singing",
+  "tripsMore": "More for your yatra",
+  "tripsDone": "{count} yatras completed",
+  "@tripsDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

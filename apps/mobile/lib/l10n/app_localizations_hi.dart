@@ -3360,4 +3360,29 @@ class AppLocalizationsHi extends AppLocalizations {
   String foodItems(int count) {
     return '$count आइटम';
   }
+
+  @override
+  String get aartiFeatured => 'आज की आरती';
+
+  @override
+  String get aartiAll => 'सभी';
+
+  @override
+  String get aartiListen => 'सुनें';
+
+  @override
+  String aartiVerseCount(int count) {
+    return '$count पद';
+  }
+
+  @override
+  String get aartiNowSinging => 'अभी गायन';
+
+  @override
+  String get tripsMore => 'यात्रा के लिए और';
+
+  @override
+  String tripsDone(int count) {
+    return '$count यात्राएँ पूरी';
+  }
 }

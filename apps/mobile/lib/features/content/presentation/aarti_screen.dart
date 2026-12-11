@@ -58,6 +58,7 @@ class Aarti {
     }
     return verses.length - 1;
   }
+
   final String image;
   final String audio;
   final List<String> verses;
@@ -70,105 +71,344 @@ final aartisProvider = FutureProvider<List<Aarti>>((ref) async {
       .toList();
 });
 
-/// Aarti by temple: lyrics and audio.
-class AartiListScreen extends ConsumerWidget {
+const _cardShadow = [BoxShadow(color: Color(0x1A1C3C6B), blurRadius: 18, offset: Offset(0, 6))];
+
+String _tr(BuildContext context, Map<String, String> m) => m[context.lang] ?? m['en']!;
+
+/// Aarti library: featured aarti, deity filter and a grid of aarti cards.
+class AartiListScreen extends ConsumerStatefulWidget {
   const AartiListScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AartiListScreen> createState() => _AartiListScreenState();
+}
+
+class _AartiListScreenState extends ConsumerState<AartiListScreen> {
+  String? _deity;
+
+  @override
+  Widget build(BuildContext context) {
     final l = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l.aartiTitle)),
+      backgroundColor: TnColors.paper,
+      appBar: AppBar(
+        backgroundColor: TnColors.paper,
+        surfaceTintColor: Colors.transparent,
+        title: Text(
+          l.aartiTitle,
+          style: const TextStyle(
+            fontFamily: 'Cormorant',
+            fontSize: 26,
+            fontWeight: FontWeight.w700,
+            color: TnColors.navy,
+          ),
+        ),
+      ),
       body: AsyncView(
         value: ref.watch(aartisProvider),
-        builder: (list) => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
-          children: [
-            Text(l.aartiIntro, style: const TextStyle(color: TnColors.muted)),
-            const SizedBox(height: 12),
-            for (final a in list)
-              GestureDetector(
-                onTap: () => context.push('/aarti/${a.id}'),
-                child: Container(
-                  height: 132,
-                  margin: const EdgeInsets.only(bottom: 14),
-                  clipBehavior: Clip.antiAlias,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: const [
-                      BoxShadow(color: Color(0x221C3C6B), blurRadius: 12, offset: Offset(0, 6)),
-                    ],
-                  ),
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Image.asset(a.image, fit: BoxFit.cover, alignment: const Alignment(0, -0.4)),
-                      const DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [Color(0xE60C1A30), Color(0x330C1A30)],
-                            begin: Alignment.centerLeft,
-                            end: Alignment.centerRight,
+        builder: (list) {
+          if (list.isEmpty) return const SizedBox.shrink();
+          final deities = <String>{for (final a in list) a.deity['en']!}.toList();
+          final day = DateTime.now().difference(DateTime(2026)).inDays;
+          final featured = list[day % list.length];
+          final shown = _deity == null ? list : list.where((a) => a.deity['en'] == _deity).toList();
+          return CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                sliver: SliverList.list(
+                  children: [
+                    Text(l.aartiIntro, style: const TextStyle(color: TnColors.muted, fontSize: 13)),
+                    const SizedBox(height: 14),
+                    _FeaturedAarti(aarti: featured),
+                    const SizedBox(height: 18),
+                    SizedBox(
+                      height: 40,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        children: [
+                          _DeityChip(
+                            label: l.aartiAll,
+                            selected: _deity == null,
+                            onTap: () => setState(() => _deity = null),
                           ),
-                        ),
+                          for (final d in deities)
+                            _DeityChip(
+                              label: _tr(context, list.firstWhere((a) => a.deity['en'] == d).deity),
+                              image: list.firstWhere((a) => a.deity['en'] == d).image,
+                              selected: _deity == d,
+                              onTap: () => setState(() => _deity = d),
+                            ),
+                        ],
                       ),
-                      Positioned(
-                        left: 16,
-                        top: 16,
-                        right: 80,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              a.title[context.lang] ?? a.title['en']!,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 19,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              a.temple == null
-                                  ? a.deity[context.lang] ?? a.deity['en']!
-                                  : '${a.deity[context.lang] ?? a.deity['en']!} · '
-                                        '${a.temple![context.lang] ?? a.temple!['en']!}',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(color: Colors.white70, fontSize: 12.5),
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              l.lyricsAudio,
-                              style: const TextStyle(
-                                color: TnColors.accentSoft,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Positioned(
-                        right: 16,
-                        top: 0,
-                        bottom: 0,
-                        child: Center(
-                          child: CircleAvatar(
-                            radius: 26,
-                            backgroundColor: Colors.white,
-                            child: Icon(
-                              Icons.play_arrow_rounded,
-                              color: TnColors.saffron,
-                              size: 34,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(height: 14),
+                  ],
                 ),
               ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+                sliver: SliverGrid.builder(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 14,
+                    crossAxisSpacing: 14,
+                    childAspectRatio: 0.74,
+                  ),
+                  itemCount: shown.length,
+                  itemBuilder: (_, i) => _AartiCard(aarti: shown[i]),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _FeaturedAarti extends StatelessWidget {
+  const _FeaturedAarti({required this.aarti});
+
+  final Aarti aarti;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final a = aarti;
+    return GestureDetector(
+      onTap: () => context.push('/aarti/${a.id}'),
+      child: Container(
+        height: 200,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(24), boxShadow: _cardShadow),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(a.image, fit: BoxFit.cover, alignment: const Alignment(0, -0.4)),
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x000C1A30), Color(0xF20C1A30)],
+                  stops: [0.25, 1],
+                ),
+              ),
+            ),
+            Positioned(
+              left: 14,
+              top: 14,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: TnColors.saffron,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.local_fire_department_rounded, color: Colors.white, size: 14),
+                    const SizedBox(width: 4),
+                    Text(
+                      l.aartiFeatured,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 16,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          _tr(context, a.title),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontFamily: 'Cormorant',
+                            color: Colors.white,
+                            fontSize: 26,
+                            height: 1.05,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          '${_tr(context, a.deity)} · ${l.aartiVerseCount(a.verses.length)}',
+                          style: const TextStyle(color: Colors.white70, fontSize: 12.5),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.play_arrow_rounded, color: TnColors.saffron, size: 22),
+                        Text(
+                          l.aartiListen,
+                          style: const TextStyle(color: TnColors.navy, fontWeight: FontWeight.w800),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DeityChip extends StatelessWidget {
+  const _DeityChip({required this.label, required this.selected, required this.onTap, this.image});
+
+  final String label;
+  final String? image;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(right: 8),
+    child: GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: EdgeInsets.fromLTRB(image == null ? 16 : 4, 4, 14, 4),
+        decoration: BoxDecoration(
+          color: selected ? TnColors.navy : Colors.white,
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: selected ? TnColors.navy : TnColors.line),
+        ),
+        child: Row(
+          children: [
+            if (image != null) ...[
+              CircleAvatar(radius: 15, backgroundImage: AssetImage(image!)),
+              const SizedBox(width: 8),
+            ],
+            Text(
+              label,
+              style: TextStyle(
+                color: selected ? Colors.white : TnColors.navy,
+                fontWeight: FontWeight.w700,
+                fontSize: 13,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _AartiCard extends StatelessWidget {
+  const _AartiCard({required this.aarti});
+
+  final Aarti aarti;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final a = aarti;
+    return GestureDetector(
+      onTap: () => context.push('/aarti/${a.id}'),
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: _cardShadow,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(a.image, fit: BoxFit.cover, alignment: const Alignment(0, -0.4)),
+                  Positioned(
+                    right: 8,
+                    bottom: 8,
+                    child: Container(
+                      width: 36,
+                      height: 36,
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: LinearGradient(colors: [TnColors.saffron, Color(0xFFE8590C)]),
+                        boxShadow: [
+                          BoxShadow(color: Color(0x55E07A2E), blurRadius: 10, offset: Offset(0, 3)),
+                        ],
+                      ),
+                      child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 24),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _tr(context, a.title),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: TnColors.ink,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    a.temple == null ? _tr(context, a.deity) : _tr(context, a.temple!),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: TnColors.muted, fontSize: 12),
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      const Icon(Icons.music_note_rounded, color: TnColors.saffron, size: 14),
+                      const SizedBox(width: 3),
+                      Text(
+                        l.lyricsAudio,
+                        style: const TextStyle(
+                          color: TnColors.accent,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -271,11 +511,12 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
       });
     }
     return Scaffold(
+      backgroundColor: TnColors.paper,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
             pinned: true,
-            expandedHeight: 220,
+            expandedHeight: 300,
             foregroundColor: Colors.white,
             backgroundColor: TnColors.navy,
             actions: [
@@ -288,7 +529,12 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
             flexibleSpace: FlexibleSpaceBar(
               title: Text(
                 a.title[context.lang] ?? a.title['en']!,
-                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17),
+                style: const TextStyle(
+                  fontFamily: 'Cormorant',
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 22,
+                ),
               ),
               background: Stack(
                 fit: StackFit.expand,
@@ -309,39 +555,60 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
           ),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-              child: Row(
-                children: [
-                  Icon(
-                    a.temple == null ? Icons.auto_awesome_rounded : Icons.temple_hindu_rounded,
-                    color: TnColors.saffron,
-                    size: 18,
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: a.templeSlug == null
-                          ? null
-                          : () => context.push('/temples/${a.templeSlug}'),
-                      child: Text(
-                        a.temple == null
-                            ? a.deity[context.lang] ?? a.deity['en']!
-                            : '${a.deity[context.lang] ?? a.deity['en']!} · '
-                                  '${a.temple![context.lang] ?? a.temple!['en']!}',
-                        style: const TextStyle(color: TnColors.navy, fontWeight: FontWeight.w700),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(8, 8, 14, 8),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  boxShadow: _cardShadow,
+                ),
+                child: Row(
+                  children: [
+                    CircleAvatar(radius: 20, backgroundImage: AssetImage(a.image)),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: a.templeSlug == null
+                            ? null
+                            : () => context.push('/temples/${a.templeSlug}'),
+                        child: Text(
+                          a.temple == null
+                              ? a.deity[context.lang] ?? a.deity['en']!
+                              : '${a.deity[context.lang] ?? a.deity['en']!} · '
+                                    '${a.temple![context.lang] ?? a.temple!['en']!}',
+                          style: const TextStyle(color: TnColors.navy, fontWeight: FontWeight.w700),
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: TnColors.saffron.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        l.aartiVerseCount(a.verses.length),
+                        style: const TextStyle(
+                          color: TnColors.accent,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    if (a.templeSlug != null)
+                      const Icon(Icons.chevron_right_rounded, color: TnColors.muted),
+                  ],
+                ),
               ),
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 180),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 200),
             sliver: SliverList.separated(
               itemCount: a.verses.length,
               separatorBuilder: (_, _) => const Padding(
-                padding: EdgeInsets.symmetric(vertical: 10),
+                padding: EdgeInsets.symmetric(vertical: 6),
                 child: Center(
                   child: Text('❀', style: TextStyle(color: TnColors.accentSoft)),
                 ),
@@ -351,11 +618,27 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
                 return AnimatedContainer(
                   key: _keyFor(i),
                   duration: const Duration(milliseconds: 350),
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   decoration: BoxDecoration(
-                    color: on ? const Color(0xFFFFF1E0) : Colors.transparent,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: on ? TnColors.accentSoft : Colors.transparent),
+                    color: on ? null : Colors.white,
+                    gradient: on
+                        ? const LinearGradient(
+                            colors: [Color(0xFFFFF1E0), Color(0xFFFFE2C2)],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          )
+                        : null,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: on ? TnColors.accentSoft : TnColors.line),
+                    boxShadow: on
+                        ? const [
+                            BoxShadow(
+                              color: Color(0x33E07A2E),
+                              blurRadius: 16,
+                              offset: Offset(0, 6),
+                            ),
+                          ]
+                        : null,
                   ),
                   child: Text(
                     a.verses[i],
@@ -375,70 +658,128 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
         ],
       ),
       bottomSheet: Container(
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 18),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-          boxShadow: [BoxShadow(color: Color(0x261C3C6B), blurRadius: 18, offset: Offset(0, -4))],
+        margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(26),
+          gradient: const LinearGradient(
+            colors: [TnColors.night, TnColors.navy],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          boxShadow: const [
+            BoxShadow(color: Color(0x441C3C6B), blurRadius: 22, offset: Offset(0, 8)),
+          ],
         ),
         child: SafeArea(
           top: false,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Slider(
-                value: _dur.inMilliseconds == 0
-                    ? 0
-                    : (_pos.inMilliseconds / _dur.inMilliseconds).clamp(0, 1).toDouble(),
-                activeColor: TnColors.saffron,
-                onChanged: _dur.inMilliseconds == 0
-                    ? null
-                    : (v) =>
-                          _player.seek(Duration(milliseconds: (v * _dur.inMilliseconds).round())),
-              ),
               Row(
                 children: [
-                  Text(_fmt(_pos), style: const TextStyle(color: TnColors.muted, fontSize: 12)),
-                  const Spacer(),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.asset(a.image, width: 46, height: 46, fit: BoxFit.cover),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          playing ? l.aartiNowSinging : l.lyricsAudio,
+                          style: const TextStyle(
+                            color: TnColors.accentSoft,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        Text(
+                          _tr(context, a.title),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 15,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   IconButton(
                     tooltip: l.replay,
-                    icon: const Icon(Icons.replay_rounded, color: TnColors.navy),
+                    icon: const Icon(Icons.replay_rounded, color: Colors.white70),
                     onPressed: () => _replay(a),
                   ),
-                  const SizedBox(width: 8),
                   GestureDetector(
                     onTap: () => _toggle(a),
                     child: Container(
-                      width: 64,
-                      height: 64,
+                      width: 54,
+                      height: 54,
                       decoration: const BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: LinearGradient(colors: [TnColors.saffron, Color(0xFFE8590C)]),
                         boxShadow: [
-                          BoxShadow(color: Color(0x55E07A2E), blurRadius: 12, offset: Offset(0, 4)),
+                          BoxShadow(color: Color(0x66E07A2E), blurRadius: 14, offset: Offset(0, 4)),
                         ],
                       ),
                       child: Icon(
                         playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
                         color: Colors.white,
-                        size: 38,
+                        size: 34,
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
                   IconButton(
                     tooltip: l.repeat,
                     icon: Icon(
                       _repeat ? Icons.repeat_one_rounded : Icons.repeat_rounded,
-                      color: _repeat ? TnColors.saffron : TnColors.navy,
+                      color: _repeat ? TnColors.accentSoft : Colors.white70,
                     ),
                     onPressed: _setRepeat,
                   ),
-                  const Spacer(),
-                  Text(_fmt(_dur), style: const TextStyle(color: TnColors.muted, fontSize: 12)),
                 ],
               ),
-              Text(l.aartiAudioNote, style: const TextStyle(color: TnColors.muted, fontSize: 11)),
+              SliderTheme(
+                data: SliderTheme.of(context).copyWith(
+                  trackHeight: 3,
+                  thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
+                  overlayShape: SliderComponentShape.noOverlay,
+                  activeTrackColor: TnColors.accentSoft,
+                  inactiveTrackColor: Colors.white24,
+                  thumbColor: Colors.white,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 10, bottom: 6),
+                  child: Slider(
+                    value: _dur.inMilliseconds == 0
+                        ? 0
+                        : (_pos.inMilliseconds / _dur.inMilliseconds).clamp(0, 1).toDouble(),
+                    onChanged: _dur.inMilliseconds == 0
+                        ? null
+                        : (v) => _player.seek(
+                            Duration(milliseconds: (v * _dur.inMilliseconds).round()),
+                          ),
+                  ),
+                ),
+              ),
+              Row(
+                children: [
+                  Text(_fmt(_pos), style: const TextStyle(color: Colors.white60, fontSize: 11)),
+                  Expanded(
+                    child: Text(
+                      l.aartiAudioNote,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: Colors.white38, fontSize: 10),
+                    ),
+                  ),
+                  Text(_fmt(_dur), style: const TextStyle(color: Colors.white60, fontSize: 11)),
+                ],
+              ),
             ],
           ),
         ),

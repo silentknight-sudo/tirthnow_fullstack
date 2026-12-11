@@ -1046,5 +1046,12 @@
   "tourSafetyBody": "परिवार के साथ यात्रा साझा करें, भीड़ में एक-दूसरे को देखें और ज़रूरत पड़ने पर SOS दबाएँ।",
   "foodCount": "आपके पास {count} रेस्टोरेंट",
   "foodFrom": "{price} से व्यंजन",
-  "foodItems": "{count} आइटम"
+  "foodItems": "{count} आइटम",
+  "aartiFeatured": "आज की आरती",
+  "aartiAll": "सभी",
+  "aartiListen": "सुनें",
+  "aartiVerseCount": "{count} पद",
+  "aartiNowSinging": "अभी गायन",
+  "tripsMore": "यात्रा के लिए और",
+  "tripsDone": "{count} यात्राएँ पूरी"
 }

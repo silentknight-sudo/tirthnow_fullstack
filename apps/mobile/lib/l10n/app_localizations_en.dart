@@ -3367,4 +3367,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String foodItems(int count) {
     return '$count items';
   }
+
+  @override
+  String get aartiFeatured => 'Aarti of the day';
+
+  @override
+  String get aartiAll => 'All';
+
+  @override
+  String get aartiListen => 'Listen';
+
+  @override
+  String aartiVerseCount(int count) {
+    return '$count verses';
+  }
+
+  @override
+  String get aartiNowSinging => 'Now singing';
+
+  @override
+  String get tripsMore => 'More for your yatra';
+
+  @override
+  String tripsDone(int count) {
+    return '$count yatras completed';
+  }
 }
