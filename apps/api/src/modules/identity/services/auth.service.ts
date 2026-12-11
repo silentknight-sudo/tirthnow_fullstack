@@ -67,7 +67,12 @@ export class AuthService {
           'Firebase token is invalid',
         );
       }
-      throw err;
+      this.logger.error({ err }, 'firebase token verification failed');
+      throw new AppException(
+        ERROR_CODES.PROVIDER_UNAVAILABLE,
+        HttpStatus.SERVICE_UNAVAILABLE,
+        'Sign-in service is busy. Please try again in a moment.',
+      );
     }
 
     return this.prisma.$transaction(async (tx) => {

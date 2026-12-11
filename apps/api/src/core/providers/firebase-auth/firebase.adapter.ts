@@ -11,7 +11,7 @@ import {
 
 const APP_NAME = 'tirth-now-auth';
 
-/** Real adapter: verifies ID tokens with firebase-admin (checks revocation too). */
+/** Real adapter: verifies ID tokens with firebase-admin. */
 @Injectable()
 export class FirebaseAuthAdapter implements FirebaseAuthProvider {
   private readonly auth: Auth;
@@ -32,9 +32,11 @@ export class FirebaseAuthAdapter implements FirebaseAuthProvider {
     try {
       const decoded = await callWithPolicy(
         'firebase-auth',
-        () => this.auth.verifyIdToken(idToken, true),
+        // No revocation check: it needs an extra service-account round trip that times out on
+        // a cold free-tier server, and our own refresh tokens already end sessions.
+        () => this.auth.verifyIdToken(idToken),
         {
-          timeoutMs: 5_000,
+          timeoutMs: 15_000,
           retries: 2,
         },
       );
