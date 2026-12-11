@@ -1433,5 +1433,18 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bookingsSub": "Your travel details at a glance",
+  "noMoreBookings": "No more bookings",
+  "noBookingsYet": "No bookings yet",
+  "bookNextTrip": "Book your next trip with TirthNow",
+  "bookATrip": "Book a trip",
+  "tripDate": "Trip date",
+  "tripDateTime": "Trip date & time",
+  "bookingDetails": "Booking details",
+  "paymentStatus": "Payment status",
+  "tripCompleted": "Trip completed!",
+  "thanksForTravelling": "Thank you for travelling with TirthNow 🙏",
+  "discount": "Discount",
+  "bookingFrom": "From"
 }

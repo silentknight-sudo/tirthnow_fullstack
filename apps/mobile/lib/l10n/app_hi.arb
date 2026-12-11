@@ -940,5 +940,18 @@
   "nearbyLocating": "आपकी लोकेशन ढूँढ रहे हैं…",
   "nearbyApprox": "लोकेशन बंद है या अनुमति नहीं मिली, इसलिए वृंदावन के आस-पास के मंदिर दिखा रहे हैं। लोकेशन चालू करके नीचे खींचें।",
   "nearbyFound": "आपसे 50 किमी के अंदर {count} मंदिर, सबसे पास वाले पहले",
-  "kmAway": "{km} किमी दूर"
+  "kmAway": "{km} किमी दूर",
+  "bookingsSub": "आपकी यात्रा की जानकारी एक नज़र में",
+  "noMoreBookings": "और कोई बुकिंग नहीं",
+  "noBookingsYet": "अभी कोई बुकिंग नहीं",
+  "bookNextTrip": "TirthNow के साथ अपनी अगली यात्रा बुक करें",
+  "bookATrip": "यात्रा बुक करें",
+  "tripDate": "यात्रा की तारीख",
+  "tripDateTime": "यात्रा की तारीख और समय",
+  "bookingDetails": "बुकिंग विवरण",
+  "paymentStatus": "भुगतान की स्थिति",
+  "tripCompleted": "यात्रा पूरी हुई!",
+  "thanksForTravelling": "TirthNow के साथ यात्रा करने के लिए धन्यवाद 🙏",
+  "discount": "छूट",
+  "bookingFrom": "कहाँ से"
 }

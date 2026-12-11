@@ -3023,4 +3023,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String kmAway(String km) {
     return '$km km away';
   }
+
+  @override
+  String get bookingsSub => 'Your travel details at a glance';
+
+  @override
+  String get noMoreBookings => 'No more bookings';
+
+  @override
+  String get noBookingsYet => 'No bookings yet';
+
+  @override
+  String get bookNextTrip => 'Book your next trip with TirthNow';
+
+  @override
+  String get bookATrip => 'Book a trip';
+
+  @override
+  String get tripDate => 'Trip date';
+
+  @override
+  String get tripDateTime => 'Trip date & time';
+
+  @override
+  String get bookingDetails => 'Booking details';
+
+  @override
+  String get paymentStatus => 'Payment status';
+
+  @override
+  String get tripCompleted => 'Trip completed!';
+
+  @override
+  String get thanksForTravelling => 'Thank you for travelling with TirthNow 🙏';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String get bookingFrom => 'From';
 }

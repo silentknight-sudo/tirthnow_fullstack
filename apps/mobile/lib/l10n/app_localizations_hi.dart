@@ -3016,4 +3016,43 @@ class AppLocalizationsHi extends AppLocalizations {
   String kmAway(String km) {
     return '$km किमी दूर';
   }
+
+  @override
+  String get bookingsSub => 'आपकी यात्रा की जानकारी एक नज़र में';
+
+  @override
+  String get noMoreBookings => 'और कोई बुकिंग नहीं';
+
+  @override
+  String get noBookingsYet => 'अभी कोई बुकिंग नहीं';
+
+  @override
+  String get bookNextTrip => 'TirthNow के साथ अपनी अगली यात्रा बुक करें';
+
+  @override
+  String get bookATrip => 'यात्रा बुक करें';
+
+  @override
+  String get tripDate => 'यात्रा की तारीख';
+
+  @override
+  String get tripDateTime => 'यात्रा की तारीख और समय';
+
+  @override
+  String get bookingDetails => 'बुकिंग विवरण';
+
+  @override
+  String get paymentStatus => 'भुगतान की स्थिति';
+
+  @override
+  String get tripCompleted => 'यात्रा पूरी हुई!';
+
+  @override
+  String get thanksForTravelling => 'TirthNow के साथ यात्रा करने के लिए धन्यवाद 🙏';
+
+  @override
+  String get discount => 'छूट';
+
+  @override
+  String get bookingFrom => 'कहाँ से';
 }

@@ -5738,6 +5738,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{km} km away'**
   String kmAway(String km);
+
+  /// No description provided for @bookingsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your travel details at a glance'**
+  String get bookingsSub;
+
+  /// No description provided for @noMoreBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'No more bookings'**
+  String get noMoreBookings;
+
+  /// No description provided for @noBookingsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings yet'**
+  String get noBookingsYet;
+
+  /// No description provided for @bookNextTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Book your next trip with TirthNow'**
+  String get bookNextTrip;
+
+  /// No description provided for @bookATrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a trip'**
+  String get bookATrip;
+
+  /// No description provided for @tripDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip date'**
+  String get tripDate;
+
+  /// No description provided for @tripDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip date & time'**
+  String get tripDateTime;
+
+  /// No description provided for @bookingDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking details'**
+  String get bookingDetails;
+
+  /// No description provided for @paymentStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment status'**
+  String get paymentStatus;
+
+  /// No description provided for @tripCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip completed!'**
+  String get tripCompleted;
+
+  /// No description provided for @thanksForTravelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for travelling with TirthNow 🙏'**
+  String get thanksForTravelling;
+
+  /// No description provided for @discount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discount;
+
+  /// No description provided for @bookingFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get bookingFrom;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
