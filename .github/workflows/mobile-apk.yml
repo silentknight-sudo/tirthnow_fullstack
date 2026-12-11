@@ -17,6 +17,13 @@ on:
 permissions:
   contents: write # publish the APK to the app-latest release
 
+# Every run publishes to the same `app-latest` release, so two runs at once
+# (a push and a manual run on the same commit) race on `--clobber` and one
+# fails with HTTP 404. Run them one at a time instead.
+concurrency:
+  group: mobile-apk-publish
+  cancel-in-progress: false
+
 jobs:
   apk:
     name: Build APK
@@ -71,4 +78,8 @@ jobs:
           gh release view app-latest >/dev/null 2>&1 || gh release create app-latest \
             --title "TirthNow app (latest build)" --latest \
             --notes "Latest Android build of the TirthNow app. Test build: debug-signed, demo sign-in (OTP 123456)."
-          gh release upload app-latest tirthnow.apk --clobber
+          for attempt in 1 2 3; do
+            gh release upload app-latest tirthnow.apk --clobber && exit 0
+            echo "Upload failed (attempt $attempt), retrying in 15s"; sleep 15
+          done
+          exit 1
