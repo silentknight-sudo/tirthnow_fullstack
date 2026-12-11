@@ -219,7 +219,7 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 - Quick access: Create Profile removed; Chadhava (`/chadhava`) and Panchang (`/panchang`) added.
 - Chadhava = Temple Store category `chadhava` (subs phool_mala, bhog_prasad, chunri_shringar, deep_daan, seva_combo); demo vendor `chadhava-seva` (seeded with DEMO_CONTENT). The app orders a `product` order in `pickup` mode; temple, sankalp name, gotra and prayer go in `notes`. Art per sub-category in `assets/images/chadhava/`.
 - Panchang is computed on the phone (`features/panchang/data/panchang.dart`: Meeus sun/moon, Lahiri ayanamsa, NOAA sunrise for Mathura, purnimanta month, Vikram Samvat); tested in `test/panchang`. The screen says times may differ by minutes.
-- AI guide: the topic check, knowledge search, history and message count run in parallel; Gemini requests send `thinkingLevel` (default `low`) so the first token comes sooner.
+- AI guide: the topic check runs alongside the answer stream (tokens are held until it passes; off-topic → refusal); knowledge search, history and count run in parallel; replies are conversational (answer first, 2-5 spoken-friendly sentences). App voice: two AudioPlayers, the next sentence is preloaded while one plays (no gaps), first clip after ~12 chars, STT pause 1.6 s, guide header/avatar use the TirthNow logo; Gemini requests send `thinkingLevel` (default `low`) so the first token comes sooner.
 
 ## Live crowd and home quick access (10 Dec 2026)
 

@@ -40,6 +40,10 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   final _meta = <_Meta>[];
   final _recorder = AudioRecorder();
   final _player = AudioPlayer();
+  // Second player: the next sentence is loaded on it while the current one
+  // plays, so clips follow each other without a gap.
+  final _player2 = AudioPlayer();
+  late AudioPlayer _active = _player;
   // On-device speech (free, works offline for Hindi/English on most phones).
   final _stt = SpeechToText();
   final _tts = FlutterTts();
@@ -69,17 +73,23 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   int _speechGen = 0;
   StreamSubscription<GuideEvent>? _sub;
   StreamSubscription<PlayerState>? _playerSub;
+  StreamSubscription<PlayerState>? _player2Sub;
 
   @override
   void initState() {
     super.initState();
-    _playerSub = _player.onPlayerStateChanged.listen((s) {
+    void onState(PlayerState _) {
       if (!mounted) return;
+      final states = [_player.state, _player2.state];
       setState(() {
-        _speaking = s == PlayerState.playing || s == PlayerState.paused;
-        _paused = s == PlayerState.paused;
+        _speaking =
+            _queueRunning || states.any((s) => s == PlayerState.playing || s == PlayerState.paused);
+        _paused = states.contains(PlayerState.paused);
       });
-    });
+    }
+
+    _playerSub = _player.onPlayerStateChanged.listen(onState);
+    _player2Sub = _player2.onPlayerStateChanged.listen(onState);
     _tts
       ..setStartHandler(() {
         if (mounted) setState(() => _speaking = true);
@@ -124,10 +134,12 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   void dispose() {
     _sub?.cancel();
     _playerSub?.cancel();
+    _player2Sub?.cancel();
     _input.dispose();
     _scroll.dispose();
     unawaited(_recorder.dispose());
     unawaited(_player.dispose());
+    unawaited(_player2.dispose());
     unawaited(_stt.cancel());
     unawaited(_tts.stop());
     super.dispose();
@@ -237,8 +249,9 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     var cut = flush ? pending.length : 0;
     if (!flush) {
       for (final m in _sentenceEnd.allMatches(pending)) {
-        // Wait for ~40 chars so very short fragments are not voiced alone.
-        if (m.end >= 40 || cut > 0) cut = m.end;
+        // The first clip starts as soon as a short sentence is ready; later
+        // ones gather ~40 chars so fragments are not voiced alone.
+        if (m.end >= (_spokenUpTo == 0 ? 12 : 40) || cut > 0) cut = m.end;
       }
     }
     if (cut == 0) return;
@@ -261,20 +274,35 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     final lang = ref.read(localeProvider).languageCode;
     if (mounted) setState(() => _speaking = true);
     try {
+      Future<bool>? preloaded;
       while (_speechQueue.isNotEmpty && gen == _speechGen && mounted) {
         final item = _speechQueue.removeAt(0);
         var played = false;
         if (item.url != null) {
           try {
-            final url = await item.url!;
+            final player = _active;
+            final ready =
+                preloaded ??
+                item.url!.then((u) => player.setSource(UrlSource(u))).then((_) => true);
+            preloaded = null;
+            await ready;
             if (gen != _speechGen) break;
             _ttsActive = false;
-            final done = _player.onPlayerComplete.first;
-            await _player.play(UrlSource(url));
+            final done = player.onPlayerComplete.first;
+            await player.resume();
+            // Load the next sentence on the other player while this one plays.
+            final other = identical(player, _player) ? _player2 : _player;
+            final next = _speechQueue.isEmpty ? null : _speechQueue.first.url;
+            if (next != null) {
+              preloaded = next.then((u) => other.setSource(UrlSource(u))).then((_) => true);
+              unawaited(preloaded.catchError((Object _) => false));
+            }
             await done;
+            _active = other;
             played = true;
           } on Object {
             played = false;
+            preloaded = null;
           }
         }
         if (!played && gen == _speechGen) {
@@ -335,9 +363,9 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
       return;
     }
     if (_paused) {
-      await _player.resume();
+      await _active.resume();
     } else {
-      await _player.pause();
+      await _active.pause();
     }
   }
 
@@ -348,6 +376,8 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     await _tts.stop();
     _ttsActive = false;
     await _player.stop();
+    await _player2.stop();
+    _active = _player;
     if (mounted) setState(() => _speaking = _paused = false);
   }
 
@@ -381,7 +411,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
           localeId: lang == 'hi' ? 'hi_IN' : 'en_IN',
           partialResults: true,
           cancelOnError: true,
-          pauseFor: const Duration(seconds: 3),
+          pauseFor: const Duration(milliseconds: 1600),
           listenFor: const Duration(seconds: 45),
         ),
       );
@@ -625,7 +655,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
             children: [
               for (final p in prompts)
                 ListTile(
-                  leading: const Icon(Icons.auto_awesome, color: TnColors.saffron),
+                  leading: Image.asset('assets/images/logo.png', height: 26),
                   title: Text(p),
                   onTap: () {
                     Navigator.pop(sheet);
@@ -733,11 +763,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
                       Expanded(
                         child: Column(
                           children: [
-                            const Icon(
-                              Icons.temple_hindu_rounded,
-                              color: Color(0xFFF2A73B),
-                              size: 30,
-                            ),
+                            Image.asset('assets/images/logo.png', height: 34),
                             Text(
                               l.guideTitle,
                               style: const TextStyle(
@@ -1301,7 +1327,10 @@ class _GuideAvatar extends StatelessWidget {
     child: CircleAvatar(
       radius: radius,
       backgroundColor: Colors.white,
-      backgroundImage: const AssetImage('assets/images/canva/guide-avatar.jpg'),
+      child: Padding(
+        padding: EdgeInsets.all(radius * 0.22),
+        child: Image.asset('assets/images/logo.png'),
+      ),
     ),
   );
 }

@@ -139,26 +139,29 @@ export class ChatService {
     let inputTokens = 0;
     let outputTokens = 0;
     try {
-      // The topic check, knowledge search, prompt and history are independent:
-      // run them together so the first token is not held up by each in turn.
-      const [verdict, sources, history, priorCount] = await Promise.all([
-        this.llm.complete({
-          tier: 'cheap',
-          system: CLASSIFY_SYSTEM,
-          messages: [{ role: 'user', text: question }],
-          jsonSchema: CLASSIFY_SCHEMA,
-          maxTokens: 200,
-          effort: 'low',
-        }),
-        this.knowledge.search(question, { cityId: p.session.cityId }),
-        this.history(p.session.id, p.userMessage.id),
-        this.prisma.chatMessage.count({
-          where: { sessionId: p.session.id, id: { not: p.userMessage.id } },
-        }),
-      ]);
-      inputTokens += verdict.usage.inputTokens;
-      outputTokens += verdict.usage.outputTokens;
-      if (!this.onTopic(verdict.text)) {
+      // The topic check runs alongside the answer: tokens are held back until
+      // it says the question is on topic, so the answer is not delayed by it.
+      const verdictP = this.llm.complete({
+        tier: 'cheap',
+        system: CLASSIFY_SYSTEM,
+        messages: [{ role: 'user', text: question }],
+        jsonSchema: CLASSIFY_SCHEMA,
+        maxTokens: 200,
+        effort: 'low',
+      });
+      const g: { gate: 'pending' | 'on' | 'off' } = { gate: 'pending' };
+      const held: string[] = [];
+      const gated = verdictP.then((v) => {
+        inputTokens += v.usage.inputTokens;
+        outputTokens += v.usage.outputTokens;
+        g.gate = this.onTopic(v.text) ? 'on' : 'off';
+        if (g.gate === 'on') for (const t of held.splice(0)) emit('token', { text: t });
+        return v;
+      });
+      // Swallow here; the rejection is rethrown where `gated` is awaited.
+      gated.catch(() => undefined);
+      const refuse = async (): Promise<void> => {
+        const verdict = await gated;
         await this.finish(
           user,
           p,
@@ -175,13 +178,24 @@ export class ChatService {
           emit,
           true,
         );
-        return;
-      }
+      };
+      const [sources, history, priorCount] = await Promise.all([
+        this.knowledge.search(question, { cityId: p.session.cityId }),
+        this.history(p.session.id, p.userMessage.id),
+        this.prisma.chatMessage.count({
+          where: { sessionId: p.session.id, id: { not: p.userMessage.id } },
+        }),
+      ]);
 
       const key = cacheKey(question, p.session.cityId, p.lang);
       if (priorCount === 0 && this.config.ai.responseCacheSeconds > 0) {
         const hit = await this.cache.get<CachedAnswer>(key);
         if (hit) {
+          await gated;
+          if (g.gate === 'off') {
+            await refuse();
+            return;
+          }
           for (const word of hit.text.match(/\S+\s*/g) ?? []) emit('token', { text: word });
           await this.finish(
             user,
@@ -218,13 +232,15 @@ export class ChatService {
             maxTokens: 4_000,
           },
           (delta) => {
-            emit('token', { text: delta });
+            if (g.gate === 'on') emit('token', { text: delta });
+            else if (g.gate === 'pending') held.push(delta);
           },
         );
         inputTokens += res.usage.inputTokens;
         outputTokens += res.usage.outputTokens;
         model = res.model;
         text += res.text;
+        if (g.gate === 'off') break;
         if (res.stopReason !== 'tool_use' || res.toolCalls.length === 0) {
           if (res.stopReason === 'refusal' && !text.trim()) text = UNSAFE[p.lang];
           break;
@@ -236,6 +252,11 @@ export class ChatService {
         messages.push({ role: 'assistant', raw: res.raw }, { role: 'user', toolResults: results });
       }
 
+      await gated;
+      if (g.gate === 'off') {
+        await refuse();
+        return;
+      }
       const check = await this.moderation.moderateText(text);
       const flagged = check.flagged;
       if (flagged) text = UNSAFE[p.lang];
@@ -350,7 +371,7 @@ export class ChatService {
     const parts = [
       `[task:chat]
 You are the Tirth Now guide for pilgrims and travellers in Braj: Mathura, Vrindavan, Govardhan, Barsana, Nandgaon and Gokul.
-Answer in ${lang === 'hi' ? 'Hindi (Devanagari), or Hinglish if the traveller writes in Hinglish' : 'English, switching to Hindi if the traveller writes in Hindi'}. People read on a phone while travelling: be warm, brief and practical.
+Answer in ${lang === 'hi' ? 'Hindi (Devanagari), or Hinglish if the traveller writes in Hinglish' : 'English, switching to Hindi if the traveller writes in Hindi'}. Talk like a friendly, knowledgeable companion in a natural conversation: warm, direct and practical. Start with the answer in the first sentence, then add only what helps. Use short, natural sentences that sound good read aloud; avoid headings, tables and long lists unless asked. Keep most replies to 2-5 sentences, and offer one short follow-up when useful. Remember what was said earlier in the conversation.
 
 Aarti and darshan times: state only times returned by get_aarti_schedule for the specific temple and date. If it returns nothing, say the time is not published and suggest checking with the temple. Never estimate or recall times from memory; they change by season and festival.
 Facts about temples, stories and customs: use the SOURCES below and cite them inline as [n]. If the sources do not cover a question, say so briefly rather than guessing.
