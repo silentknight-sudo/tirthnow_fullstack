@@ -44,12 +44,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     try {
       await action();
     } on IdentityException catch (e) {
+      if (!mounted) return;
       setState(
-        () =>
-            _error = e.code == 'invalid-otp' ? context.l10n.otpInvalid : context.l10n.errorGeneric,
+        () => _error = switch (e.code) {
+          'invalid-otp' => context.l10n.otpInvalid,
+          'too-many-requests' => context.l10n.otpTooMany,
+          _ => '${context.l10n.errorGeneric} ($e)',
+        },
       );
     } on Object catch (e) {
-      if (mounted) setState(() => _error = errorText(context, e));
+      if (!mounted) return;
+      final text = errorText(context, e);
+      // Keep the cause visible (e.g. a Firebase setup error), not just "Something went wrong".
+      {
+        setState(() => _error = text == context.l10n.errorGeneric ? '$text ($e)' : text);
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

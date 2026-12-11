@@ -3100,4 +3100,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String locationStale(int mins) {
     return 'Last location $mins min ago · may be out of date';
   }
+
+  @override
+  String get otpTooMany => 'Too many attempts. Please wait a few minutes and try again.';
 }

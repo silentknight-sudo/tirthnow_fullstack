@@ -3093,4 +3093,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String locationStale(int mins) {
     return 'आख़िरी लोकेशन $mins मिनट पहले · पुरानी हो सकती है';
   }
+
+  @override
+  String get otpTooMany => 'बहुत ज़्यादा कोशिशें। कुछ मिनट बाद फिर कोशिश करें।';
 }

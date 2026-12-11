@@ -12,10 +12,16 @@ class PhoneChallenge {
 }
 
 class IdentityException implements Exception {
-  const IdentityException(this.code);
+  const IdentityException(this.code, [this.detail]);
 
   /// `invalid-otp`, `invalid-phone`, `too-many-requests`, `unavailable`.
   final String code;
+
+  /// Provider message (shown with the code so setup problems can be diagnosed).
+  final String? detail;
+
+  @override
+  String toString() => detail == null ? code : '$code: $detail';
 }
 
 /// Proves who the user is and returns an ID token for `POST /v1/auth/firebase`
@@ -75,7 +81,10 @@ class FirebaseIdentityProvider implements IdentityProvider {
         verificationFailed: (e) {
           if (!done.isCompleted) {
             done.completeError(
-              IdentityException(e.code == 'invalid-phone-number' ? 'invalid-phone' : e.code),
+              IdentityException(
+                e.code == 'invalid-phone-number' ? 'invalid-phone' : e.code,
+                e.message,
+              ),
             );
           }
         },
@@ -109,10 +118,14 @@ class FirebaseIdentityProvider implements IdentityProvider {
 
   @override
   Future<String> signInAsGuest() async {
-    final result = await _auth.signInAnonymously();
-    final token = await result.user?.getIdToken();
-    if (token == null) throw const IdentityException('unavailable');
-    return token;
+    try {
+      final result = await _auth.signInAnonymously();
+      final token = await result.user?.getIdToken();
+      if (token == null) throw const IdentityException('unavailable');
+      return token;
+    } on fb.FirebaseAuthException catch (e) {
+      throw IdentityException(e.code, e.message);
+    }
   }
 
   @override

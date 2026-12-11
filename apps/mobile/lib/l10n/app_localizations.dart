@@ -5882,6 +5882,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last location {mins} min ago · may be out of date'**
   String locationStale(int mins);
+
+  /// No description provided for @otpTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a few minutes and try again.'**
+  String get otpTooMany;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
