@@ -6164,6 +6164,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drop {time}'**
   String rideDropBy(String time);
+
+  /// No description provided for @foodWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Vrindavan · Mathura · Braj'**
+  String get foodWhere;
+
+  /// No description provided for @foodSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search restaurant or dish'**
+  String get foodSearch;
+
+  /// No description provided for @foodPromoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure satvik bhojan near the temples'**
+  String get foodPromoTitle;
+
+  /// No description provided for @foodPromoSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ahead, pick up hot after darshan'**
+  String get foodPromoSub;
+
+  /// No description provided for @foodOnYourMind.
+  ///
+  /// In en, this message translates to:
+  /// **'WHAT\'S ON YOUR MIND?'**
+  String get foodOnYourMind;
+
+  /// No description provided for @foodNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest'**
+  String get foodNearest;
+
+  /// No description provided for @foodOpenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking orders'**
+  String get foodOpenNow;
+
+  /// No description provided for @foodPickupReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ahead · Pickup'**
+  String get foodPickupReady;
+
+  /// No description provided for @foodClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not taking orders now'**
+  String get foodClosed;
+
+  /// No description provided for @foodJain.
+  ///
+  /// In en, this message translates to:
+  /// **'Jain'**
+  String get foodJain;
+
+  /// No description provided for @foodCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get foodCheckout;
+
+  /// No description provided for @tourMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'App tour'**
+  String get tourMenu;
+
+  /// No description provided for @tourSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get tourSkip;
+
+  /// No description provided for @tourNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tourNext;
+
+  /// No description provided for @tourStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s begin · Radhe Radhe'**
+  String get tourStart;
+
+  /// No description provided for @tourTryIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it now'**
+  String get tourTryIt;
+
+  /// No description provided for @tourTemplesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Temples & live aarti'**
+  String get tourTemplesTitle;
+
+  /// No description provided for @tourTemplesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every Braj temple with its next aarti, history, prohibited items and directions. Turn on the bell to get a push when aarti starts.'**
+  String get tourTemplesBody;
+
+  /// No description provided for @tourCrowdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live crowd'**
+  String get tourCrowdTitle;
+
+  /// No description provided for @tourCrowdBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See how busy each temple is right now — High, Moderate or Low — and plan your darshan for a calmer time.'**
+  String get tourCrowdBody;
+
+  /// No description provided for @tourGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Guide & voice call'**
+  String get tourGuideTitle;
+
+  /// No description provided for @tourGuideBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask anything about Braj and Indian temples by text or voice, scan a photo, or call the guide and just talk.'**
+  String get tourGuideBody;
+
+  /// No description provided for @tourJaapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jaap, aarti & panchang'**
+  String get tourJaapTitle;
+
+  /// No description provided for @tourJaapBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Chant Radhe Radhe with the community counter, sing along with aartis and check today’s tithi.'**
+  String get tourJaapBody;
+
+  /// No description provided for @tourChadhavaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chadhava & Temple Store'**
+  String get tourChadhavaTitle;
+
+  /// No description provided for @tourChadhavaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer phool, bhog or deep daan in your name, and buy poshak, murtis and pooja items.'**
+  String get tourChadhavaBody;
+
+  /// No description provided for @tourBookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays, food & cabs'**
+  String get tourBookTitle;
+
+  /// No description provided for @tourBookBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Book hotels and dharamshalas, order satvik food ahead and ride anywhere in Braj with a fixed fare.'**
+  String get tourBookBody;
+
+  /// No description provided for @tourPanditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit Ji'**
+  String get tourPanditTitle;
+
+  /// No description provided for @tourPanditBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a puja, path or jyotish consultation — at home, at the temple or online.'**
+  String get tourPanditBody;
+
+  /// No description provided for @tourSafetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Trips, family & SOS'**
+  String get tourSafetyTitle;
+
+  /// No description provided for @tourSafetyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your trip with family, track each other in crowds and press SOS if you ever need help.'**
+  String get tourSafetyBody;
+
+  /// No description provided for @foodCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} restaurants around you'**
+  String foodCount(int count);
+
+  /// No description provided for @foodFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes from {price}'**
+  String foodFrom(String price);
+
+  /// No description provided for @foodItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String foodItems(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

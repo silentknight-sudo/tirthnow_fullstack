@@ -226,7 +226,8 @@ class _PlaceSearchScreenState extends ConsumerState<PlaceSearchScreen> {
                     ListTile(
                       leading: const _Bubble(Icons.temple_hindu_rounded),
                       title: Text(t.name),
-                      onTap: () => _set(RidePoint(t.name, t.name, t.lat.toDouble(), t.lng.toDouble())),
+                      onTap: () =>
+                          _set(RidePoint(t.name, t.name, t.lat.toDouble(), t.lng.toDouble())),
                     ),
                 ],
               ],
@@ -256,10 +257,8 @@ class _Field extends StatelessWidget {
     controller: controller,
     focusNode: focus,
     onChanged: onChanged,
-    onTap: () => controller.selection = TextSelection(
-      baseOffset: 0,
-      extentOffset: controller.text.length,
-    ),
+    onTap: () =>
+        controller.selection = TextSelection(baseOffset: 0, extentOffset: controller.text.length),
     decoration: InputDecoration(
       hintText: hint,
       isDense: true,
@@ -312,7 +311,12 @@ class _Header extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
     child: Text(
       text,
-      style: const TextStyle(fontWeight: FontWeight.w700, color: TnColors.accent, fontSize: 12, letterSpacing: 0.8),
+      style: const TextStyle(
+        fontWeight: FontWeight.w700,
+        color: TnColors.accent,
+        fontSize: 12,
+        letterSpacing: 0.8,
+      ),
     ),
   );
 }

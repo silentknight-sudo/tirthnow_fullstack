@@ -46,7 +46,9 @@ class _CabScreenState extends ConsumerState<CabScreen> {
     final l = context.l10n;
     final fix = await ref.read(locationServiceProvider).current();
     if (!mounted) return;
-    setState(() => _pickup = RidePoint(l.currentLocation, '', fix.lat.toDouble(), fix.lng.toDouble()));
+    setState(
+      () => _pickup = RidePoint(l.currentLocation, '', fix.lat.toDouble(), fix.lng.toDouble()),
+    );
     if (_drop != null && _quotes == null) unawaited(_estimate());
     final address = await ref.read(bookingsRepositoryProvider).reverseGeocode(fix.lat, fix.lng);
     if (!mounted || address.isEmpty) return;
@@ -130,7 +132,11 @@ class _CabScreenState extends ConsumerState<CabScreen> {
           cab: CabOrderDto(
             vendorId: q.vendorId,
             vehicleClass: q.class_,
-            pickup: PlaceDto(lat: p.lat, lng: p.lng, address: p.address.isEmpty ? p.name : p.address),
+            pickup: PlaceDto(
+              lat: p.lat,
+              lng: p.lng,
+              address: p.address.isEmpty ? p.name : p.address,
+            ),
             drop: PlaceDto(lat: d.lat, lng: d.lng, address: d.address.isEmpty ? d.name : d.address),
             pickupAt: (_scheduled ?? DateTime.now()).toUtc().toIso8601String(),
           ),
@@ -164,7 +170,10 @@ class _CabScreenState extends ConsumerState<CabScreen> {
               padding: const EdgeInsets.all(12),
               child: Row(
                 children: [
-                  CircleAvatar(backgroundColor: TnColors.paper, child: BackButton(onPressed: () => Navigator.maybePop(context))),
+                  CircleAvatar(
+                    backgroundColor: TnColors.paper,
+                    child: BackButton(onPressed: () => Navigator.maybePop(context)),
+                  ),
                   const Spacer(),
                   CircleAvatar(
                     backgroundColor: TnColors.paper,
@@ -188,7 +197,11 @@ class _CabScreenState extends ConsumerState<CabScreen> {
             alignment: Alignment.bottomCenter,
             child: _Panel(
               child: !panelOpen
-                  ? _WhereTo(pickup: _pickup, onPickup: () => _search(pickup: true), onDrop: _search)
+                  ? _WhereTo(
+                      pickup: _pickup,
+                      onPickup: () => _search(pickup: true),
+                      onDrop: _search,
+                    )
                   : _Options(
                       pickup: _pickup,
                       drop: _drop!,
@@ -269,7 +282,16 @@ class _WhereTo extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l.rideGreeting, style: const TextStyle(fontFamily: 'Cormorant', fontSize: 26, fontWeight: FontWeight.w700, color: TnColors.navy, height: 1.1)),
+        Text(
+          l.rideGreeting,
+          style: const TextStyle(
+            fontFamily: 'Cormorant',
+            fontSize: 26,
+            fontWeight: FontWeight.w700,
+            color: TnColors.navy,
+            height: 1.1,
+          ),
+        ),
         const SizedBox(height: 10),
         InkWell(
           onTap: onPickup,
@@ -308,7 +330,14 @@ class _WhereTo extends StatelessWidget {
               children: [
                 const Icon(Icons.search_rounded, color: TnColors.accent),
                 const SizedBox(width: 10),
-                Text(l.whereTo, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: TnColors.ink)),
+                Text(
+                  l.whereTo,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                    color: TnColors.ink,
+                  ),
+                ),
               ],
             ),
           ),
@@ -413,14 +442,23 @@ class _Options extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         if (loading || q == null)
-          const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
+          const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(child: CircularProgressIndicator()),
+          )
         else if (q.isEmpty)
-          Padding(padding: const EdgeInsets.all(20), child: Text(l.noCabs, textAlign: TextAlign.center))
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: Text(l.noCabs, textAlign: TextAlign.center),
+          )
         else
           Flexible(
             child: ListView(
               shrinkWrap: true,
-              children: [for (final x in q) _QuoteTile(quote: x, selected: identical(x, sel), onTap: () => onSelect(x))],
+              children: [
+                for (final x in q)
+                  _QuoteTile(quote: x, selected: identical(x, sel), onTap: () => onSelect(x)),
+              ],
             ),
           ),
         const SizedBox(height: 8),
@@ -428,7 +466,12 @@ class _Options extends StatelessWidget {
           children: [
             const Icon(Icons.account_balance_wallet_outlined, size: 18, color: TnColors.muted),
             const SizedBox(width: 6),
-            Expanded(child: Text(l.ridePayOnline, style: const TextStyle(color: TnColors.muted, fontSize: 13))),
+            Expanded(
+              child: Text(
+                l.ridePayOnline,
+                style: const TextStyle(color: TnColors.muted, fontSize: 13),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 8),
@@ -436,7 +479,11 @@ class _Options extends StatelessWidget {
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
           onPressed: sel == null || booking ? null : onBook,
           child: booking
-              ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+              ? const SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                )
               : Text(sel == null ? l.rideChoose : l.rideBook(cabLabel(l, sel.class_))),
         ),
       ],
@@ -467,7 +514,10 @@ class _QuoteTile extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected ? TnColors.saffron.withValues(alpha: 0.08) : TnColors.card,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: selected ? TnColors.saffron : TnColors.line, width: selected ? 1.8 : 1),
+            border: Border.all(
+              color: selected ? TnColors.saffron : TnColors.line,
+              width: selected ? 1.8 : 1,
+            ),
           ),
           child: Row(
             children: [
@@ -483,10 +533,16 @@ class _QuoteTile extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text(cabLabel(l, quote.class_), style: const TextStyle(fontWeight: FontWeight.w700, color: TnColors.ink)),
+                        Text(
+                          cabLabel(l, quote.class_),
+                          style: const TextStyle(fontWeight: FontWeight.w700, color: TnColors.ink),
+                        ),
                         const SizedBox(width: 6),
                         const Icon(Icons.person_rounded, size: 14, color: TnColors.muted),
-                        Text('${quote.seats}', style: const TextStyle(fontSize: 12, color: TnColors.muted)),
+                        Text(
+                          '${quote.seats}',
+                          style: const TextStyle(fontSize: 12, color: TnColors.muted),
+                        ),
                       ],
                     ),
                     Text(
@@ -504,7 +560,12 @@ class _QuoteTile extends StatelessWidget {
               ),
               Text(
                 formatRupees(quote.displayFarePaise, locale: context.lang),
-                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: TnColors.navy, fontFeatures: liningFigures),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 16,
+                  color: TnColors.navy,
+                  fontFeatures: liningFigures,
+                ),
               ),
             ],
           ),

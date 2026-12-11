@@ -31,6 +31,7 @@ import '../../features/home/presentation/home_screen.dart';
 import '../../features/legal/legal_screens.dart';
 import '../../features/nearby/presentation/nearby_temples_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
+import '../../features/onboarding/walkthrough_screen.dart';
 import '../../features/panchang/presentation/panchang_screen.dart';
 import '../../features/pandit/presentation/pandit_book_screen.dart';
 import '../../features/pandit/presentation/pandit_screen.dart';
@@ -265,6 +266,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/nearby', builder: (_, _) => const NearbyTemplesScreen()),
       GoRoute(path: '/journey', redirect: (_, _) => '/nearby'),
       GoRoute(path: '/crowd', builder: (_, _) => const LiveCrowdScreen()),
+      GoRoute(path: '/welcome', builder: (_, _) => const WalkthroughScreen()),
       GoRoute(path: '/people', redirect: (_, _) => '/crowd'),
       GoRoute(
         path: '/trips',

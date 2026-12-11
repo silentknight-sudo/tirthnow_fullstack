@@ -37,7 +37,7 @@ class TempleDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final temple = ref.watch(templeProvider(idOrSlug));
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFBF3),
+      backgroundColor: TnColors.paper,
       body: AsyncView(
         value: temple,
         onRetry: () => ref.invalidate(templeProvider(idOrSlug)),
@@ -67,6 +67,7 @@ class _Body extends ConsumerWidget {
           expandedHeight: 300,
           backgroundColor: TnColors.navy,
           foregroundColor: Colors.white,
+          title: _CollapsedTitle(name: temple.name),
           flexibleSpace: FlexibleSpaceBar(
             background: Stack(
               fit: StackFit.expand,
@@ -90,10 +91,28 @@ class _Body extends ConsumerWidget {
                 Positioned(
                   left: 16,
                   right: 16,
-                  bottom: 18,
+                  bottom: 22,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      if (temple.tags.isNotEmpty)
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 8),
+                          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: TnColors.saffron,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            temple.tags.first.toUpperCase(),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                        ),
                       Text(
                         temple.name,
                         style: const TextStyle(
@@ -193,13 +212,20 @@ class _AlertToggleState extends ConsumerState<_AlertToggle> {
       margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
       padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(colors: [Color(0xFFFFF3E0), Color(0xFFFFFBF3)]),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFF6D9B0)),
+        color: on ? TnColors.saffron.withValues(alpha: 0.10) : TnColors.card,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: on ? TnColors.saffron : TnColors.line),
       ),
       child: Row(
         children: [
-          const Icon(Icons.notifications_active_rounded, color: TnColors.saffron),
+          CircleAvatar(
+            radius: 20,
+            backgroundColor: TnColors.saffron.withValues(alpha: 0.14),
+            child: Icon(
+              on ? Icons.notifications_active_rounded : Icons.notifications_none_rounded,
+              color: TnColors.accent,
+            ),
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -229,8 +255,8 @@ class _About extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          color: TnColors.card,
+          borderRadius: BorderRadius.circular(18),
           border: Border.all(color: TnColors.line),
         ),
         child: Column(
@@ -263,8 +289,8 @@ class _About extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: TnColors.navy,
-                borderRadius: BorderRadius.circular(16),
+                gradient: const LinearGradient(colors: [TnColors.night, TnColors.navy]),
+                borderRadius: BorderRadius.circular(20),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -360,9 +386,9 @@ class _Prohibited extends StatelessWidget {
     margin: const EdgeInsets.symmetric(horizontal: 16),
     padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(
-      color: const Color(0xFFFFF1F1),
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: const Color(0xFFF5C2C2)),
+      color: TnColors.card,
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: TnColors.line),
     ),
     child: Column(
       children: [
@@ -371,7 +397,11 @@ class _Prohibited extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 5),
             child: Row(
               children: [
-                const Icon(Icons.block_rounded, color: TnColors.sos, size: 20),
+                CircleAvatar(
+                  radius: 14,
+                  backgroundColor: TnColors.sos.withValues(alpha: 0.10),
+                  child: const Icon(Icons.block_rounded, color: TnColors.sos, size: 16),
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(p, style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -384,7 +414,34 @@ class _Prohibited extends StatelessWidget {
   );
 }
 
-/// Address, live crowd strip, Directions / Share buttons and tags in one compact card.
+/// Shows the temple name in the app bar only once the photo has scrolled away.
+class _CollapsedTitle extends StatelessWidget {
+  const _CollapsedTitle({required this.name});
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.dependOnInheritedWidgetOfExactType<FlexibleSpaceBarSettings>();
+    final collapsed = settings == null || settings.currentExtent <= settings.minExtent + 24;
+    return AnimatedOpacity(
+      duration: const Duration(milliseconds: 180),
+      opacity: collapsed ? 1 : 0,
+      child: Text(
+        name,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(
+          fontFamily: 'Cormorant',
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+          color: Colors.white,
+        ),
+      ),
+    );
+  }
+}
+
+/// Quick actions, address, live crowd and tags in one card.
 class _Header extends ConsumerWidget {
   const _Header({required this.temple});
 
@@ -402,105 +459,198 @@ class _Header extends ConsumerWidget {
     }
     final band = live?.level ?? crowdBandOf(temple.crowdLevel);
     final color = crowdBandColor(band);
+    Widget action(IconData icon, String label, Color bg, Color fg, VoidCallback onTap) => Expanded(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Column(
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(16)),
+                child: Icon(icon, color: fg, size: 24),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: TnColors.ink,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-      padding: const EdgeInsets.all(14),
+      margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+      padding: const EdgeInsets.fromLTRB(10, 12, 10, 14),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: TnColors.line),
+        color: TnColors.card,
+        borderRadius: BorderRadius.circular(22),
         boxShadow: const [
-          BoxShadow(color: Color(0x101C3C6B), blurRadius: 12, offset: Offset(0, 3)),
+          BoxShadow(color: Color(0x1A1C3C6B), blurRadius: 18, offset: Offset(0, 6)),
         ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (temple.address != null) ...[
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.place_outlined, size: 16, color: TnColors.muted),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    temple.address!,
-                    style: const TextStyle(color: TnColors.muted, fontSize: 13, height: 1.35),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-          ],
-          InkWell(
-            borderRadius: BorderRadius.circular(12),
-            onTap: () => context.push('/crowd'),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: color.withValues(alpha: 0.35)),
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.groups_rounded, color: color, size: 22),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${l.crowd}: ${crowdBandName(context, band)}',
-                          style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 14),
-                        ),
-                        Text(
-                          live == null
-                              ? l.crowdEstimate
-                              : '${l.crowdPeopleApprox('~${live.approxPeople.round()}', '${live.busyPercent.round()}')} · ${live.live ? l.crowdLive : l.crowdEstimate}',
-                          style: const TextStyle(color: TnColors.muted, fontSize: 12),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Icon(Icons.chevron_right_rounded, color: TnColors.muted),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
           Row(
             children: [
-              Expanded(
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF15803D),
-                    minimumSize: const Size(0, 44),
-                  ),
-                  icon: const Icon(Icons.directions_rounded, size: 20),
-                  label: Text(l.directions),
-                  onPressed: () =>
-                      launchUrl(Uri.parse(mapsUrl), mode: LaunchMode.externalApplication),
-                ),
+              action(
+                Icons.directions_rounded,
+                l.directions,
+                TnColors.navy,
+                TnColors.paper,
+                () => launchUrl(Uri.parse(mapsUrl), mode: LaunchMode.externalApplication),
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
-                  icon: const Icon(Icons.ios_share_rounded, size: 20),
-                  label: Text(l.share),
-                  onPressed: () =>
-                      SharePlus.instance.share(ShareParams(text: '${temple.name}\n$mapsUrl')),
-                ),
+              action(
+                Icons.local_taxi_rounded,
+                l.cabs,
+                TnColors.saffron.withValues(alpha: 0.14),
+                TnColors.accent,
+                () => context.push('/book/cabs'),
+              ),
+              action(
+                Icons.groups_rounded,
+                l.crowd,
+                color.withValues(alpha: 0.14),
+                color,
+                () => context.push('/crowd'),
+              ),
+              action(
+                Icons.ios_share_rounded,
+                l.share,
+                TnColors.paper2,
+                TnColors.navy,
+                () => SharePlus.instance.share(ShareParams(text: '${temple.name}\n$mapsUrl')),
               ),
             ],
           ),
+          if (temple.address != null) ...[
+            const Padding(
+              padding: EdgeInsets.fromLTRB(6, 10, 6, 10),
+              child: Divider(height: 1, color: TnColors.line),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.place_rounded, size: 18, color: TnColors.saffron),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      temple.address!,
+                      style: const TextStyle(color: TnColors.ink, fontSize: 13, height: 1.35),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: () => context.push('/crowd'),
+              child: Ink(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 42,
+                      height: 42,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          SizedBox.expand(
+                            child: CircularProgressIndicator(
+                              value:
+                                  (live?.busyPercent ??
+                                      (band == 'high'
+                                          ? 80
+                                          : band == 'moderate'
+                                          ? 50
+                                          : 20)) /
+                                  100,
+                              strokeWidth: 4,
+                              strokeCap: StrokeCap.round,
+                              color: color,
+                              backgroundColor: color.withValues(alpha: 0.15),
+                            ),
+                          ),
+                          Icon(Icons.people_alt_rounded, size: 18, color: color),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${l.crowd}: ${crowdBandName(context, band)}',
+                            style: TextStyle(
+                              color: color,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 14,
+                            ),
+                          ),
+                          Text(
+                            live == null
+                                ? l.crowdEstimate
+                                : '${l.crowdPeopleApprox('~${live.approxPeople.round()}', '${live.busyPercent.round()}')} · ${live.live ? l.crowdLive : l.crowdEstimate}',
+                            style: const TextStyle(color: TnColors.muted, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right_rounded, color: TnColors.muted),
+                  ],
+                ),
+              ),
+            ),
+          ),
           if (temple.tags.isNotEmpty) ...[
             const SizedBox(height: 12),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [for (final tag in temple.tags) Pill(tag, color: TnColors.accent)],
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final tag in temple.tags)
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: TnColors.paper,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: TnColors.line),
+                      ),
+                      child: Text(
+                        '#$tag',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: TnColors.navy,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ],
         ],

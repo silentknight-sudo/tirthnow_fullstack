@@ -3248,4 +3248,123 @@ class AppLocalizationsEn extends AppLocalizations {
   String rideDropBy(String time) {
     return 'Drop $time';
   }
+
+  @override
+  String get foodWhere => 'Vrindavan · Mathura · Braj';
+
+  @override
+  String get foodSearch => 'Search restaurant or dish';
+
+  @override
+  String get foodPromoTitle => 'Pure satvik bhojan near the temples';
+
+  @override
+  String get foodPromoSub => 'Order ahead, pick up hot after darshan';
+
+  @override
+  String get foodOnYourMind => 'WHAT\'S ON YOUR MIND?';
+
+  @override
+  String get foodNearest => 'Nearest';
+
+  @override
+  String get foodOpenNow => 'Taking orders';
+
+  @override
+  String get foodPickupReady => 'Order ahead · Pickup';
+
+  @override
+  String get foodClosed => 'Not taking orders now';
+
+  @override
+  String get foodJain => 'Jain';
+
+  @override
+  String get foodCheckout => 'Checkout';
+
+  @override
+  String get tourMenu => 'App tour';
+
+  @override
+  String get tourSkip => 'Skip';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourStart => 'Let\'s begin · Radhe Radhe';
+
+  @override
+  String get tourTryIt => 'Try it now';
+
+  @override
+  String get tourTemplesTitle => 'Temples & live aarti';
+
+  @override
+  String get tourTemplesBody =>
+      'Every Braj temple with its next aarti, history, prohibited items and directions. Turn on the bell to get a push when aarti starts.';
+
+  @override
+  String get tourCrowdTitle => 'Live crowd';
+
+  @override
+  String get tourCrowdBody =>
+      'See how busy each temple is right now — High, Moderate or Low — and plan your darshan for a calmer time.';
+
+  @override
+  String get tourGuideTitle => 'AI Guide & voice call';
+
+  @override
+  String get tourGuideBody =>
+      'Ask anything about Braj and Indian temples by text or voice, scan a photo, or call the guide and just talk.';
+
+  @override
+  String get tourJaapTitle => 'Jaap, aarti & panchang';
+
+  @override
+  String get tourJaapBody =>
+      'Chant Radhe Radhe with the community counter, sing along with aartis and check today’s tithi.';
+
+  @override
+  String get tourChadhavaTitle => 'Chadhava & Temple Store';
+
+  @override
+  String get tourChadhavaBody =>
+      'Offer phool, bhog or deep daan in your name, and buy poshak, murtis and pooja items.';
+
+  @override
+  String get tourBookTitle => 'Stays, food & cabs';
+
+  @override
+  String get tourBookBody =>
+      'Book hotels and dharamshalas, order satvik food ahead and ride anywhere in Braj with a fixed fare.';
+
+  @override
+  String get tourPanditTitle => 'Pandit Ji';
+
+  @override
+  String get tourPanditBody =>
+      'Book a puja, path or jyotish consultation — at home, at the temple or online.';
+
+  @override
+  String get tourSafetyTitle => 'My Trips, family & SOS';
+
+  @override
+  String get tourSafetyBody =>
+      'Share your trip with family, track each other in crowds and press SOS if you ever need help.';
+
+  @override
+  String foodCount(int count) {
+    return '$count restaurants around you';
+  }
+
+  @override
+  String foodFrom(String price) {
+    return 'Dishes from $price';
+  }
+
+  @override
+  String foodItems(int count) {
+    return '$count items';
+  }
 }

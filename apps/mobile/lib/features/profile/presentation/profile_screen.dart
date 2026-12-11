@@ -192,6 +192,13 @@ class ProfileScreen extends ConsumerWidget {
                 onTap: () => context.push('/wallet'),
               ),
               _Row(
+                icon: Icons.tour_rounded,
+                label: l.tourMenu,
+                color: TnColors.accent,
+                tint: const Color(0xFFFFF1E2),
+                onTap: () => context.push('/welcome'),
+              ),
+              _Row(
                 icon: Icons.gavel_rounded,
                 label: l.legalTitle,
                 color: TnColors.navy,

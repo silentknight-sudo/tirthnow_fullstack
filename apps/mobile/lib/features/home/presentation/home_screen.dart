@@ -12,6 +12,7 @@ import '../../../core/widgets/common.dart';
 import '../../auth/data/session_controller.dart';
 import '../../catalog/data/catalog_repository.dart';
 import '../../catalog/presentation/temples_screen.dart' show TempleCard;
+import '../../onboarding/walkthrough_screen.dart';
 import '../../reels/data/reels_repository.dart';
 import '../../rewards/presentation/wallet_screen.dart';
 import '../../trips/data/trips_repository.dart';
@@ -44,6 +45,7 @@ class HomeScreen extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.only(bottom: 110),
             children: [
+              const WalkthroughLauncher(),
               const _Header(),
               const _Greeting(),
               const _GuideSearch(),
@@ -838,17 +840,17 @@ class _HeroCarouselState extends State<_HeroCarousel> {
     _startAuto();
   }
 
-  /// Banners slide on their own every few seconds.
+  /// Banners slide on their own every 7 s; pressing one holds it still.
   void _startAuto() {
     _auto?.cancel();
-    _auto = Timer.periodic(const Duration(seconds: 4), (_) {
+    _auto = Timer.periodic(const Duration(seconds: 7), (_) {
       if (!mounted || !_pages.hasClients) return;
       final next = (_index + 1) % 5;
       unawaited(
         _pages.animateToPage(
           next,
-          duration: const Duration(milliseconds: 600),
-          curve: Curves.easeInOut,
+          duration: const Duration(milliseconds: 900),
+          curve: Curves.easeInOutCubic,
         ),
       );
     });
@@ -1039,11 +1041,17 @@ class _HeroCarouselState extends State<_HeroCarousel> {
         const SizedBox(height: 10),
         SizedBox(
           height: 236,
-          child: PageView.builder(
-            controller: _pages,
-            itemCount: tabs.length,
-            onPageChanged: (i) => setState(() => _index = i),
-            itemBuilder: (_, i) => _HeroPanel(tab: tabs[i]),
+          // Press and hold stops the slide show; letting go starts it again.
+          child: Listener(
+            onPointerDown: (_) => _auto?.cancel(),
+            onPointerUp: (_) => _startAuto(),
+            onPointerCancel: (_) => _startAuto(),
+            child: PageView.builder(
+              controller: _pages,
+              itemCount: tabs.length,
+              onPageChanged: (i) => setState(() => _index = i),
+              itemBuilder: (_, i) => _HeroPanel(tab: tabs[i]),
+            ),
           ),
         ),
         const SizedBox(height: 6),

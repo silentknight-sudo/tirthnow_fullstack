@@ -659,8 +659,7 @@ class OrderDetailScreen extends ConsumerWidget {
                           },
                           child: Text(l.payNow(formatRupees(o.totalPaise, locale: money))),
                         ),
-                      if (o.type == 'cab' &&
-                          (o.status == 'confirmed' || o.status == 'in_progress'))
+                      if (o.type == 'cab' && (o.status == 'confirmed' || o.status == 'in_progress'))
                         OutlinedButton.icon(
                           icon: const Icon(Icons.my_location),
                           label: Text(l.trackRide),

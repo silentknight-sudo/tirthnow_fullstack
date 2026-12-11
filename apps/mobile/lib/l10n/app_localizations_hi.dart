@@ -3241,4 +3241,123 @@ class AppLocalizationsHi extends AppLocalizations {
   String rideDropBy(String time) {
     return '$time तक पहुँचें';
   }
+
+  @override
+  String get foodWhere => 'वृंदावन · मथुरा · ब्रज';
+
+  @override
+  String get foodSearch => 'रेस्टोरेंट या व्यंजन खोजें';
+
+  @override
+  String get foodPromoTitle => 'मंदिरों के पास शुद्ध सात्विक भोजन';
+
+  @override
+  String get foodPromoSub => 'पहले ऑर्डर करें, दर्शन के बाद गरम लें';
+
+  @override
+  String get foodOnYourMind => 'आज क्या खाएँगे?';
+
+  @override
+  String get foodNearest => 'सबसे पास';
+
+  @override
+  String get foodOpenNow => 'ऑर्डर ले रहे हैं';
+
+  @override
+  String get foodPickupReady => 'पहले ऑर्डर · पिकअप';
+
+  @override
+  String get foodClosed => 'अभी ऑर्डर बंद';
+
+  @override
+  String get foodJain => 'जैन';
+
+  @override
+  String get foodCheckout => 'आगे बढ़ें';
+
+  @override
+  String get tourMenu => 'ऐप टूर';
+
+  @override
+  String get tourSkip => 'छोड़ें';
+
+  @override
+  String get tourNext => 'आगे';
+
+  @override
+  String get tourStart => 'शुरू करें · राधे राधे';
+
+  @override
+  String get tourTryIt => 'अभी देखें';
+
+  @override
+  String get tourTemplesTitle => 'मंदिर और लाइव आरती';
+
+  @override
+  String get tourTemplesBody =>
+      'ब्रज के हर मंदिर की अगली आरती, इतिहास, वर्जित चीज़ें और रास्ता। घंटी चालू करें, आरती शुरू होते ही सूचना मिलेगी।';
+
+  @override
+  String get tourCrowdTitle => 'लाइव भीड़';
+
+  @override
+  String get tourCrowdBody =>
+      'देखें अभी किस मंदिर में कितनी भीड़ है — ज़्यादा, मध्यम या कम — और शांत समय पर दर्शन करें।';
+
+  @override
+  String get tourGuideTitle => 'AI गाइड और वॉइस कॉल';
+
+  @override
+  String get tourGuideBody =>
+      'ब्रज और भारत के मंदिरों के बारे में लिखकर या बोलकर पूछें, फोटो स्कैन करें, या गाइड को कॉल करके बात करें।';
+
+  @override
+  String get tourJaapTitle => 'जाप, आरती और पंचांग';
+
+  @override
+  String get tourJaapBody =>
+      'समुदाय काउंटर के साथ राधे राधे जपें, आरती साथ गाएँ और आज की तिथि देखें।';
+
+  @override
+  String get tourChadhavaTitle => 'चढ़ावा और मंदिर स्टोर';
+
+  @override
+  String get tourChadhavaBody =>
+      'अपने नाम से फूल, भोग या दीप दान चढ़ाएँ, और पोशाक, मूर्तियाँ व पूजा सामग्री खरीदें।';
+
+  @override
+  String get tourBookTitle => 'ठहरना, भोजन और कैब';
+
+  @override
+  String get tourBookBody =>
+      'होटल और धर्मशाला बुक करें, सात्विक भोजन पहले ऑर्डर करें और तय किराये पर ब्रज में कहीं भी जाएँ।';
+
+  @override
+  String get tourPanditTitle => 'पंडित जी';
+
+  @override
+  String get tourPanditBody =>
+      'पूजा, पाठ या ज्योतिष परामर्श बुक करें — घर पर, मंदिर में या ऑनलाइन।';
+
+  @override
+  String get tourSafetyTitle => 'मेरी यात्रा, परिवार और SOS';
+
+  @override
+  String get tourSafetyBody =>
+      'परिवार के साथ यात्रा साझा करें, भीड़ में एक-दूसरे को देखें और ज़रूरत पड़ने पर SOS दबाएँ।';
+
+  @override
+  String foodCount(int count) {
+    return 'आपके पास $count रेस्टोरेंट';
+  }
+
+  @override
+  String foodFrom(String price) {
+    return '$price से व्यंजन';
+  }
+
+  @override
+  String foodItems(int count) {
+    return '$count आइटम';
+  }
 }

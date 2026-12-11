@@ -1539,5 +1539,61 @@
         "type": "String"
       }
     }
+  },
+  "foodWhere": "Vrindavan · Mathura · Braj",
+  "foodSearch": "Search restaurant or dish",
+  "foodPromoTitle": "Pure satvik bhojan near the temples",
+  "foodPromoSub": "Order ahead, pick up hot after darshan",
+  "foodOnYourMind": "WHAT'S ON YOUR MIND?",
+  "foodNearest": "Nearest",
+  "foodOpenNow": "Taking orders",
+  "foodPickupReady": "Order ahead · Pickup",
+  "foodClosed": "Not taking orders now",
+  "foodJain": "Jain",
+  "foodCheckout": "Checkout",
+  "tourMenu": "App tour",
+  "tourSkip": "Skip",
+  "tourNext": "Next",
+  "tourStart": "Let's begin · Radhe Radhe",
+  "tourTryIt": "Try it now",
+  "tourTemplesTitle": "Temples & live aarti",
+  "tourTemplesBody": "Every Braj temple with its next aarti, history, prohibited items and directions. Turn on the bell to get a push when aarti starts.",
+  "tourCrowdTitle": "Live crowd",
+  "tourCrowdBody": "See how busy each temple is right now — High, Moderate or Low — and plan your darshan for a calmer time.",
+  "tourGuideTitle": "AI Guide & voice call",
+  "tourGuideBody": "Ask anything about Braj and Indian temples by text or voice, scan a photo, or call the guide and just talk.",
+  "tourJaapTitle": "Jaap, aarti & panchang",
+  "tourJaapBody": "Chant Radhe Radhe with the community counter, sing along with aartis and check today’s tithi.",
+  "tourChadhavaTitle": "Chadhava & Temple Store",
+  "tourChadhavaBody": "Offer phool, bhog or deep daan in your name, and buy poshak, murtis and pooja items.",
+  "tourBookTitle": "Stays, food & cabs",
+  "tourBookBody": "Book hotels and dharamshalas, order satvik food ahead and ride anywhere in Braj with a fixed fare.",
+  "tourPanditTitle": "Pandit Ji",
+  "tourPanditBody": "Book a puja, path or jyotish consultation — at home, at the temple or online.",
+  "tourSafetyTitle": "My Trips, family & SOS",
+  "tourSafetyBody": "Share your trip with family, track each other in crowds and press SOS if you ever need help.",
+  "foodCount": "{count} restaurants around you",
+  "@foodCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodFrom": "Dishes from {price}",
+  "@foodFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "foodItems": "{count} items",
+  "@foodItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

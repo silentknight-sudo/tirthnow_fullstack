@@ -86,7 +86,9 @@ class _RideScreenState extends ConsumerState<RideScreen> {
         builder: (ctx) => AlertDialog(
           title: Text(l.rideCancel),
           content: Text(
-            preview.allowed ? l.refundAmount(formatRupees(preview.refundPaise, locale: context.lang)) : preview.reason,
+            preview.allowed
+                ? l.refundAmount(formatRupees(preview.refundPaise, locale: context.lang))
+                : preview.reason,
           ),
           actions: [
             TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
@@ -110,7 +112,11 @@ class _RideScreenState extends ConsumerState<RideScreen> {
     if (o == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: Center(child: _error == null ? const CircularProgressIndicator() : Text(errorText(context, _error!))),
+        body: Center(
+          child: _error == null
+              ? const CircularProgressIndicator()
+              : Text(errorText(context, _error!)),
+        ),
       );
     }
     final cab = (o.details['cab'] as Map?) ?? const {};
@@ -130,7 +136,8 @@ class _RideScreenState extends ConsumerState<RideScreen> {
                   CircleAvatar(
                     backgroundColor: TnColors.paper,
                     child: BackButton(
-                      onPressed: () => context.canPop() ? context.pop() : context.go('/book/orders'),
+                      onPressed: () =>
+                          context.canPop() ? context.pop() : context.go('/book/orders'),
                     ),
                   ),
                   const Spacer(),
@@ -194,9 +201,23 @@ class _Sheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(title, style: const TextStyle(fontFamily: 'Cormorant', fontSize: 26, fontWeight: FontWeight.w700, color: TnColors.navy, height: 1.1)),
+            Text(
+              title,
+              style: const TextStyle(
+                fontFamily: 'Cormorant',
+                fontSize: 26,
+                fontWeight: FontWeight.w700,
+                color: TnColors.navy,
+                height: 1.1,
+              ),
+            ),
             if (sub.isNotEmpty)
-              Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: TnColors.muted)),
+              Text(
+                sub,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: TnColors.muted),
+              ),
             if (o.status == 'confirmed' && !assigned) ...[
               const SizedBox(height: 12),
               const LinearProgressIndicator(minHeight: 3),
@@ -220,9 +241,10 @@ class _Sheet extends StatelessWidget {
                           style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
                         ),
                         Text(
-                          [vehicle['registrationNo'], vehicle['model'] ?? cabLabel(l, cls)]
-                              .whereType<String>()
-                              .join(' · '),
+                          [
+                            vehicle['registrationNo'],
+                            vehicle['model'] ?? cabLabel(l, cls),
+                          ].whereType<String>().join(' · '),
                           style: const TextStyle(color: TnColors.muted),
                         ),
                       ],
@@ -245,10 +267,22 @@ class _Sheet extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
-                      Text(l.rideOtp, style: const TextStyle(color: TnColors.accentSoft, fontWeight: FontWeight.w600)),
+                      Text(
+                        l.rideOtp,
+                        style: const TextStyle(
+                          color: TnColors.accentSoft,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                       Text(
                         otp.split('').join(' '),
-                        style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: 6, color: TnColors.paper, fontFeatures: liningFigures),
+                        style: const TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 6,
+                          color: TnColors.paper,
+                          fontFeatures: liningFigures,
+                        ),
                       ),
                     ],
                   ),
