@@ -148,6 +148,7 @@ class _PlaceSearchScreenState extends ConsumerState<PlaceSearchScreen> {
     final temples = ref.watch(templesProvider).value ?? const [];
     final typing = (_editingPickup ? _pickupCtrl : _dropCtrl).text.trim().length >= 2;
     return Scaffold(
+      backgroundColor: TnColors.paper,
       appBar: AppBar(title: Text(_editingPickup ? l.ridePickupHint : l.whereTo)),
       body: Column(
         children: [
@@ -157,11 +158,11 @@ class _PlaceSearchScreenState extends ConsumerState<PlaceSearchScreen> {
               children: [
                 const Column(
                   children: [
-                    Icon(Icons.circle, size: 12, color: Color(0xFF16A34A)),
+                    Icon(Icons.circle, size: 12, color: TnColors.success),
                     SizedBox(height: 4),
                     SizedBox(height: 30, child: VerticalDivider(width: 2, thickness: 2)),
                     SizedBox(height: 4),
-                    Icon(Icons.square_rounded, size: 12, color: TnColors.accent),
+                    Icon(Icons.square_rounded, size: 12, color: TnColors.saffron),
                   ],
                 ),
                 const SizedBox(width: 12),
@@ -212,7 +213,7 @@ class _PlaceSearchScreenState extends ConsumerState<PlaceSearchScreen> {
                   onTap: _onMap,
                 ),
                 if (!typing) ...[
-                  _Header(l.ridePopular),
+                  _Header(l.ridePopular.toUpperCase()),
                   for (final p in _popular)
                     ListTile(
                       leading: _Bubble(p.$5),
@@ -220,7 +221,7 @@ class _PlaceSearchScreenState extends ConsumerState<PlaceSearchScreen> {
                       subtitle: Text(p.$2),
                       onTap: () => _set(RidePoint(p.$1, p.$2, p.$3, p.$4)),
                     ),
-                  if (temples.isNotEmpty) _Header(l.temples),
+                  if (temples.isNotEmpty) _Header(l.temples.toUpperCase()),
                   for (final t in temples.take(25))
                     ListTile(
                       leading: const _Bubble(Icons.temple_hindu_rounded),
@@ -263,8 +264,15 @@ class _Field extends StatelessWidget {
       hintText: hint,
       isDense: true,
       filled: true,
-      fillColor: const Color(0xFFF2F4F7),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
+      fillColor: TnColors.card,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: TnColors.line),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: TnColors.line),
+      ),
       suffixIcon: ListenableBuilder(
         listenable: controller,
         builder: (_, _) => controller.text.isEmpty
@@ -289,8 +297,8 @@ class _Bubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CircleAvatar(
     radius: 18,
-    backgroundColor: const Color(0xFFF2F4F7),
-    child: Icon(icon, size: 20, color: TnColors.navy),
+    backgroundColor: TnColors.saffron.withValues(alpha: 0.10),
+    child: Icon(icon, size: 20, color: TnColors.accent),
   );
 }
 
@@ -304,7 +312,7 @@ class _Header extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
     child: Text(
       text,
-      style: const TextStyle(fontWeight: FontWeight.w700, color: TnColors.muted, fontSize: 13),
+      style: const TextStyle(fontWeight: FontWeight.w700, color: TnColors.accent, fontSize: 12, letterSpacing: 0.8),
     ),
   );
 }
@@ -365,7 +373,7 @@ class _SetOnMapScreenState extends ConsumerState<SetOnMapScreen> {
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: CircleAvatar(
-                backgroundColor: Colors.white,
+                backgroundColor: TnColors.paper,
                 child: BackButton(onPressed: () => Navigator.pop(context)),
               ),
             ),
@@ -420,9 +428,9 @@ class _Card extends StatelessWidget {
     width: double.infinity,
     padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
     decoration: const BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 18)],
+      color: TnColors.paper,
+      borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      boxShadow: [BoxShadow(color: Color(0x2E1C3C6B), blurRadius: 24, offset: Offset(0, -4))],
     ),
     child: SafeArea(top: false, child: child),
   );

@@ -164,10 +164,10 @@ class _CabScreenState extends ConsumerState<CabScreen> {
               padding: const EdgeInsets.all(12),
               child: Row(
                 children: [
-                  CircleAvatar(backgroundColor: Colors.white, child: BackButton(onPressed: () => Navigator.maybePop(context))),
+                  CircleAvatar(backgroundColor: TnColors.paper, child: BackButton(onPressed: () => Navigator.maybePop(context))),
                   const Spacer(),
                   CircleAvatar(
-                    backgroundColor: Colors.white,
+                    backgroundColor: TnColors.paper,
                     child: IconButton(
                       icon: const Icon(Icons.my_location_rounded, color: TnColors.navy),
                       onPressed: () async {
@@ -233,9 +233,9 @@ class _Panel extends StatelessWidget {
     constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.62),
     padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
     decoration: const BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 18)],
+      color: TnColors.paper,
+      borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      boxShadow: [BoxShadow(color: Color(0x2E1C3C6B), blurRadius: 24, offset: Offset(0, -4))],
     ),
     child: SafeArea(
       top: false,
@@ -269,7 +269,7 @@ class _WhereTo extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l.rideGreeting, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: TnColors.navy)),
+        Text(l.rideGreeting, style: const TextStyle(fontFamily: 'Cormorant', fontSize: 26, fontWeight: FontWeight.w700, color: TnColors.navy, height: 1.1)),
         const SizedBox(height: 10),
         InkWell(
           onTap: onPickup,
@@ -278,7 +278,7 @@ class _WhereTo extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Row(
               children: [
-                const Icon(Icons.circle, size: 12, color: Color(0xFF16A34A)),
+                const Icon(Icons.circle, size: 12, color: TnColors.success),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -299,12 +299,16 @@ class _WhereTo extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           child: Ink(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-            decoration: BoxDecoration(color: const Color(0xFFF2F4F7), borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(
+              color: TnColors.card,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: TnColors.line),
+            ),
             child: Row(
               children: [
-                const Icon(Icons.search_rounded, color: TnColors.navy),
+                const Icon(Icons.search_rounded, color: TnColors.accent),
                 const SizedBox(width: 10),
-                Text(l.whereTo, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                Text(l.whereTo, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: TnColors.ink)),
               ],
             ),
           ),
@@ -320,7 +324,7 @@ class _WhereTo extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 24,
-                        backgroundColor: TnColors.accent.withValues(alpha: 0.12),
+                        backgroundColor: TnColors.saffron.withValues(alpha: 0.12),
                         child: Icon(cabIcon(c), color: TnColors.accent),
                       ),
                       const SizedBox(height: 4),
@@ -380,7 +384,7 @@ class _Options extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  '${pickup?.name ?? ''}  →  ${drop.name}',
+                  '${pickup?.name ?? ''}  ·  ${drop.name}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontWeight: FontWeight.w700),
@@ -461,13 +465,17 @@ class _QuoteTile extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
-            color: selected ? TnColors.accent.withValues(alpha: 0.08) : Colors.white,
+            color: selected ? TnColors.saffron.withValues(alpha: 0.08) : TnColors.card,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: selected ? TnColors.accent : TnColors.line, width: selected ? 2 : 1),
+            border: Border.all(color: selected ? TnColors.saffron : TnColors.line, width: selected ? 1.8 : 1),
           ),
           child: Row(
             children: [
-              Icon(cabIcon(quote.class_), size: 34, color: TnColors.navy),
+              CircleAvatar(
+                radius: 22,
+                backgroundColor: TnColors.saffron.withValues(alpha: selected ? 0.18 : 0.10),
+                child: Icon(cabIcon(quote.class_), size: 24, color: TnColors.accent),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -475,7 +483,7 @@ class _QuoteTile extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text(cabLabel(l, quote.class_), style: const TextStyle(fontWeight: FontWeight.w800)),
+                        Text(cabLabel(l, quote.class_), style: const TextStyle(fontWeight: FontWeight.w700, color: TnColors.ink)),
                         const SizedBox(width: 6),
                         const Icon(Icons.person_rounded, size: 14, color: TnColors.muted),
                         Text('${quote.seats}', style: const TextStyle(fontSize: 12, color: TnColors.muted)),
@@ -496,7 +504,7 @@ class _QuoteTile extends StatelessWidget {
               ),
               Text(
                 formatRupees(quote.displayFarePaise, locale: context.lang),
-                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: TnColors.navy, fontFeatures: liningFigures),
               ),
             ],
           ),

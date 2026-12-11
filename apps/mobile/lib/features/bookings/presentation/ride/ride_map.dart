@@ -157,7 +157,7 @@ class _RideMapState extends State<RideMap> {
           Center(
             child: Padding(
               padding: EdgeInsets.only(bottom: 36 + widget.bottomPadding),
-              child: const Icon(Icons.location_on_rounded, size: 46, color: Color(0xFF16A34A)),
+              child: const Icon(Icons.location_on_rounded, size: 46, color: TnColors.success),
             ),
           ),
       ],
@@ -177,7 +177,7 @@ class _Sketch extends StatelessWidget {
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [Color(0xFFEFF3F8), Color(0xFFE3EBF5)],
+        colors: [TnColors.paper, TnColors.paper2],
       ),
     ),
     child: CustomPaint(
@@ -198,7 +198,7 @@ class _SketchPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final grid = Paint()
-      ..color = const Color(0xFFD5DEEA)
+      ..color = const Color(0x1F1C3C6B)
       ..strokeWidth = 1;
     for (var x = 0.0; x < size.width; x += 36) {
       canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
@@ -244,9 +244,9 @@ class _SketchPainter extends CustomPainter {
         ..drawCircle(o, 9, Paint()..color = c);
     }
 
-    dot(pickup, const Color(0xFF16A34A));
-    dot(drop, TnColors.accent);
-    dot(driver, const Color(0xFF2563EB));
+    dot(pickup, TnColors.success);
+    dot(drop, TnColors.saffron);
+    dot(driver, TnColors.navy);
   }
 
   @override

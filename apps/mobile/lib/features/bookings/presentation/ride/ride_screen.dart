@@ -128,7 +128,7 @@ class _RideScreenState extends ConsumerState<RideScreen> {
               child: Row(
                 children: [
                   CircleAvatar(
-                    backgroundColor: Colors.white,
+                    backgroundColor: TnColors.paper,
                     child: BackButton(
                       onPressed: () => context.canPop() ? context.pop() : context.go('/book/orders'),
                     ),
@@ -184,9 +184,9 @@ class _Sheet extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
       decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-        boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 18)],
+        color: TnColors.paper,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+        boxShadow: [BoxShadow(color: Color(0x2E1C3C6B), blurRadius: 24, offset: Offset(0, -4))],
       ),
       child: SafeArea(
         top: false,
@@ -194,7 +194,7 @@ class _Sheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: TnColors.navy)),
+            Text(title, style: const TextStyle(fontFamily: 'Cormorant', fontSize: 26, fontWeight: FontWeight.w700, color: TnColors.navy, height: 1.1)),
             if (sub.isNotEmpty)
               Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: TnColors.muted)),
             if (o.status == 'confirmed' && !assigned) ...[
@@ -207,8 +207,8 @@ class _Sheet extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 26,
-                    backgroundColor: TnColors.navy.withValues(alpha: 0.08),
-                    child: Icon(cabIcon(cls), color: TnColors.navy, size: 28),
+                    backgroundColor: TnColors.saffron.withValues(alpha: 0.12),
+                    child: Icon(cabIcon(cls), color: TnColors.accent, size: 28),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -240,15 +240,15 @@ class _Sheet extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(
-                    color: TnColors.accent.withValues(alpha: 0.1),
+                    color: TnColors.navy,
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Column(
                     children: [
-                      Text(l.rideOtp, style: const TextStyle(color: TnColors.muted)),
+                      Text(l.rideOtp, style: const TextStyle(color: TnColors.accentSoft, fontWeight: FontWeight.w600)),
                       Text(
                         otp.split('').join(' '),
-                        style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, letterSpacing: 4),
+                        style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: 6, color: TnColors.paper, fontFeatures: liningFigures),
                       ),
                     ],
                   ),
@@ -256,8 +256,8 @@ class _Sheet extends StatelessWidget {
               ],
             ],
             const SizedBox(height: 12),
-            _Stop(color: const Color(0xFF16A34A), text: from),
-            _Stop(color: TnColors.accent, text: to),
+            _Stop(color: TnColors.success, text: from),
+            _Stop(color: TnColors.saffron, text: to),
             const SizedBox(height: 8),
             Row(
               children: [
