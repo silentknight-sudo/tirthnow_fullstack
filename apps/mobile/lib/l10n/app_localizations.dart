@@ -6416,6 +6416,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} yatras completed'**
   String tripsDone(int count);
+
+  /// No description provided for @aartiHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Feel the divine vibes with sacred aartis of Shri Krishna and every deity'**
+  String get aartiHeroSub;
+
+  /// No description provided for @aartiTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All Aarti'**
+  String get aartiTabAll;
+
+  /// No description provided for @aartiTabFav.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get aartiTabFav;
+
+  /// No description provided for @aartiSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search aarti…'**
+  String get aartiSearch;
+
+  /// No description provided for @aartiLyrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics'**
+  String get aartiLyrics;
+
+  /// No description provided for @aartiAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get aartiAudio;
+
+  /// No description provided for @aartiNoFav.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on an aarti to save it here'**
+  String get aartiNoFav;
+
+  /// No description provided for @aartiNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No aarti found'**
+  String get aartiNoResults;
+
+  /// No description provided for @aartiFilterDeity.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by deity'**
+  String get aartiFilterDeity;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

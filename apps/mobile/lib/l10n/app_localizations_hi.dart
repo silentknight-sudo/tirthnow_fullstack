@@ -3385,4 +3385,31 @@ class AppLocalizationsHi extends AppLocalizations {
   String tripsDone(int count) {
     return '$count यात्राएँ पूरी';
   }
+
+  @override
+  String get aartiHeroSub => 'श्रीकृष्ण और सभी देवताओं की पावन आरतियों से दिव्य अनुभूति पाएँ';
+
+  @override
+  String get aartiTabAll => 'सभी आरती';
+
+  @override
+  String get aartiTabFav => 'पसंदीदा';
+
+  @override
+  String get aartiSearch => 'आरती खोजें…';
+
+  @override
+  String get aartiLyrics => 'बोल';
+
+  @override
+  String get aartiAudio => 'ऑडियो';
+
+  @override
+  String get aartiNoFav => 'आरती पर दिल दबाकर उसे यहाँ सहेजें';
+
+  @override
+  String get aartiNoResults => 'कोई आरती नहीं मिली';
+
+  @override
+  String get aartiFilterDeity => 'देवता से छाँटें';
 }

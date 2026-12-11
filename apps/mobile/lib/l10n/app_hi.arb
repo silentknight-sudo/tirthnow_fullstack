@@ -1053,5 +1053,14 @@
   "aartiVerseCount": "{count} पद",
   "aartiNowSinging": "अभी गायन",
   "tripsMore": "यात्रा के लिए और",
-  "tripsDone": "{count} यात्राएँ पूरी"
+  "tripsDone": "{count} यात्राएँ पूरी",
+  "aartiHeroSub": "श्रीकृष्ण और सभी देवताओं की पावन आरतियों से दिव्य अनुभूति पाएँ",
+  "aartiTabAll": "सभी आरती",
+  "aartiTabFav": "पसंदीदा",
+  "aartiSearch": "आरती खोजें…",
+  "aartiLyrics": "बोल",
+  "aartiAudio": "ऑडियो",
+  "aartiNoFav": "आरती पर दिल दबाकर उसे यहाँ सहेजें",
+  "aartiNoResults": "कोई आरती नहीं मिली",
+  "aartiFilterDeity": "देवता से छाँटें"
 }

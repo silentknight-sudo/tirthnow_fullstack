@@ -36,3 +36,5 @@ generated in Canva for this project.
 - `apps/mobile/assets/images/chadhava/*`, `panchang_banner.jpg`: AI-generated (ElevenLabs, Seedream 5.5); licence follows the account plan.
 - `apps/mobile/assets/images/chant/{krishna,radha,gayatri,vishnu,shani,kali,surya}.jpg`, `apps/api/assets/demo-reels/food/*.jpg`: AI-generated (ElevenLabs, Seedream); licence follows the account plan.
 - `apps/mobile/assets/aarti/{hanuman,shiv,ganesh,durga,lakshmi,ram,saraswati,kali,surya,radha}.m4a`: sung aartis generated with ElevenLabs Music (eleven_music_v2_5); traditional lyrics; commercial use follows the account plan.
+
+- `apps/mobile/assets/images/aarti/aarti_hero.jpg`: Krishna with flute, AI-generated (ElevenLabs, Seedream 5 Pro), Dec 2026.

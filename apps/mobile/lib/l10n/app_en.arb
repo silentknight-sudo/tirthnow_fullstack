@@ -1616,5 +1616,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "aartiHeroSub": "Feel the divine vibes with sacred aartis of Shri Krishna and every deity",
+  "aartiTabAll": "All Aarti",
+  "aartiTabFav": "Favorites",
+  "aartiSearch": "Search aarti…",
+  "aartiLyrics": "Lyrics",
+  "aartiAudio": "Audio",
+  "aartiNoFav": "Tap the heart on an aarti to save it here",
+  "aartiNoResults": "No aarti found",
+  "aartiFilterDeity": "Filter by deity"
 }

@@ -3392,4 +3392,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String tripsDone(int count) {
     return '$count yatras completed';
   }
+
+  @override
+  String get aartiHeroSub =>
+      'Feel the divine vibes with sacred aartis of Shri Krishna and every deity';
+
+  @override
+  String get aartiTabAll => 'All Aarti';
+
+  @override
+  String get aartiTabFav => 'Favorites';
+
+  @override
+  String get aartiSearch => 'Search aarti…';
+
+  @override
+  String get aartiLyrics => 'Lyrics';
+
+  @override
+  String get aartiAudio => 'Audio';
+
+  @override
+  String get aartiNoFav => 'Tap the heart on an aarti to save it here';
+
+  @override
+  String get aartiNoResults => 'No aarti found';
+
+  @override
+  String get aartiFilterDeity => 'Filter by deity';
 }
