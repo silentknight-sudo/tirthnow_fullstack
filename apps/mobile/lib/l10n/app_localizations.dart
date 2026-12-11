@@ -6470,6 +6470,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Filter by deity'**
   String get aartiFilterDeity;
+
+  /// No description provided for @tripsHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your next Braj Yatra'**
+  String get tripsHeroSub;
+
+  /// No description provided for @tripsTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel • Explore • Devote'**
+  String get tripsTagline;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

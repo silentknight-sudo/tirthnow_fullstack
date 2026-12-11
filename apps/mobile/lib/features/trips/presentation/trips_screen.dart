@@ -34,20 +34,7 @@ class TripsScreen extends ConsumerWidget {
     final active = ref.watch(activeTripProvider);
     final history = ref.watch(tripHistoryProvider);
     return Scaffold(
-      backgroundColor: TnColors.paper,
-      appBar: AppBar(
-        backgroundColor: TnColors.paper,
-        surfaceTintColor: Colors.transparent,
-        title: Text(
-          l.myTrips,
-          style: const TextStyle(
-            fontFamily: 'Cormorant',
-            fontSize: 26,
-            fontWeight: FontWeight.w700,
-            color: TnColors.navy,
-          ),
-        ),
-      ),
+      backgroundColor: _cream,
       body: RefreshIndicator(
         onRefresh: () async {
           ref
@@ -55,112 +42,359 @@ class TripsScreen extends ConsumerWidget {
             ..invalidate(tripHistoryProvider);
         },
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
+          padding: EdgeInsets.zero,
           children: [
-            active.when(
-              loading: () => const Padding(
-                padding: EdgeInsets.all(32),
-                child: Center(child: CircularProgressIndicator()),
-              ),
-              error: (e, _) =>
-                  Text(errorText(context, e), style: const TextStyle(color: TnColors.sos)),
-              data: (t) => t == null ? const _StartTrip() : _ActiveTrip(trip: t),
-            ),
-            const SizedBox(height: 22),
-            _SectionTitle(l.tripsMore),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                _LinkTile(
-                  icon: Icons.family_restroom_rounded,
-                  color: const Color(0xFF7048E8),
-                  title: l.familyTracking,
-                  onTap: () => context.push('/trips/family'),
-                ),
-                const SizedBox(width: 10),
-                _LinkTile(
-                  icon: Icons.confirmation_number_rounded,
-                  color: TnColors.navy,
-                  title: l.myBookings,
-                  onTap: () => context.go('/book/orders'),
-                ),
-                const SizedBox(width: 10),
-                _LinkTile(
-                  icon: Icons.auto_awesome,
-                  color: TnColors.saffron,
-                  title: l.planGroupYatra,
-                  onTap: () => context.push('/guide/planner'),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            history.when(
-              loading: () => const LinearProgressIndicator(),
-              error: (e, _) =>
-                  Text(errorText(context, e), style: const TextStyle(color: TnColors.sos)),
-              data: (list) {
-                final past = list.where((t) => t.status == 'ended').toList();
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(child: _SectionTitle(l.tripHistory)),
-                        if (past.isNotEmpty)
-                          Text(
-                            l.tripsDone(past.length),
-                            style: const TextStyle(
-                              color: TnColors.success,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 12.5,
-                            ),
-                          ),
-                      ],
+            const _TripsHeader(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  active.when(
+                    loading: () => const Padding(
+                      padding: EdgeInsets.all(32),
+                      child: Center(child: CircularProgressIndicator()),
                     ),
-                    const SizedBox(height: 10),
-                    if (past.isEmpty)
-                      Container(
-                        padding: const EdgeInsets.all(22),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(20),
-                          boxShadow: _cardShadow,
-                        ),
-                        child: Column(
-                          children: [
+                    error: (e, _) =>
+                        Text(errorText(context, e), style: const TextStyle(color: TnColors.sos)),
+                    data: (t) => t == null ? const _StartTrip() : _ActiveTrip(trip: t),
+                  ),
+                  const SizedBox(height: 34),
+                  _SectionTitle(l.tripsMore),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      _LinkTile(
+                        icon: Icons.family_restroom_rounded,
+                        art: Icons.family_restroom_rounded,
+                        color: const Color(0xFF7048E8),
+                        title: l.familyTracking,
+                        onTap: () => context.push('/trips/family'),
+                      ),
+                      const SizedBox(width: 10),
+                      _LinkTile(
+                        icon: Icons.confirmation_number_rounded,
+                        art: Icons.temple_hindu_rounded,
+                        color: const Color(0xFF1864AB),
+                        title: l.myBookings,
+                        onTap: () => context.push('/book/orders'),
+                      ),
+                      const SizedBox(width: 10),
+                      _LinkTile(
+                        icon: Icons.groups_rounded,
+                        art: Icons.hiking_rounded,
+                        color: TnColors.saffron,
+                        title: l.planGroupYatra,
+                        onTap: () => context.push('/guide/planner'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 28),
+                  history.when(
+                    loading: () => const LinearProgressIndicator(),
+                    error: (e, _) =>
+                        Text(errorText(context, e), style: const TextStyle(color: TnColors.sos)),
+                    data: (list) {
+                      final past = list.where((t) => t.status == 'ended').toList();
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(child: _SectionTitle(l.tripHistory)),
+                              if (past.isNotEmpty)
+                                Text(
+                                  l.tripsDone(past.length),
+                                  style: const TextStyle(
+                                    color: TnColors.success,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 12.5,
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          if (past.isEmpty)
                             Container(
-                              padding: const EdgeInsets.all(14),
+                              padding: const EdgeInsets.all(22),
                               decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: TnColors.saffron.withValues(alpha: 0.12),
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(20),
+                                boxShadow: _cardShadow,
                               ),
-                              child: const Icon(
-                                Icons.hiking_rounded,
-                                color: TnColors.saffron,
-                                size: 30,
+                              child: Column(
+                                children: [
+                                  Row(
+                                    children: [
+                                      const Expanded(child: Divider(color: _gold, indent: 20)),
+                                      const Text(
+                                        '  ◆  ',
+                                        style: TextStyle(color: _gold, fontSize: 8),
+                                      ),
+                                      Container(
+                                        width: 70,
+                                        height: 70,
+                                        decoration: const BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          gradient: RadialGradient(
+                                            colors: [Color(0xFFFFE8C7), Color(0x00FFE8C7)],
+                                          ),
+                                        ),
+                                        child: const Icon(
+                                          Icons.temple_hindu_rounded,
+                                          color: TnColors.saffron,
+                                          size: 38,
+                                        ),
+                                      ),
+                                      const Text(
+                                        '  ◆  ',
+                                        style: TextStyle(color: _gold, fontSize: 8),
+                                      ),
+                                      const Expanded(child: Divider(color: _gold, endIndent: 20)),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    l.noPastTrips,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      fontFamily: 'Cormorant',
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w600,
+                                      color: TnColors.muted,
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              l.noPastTrips,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(color: TnColors.muted),
-                            ),
-                          ],
-                        ),
-                      )
-                    else
-                      for (var i = 0; i < past.length; i++)
-                        _HistoryItem(trip: past[i], last: i == past.length - 1),
-                  ],
-                );
-              },
+                            )
+                          else
+                            for (var i = 0; i < past.length; i++)
+                              _HistoryItem(trip: past[i], last: i == past.length - 1),
+                        ],
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
     );
   }
+}
+
+const _cream = Color(0xFFFBF6EC);
+const _gold = Color(0xFFD9A441);
+
+/// Logo row, big title, lotus divider and the temple picture fading into cream.
+class _TripsHeader extends StatelessWidget {
+  const _TripsHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final top = MediaQuery.paddingOf(context).top;
+    return SizedBox(
+      height: 250 + top,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned(
+            right: 0,
+            top: top + 40,
+            bottom: 0,
+            width: MediaQuery.sizeOf(context).width * 0.62,
+            child: ShaderMask(
+              shaderCallback: (r) => const LinearGradient(
+                colors: [Colors.transparent, Colors.black],
+                stops: [0, 0.35],
+              ).createShader(r),
+              blendMode: BlendMode.dstIn,
+              child: ShaderMask(
+                shaderCallback: (r) => const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.transparent, Colors.black, Colors.black, Colors.transparent],
+                  stops: [0, 0.18, 0.7, 1],
+                ).createShader(r),
+                blendMode: BlendMode.dstIn,
+                child: Image.asset(
+                  'assets/images/trips/trips_header.jpg',
+                  fit: BoxFit.cover,
+                  alignment: Alignment.centerRight,
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            right: -46,
+            top: top + 110,
+            width: 150,
+            child: Transform.rotate(
+              angle: -1.25,
+              child: Image.asset('assets/images/trips/peacock_feather.png'),
+            ),
+          ),
+          Positioned(
+            left: 8,
+            right: 8,
+            top: top + 4,
+            child: Row(
+              children: [
+                IconButton(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: const Icon(Icons.arrow_back_rounded, color: TnColors.navy),
+                ),
+                Expanded(
+                  child: Column(
+                    children: [
+                      Image.asset('assets/images/logo.png', height: 30),
+                      const Text(
+                        'TirthNow',
+                        style: TextStyle(
+                          fontFamily: 'Cormorant',
+                          fontSize: 22,
+                          height: 1,
+                          fontWeight: FontWeight.w700,
+                          color: TnColors.navy,
+                        ),
+                      ),
+                      Text(
+                        l.tripsTagline,
+                        style: const TextStyle(fontSize: 10.5, color: TnColors.ink),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => context.push('/notifications'),
+                  icon: const Icon(Icons.notifications_none_rounded, color: TnColors.navy),
+                ),
+              ],
+            ),
+          ),
+          Positioned(
+            left: 22,
+            top: top + 96,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.myTrips,
+                  style: const TextStyle(
+                    fontFamily: 'Cormorant',
+                    fontSize: 46,
+                    height: 1,
+                    fontWeight: FontWeight.w700,
+                    color: TnColors.navy,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  l.tripsHeroSub,
+                  style: const TextStyle(
+                    fontFamily: 'Cormorant',
+                    fontSize: 19,
+                    fontWeight: FontWeight.w600,
+                    color: TnColors.navy,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const _LotusDivider(width: 60),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LotusDivider extends StatelessWidget {
+  const _LotusDivider({this.width = 60});
+
+  final double width;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      SizedBox(
+        width: width,
+        child: const Divider(color: _gold, thickness: 1),
+      ),
+      const Padding(
+        padding: EdgeInsets.symmetric(horizontal: 6),
+        child: Icon(Icons.spa_rounded, color: _gold, size: 18),
+      ),
+      SizedBox(
+        width: width,
+        child: const Divider(color: _gold, thickness: 1),
+      ),
+    ],
+  );
+}
+
+/// Navy card with the line-art Krishna in the corner, used for start and active trip.
+class _NavyCard extends StatelessWidget {
+  const _NavyCard({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    clipBehavior: Clip.none,
+    children: [
+      Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(28),
+          gradient: const LinearGradient(
+            colors: [Color(0xFF14315E), TnColors.navy, Color(0xFF173763)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          boxShadow: const [
+            BoxShadow(color: Color(0x551C3C6B), blurRadius: 24, offset: Offset(0, 12)),
+          ],
+        ),
+        child: Stack(
+          children: [
+            Positioned(
+              right: -10,
+              top: 0,
+              width: 190,
+              height: 190,
+              child: Opacity(
+                opacity: 0.75,
+                child: ShaderMask(
+                  shaderCallback: (r) => const RadialGradient(
+                    colors: [Colors.black, Colors.transparent],
+                    stops: [0.55, 1],
+                  ).createShader(r),
+                  blendMode: BlendMode.dstIn,
+                  child: Image.asset('assets/images/trips/krishna_line.jpg', fit: BoxFit.cover),
+                ),
+              ),
+            ),
+            Padding(padding: const EdgeInsets.all(20), child: child),
+          ],
+        ),
+      ),
+      Positioned(
+        left: -40,
+        bottom: -50,
+        width: 96,
+        child: IgnorePointer(
+          child: Transform.rotate(
+            angle: -0.55,
+            child: Image.asset('assets/images/trips/peacock_feather.png'),
+          ),
+        ),
+      ),
+    ],
+  );
 }
 
 const _cardShadow = [BoxShadow(color: Color(0x1A1C3C6B), blurRadius: 18, offset: Offset(0, 6))];
@@ -171,14 +405,31 @@ class _SectionTitle extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Text(
-    text,
-    style: const TextStyle(
-      fontFamily: 'Cormorant',
-      fontSize: 22,
-      fontWeight: FontWeight.w700,
-      color: TnColors.navy,
-    ),
+  Widget build(BuildContext context) => Row(
+    children: [
+      Text(
+        text,
+        style: const TextStyle(
+          fontFamily: 'Cormorant',
+          fontSize: 26,
+          fontWeight: FontWeight.w700,
+          color: TnColors.navy,
+        ),
+      ),
+      const SizedBox(width: 12),
+      const Expanded(
+        child: Row(
+          children: [
+            Expanded(child: Divider(color: _gold, thickness: 0.8)),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 6),
+              child: Icon(Icons.spa_rounded, color: _gold, size: 16),
+            ),
+            Expanded(child: Divider(color: _gold, thickness: 0.8)),
+          ],
+        ),
+      ),
+    ],
   );
 }
 
@@ -351,49 +602,31 @@ class _StartTripState extends ConsumerState<_StartTrip> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Container(
-      padding: const EdgeInsets.all(18),
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
-        gradient: const LinearGradient(
-          colors: [TnColors.night, TnColors.navy, Color(0xFF2B4F86)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        boxShadow: const [
-          BoxShadow(color: Color(0x401C3C6B), blurRadius: 22, offset: Offset(0, 10)),
-        ],
-      ),
+    return _NavyCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: TnColors.saffron.withValues(alpha: 0.2),
-                ),
-                child: const Icon(Icons.route_rounded, color: TnColors.accentSoft),
+          Padding(
+            padding: const EdgeInsets.only(right: 90),
+            child: Text(
+              l.startPilgrimage,
+              style: const TextStyle(
+                fontFamily: 'Cormorant',
+                color: Colors.white,
+                fontSize: 30,
+                height: 1.05,
+                fontWeight: FontWeight.w700,
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  l.startPilgrimage,
-                  style: const TextStyle(
-                    fontFamily: 'Cormorant',
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
           const SizedBox(height: 4),
-          Text(l.startPilgrimageSub, style: const TextStyle(color: Colors.white70, fontSize: 12.5)),
+          Padding(
+            padding: const EdgeInsets.only(right: 70),
+            child: Text(
+              l.startPilgrimageSub,
+              style: const TextStyle(color: Colors.white70, fontSize: 12.5),
+            ),
+          ),
           const SizedBox(height: 12),
           TextField(
             controller: _title,
@@ -425,7 +658,14 @@ class _StartTripState extends ConsumerState<_StartTrip> {
             ),
             onPressed: _busy ? null : _start,
             icon: const Icon(Icons.play_arrow_rounded),
-            label: Text(l.startTrip),
+            label: Text(
+              l.startTrip,
+              style: const TextStyle(
+                fontFamily: 'Cormorant',
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
         ],
       ),
@@ -508,42 +748,35 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final t = widget.trip;
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
-        gradient: const LinearGradient(
-          colors: [TnColors.night, TnColors.navy, Color(0xFF2B4F86)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        boxShadow: const [
-          BoxShadow(color: Color(0x401C3C6B), blurRadius: 22, offset: Offset(0, 10)),
-        ],
-      ),
+    return _NavyCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.fromLTRB(8, 5, 14, 5),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2F9E44),
+                  color: const Color(0xFF3F8F3A),
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: Text(
-                  l.tripInProgress,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 12,
-                  ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.location_on_rounded, color: Colors.white, size: 16),
+                    const SizedBox(width: 4),
+                    Text(
+                      l.tripInProgress,
+                      style: const TextStyle(
+                        fontFamily: 'Cormorant',
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 15,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const Spacer(),
-              if (t.sharingLocation)
-                const Icon(Icons.sensors_rounded, color: Color(0xFF69DB7C), size: 20),
             ],
           ),
           const SizedBox(height: 10),
@@ -552,24 +785,37 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
             style: const TextStyle(
               fontFamily: 'Cormorant',
               color: Colors.white,
-              fontSize: 28,
+              fontSize: 36,
               height: 1.1,
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 4),
-          Text(
-            [
-              l.startedAt(_when(context, t.startedAt)),
-              if (t.fromPlace != null) l.fromPlace(t.fromPlace!),
-            ].join(' · '),
-            style: const TextStyle(color: Colors.white70, fontSize: 12.5),
+          Row(
+            children: [
+              const Icon(Icons.calendar_month_rounded, color: Colors.white70, size: 18),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  [
+                    l.startedAt(_when(context, t.startedAt)),
+                    if (t.fromPlace != null) l.fromPlace(t.fromPlace!),
+                  ].join(' · '),
+                  style: const TextStyle(
+                    fontFamily: 'Cormorant',
+                    color: Colors.white,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 14),
           Material(
             color: Colors.white,
             clipBehavior: Clip.antiAlias,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(22),
             child: SwitchListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 12),
               activeThumbColor: TnColors.success,
@@ -577,7 +823,15 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
                 t.sharingLocation ? Icons.location_on_rounded : Icons.location_off_rounded,
                 color: t.sharingLocation ? const Color(0xFF2F9E44) : TnColors.muted,
               ),
-              title: Text(t.sharingLocation ? l.sharingOn : l.sharingPaused),
+              title: Text(
+                t.sharingLocation ? l.sharingOn : l.sharingPaused,
+                style: const TextStyle(
+                  fontFamily: 'Cormorant',
+                  fontSize: 19,
+                  fontWeight: FontWeight.w700,
+                  color: TnColors.navy,
+                ),
+              ),
               subtitle: _Freshness(trip: t),
               value: t.sharingLocation,
               onChanged: _busy
@@ -586,43 +840,46 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
             ),
           ),
           const SizedBox(height: 12),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: TnColors.saffron,
-              minimumSize: const Size.fromHeight(48),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            ),
-            onPressed: _busy ? null : _sendToFamily,
-            icon: const Icon(Icons.family_restroom_rounded),
-            label: Text(l.sendLinkToFamily),
+          _GradientButton(
+            onTap: _busy ? null : _sendToFamily,
+            icon: Icons.family_restroom_rounded,
+            label: l.sendLinkToFamily,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF25D366),
-                    minimumSize: const Size.fromHeight(46),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    backgroundColor: Colors.white,
+                    foregroundColor: TnColors.navy,
+                    minimumSize: const Size.fromHeight(52),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
                   ),
                   onPressed: _busy ? null : _whatsapp,
-                  icon: const Icon(Icons.chat_rounded),
-                  label: Text(l.shareWhatsApp),
+                  icon: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Color(0xFF25D366),
+                    ),
+                    child: const Icon(Icons.chat_rounded, color: Colors.white, size: 16),
+                  ),
+                  label: Text(l.shareWhatsApp, style: _btnText),
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(46),
+                    minimumSize: const Size.fromHeight(52),
                     foregroundColor: Colors.white,
-                    side: const BorderSide(color: Colors.white38),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    side: const BorderSide(color: Colors.white54),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
                   ),
                   onPressed: _busy ? null : _end,
                   icon: const Icon(Icons.flag_rounded),
-                  label: Text(l.endTrip),
+                  label: Text(l.endTrip, style: _btnText),
                 ),
               ),
             ],
@@ -714,15 +971,61 @@ class _PickContactsSheetState extends State<_PickContactsSheet> {
   }
 }
 
+const _btnText = TextStyle(fontFamily: 'Cormorant', fontSize: 19, fontWeight: FontWeight.w700);
+
+/// Saffron gradient pill button with a trailing chevron.
+class _GradientButton extends StatelessWidget {
+  const _GradientButton({required this.onTap, required this.icon, required this.label});
+
+  final VoidCallback? onTap;
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Opacity(
+    opacity: onTap == null ? 0.6 : 1,
+    child: Material(
+      color: Colors.transparent,
+      child: Ink(
+        height: 54,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(27),
+          gradient: const LinearGradient(colors: [Color(0xFFF59F1E), Color(0xFFE27A1F)]),
+          boxShadow: const [
+            BoxShadow(color: Color(0x55E07A2E), blurRadius: 14, offset: Offset(0, 5)),
+          ],
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(27),
+          onTap: onTap,
+          child: Row(
+            children: [
+              const Spacer(),
+              Icon(icon, color: Colors.white),
+              const SizedBox(width: 10),
+              Text(label, style: _btnText.copyWith(color: Colors.white, fontSize: 20)),
+              const Spacer(),
+              const Icon(Icons.chevron_right_rounded, color: Colors.white),
+              const SizedBox(width: 14),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 class _LinkTile extends StatelessWidget {
   const _LinkTile({
     required this.icon,
+    required this.art,
     required this.color,
     required this.title,
     required this.onTap,
   });
 
   final IconData icon;
+  final IconData art;
   final Color color;
   final String title;
   final VoidCallback onTap;
@@ -732,34 +1035,68 @@ class _LinkTile extends StatelessWidget {
     child: GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 112,
-        padding: const EdgeInsets.all(12),
+        height: 150,
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(22),
           boxShadow: _cardShadow,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Stack(
           children: [
-            Container(
-              padding: const EdgeInsets.all(9),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: color.withValues(alpha: 0.12),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 56,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [color.withValues(alpha: 0), color.withValues(alpha: 0.16)],
+                  ),
+                ),
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Icon(art, size: 50, color: color.withValues(alpha: 0.35)),
+                ),
               ),
-              child: Icon(icon, color: color, size: 22),
             ),
-            const Spacer(),
-            Text(
-              title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontWeight: FontWeight.w800,
-                fontSize: 12.5,
-                height: 1.2,
-                color: TnColors.ink,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 6, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: color.withValues(alpha: 0.12),
+                    ),
+                    child: Icon(icon, color: color, size: 24),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontFamily: 'Cormorant',
+                            fontWeight: FontWeight.w700,
+                            fontSize: 16,
+                            height: 1.1,
+                            color: TnColors.ink,
+                          ),
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right_rounded, color: TnColors.ink, size: 18),
+                    ],
+                  ),
+                ],
               ),
             ),
           ],

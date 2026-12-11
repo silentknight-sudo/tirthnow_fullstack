@@ -59,7 +59,7 @@ class HomeScreen extends ConsumerWidget {
               _SectionHeader(
                 l.popularTemples,
                 action: l.viewAll,
-                onAction: () => context.go('/temples'),
+                onAction: () => context.push('/temples'),
               ),
               const _PopularTemples(),
               festivals.whenOrNull(
@@ -596,7 +596,7 @@ class _QuickAccessState extends State<_QuickAccess> {
             borderRadius: BorderRadius.circular(16),
             child: InkWell(
               borderRadius: BorderRadius.circular(16),
-              onTap: () => path == '/temples' ? context.go(path) : context.push(path),
+              onTap: () => context.push(path),
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),

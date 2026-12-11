@@ -11,7 +11,6 @@ import '../../features/ai/presentation/guide_screen.dart';
 import '../../features/ai/presentation/planner_screen.dart';
 import '../../features/auth/data/session_controller.dart';
 import '../../features/auth/presentation/login_screen.dart';
-import '../../features/bookings/presentation/book_hub_screen.dart';
 import '../../features/bookings/presentation/cab_screen.dart';
 import '../../features/bookings/presentation/experience_screens.dart';
 import '../../features/bookings/presentation/food_screens.dart';
@@ -96,6 +95,73 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/splash', builder: (_, _) => const _Splash()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/sos', builder: (_, _) => const SosScreen()),
+      // Screens opened on top of any tab. Kept outside the shell so a push from
+      // another full-screen page never lands on an empty branch.
+      GoRoute(path: '/guide/planner', builder: (_, _) => const PlannerScreen()),
+      GoRoute(path: '/guide/call', builder: (_, _) => const GuideCallScreen()),
+      GoRoute(path: '/profile/contacts', builder: (_, _) => const ContactsScreen()),
+      GoRoute(
+        path: '/temples',
+        builder: (_, _) => const TemplesScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (_, s) => TempleDetailScreen(idOrSlug: s.pathParameters['id']!),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/book',
+        // The Book hub screen was removed; its pages open on their own.
+        redirect: (_, s) => s.uri.path == '/book' ? '/' : null,
+        routes: [
+          GoRoute(
+            path: 'hotels',
+            builder: (_, _) => const HotelsScreen(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, s) => HotelDetailScreen(id: s.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(path: 'cabs', builder: (_, _) => const CabScreen()),
+          GoRoute(
+            path: 'ride/:id',
+            builder: (_, st) => RideScreen(orderId: st.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'restaurants',
+            builder: (_, _) => const RestaurantsScreen(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, s) => RestaurantDetailScreen(id: s.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'experiences',
+            builder: (_, _) => const ExperiencesScreen(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, s) => ExperienceDetailScreen(id: s.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'orders',
+            builder: (_, _) => const OrdersScreen(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, s) => OrderDetailScreen(id: s.pathParameters['id']!),
+              ),
+            ],
+          ),
+        ],
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _Shell(shell: shell),
         branches: [
@@ -103,94 +169,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())],
           ),
           StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/temples',
-                builder: (_, _) => const TemplesScreen(),
-                routes: [
-                  GoRoute(
-                    path: ':id',
-                    builder: (_, s) => TempleDetailScreen(idOrSlug: s.pathParameters['id']!),
-                  ),
-                ],
-              ),
-            ],
+            routes: [GoRoute(path: '/guide', builder: (_, _) => const GuideScreen())],
           ),
           StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/book',
-                builder: (_, _) => const BookHubScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'hotels',
-                    builder: (_, _) => const HotelsScreen(),
-                    routes: [
-                      GoRoute(
-                        path: ':id',
-                        builder: (_, s) => HotelDetailScreen(id: s.pathParameters['id']!),
-                      ),
-                    ],
-                  ),
-                  GoRoute(path: 'cabs', builder: (_, _) => const CabScreen()),
-                  GoRoute(
-                    path: 'ride/:id',
-                    builder: (_, st) => RideScreen(orderId: st.pathParameters['id']!),
-                  ),
-                  GoRoute(
-                    path: 'restaurants',
-                    builder: (_, _) => const RestaurantsScreen(),
-                    routes: [
-                      GoRoute(
-                        path: ':id',
-                        builder: (_, s) => RestaurantDetailScreen(id: s.pathParameters['id']!),
-                      ),
-                    ],
-                  ),
-                  GoRoute(
-                    path: 'experiences',
-                    builder: (_, _) => const ExperiencesScreen(),
-                    routes: [
-                      GoRoute(
-                        path: ':id',
-                        builder: (_, s) => ExperienceDetailScreen(id: s.pathParameters['id']!),
-                      ),
-                    ],
-                  ),
-                  GoRoute(
-                    path: 'orders',
-                    builder: (_, _) => const OrdersScreen(),
-                    routes: [
-                      GoRoute(
-                        path: ':id',
-                        builder: (_, s) => OrderDetailScreen(id: s.pathParameters['id']!),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/guide',
-                builder: (_, _) => const GuideScreen(),
-                routes: [
-                  GoRoute(path: 'planner', builder: (_, _) => const PlannerScreen()),
-                  GoRoute(path: 'call', builder: (_, _) => const GuideCallScreen()),
-                ],
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/profile',
-                builder: (_, _) => const ProfileScreen(),
-                routes: [GoRoute(path: 'contacts', builder: (_, _) => const ContactsScreen())],
-              ),
-            ],
+            routes: [GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen())],
           ),
         ],
       ),
@@ -498,8 +480,8 @@ class _Shell extends ConsumerWidget {
       // stay as branches, reached from Home's quick access.
       bottomNavigationBar: _BottomBar(
         index: switch (shell.currentIndex) {
-          3 => 1,
-          4 => 4,
+          1 => 1,
+          2 => 4,
           _ => 0,
         },
         onSelect: (i) {
@@ -507,13 +489,13 @@ class _Shell extends ConsumerWidget {
             case 0:
               shell.goBranch(0, initialLocation: shell.currentIndex == 0);
             case 1:
-              shell.goBranch(3, initialLocation: shell.currentIndex == 3);
+              shell.goBranch(1, initialLocation: shell.currentIndex == 1);
             case 2:
               unawaited(context.push(creator ? '/reels' : '/creator/create'));
             case 3:
               unawaited(context.push('/trips'));
             default:
-              shell.goBranch(4, initialLocation: shell.currentIndex == 4);
+              shell.goBranch(2, initialLocation: shell.currentIndex == 2);
           }
         },
         items: [

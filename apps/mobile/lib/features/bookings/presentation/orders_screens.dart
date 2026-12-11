@@ -394,7 +394,7 @@ class _NoMore extends StatelessWidget {
             ),
             icon: const Icon(Icons.directions_car_rounded),
             label: Text(l.bookATrip),
-            onPressed: () => context.go('/book'),
+            onPressed: () => context.go('/'),
           ),
         ],
       ),

@@ -38,3 +38,4 @@ generated in Canva for this project.
 - `apps/mobile/assets/aarti/{hanuman,shiv,ganesh,durga,lakshmi,ram,saraswati,kali,surya,radha}.m4a`: sung aartis generated with ElevenLabs Music (eleven_music_v2_5); traditional lyrics; commercial use follows the account plan.
 
 - `apps/mobile/assets/images/aarti/aarti_hero.jpg`: Krishna with flute, AI-generated (ElevenLabs, Seedream 5 Pro), Dec 2026.
+- `apps/mobile/assets/images/trips/` (trips_header.jpg, krishna_line.jpg, peacock_feather.png): AI-generated (ElevenLabs, Seedream 5.5), Dec 2026.

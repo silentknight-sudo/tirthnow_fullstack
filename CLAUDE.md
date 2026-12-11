@@ -251,3 +251,13 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 - Ride now: cab `pickupAt` may be the current minute (only past times are refused). On accept the order gets a 4-digit `details.cab.rideOtp`; the passenger sees it, the vendor side never does (`forVendor`). Start needs `{otp}` (partner app and vendor portal ask for it).
 - App: `CabScreen` = full-screen map + "Where to?" → `ride/place_search_screen.dart` (live search, set on map, temples, popular places) → vehicle list (ETA, drop time, fare, ride now / schedule). `placeOrder` opens `/book/ride/:id` (`ride/ride_screen.dart`, polls every 5 s: finding driver → driver + OTP + call → on trip → done; cancel, SOS).
 - Map: `google_maps_flutter` (`ride/ride_map.dart`); needs CI secret `MAPS_API_KEY` (manifest placeholder + `--dart-define=GOOGLE_MAPS=true`), otherwise a route sketch is drawn.
+
+## Navigation and My Trips (11 Dec 2026)
+
+- The shell has three branches only: Home (`/`), Guide (`/guide`), Profile (`/profile`). Every other screen
+  (`/temples[/:id]`, `/book/*`, `/guide/planner`, `/guide/call`, `/profile/contacts`, …) is a top-level route
+  opened with `push`, so it shows on top of full-screen pages such as My Trips. Pushing a shell-branch
+  route from a top-level page left a blank page. `test/core/router_test.dart` guards this.
+- The Book hub screen is gone; `/book` redirects to Home.
+- My Trips and Aarti use cream backgrounds, Cormorant headings and generated art in `assets/images/trips/`
+  and `assets/images/aarti/`.

@@ -1625,5 +1625,7 @@
   "aartiAudio": "Audio",
   "aartiNoFav": "Tap the heart on an aarti to save it here",
   "aartiNoResults": "No aarti found",
-  "aartiFilterDeity": "Filter by deity"
+  "aartiFilterDeity": "Filter by deity",
+  "tripsHeroSub": "Plan your next Braj Yatra",
+  "tripsTagline": "Travel • Explore • Devote"
 }

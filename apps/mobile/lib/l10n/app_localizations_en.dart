@@ -3420,4 +3420,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aartiFilterDeity => 'Filter by deity';
+
+  @override
+  String get tripsHeroSub => 'Plan your next Braj Yatra';
+
+  @override
+  String get tripsTagline => 'Travel • Explore • Devote';
 }

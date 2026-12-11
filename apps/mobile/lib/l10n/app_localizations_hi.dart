@@ -3412,4 +3412,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get aartiFilterDeity => 'देवता से छाँटें';
+
+  @override
+  String get tripsHeroSub => 'अपनी अगली ब्रज यात्रा की योजना बनाएँ';
+
+  @override
+  String get tripsTagline => 'यात्रा • खोज • भक्ति';
 }

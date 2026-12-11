@@ -111,7 +111,7 @@ List<_Step> _steps(AppLocalizations l) => [
     Icons.luggage_rounded,
     l.tourBookTitle,
     l.tourBookBody,
-    '/book',
+    '/book/hotels',
   ),
   _Step(
     'assets/images/pandit/puja.jpg',
@@ -189,7 +189,7 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
                           final router = GoRouter.of(context);
                           _close();
                           // Tabs of the bottom bar are switched with go(); other screens open on top.
-                          if (const {'/temples', '/book', '/guide'}.contains(r)) {
+                          if (const {'/guide'}.contains(r)) {
                             router.go(r);
                           } else {
                             unawaited(router.push(r));
