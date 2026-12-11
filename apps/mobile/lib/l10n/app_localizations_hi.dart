@@ -3127,4 +3127,25 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get guideCallHint =>
       'भारत के किसी भी मंदिर, खासकर ब्रज के बारे में पूछिए। आप बीच में कभी भी टोक सकते हैं।';
+
+  @override
+  String get guideCallName => 'तीर्थ नाउ गाइड';
+
+  @override
+  String get guideCallLive => 'लाइव';
+
+  @override
+  String get guideCallReady => 'बात करने के लिए तैयार';
+
+  @override
+  String get guideCallTry => 'आप पूछ सकते हैं';
+
+  @override
+  String get guideCallQ1 => 'बांके बिहारी कब जाना अच्छा है?';
+
+  @override
+  String get guideCallQ2 => 'गोवर्धन की कथा सुनाइए';
+
+  @override
+  String get guideCallQ3 => 'काशी में कौन से मंदिर देखें?';
 }

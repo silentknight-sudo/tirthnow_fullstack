@@ -3134,4 +3134,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideCallHint =>
       'Ask anything about temples across India, especially Braj. You can interrupt any time.';
+
+  @override
+  String get guideCallName => 'TirthNow Guide';
+
+  @override
+  String get guideCallLive => 'Live';
+
+  @override
+  String get guideCallReady => 'Ready to talk';
+
+  @override
+  String get guideCallTry => 'YOU CAN ASK';
+
+  @override
+  String get guideCallQ1 => 'When should I visit Banke Bihari?';
+
+  @override
+  String get guideCallQ2 => 'Tell me the story of Govardhan';
+
+  @override
+  String get guideCallQ3 => 'Best temples to see in Kashi';
 }

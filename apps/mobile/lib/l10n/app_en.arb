@@ -1482,5 +1482,12 @@
   "guideCallUnmute": "Unmute",
   "guideCallFailed": "Could not start the call. Please try again.",
   "guideCallStart": "Start call",
-  "guideCallHint": "Ask anything about temples across India, especially Braj. You can interrupt any time."
+  "guideCallHint": "Ask anything about temples across India, especially Braj. You can interrupt any time.",
+  "guideCallName": "TirthNow Guide",
+  "guideCallLive": "Live",
+  "guideCallReady": "Ready to talk",
+  "guideCallTry": "YOU CAN ASK",
+  "guideCallQ1": "When should I visit Banke Bihari?",
+  "guideCallQ2": "Tell me the story of Govardhan",
+  "guideCallQ3": "Best temples to see in Kashi"
 }

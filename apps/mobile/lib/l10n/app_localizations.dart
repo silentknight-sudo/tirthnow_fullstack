@@ -5948,6 +5948,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask anything about temples across India, especially Braj. You can interrupt any time.'**
   String get guideCallHint;
+
+  /// No description provided for @guideCallName.
+  ///
+  /// In en, this message translates to:
+  /// **'TirthNow Guide'**
+  String get guideCallName;
+
+  /// No description provided for @guideCallLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get guideCallLive;
+
+  /// No description provided for @guideCallReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to talk'**
+  String get guideCallReady;
+
+  /// No description provided for @guideCallTry.
+  ///
+  /// In en, this message translates to:
+  /// **'YOU CAN ASK'**
+  String get guideCallTry;
+
+  /// No description provided for @guideCallQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'When should I visit Banke Bihari?'**
+  String get guideCallQ1;
+
+  /// No description provided for @guideCallQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me the story of Govardhan'**
+  String get guideCallQ2;
+
+  /// No description provided for @guideCallQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'Best temples to see in Kashi'**
+  String get guideCallQ3;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
