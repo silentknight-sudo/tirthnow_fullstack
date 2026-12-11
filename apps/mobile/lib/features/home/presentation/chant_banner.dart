@@ -34,7 +34,6 @@ final List<Chant> _playlist = [
 
 /// Community totals exist for these two chants only.
 const _communityKey = {'radhe-radhe': 'radhe', 'ram-ram': 'ram'};
-const _place = {'radhe-radhe': 'वृंदावन', 'ram-ram': 'अयोध्या'};
 
 class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProviderStateMixin {
   int _idx = 0;
@@ -342,16 +341,14 @@ class _ChantBannerState extends ConsumerState<ChantBanner> with SingleTickerProv
                                 right: 8,
                                 bottom: 6,
                                 child: Text(
-                                  _place[c.id] ?? c.roman.split('\n').first,
+                                  c.roman.split('\n').first,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: _place.containsKey(c.id) ? 20 : 14,
+                                    fontSize: 14,
                                     fontWeight: FontWeight.w800,
-                                    shadows: [
-                                      const Shadow(color: Color(0x80000000), blurRadius: 6),
-                                    ],
+                                    shadows: [Shadow(color: Color(0x80000000), blurRadius: 6)],
                                   ),
                                 ),
                               ),
