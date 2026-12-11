@@ -8188,15 +8188,36 @@
         ],
         "type": "object"
       },
+      "VoiceAgentSessionResponse": {
+        "properties": {
+          "agentId": {
+            "type": "string"
+          },
+          "token": {
+            "description": "Short-lived conversation token for the voice agent",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "agentId"
+        ],
+        "type": "object"
+      },
       "VoiceConfigResponse": {
         "properties": {
           "humanVoice": {
             "description": "True when spoken answers use a natural human voice (ElevenLabs)",
             "type": "boolean"
+          },
+          "liveAgent": {
+            "description": "True when the live voice call (ElevenLabs agent) is available",
+            "type": "boolean"
           }
         },
         "required": [
-          "humanVoice"
+          "humanVoice",
+          "liveAgent"
         ],
         "type": "object"
       },
@@ -11549,6 +11570,33 @@
             "bearer": []
           }
         ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/v1/ai/voice/agent-session": {
+      "post": {
+        "operationId": "AiController_agentSession",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoiceAgentSessionResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Start a live voice call with the guide (counts against AI quota)",
         "tags": [
           "ai"
         ]

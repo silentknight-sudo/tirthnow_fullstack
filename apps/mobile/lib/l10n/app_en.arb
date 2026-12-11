@@ -1472,5 +1472,15 @@
       }
     }
   },
-  "otpTooMany": "Too many attempts. Please wait a few minutes and try again."
+  "otpTooMany": "Too many attempts. Please wait a few minutes and try again.",
+  "guideCallTitle": "Talk live",
+  "guideCallConnecting": "Connecting…",
+  "guideCallListening": "Listening… speak any time",
+  "guideCallSpeaking": "Guide is speaking",
+  "guideCallEnd": "End call",
+  "guideCallMute": "Mute",
+  "guideCallUnmute": "Unmute",
+  "guideCallFailed": "Could not start the call. Please try again.",
+  "guideCallStart": "Start call",
+  "guideCallHint": "Ask anything about temples across India, especially Braj. You can interrupt any time."
 }

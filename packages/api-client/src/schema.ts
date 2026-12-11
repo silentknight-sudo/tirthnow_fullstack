@@ -1201,6 +1201,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/ai/voice/agent-session': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Start a live voice call with the guide (counts against AI quota) */
+    post: operations['AiController_agentSession'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/ai/voice/config': {
     parameters: {
       query?: never;
@@ -6430,9 +6447,16 @@ export interface components {
       providerPaymentId: string;
       signature: string;
     };
+    VoiceAgentSessionResponse: {
+      agentId: string;
+      /** @description Short-lived conversation token for the voice agent */
+      token: string;
+    };
     VoiceConfigResponse: {
       /** @description True when spoken answers use a natural human voice (ElevenLabs) */
       humanVoice: boolean;
+      /** @description True when the live voice call (ElevenLabs agent) is available */
+      liveAgent: boolean;
     };
     WeatherAdvisoryResponse: {
       /** @enum {string} */
@@ -8394,6 +8418,25 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  AiController_agentSession: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['VoiceAgentSessionResponse'];
+        };
       };
     };
   };

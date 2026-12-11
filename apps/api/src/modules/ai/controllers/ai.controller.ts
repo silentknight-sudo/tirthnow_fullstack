@@ -6,6 +6,7 @@ import {
   Get,
   Header,
   HttpCode,
+  HttpStatus,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -14,11 +15,12 @@ import {
   StreamableFile,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { type Lang } from '@tirth-now/shared-types';
+import { ERROR_CODES, type Lang } from '@tirth-now/shared-types';
 import { type AuthPrincipal, CurrentUser, NoGuests, Public } from '../../../core/auth';
-import { CursorQueryDto } from '../../../core/http';
+import { AppException, CursorQueryDto } from '../../../core/http';
 import { APP_CONFIG, type AppConfig } from '../../../core/config';
 import { ReqLang } from '../../../core/i18n';
+import { VOICE_AGENT_PROVIDER, type VoiceAgentProvider } from '../../../core/providers';
 import {
   CreateItineraryDto,
   LandmarkDto,
@@ -26,6 +28,7 @@ import {
   TranscribeDto,
   TranslateDto,
   TranslateResponse,
+  VoiceAgentSessionResponse,
   VoiceConfigResponse,
   UpdateItineraryDto,
 } from '../dto/ai.dto';
@@ -46,6 +49,7 @@ export class AiController {
     private readonly media: MediaAiService,
     private readonly quota: QuotaService,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
+    @Inject(VOICE_AGENT_PROVIDER) private readonly voiceAgent: VoiceAgentProvider,
   ) {}
 
   @Get('quota')
@@ -127,7 +131,28 @@ export class AiController {
   })
   @ApiOkResponse({ type: VoiceConfigResponse })
   voiceConfig(): VoiceConfigResponse {
-    return { humanVoice: this.config.ai.ttsProvider === 'elevenlabs' };
+    const e = this.config.ai.elevenlabs;
+    return {
+      humanVoice: this.config.ai.ttsProvider === 'elevenlabs',
+      liveAgent: Boolean(e.apiKey && e.agentId),
+    };
+  }
+
+  @Post('voice/agent-session')
+  @HttpCode(200)
+  @NoGuests()
+  @ApiOperation({ summary: 'Start a live voice call with the guide (counts against AI quota)' })
+  @ApiOkResponse({ type: VoiceAgentSessionResponse })
+  async agentSession(@CurrentUser() u: AuthPrincipal): Promise<VoiceAgentSessionResponse> {
+    const session = await this.voiceAgent.conversationToken();
+    if (!session)
+      throw new AppException(
+        ERROR_CODES.SERVICE_UNAVAILABLE,
+        HttpStatus.SERVICE_UNAVAILABLE,
+        'Live voice guide is not configured',
+      );
+    await this.quota.consume(u);
+    return session;
   }
 
   @Post('voice/speak')

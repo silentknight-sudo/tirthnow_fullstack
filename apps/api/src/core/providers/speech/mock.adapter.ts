@@ -4,6 +4,7 @@ import {
   type SpeechToTextProvider,
   type TextToSpeechProvider,
   type Transcript,
+  type VoiceAgentProvider,
 } from './speech.provider';
 
 const DEFAULT_TRANSCRIPT = 'Banke Bihari mandir kab khulta hai?';
@@ -40,5 +41,13 @@ const SILENT_MP3 = Buffer.concat([
 export class MockTextToSpeechAdapter implements TextToSpeechProvider {
   synthesize(_text: string, _lang: SpeechLang): Promise<Buffer> {
     return Promise.resolve(SILENT_MP3);
+  }
+}
+
+/** Voice agent off (no ElevenLabs agent configured): the app hides the live call. */
+@Injectable()
+export class DisabledVoiceAgentAdapter implements VoiceAgentProvider {
+  conversationToken(): Promise<null> {
+    return Promise.resolve(null);
   }
 }

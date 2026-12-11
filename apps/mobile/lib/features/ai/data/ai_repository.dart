@@ -118,6 +118,18 @@ class AiRepository {
     }
   }
 
+  Future<bool> liveAgent() async {
+    try {
+      return (await _api.getJson('/ai/voice/config'))['liveAgent'] == true;
+    } on Object {
+      return false;
+    }
+  }
+
+  /// A short-lived token to join the live voice call with the guide.
+  Future<VoiceAgentSessionResponse> agentSession() async =>
+      VoiceAgentSessionResponse.fromJson(asJson(await _api.post('/ai/voice/agent-session')));
+
   Future<String> speak(String text, String lang) async =>
       asJson(
             await _api.post(
@@ -169,4 +181,8 @@ final aiRepositoryProvider = Provider<AiRepository>(
 /// Whether to prefer the server's human voice over the phone's own TTS.
 final humanVoiceProvider = FutureProvider<bool>(
   (ref) => ref.watch(aiRepositoryProvider).humanVoice(),
+);
+
+final liveAgentProvider = FutureProvider<bool>(
+  (ref) => ref.watch(aiRepositoryProvider).liveAgent(),
 );

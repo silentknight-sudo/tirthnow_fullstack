@@ -3096,4 +3096,35 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get otpTooMany => 'बहुत ज़्यादा कोशिशें। कुछ मिनट बाद फिर कोशिश करें।';
+
+  @override
+  String get guideCallTitle => 'लाइव बात करें';
+
+  @override
+  String get guideCallConnecting => 'जुड़ रहे हैं…';
+
+  @override
+  String get guideCallListening => 'सुन रही हूँ… कभी भी बोलिए';
+
+  @override
+  String get guideCallSpeaking => 'गाइड बोल रही हैं';
+
+  @override
+  String get guideCallEnd => 'कॉल समाप्त';
+
+  @override
+  String get guideCallMute => 'म्यूट';
+
+  @override
+  String get guideCallUnmute => 'अनम्यूट';
+
+  @override
+  String get guideCallFailed => 'कॉल शुरू नहीं हो सकी। फिर से कोशिश करें।';
+
+  @override
+  String get guideCallStart => 'कॉल शुरू करें';
+
+  @override
+  String get guideCallHint =>
+      'भारत के किसी भी मंदिर, खासकर ब्रज के बारे में पूछिए। आप बीच में कभी भी टोक सकते हैं।';
 }

@@ -92,6 +92,15 @@ describe('AI guide', () => {
     return doc.body.id as string;
   }
 
+  it('reports the live voice agent as off without an agent id', async () => {
+    const cfg = await t.http.get('/v1/ai/voice/config').expect(200);
+    expect(cfg.body).toMatchObject({ liveAgent: false });
+    await t.http
+      .post('/v1/ai/voice/agent-session')
+      .set(...bearer(user.token))
+      .expect(503);
+  });
+
   it('indexes approved documents, answers with citations and caches first questions', async () => {
     const docId = await knowledge();
     const listed = await t.http

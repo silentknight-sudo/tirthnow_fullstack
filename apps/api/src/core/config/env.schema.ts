@@ -137,6 +137,8 @@ export const envSchema = z
     ELEVENLABS_VOICE_ID: optionalString,
     ELEVENLABS_VOICE_ID_HI: optionalString,
     ELEVENLABS_MODEL: z.string().default('eleven_multilingual_v2'),
+    /** ElevenLabs Conversational AI agent for the live voice call; empty = feature off. */
+    ELEVENLABS_AGENT_ID: optionalString,
     VISION_PROVIDER: z.enum(['mock', 'google']).default('mock'),
     GOOGLE_CLOUD_API_KEY: optionalString,
     AI_DAILY_QUOTA_GUEST: z.coerce.number().int().min(0).default(10),

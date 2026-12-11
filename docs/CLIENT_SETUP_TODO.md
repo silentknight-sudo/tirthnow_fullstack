@@ -165,6 +165,7 @@ Needs the client:
 - Create an ElevenLabs account, pick a plan (credits are per character) and an API key.
 - Choose the voice(s): copy the Voice ID of a Hindi-capable voice. Set on Render:
   `TTS_PROVIDER=elevenlabs`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` (optional `ELEVENLABS_VOICE_ID_HI`).
+  Live voice call: set `ELEVENLABS_AGENT_ID` (agent "TirthNow Guide" in the ElevenLabs dashboard → Agents) on the API; the same API key is used.
 - Used by the AI Guide's spoken answers and the Yatra Journey narration. Audio is cached per text,
   so repeated lines cost nothing. The jaap banner keeps the phone's voice (it repeats every few seconds).
 

@@ -1,9 +1,13 @@
 import { Module } from '@nestjs/common';
 import { APP_CONFIG, type AppConfig } from '../../config';
-import { ElevenLabsTextToSpeechAdapter } from './elevenlabs.adapter';
+import { ElevenLabsTextToSpeechAdapter, ElevenLabsVoiceAgentAdapter } from './elevenlabs.adapter';
 import { GoogleSpeechToTextAdapter, GoogleTextToSpeechAdapter } from './google.adapter';
-import { MockSpeechToTextAdapter, MockTextToSpeechAdapter } from './mock.adapter';
-import { STT_PROVIDER, TTS_PROVIDER } from './speech.provider';
+import {
+  DisabledVoiceAgentAdapter,
+  MockSpeechToTextAdapter,
+  MockTextToSpeechAdapter,
+} from './mock.adapter';
+import { STT_PROVIDER, TTS_PROVIDER, VOICE_AGENT_PROVIDER } from './speech.provider';
 
 @Module({
   providers: [
@@ -25,7 +29,17 @@ import { STT_PROVIDER, TTS_PROVIDER } from './speech.provider';
             ? new GoogleTextToSpeechAdapter(c)
             : new MockTextToSpeechAdapter(),
     },
+    {
+      provide: VOICE_AGENT_PROVIDER,
+      inject: [APP_CONFIG],
+      useFactory: (c: AppConfig) => {
+        const { apiKey, agentId } = c.ai.elevenlabs;
+        return apiKey && agentId
+          ? new ElevenLabsVoiceAgentAdapter(apiKey, agentId)
+          : new DisabledVoiceAgentAdapter();
+      },
+    },
   ],
-  exports: [STT_PROVIDER, TTS_PROVIDER],
+  exports: [STT_PROVIDER, TTS_PROVIDER, VOICE_AGENT_PROVIDER],
 })
 export class SpeechModule {}

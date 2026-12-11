@@ -19,6 +19,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/place_images.dart';
 import '../../auth/data/session_controller.dart';
+import '../../bookings/presentation/checkout_flow.dart' show requireSignedIn;
 import '../../catalog/data/catalog_repository.dart';
 import '../../safety/data/location_service.dart';
 import '../data/ai_repository.dart';
@@ -786,6 +787,14 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
                           ],
                         ),
                       ),
+                      if (ref.watch(liveAgentProvider).value ?? false)
+                        IconButton(
+                          tooltip: l.guideCallTitle,
+                          icon: const Icon(Icons.call_rounded, color: TnColors.accent),
+                          onPressed: () {
+                            if (requireSignedIn(context, ref)) context.push('/guide/call');
+                          },
+                        ),
                       PopupMenuButton<String>(
                         tooltip: l.voiceSettings,
                         icon: Icon(

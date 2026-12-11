@@ -8300,20 +8300,47 @@ class VerifyPaymentDto {
 }
 
 @immutable
+class VoiceAgentSessionResponse {
+  const VoiceAgentSessionResponse({
+    required this.agentId,
+    required this.token,
+  });
+
+  factory VoiceAgentSessionResponse.fromJson(Map<String, dynamic> json) => VoiceAgentSessionResponse(
+        agentId: json['agentId'] as String,
+        token: json['token'] as String,
+      );
+
+  final String agentId;
+  /// Short-lived conversation token for the voice agent
+  final String token;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'agentId': agentId,
+        'token': token,
+      };
+}
+
+@immutable
 class VoiceConfigResponse {
   const VoiceConfigResponse({
     required this.humanVoice,
+    required this.liveAgent,
   });
 
   factory VoiceConfigResponse.fromJson(Map<String, dynamic> json) => VoiceConfigResponse(
         humanVoice: json['humanVoice'] as bool,
+        liveAgent: json['liveAgent'] as bool,
       );
 
   /// True when spoken answers use a natural human voice (ElevenLabs)
   final bool humanVoice;
+  /// True when the live voice call (ElevenLabs agent) is available
+  final bool liveAgent;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'humanVoice': humanVoice,
+        'liveAgent': liveAgent,
       };
 }
 

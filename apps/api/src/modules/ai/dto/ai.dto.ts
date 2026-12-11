@@ -255,4 +255,15 @@ export class LandmarkDto {
 export class VoiceConfigResponse {
   @ApiProperty({ description: 'True when spoken answers use a natural human voice (ElevenLabs)' })
   humanVoice!: boolean;
+
+  @ApiProperty({ description: 'True when the live voice call (ElevenLabs agent) is available' })
+  liveAgent!: boolean;
+}
+
+export class VoiceAgentSessionResponse {
+  @ApiProperty({ description: 'Short-lived conversation token for the voice agent' })
+  token!: string;
+
+  @ApiProperty()
+  agentId!: string;
 }

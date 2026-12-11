@@ -17,5 +17,12 @@ export interface TextToSpeechProvider {
   synthesize(text: string, lang: SpeechLang): Promise<Buffer>;
 }
 
+/** Live voice call with a hosted voice agent (ElevenLabs Conversational AI). */
+export interface VoiceAgentProvider {
+  /** A short-lived token the app uses to join a call, or null when the agent is off. */
+  conversationToken(): Promise<{ token: string; agentId: string } | null>;
+}
+
+export const VOICE_AGENT_PROVIDER = Symbol('VOICE_AGENT_PROVIDER');
 export const STT_PROVIDER = Symbol('STT_PROVIDER');
 export const TTS_PROVIDER = Symbol('TTS_PROVIDER');

@@ -3103,4 +3103,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get otpTooMany => 'Too many attempts. Please wait a few minutes and try again.';
+
+  @override
+  String get guideCallTitle => 'Talk live';
+
+  @override
+  String get guideCallConnecting => 'Connecting…';
+
+  @override
+  String get guideCallListening => 'Listening… speak any time';
+
+  @override
+  String get guideCallSpeaking => 'Guide is speaking';
+
+  @override
+  String get guideCallEnd => 'End call';
+
+  @override
+  String get guideCallMute => 'Mute';
+
+  @override
+  String get guideCallUnmute => 'Unmute';
+
+  @override
+  String get guideCallFailed => 'Could not start the call. Please try again.';
+
+  @override
+  String get guideCallStart => 'Start call';
+
+  @override
+  String get guideCallHint =>
+      'Ask anything about temples across India, especially Braj. You can interrupt any time.';
 }

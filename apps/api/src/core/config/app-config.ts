@@ -116,6 +116,7 @@ export interface AppConfig {
       voiceId: string | undefined;
       voiceIdHi: string | undefined;
       model: string;
+      agentId: string | undefined;
     };
     visionProvider: Env['VISION_PROVIDER'];
     googleApiKey: string | undefined;
@@ -269,6 +270,7 @@ export function loadConfig(source: NodeJS.ProcessEnv): AppConfig {
         voiceId: e.ELEVENLABS_VOICE_ID,
         voiceIdHi: e.ELEVENLABS_VOICE_ID_HI,
         model: e.ELEVENLABS_MODEL,
+        agentId: e.ELEVENLABS_AGENT_ID,
       },
       visionProvider: e.VISION_PROVIDER,
       googleApiKey: e.GOOGLE_CLOUD_API_KEY,

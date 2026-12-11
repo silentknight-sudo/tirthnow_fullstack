@@ -5888,6 +5888,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too many attempts. Please wait a few minutes and try again.'**
   String get otpTooMany;
+
+  /// No description provided for @guideCallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk live'**
+  String get guideCallTitle;
+
+  /// No description provided for @guideCallConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get guideCallConnecting;
+
+  /// No description provided for @guideCallListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening… speak any time'**
+  String get guideCallListening;
+
+  /// No description provided for @guideCallSpeaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide is speaking'**
+  String get guideCallSpeaking;
+
+  /// No description provided for @guideCallEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End call'**
+  String get guideCallEnd;
+
+  /// No description provided for @guideCallMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute'**
+  String get guideCallMute;
+
+  /// No description provided for @guideCallUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute'**
+  String get guideCallUnmute;
+
+  /// No description provided for @guideCallFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the call. Please try again.'**
+  String get guideCallFailed;
+
+  /// No description provided for @guideCallStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start call'**
+  String get guideCallStart;
+
+  /// No description provided for @guideCallHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask anything about temples across India, especially Braj. You can interrupt any time.'**
+  String get guideCallHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

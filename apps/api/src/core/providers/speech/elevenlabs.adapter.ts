@@ -2,7 +2,11 @@ import { Inject, Injectable } from '@nestjs/common';
 import { APP_CONFIG, type AppConfig } from '../../config';
 import { callWithPolicy } from '../call-policy';
 import { ProviderHttpError } from '../http-error';
-import { type SpeechLang, type TextToSpeechProvider } from './speech.provider';
+import {
+  type SpeechLang,
+  type TextToSpeechProvider,
+  type VoiceAgentProvider,
+} from './speech.provider';
 
 /**
  * ElevenLabs text-to-speech (natural human voice), MP3 output. One multilingual voice
@@ -43,6 +47,32 @@ export class ElevenLabsTextToSpeechAdapter implements TextToSpeechProvider {
         throw new ProviderHttpError('elevenlabs-tts', res.status, msg.slice(0, 300));
       }
       return Buffer.from(await res.arrayBuffer());
+    });
+  }
+}
+
+/** Conversation tokens for the ElevenLabs voice agent; the API key never reaches the app. */
+export class ElevenLabsVoiceAgentAdapter implements VoiceAgentProvider {
+  constructor(
+    private readonly apiKey: string,
+    private readonly agentId: string,
+  ) {}
+
+  conversationToken(): Promise<{ token: string; agentId: string }> {
+    return callWithPolicy('elevenlabs-agent', async () => {
+      const res = await fetch(
+        `https://api.elevenlabs.io/v1/convai/conversation/token?agent_id=${encodeURIComponent(this.agentId)}`,
+        { headers: { 'xi-api-key': this.apiKey } },
+      );
+      if (!res.ok) {
+        const msg = await res.text().catch(() => '');
+        throw new ProviderHttpError('elevenlabs-agent', res.status, msg.slice(0, 300));
+      }
+      const body = (await res.json()) as { token?: unknown };
+      if (typeof body.token !== 'string') {
+        throw new ProviderHttpError('elevenlabs-agent', 502, 'no token in response');
+      }
+      return { token: body.token, agentId: this.agentId };
     });
   }
 }

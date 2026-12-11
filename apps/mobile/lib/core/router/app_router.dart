@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/ai/presentation/guide_call_screen.dart';
 import '../../features/ai/presentation/guide_screen.dart';
 import '../../features/ai/presentation/planner_screen.dart';
 import '../../features/auth/data/session_controller.dart';
@@ -169,7 +170,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/guide',
                 builder: (_, _) => const GuideScreen(),
-                routes: [GoRoute(path: 'planner', builder: (_, _) => const PlannerScreen())],
+                routes: [
+                  GoRoute(path: 'planner', builder: (_, _) => const PlannerScreen()),
+                  GoRoute(path: 'call', builder: (_, _) => const GuideCallScreen()),
+                ],
               ),
             ],
           ),
