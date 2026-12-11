@@ -1446,5 +1446,30 @@
   "tripCompleted": "Trip completed!",
   "thanksForTravelling": "Thank you for travelling with TirthNow 🙏",
   "discount": "Discount",
-  "bookingFrom": "From"
+  "bookingFrom": "From",
+  "sendLinkToFamily": "Send link to family",
+  "sendLinkHint": "They get a tracking link by WhatsApp or SMS. It opens in any browser, no app needed.",
+  "sendLink": "Send link",
+  "addFamilyContactsFirst": "Add family contacts first",
+  "waitingForGps": "Waiting for the first GPS fix…",
+  "whatsappUpdates": "WhatsApp updates",
+  "whatsappUpdatesHint": "Booking confirmation, pickup and drop messages on WhatsApp",
+  "emailUpdates": "Email updates",
+  "emailUpdatesHint": "Booking confirmation and trip messages by email",
+  "linkSentTo": "Link sent to {names}",
+  "@linkSentTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "locationStale": "Last location {mins} min ago · may be out of date",
+  "@locationStale": {
+    "placeholders": {
+      "mins": {
+        "type": "int"
+      }
+    }
+  }
 }

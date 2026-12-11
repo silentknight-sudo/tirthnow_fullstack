@@ -1,10 +1,11 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { type Order } from '@prisma/client';
 import { ORDER_EVENTS, type OrderDetails, type OrderEvent, OrdersFacade } from '../../orders';
 import { PAYMENT_EVENTS, type PayoutEvent, type RefundProcessedEvent } from '../../payments';
 import { VENDOR_EVENTS, VendorsFacade, type VendorStatusEvent } from '../../vendors';
 import { NotificationsService } from '../services/notifications.service';
+import { APP_CONFIG, type AppConfig } from '../../../core/config';
 import { formatInr } from '../templates';
 
 const ASYNC = { async: true, promisify: true } as const;
@@ -27,7 +28,47 @@ export class DomainNotificationsListener {
     private readonly notifications: NotificationsService,
     private readonly orders: OrdersFacade,
     private readonly vendors: VendorsFacade,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
+
+  /**
+   * Booking / pickup / drop message (WhatsApp + email) built only from the stored order.
+   * dedupeKey keeps retried events from sending twice.
+   */
+  private async tripMessage(
+    e: OrderEvent,
+    key: 'trip_confirmation' | 'trip_pickup' | 'trip_drop',
+  ): Promise<void> {
+    const order = await this.orders.get(e.orderId);
+    if (!order) return;
+    const d = order.parsed;
+    if (key !== 'trip_confirmation' && !d.cab) return;
+    const when = d.cab?.pickupAt ?? order.serviceStartsAt;
+    const date = when
+      ? new Date(when).toLocaleString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        })
+      : '—';
+    const pickup = d.cab?.pickup.address ?? d.hotel?.hotelName ?? d.food?.restaurantName ?? '—';
+    const drop = d.cab?.drop.address ?? '—';
+    await this.notifications.notifyUsers({
+      userIds: [order.userId],
+      key,
+      vars: {
+        code: order.code,
+        service: orderSummary(order, d),
+        date,
+        pickup,
+        drop,
+        amount: formatInr(order.totalPaise),
+        support: this.config.payments.supportContact,
+      },
+      payload: { type: 'order', orderId: order.id, status: order.status },
+      dedupeKey: `order:${order.id}:${key}`,
+    });
+  }
 
   @OnEvent(ORDER_EVENTS.confirmed, ASYNC)
   async confirmed(e: OrderEvent): Promise<void> {
@@ -39,6 +80,7 @@ export class DomainNotificationsListener {
         vars: ctx.vars,
         payload: ctx.payload,
       });
+      await this.tripMessage(e, 'trip_confirmation');
       if (e.vendorId) {
         const staff = await this.vendors.memberUserIds(e.vendorId, 'orders.manage');
         await this.notifications.notifyUsers({
@@ -76,6 +118,7 @@ export class DomainNotificationsListener {
         vars: ctx.vars,
         payload: ctx.payload,
       });
+      await this.tripMessage(e, 'trip_pickup');
     });
   }
 
@@ -89,6 +132,7 @@ export class DomainNotificationsListener {
         vars: ctx.vars,
         payload: { ...ctx.payload, action: 'review' },
       });
+      await this.tripMessage(e, 'trip_drop');
     });
   }
 

@@ -234,3 +234,12 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 - Aarti library (`assets/aarti/aartis.json`): 13 aartis with `deity` (temple optional), deity art from `assets/images/chant/`, sung tracks (ElevenLabs Music) in `assets/aarti/`. The reader highlights and scrolls to the verse being sung (time split by verse length, `Aarti.verseAt`).
 - AI Guide: after a voice question in the app language, finished sentences are spoken while the answer streams (`_feedSpeech` queue; server audio prefetched per sentence, phone TTS fallback).
 - Food menu items have photos: seed MediaAssets with `storageKey demo-reels/food/<key>.jpg`, served from `/demo-media/` by `restaurants.service`.
+
+## Trip messages and family links (11 Dec 2026)
+
+- Templates `trip_confirmation` (order.confirmed, every order), `trip_pickup` (in_progress) and `trip_drop` (completed) — cab only for pickup/drop — go by WhatsApp + email, built only from the stored order; `SUPPORT_CONTACT` env. `trip_share_link` goes to emergency contacts the traveller picks (`POST /v1/trips/:id/share/send`).
+- Consent: WhatsApp needs `notificationPrefs.whatsappUpdates === true` (opt-in), email is on unless `emailUpdates === false`. A template with `fallback: 'sms'` uses SMS when WhatsApp is not opted in or fails permanently.
+- No duplicates: `notifyUsers/notifyPhones({ dedupeKey })` → unique `(dedupe_key, channel)` on `notifications`.
+- Admin → Messages (`GET /v1/admin/messages`, `POST /v1/admin/messages/:id/retry`): delivery log with status, times and errors; template editing via `admin/notification-templates`.
+- Tracking: the app sends location every minute, on ~30 m moves (≥20 s apart) and on resume; stale or cached fixes are never sent. `/t/:token` and the trip card say "may be out of date" after 5 min.
+

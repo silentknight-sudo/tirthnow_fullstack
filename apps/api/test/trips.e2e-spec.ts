@@ -205,4 +205,66 @@ describe('trips, notifications and family tracking', () => {
       .send({ code: 'ZZZZZZ' })
       .expect(404);
   });
+
+  it('sends the tracking link only to chosen family contacts, once per tap', async () => {
+    const mk = async (name: string, phoneE164: string, notifyWhatsapp: boolean) =>
+      (
+        await t.http
+          .post('/v1/me/emergency-contacts')
+          .set(...bearer(ravi.token))
+          .send({ name, phoneE164, relation: 'family', notifyWhatsapp })
+          .expect(201)
+      ).body.id as string;
+    const maa = await mk('Maa', '+919833320001', true);
+    const papa = await mk('Papa', '+919833320002', false);
+    await mk('Chacha', '+919833320003', true);
+    const id = (
+      await t.http
+        .post('/v1/trips')
+        .set(...bearer(ravi.token))
+        .send({ title: 'Govardhan parikrama' })
+        .expect(201)
+    ).body.id as string;
+
+    const send = () =>
+      t.http
+        .post(`/v1/trips/${id}/share/send`)
+        .set(...bearer(ravi.token))
+        .send({ contactIds: [maa, papa] })
+        .expect(200);
+    const res = await send();
+    expect(res.body.sent).toEqual([
+      { contactId: maa, name: 'Maa', channel: 'whatsapp' },
+      { contactId: papa, name: 'Papa', channel: 'sms' },
+    ]);
+    await send(); // a retried tap does not message them twice
+    const rows = await t.prisma.notification.findMany({
+      where: { data: { path: ['template'], equals: 'trip_share_link' } },
+    });
+    expect(rows.map((r) => `${r.channel}:${r.recipient ?? ''}`).sort()).toEqual([
+      'sms:+919833320002',
+      'whatsapp:+919833320001',
+    ]);
+    expect(rows[0]?.body).toContain(res.body.shareUrl as string);
+
+    // The browser page opens without the app and labels an old fix as out of date.
+    await t.http
+      .patch(`/v1/trips/${id}/sharing`)
+      .set(...bearer(ravi.token))
+      .send({ sharing: true })
+      .expect(200);
+    await t.prisma.trip.update({
+      where: { id },
+      data: { lastLat: 27.5, lastLng: 77.6, lastLocationAt: new Date(Date.now() - 20 * 60_000) },
+    });
+    const token = (res.body.shareUrl as string).split('/').pop() ?? '';
+    const page = await t.http.get(`/t/${token}`).set('Accept', 'text/html').expect(200);
+    expect(page.text).toContain('may be out of date');
+
+    await t.http
+      .post(`/v1/trips/${id}/share/send`)
+      .set(...bearer(stranger.token))
+      .send({ contactIds: [maa] })
+      .expect(404);
+  });
 });

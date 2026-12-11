@@ -72,6 +72,7 @@ export const envSchema = z
     /** GST added on the vendor's base price at checkout (ADR-0021). */
     SALE_GST_BPS: z.coerce.number().int().min(0).max(5000).default(1800),
     /** Platform charge added on the vendor's base price at checkout (ADR-0021). */
+    SUPPORT_CONTACT: z.string().min(3).default('support@tirthnow.example'),
     PLATFORM_FEE_BPS: z.coerce.number().int().min(0).max(5000).default(500),
     /** TirthNow coins (rewards module). */
     REWARD_SIGNUP_COINS: z.coerce.number().int().min(0).max(10_000).default(50),

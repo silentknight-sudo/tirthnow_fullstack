@@ -5816,6 +5816,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From'**
   String get bookingFrom;
+
+  /// No description provided for @sendLinkToFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Send link to family'**
+  String get sendLinkToFamily;
+
+  /// No description provided for @sendLinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They get a tracking link by WhatsApp or SMS. It opens in any browser, no app needed.'**
+  String get sendLinkHint;
+
+  /// No description provided for @sendLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send link'**
+  String get sendLink;
+
+  /// No description provided for @addFamilyContactsFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add family contacts first'**
+  String get addFamilyContactsFirst;
+
+  /// No description provided for @waitingForGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the first GPS fix…'**
+  String get waitingForGps;
+
+  /// No description provided for @whatsappUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp updates'**
+  String get whatsappUpdates;
+
+  /// No description provided for @whatsappUpdatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking confirmation, pickup and drop messages on WhatsApp'**
+  String get whatsappUpdatesHint;
+
+  /// No description provided for @emailUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Email updates'**
+  String get emailUpdates;
+
+  /// No description provided for @emailUpdatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking confirmation and trip messages by email'**
+  String get emailUpdatesHint;
+
+  /// No description provided for @linkSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Link sent to {names}'**
+  String linkSentTo(String names);
+
+  /// No description provided for @locationStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Last location {mins} min ago · may be out of date'**
+  String locationStale(int mins);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

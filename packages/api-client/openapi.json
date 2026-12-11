@@ -3769,7 +3769,15 @@
             "minimum": 5,
             "type": "number"
           },
+          "emailUpdates": {
+            "description": "Booking emails (on unless turned off)",
+            "type": "boolean"
+          },
           "marketing": {
+            "type": "boolean"
+          },
+          "whatsappUpdates": {
+            "description": "Opt-in for WhatsApp booking, pickup and drop messages",
             "type": "boolean"
           }
         },
@@ -3788,7 +3796,15 @@
             "minimum": 5,
             "type": "number"
           },
+          "emailUpdates": {
+            "description": "Booking emails (on unless turned off)",
+            "type": "boolean"
+          },
           "marketing": {
+            "type": "boolean"
+          },
+          "whatsappUpdates": {
+            "description": "Opt-in for WhatsApp booking, pickup and drop messages",
             "type": "boolean"
           }
         },
@@ -5623,6 +5639,39 @@
         ],
         "type": "object"
       },
+      "SendTripLinkDto": {
+        "properties": {
+          "contactIds": {
+            "description": "Emergency contact ids chosen by the traveller",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "contactIds"
+        ],
+        "type": "object"
+      },
+      "SendTripLinkResponse": {
+        "properties": {
+          "sent": {
+            "items": {
+              "$ref": "#/components/schemas/TripLinkDelivery"
+            },
+            "type": "array"
+          },
+          "shareUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "shareUrl",
+          "sent"
+        ],
+        "type": "object"
+      },
       "SharedSosResponse": {
         "properties": {
           "accuracyM": {
@@ -6479,6 +6528,29 @@
         "required": [
           "lat",
           "lng"
+        ],
+        "type": "object"
+      },
+      "TripLinkDelivery": {
+        "properties": {
+          "channel": {
+            "enum": [
+              "whatsapp",
+              "sms"
+            ],
+            "type": "string"
+          },
+          "contactId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "contactId",
+          "name",
+          "channel"
         ],
         "type": "object"
       },
@@ -7809,6 +7881,10 @@
               "trip_ended",
               "family_trip_started",
               "family_trip_ended",
+              "trip_confirmation",
+              "trip_pickup",
+              "trip_drop",
+              "trip_share_link",
               "broadcast",
               "emergency_broadcast"
             ],
@@ -9414,6 +9490,55 @@
         "summary": "GMV, orders, users, revenue, vendors, SOS, reels and AI usage for a date range (IST)",
         "tags": [
           "admin"
+        ]
+      }
+    },
+    "/v1/admin/messages": {
+      "get": {
+        "operationId": "MessagesAdminController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Outbound message log (WhatsApp, SMS, email, push)",
+        "tags": [
+          "admin · notifications"
+        ]
+      }
+    },
+    "/v1/admin/messages/{id}/retry": {
+      "post": {
+        "operationId": "MessagesAdminController_retry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Queue a failed message again",
+        "tags": [
+          "admin · notifications"
         ]
       }
     },
@@ -15981,6 +16106,52 @@
           }
         ],
         "summary": "Create a tracking link and a WhatsApp-ready message",
+        "tags": [
+          "trips"
+        ]
+      }
+    },
+    "/v1/trips/{id}/share/send": {
+      "post": {
+        "operationId": "TripsController_sendLink",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendTripLinkDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendTripLinkResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Send the tracking link to chosen emergency contacts (WhatsApp or SMS)",
         "tags": [
           "trips"
         ]

@@ -10,6 +10,7 @@ import '../../../core/format/formatters.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../bookings/presentation/checkout_flow.dart';
+import '../../safety/presentation/sos_screen.dart' show emergencyContactsProvider;
 import '../data/trips_repository.dart';
 
 /// Opens WhatsApp with [text]; falls back to the system share sheet.
@@ -292,6 +293,29 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
     });
   }
 
+  Future<void> _sendToFamily() async {
+    final l = context.l10n;
+    final contacts = await ref
+        .read(emergencyContactsProvider.future)
+        .catchError((Object _) => <EmergencyContactResponse>[]);
+    if (!mounted) return;
+    if (contacts.isEmpty) {
+      showSnack(context, l.addFamilyContactsFirst);
+      await context.push('/profile/contacts');
+      return;
+    }
+    final chosen = await showModalBottomSheet<List<String>>(
+      context: context,
+      showDragHandle: true,
+      builder: (_) => _PickContactsSheet(contacts: contacts),
+    );
+    if (chosen == null || chosen.isEmpty) return;
+    await _run(() async {
+      final r = await ref.read(tripsRepositoryProvider).sendLink(widget.trip.id, chosen);
+      if (mounted) showSnack(context, l.linkSentTo(r.sent.map((s) => s.name).join(', ')));
+    });
+  }
+
   Future<void> _whatsapp() => _run(() async {
     final s = await ref.read(tripsRepositoryProvider).share(widget.trip.id);
     await shareOnWhatsApp(s.message);
@@ -359,18 +383,20 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
               color: t.sharingLocation ? const Color(0xFF2F9E44) : TnColors.muted,
             ),
             title: Text(t.sharingLocation ? l.sharingOn : l.sharingPaused),
-            subtitle: Text(
-              t.lastLocationAt != null && t.sharingLocation
-                  ? l.lastUpdated(_when(context, t.lastLocationAt!))
-                  : l.shareConsent,
-              style: const TextStyle(fontSize: 12),
-            ),
+            subtitle: _Freshness(trip: t),
             value: t.sharingLocation,
             onChanged: _busy
                 ? null
                 : (v) => _run(() => ref.read(activeTripProvider.notifier).setSharing(v)),
           ),
           const SizedBox(height: 6),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
+            onPressed: _busy ? null : _sendToFamily,
+            icon: const Icon(Icons.family_restroom_rounded),
+            label: Text(l.sendLinkToFamily),
+          ),
+          const SizedBox(height: 10),
           Row(
             children: [
               Expanded(
@@ -399,6 +425,87 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// "Updated 2 min ago" while live; a clear warning when the last fix is old or missing.
+class _Freshness extends StatelessWidget {
+  const _Freshness({required this.trip});
+
+  final TripResponse trip;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    if (!trip.sharingLocation) {
+      return Text(l.shareConsent, style: const TextStyle(fontSize: 12));
+    }
+    final at = trip.lastLocationAt == null ? null : DateTime.parse(trip.lastLocationAt!);
+    if (at == null) {
+      return Text(l.waitingForGps, style: const TextStyle(fontSize: 12, color: Color(0xFFB45309)));
+    }
+    final mins = DateTime.now().toUtc().difference(at.toUtc()).inMinutes;
+    final stale = mins >= 5;
+    return Text(
+      stale ? l.locationStale(mins) : l.lastUpdated(_when(context, trip.lastLocationAt!)),
+      style: TextStyle(
+        fontSize: 12,
+        color: stale ? const Color(0xFFB45309) : null,
+        fontWeight: stale ? FontWeight.w700 : null,
+      ),
+    );
+  }
+}
+
+class _PickContactsSheet extends StatefulWidget {
+  const _PickContactsSheet({required this.contacts});
+
+  final List<EmergencyContactResponse> contacts;
+
+  @override
+  State<_PickContactsSheet> createState() => _PickContactsSheetState();
+}
+
+class _PickContactsSheetState extends State<_PickContactsSheet> {
+  final _picked = <String>{};
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l.sendLinkToFamily,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 4),
+            Text(l.sendLinkHint, style: const TextStyle(color: TnColors.muted, fontSize: 13)),
+            for (final c in widget.contacts)
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: _picked.contains(c.id),
+                onChanged: (v) =>
+                    setState(() => v == true ? _picked.add(c.id) : _picked.remove(c.id)),
+                title: Text(c.name),
+                subtitle: Text(
+                  '${c.phoneE164} · ${c.notifyWhatsapp ? 'WhatsApp' : 'SMS'}',
+                  style: const TextStyle(fontSize: 12),
+                ),
+              ),
+            const SizedBox(height: 8),
+            FilledButton(
+              onPressed: _picked.isEmpty ? null : () => Navigator.pop(context, _picked.toList()),
+              child: Text(l.sendLink),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_client.dart';
@@ -47,6 +48,17 @@ class TripsRepository {
   Future<TripShareResponse> share(String id) async =>
       TripShareResponse.fromJson(asJson(await _api.post('/trips/$id/share')));
 
+  /// Sends the tracking link to the chosen saved family contacts (WhatsApp or SMS).
+  Future<SendTripLinkResponse> sendLink(String id, List<String> contactIds) async =>
+      SendTripLinkResponse.fromJson(
+        asJson(
+          await _api.post(
+            '/trips/$id/share/send',
+            body: SendTripLinkDto(contactIds: contactIds).toJson(),
+          ),
+        ),
+      );
+
   Future<List<FamilyGroupResponse>> groups() async =>
       (await _api.getList('/family/groups')).map(FamilyGroupResponse.fromJson).toList();
 
@@ -76,14 +88,29 @@ final familyGroupsProvider = FutureProvider<List<FamilyGroupResponse>>(
   (ref) => ref.watch(tripsRepositoryProvider).groups(),
 );
 
-/// The active trip, and a timer that sends the location every minute while
-/// the traveller has sharing on (and only then).
+/// The active trip. While the traveller has sharing on (and only then) the
+/// location goes up every minute, whenever they move ~30 m (at most every
+/// 20 s), and as soon as the app comes back to the foreground.
 class ActiveTripController extends AsyncNotifier<TripResponse?> {
   Timer? _timer;
+  StreamSubscription<Fix>? _moves;
+  AppLifecycleListener? _life;
+  DateTime _lastSent = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// When the last real fix reached the server (null = none yet this session).
+  DateTime? get lastSent => _lastSent.millisecondsSinceEpoch == 0 ? null : _lastSent;
+
+  void _stop() {
+    _timer?.cancel();
+    unawaited(_moves?.cancel());
+    _moves = null;
+    _life?.dispose();
+    _life = null;
+  }
 
   @override
   Future<TripResponse?> build() async {
-    ref.onDispose(() => _timer?.cancel());
+    ref.onDispose(_stop);
     final signedIn = ref.watch(sessionProvider.select((s) => s.signedIn && !s.isGuest));
     if (!signedIn) return null;
     final trip = await ref.read(tripsRepositoryProvider).active();
@@ -92,20 +119,33 @@ class ActiveTripController extends AsyncNotifier<TripResponse?> {
   }
 
   void _schedule(TripResponse? trip) {
-    _timer?.cancel();
+    _stop();
     if (trip == null || !trip.sharingLocation) return;
     unawaited(_send(trip.id));
     _timer = Timer.periodic(const Duration(minutes: 1), (_) => _send(trip.id));
+    _moves = ref.read(locationServiceProvider).watch().listen((fix) {
+      if (DateTime.now().difference(_lastSent) < const Duration(seconds: 20)) return;
+      unawaited(_post(trip.id, fix));
+    }, onError: (Object _) {});
+    _life = AppLifecycleListener(onResume: () => unawaited(_send(trip.id)));
   }
 
   Future<void> _send(String id) async {
     try {
-      final fix = await ref.read(locationServiceProvider).current();
-      // Never share a guessed position as if it were real.
-      if (fix.approximate) return;
-      await ref.read(tripsRepositoryProvider).sendLocation(id, fix);
+      await _post(id, await ref.read(locationServiceProvider).current());
     } on Object {
       // Try again on the next tick.
+    }
+  }
+
+  Future<void> _post(String id, Fix fix) async {
+    // Never share a guessed or stale position as if it were real.
+    if (fix.approximate) return;
+    try {
+      await ref.read(tripsRepositoryProvider).sendLocation(id, fix);
+      _lastSent = DateTime.now();
+    } on Object {
+      // Next tick or movement retries.
     }
   }
 

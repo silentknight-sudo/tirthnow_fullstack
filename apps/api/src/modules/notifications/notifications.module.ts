@@ -1,3 +1,4 @@
+import { MessagesAdminController } from './messages-admin.controller';
 import { Module } from '@nestjs/common';
 import { CatalogModule } from '../catalog';
 import { IdentityModule } from '../identity';
@@ -17,7 +18,7 @@ import { TemplatesService } from './services/templates.service';
 
 @Module({
   imports: [IdentityModule, CatalogModule, OrdersModule, VendorsModule],
-  controllers: [NotificationsController, TemplatesAdminController],
+  controllers: [NotificationsController, TemplatesAdminController, MessagesAdminController],
   providers: [
     TemplatesService,
     BroadcastService,

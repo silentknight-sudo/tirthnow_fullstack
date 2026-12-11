@@ -111,6 +111,7 @@ Raw bodies are preserved for these routes (Nest `rawBody: true`).
 | `PRICING_MODEL` | `v2` | `v2` = base + GST + platform fee; `commission` = ADR-0010 |
 | `SALE_GST_BPS` | `1800` | GST added on the vendor's base price (basis points) |
 | `PLATFORM_FEE_BPS` | `500` | Platform charge added on the base price (basis points) |
+| `SUPPORT_CONTACT` | `support@tirthnow.example` | Support phone/email printed in booking, pickup and drop messages |
 | `VENDOR_AUTO_APPROVE` | `true` | List vendors on KYC submit until the admin panel can approve them |
 
 ## Release content switches (Dec 2026)

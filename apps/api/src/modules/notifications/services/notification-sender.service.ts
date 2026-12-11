@@ -15,7 +15,7 @@ import {
 } from '../../../core/providers';
 import { IdentityFacade } from '../../identity';
 import { TEMPLATES } from '../templates';
-import { readData } from './notifications.service';
+import { NotificationsService, readData } from './notifications.service';
 import { TemplatesService } from './templates.service';
 
 export type SendOutcome = 'sent' | 'failed' | 'skipped';
@@ -29,6 +29,7 @@ export class NotificationSender {
     private readonly prisma: PrismaService,
     private readonly identity: IdentityFacade,
     private readonly templates: TemplatesService,
+    private readonly notifications: NotificationsService,
     @Inject(PUSH_PROVIDER) private readonly push: PushProvider,
     @Inject(SMS_PROVIDER) private readonly sms: SmsProvider,
     @Inject(WHATSAPP_PROVIDER) private readonly whatsapp: WhatsAppProvider,
@@ -152,5 +153,25 @@ export class NotificationSender {
       { notificationId: n.id, channel: n.channel, reason },
       'notification not delivered',
     );
+    await this.fallback(n);
+  }
+
+  /** WhatsApp failed for good: try the template's fallback channel (SMS) once. */
+  private async fallback(n: Notification): Promise<void> {
+    const data = readData(n.data);
+    if (n.channel !== 'whatsapp' || !n.recipient || !data) return;
+    const tpl = TEMPLATES[data.template];
+    if (!('fallback' in tpl)) return;
+    try {
+      await this.notifications.notifyPhones({
+        recipients: [{ phone: n.recipient, lang: /[ऀ-ॿ]/.test(n.body) ? 'hi' : 'en' }],
+        key: data.template,
+        vars: data.vars,
+        channels: ['sms'],
+        dedupeKey: `fallback:${n.id}`,
+      });
+    } catch (err) {
+      this.logger.error({ err, notificationId: n.id }, 'fallback message not queued');
+    }
   }
 }

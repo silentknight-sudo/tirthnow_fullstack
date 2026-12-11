@@ -131,6 +131,18 @@ class NotificationSettingsScreen extends ConsumerWidget {
               value: p.bookingUpdates ?? true,
               onChanged: (v) => save(_copy(p, bookings: v)),
             ),
+            SwitchListTile(
+              title: Text(l.whatsappUpdates),
+              subtitle: Text(l.whatsappUpdatesHint, style: const TextStyle(fontSize: 12)),
+              value: p.whatsappUpdates ?? false,
+              onChanged: (v) => save(_copy(p, whatsapp: v)),
+            ),
+            SwitchListTile(
+              title: Text(l.emailUpdates),
+              subtitle: Text(l.emailUpdatesHint, style: const TextStyle(fontSize: 12)),
+              value: p.emailUpdates ?? true,
+              onChanged: (v) => save(_copy(p, email: v)),
+            ),
             ListTile(
               title: Text(l.remindMe),
               trailing: DropdownButton<int>(
@@ -181,7 +193,11 @@ class NotificationSettingsScreen extends ConsumerWidget {
     bool? aarti,
     bool? bookings,
     int? minutes,
+    bool? whatsapp,
+    bool? email,
   }) => NotificationPreferencesDto(
+    whatsappUpdates: whatsapp ?? p.whatsappUpdates,
+    emailUpdates: email ?? p.emailUpdates,
     aartiReminders: aarti ?? p.aartiReminders,
     bookingUpdates: bookings ?? p.bookingUpdates,
     defaultReminderMinutes: minutes ?? p.defaultReminderMinutes,

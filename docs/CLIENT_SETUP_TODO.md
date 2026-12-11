@@ -45,6 +45,19 @@ with the gateway id; text in the row overrides the built-in wording.
 Push notifications need no registration beyond the Firebase project (row 1); the
 mobile app must create the Android channels `orders`, `aarti`, `sos` and `general`.
 
+## Trip messages and family links (Dec 2026)
+
+- **WhatsApp (Meta Cloud API)**: get these four templates approved (Utility category, en + hi),
+  then set the names in Admin → Messages → Templates: `trip_confirmation` (name, code, service,
+  date, pickup, drop, amount, support), `trip_pickup` (name, pickup, code, support), `trip_drop`
+  (name, drop, code, support), `trip_share_link` (name, link). Set `WHATSAPP_PROVIDER=meta`.
+- **Email**: an SMTP account (`EMAIL_PROVIDER=smtp`) with SPF/DKIM on the sending domain.
+- **SMS fallback**: MSG91 + DLT registration of the same four texts (`SMS_PROVIDER=msg91`).
+- `SUPPORT_CONTACT`: the support phone or email printed in every message.
+- Until then the mock adapters record every message; Admin → Messages shows them.
+- Live location while the app is fully closed (background location) needs the Play Store
+  background-location declaration and is not enabled yet.
+
 ## Content the client team prepares (Phase 2)
 
 - **Knowledge base**: approve the catalog sync (`POST /v1/admin/knowledge-documents/sync-catalog`)

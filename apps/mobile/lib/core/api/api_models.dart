@@ -3802,26 +3802,36 @@ class NotificationPreferencesDto {
     this.aartiReminders,
     this.bookingUpdates,
     this.defaultReminderMinutes,
+    this.emailUpdates,
     this.marketing,
+    this.whatsappUpdates,
   });
 
   factory NotificationPreferencesDto.fromJson(Map<String, dynamic> json) => NotificationPreferencesDto(
         aartiReminders: json['aartiReminders'] == null ? null : json['aartiReminders'] as bool,
         bookingUpdates: json['bookingUpdates'] == null ? null : json['bookingUpdates'] as bool,
         defaultReminderMinutes: json['defaultReminderMinutes'] == null ? null : json['defaultReminderMinutes'] as num,
+        emailUpdates: json['emailUpdates'] == null ? null : json['emailUpdates'] as bool,
         marketing: json['marketing'] == null ? null : json['marketing'] as bool,
+        whatsappUpdates: json['whatsappUpdates'] == null ? null : json['whatsappUpdates'] as bool,
       );
 
   final bool? aartiReminders;
   final bool? bookingUpdates;
   final num? defaultReminderMinutes;
+  /// Booking emails (on unless turned off)
+  final bool? emailUpdates;
   final bool? marketing;
+  /// Opt-in for WhatsApp booking, pickup and drop messages
+  final bool? whatsappUpdates;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'aartiReminders': ?aartiReminders,
         'bookingUpdates': ?bookingUpdates,
         'defaultReminderMinutes': ?defaultReminderMinutes,
+        'emailUpdates': ?emailUpdates,
         'marketing': ?marketing,
+        'whatsappUpdates': ?whatsappUpdates,
       };
 }
 
@@ -3831,26 +3841,36 @@ class NotificationPrefsDto {
     this.aartiReminders,
     this.bookingUpdates,
     this.defaultReminderMinutes,
+    this.emailUpdates,
     this.marketing,
+    this.whatsappUpdates,
   });
 
   factory NotificationPrefsDto.fromJson(Map<String, dynamic> json) => NotificationPrefsDto(
         aartiReminders: json['aartiReminders'] == null ? null : json['aartiReminders'] as bool,
         bookingUpdates: json['bookingUpdates'] == null ? null : json['bookingUpdates'] as bool,
         defaultReminderMinutes: json['defaultReminderMinutes'] == null ? null : json['defaultReminderMinutes'] as num,
+        emailUpdates: json['emailUpdates'] == null ? null : json['emailUpdates'] as bool,
         marketing: json['marketing'] == null ? null : json['marketing'] as bool,
+        whatsappUpdates: json['whatsappUpdates'] == null ? null : json['whatsappUpdates'] as bool,
       );
 
   final bool? aartiReminders;
   final bool? bookingUpdates;
   final num? defaultReminderMinutes;
+  /// Booking emails (on unless turned off)
+  final bool? emailUpdates;
   final bool? marketing;
+  /// Opt-in for WhatsApp booking, pickup and drop messages
+  final bool? whatsappUpdates;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'aartiReminders': ?aartiReminders,
         'bookingUpdates': ?bookingUpdates,
         'defaultReminderMinutes': ?defaultReminderMinutes,
+        'emailUpdates': ?emailUpdates,
         'marketing': ?marketing,
+        'whatsappUpdates': ?whatsappUpdates,
       };
 }
 
@@ -5663,6 +5683,45 @@ class SearchResultResponse {
 }
 
 @immutable
+class SendTripLinkDto {
+  const SendTripLinkDto({
+    required this.contactIds,
+  });
+
+  factory SendTripLinkDto.fromJson(Map<String, dynamic> json) => SendTripLinkDto(
+        contactIds: (json['contactIds'] as List<dynamic>).map((dynamic x) => x as String).toList(),
+      );
+
+  /// Emergency contact ids chosen by the traveller
+  final List<String> contactIds;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'contactIds': contactIds,
+      };
+}
+
+@immutable
+class SendTripLinkResponse {
+  const SendTripLinkResponse({
+    required this.sent,
+    required this.shareUrl,
+  });
+
+  factory SendTripLinkResponse.fromJson(Map<String, dynamic> json) => SendTripLinkResponse(
+        sent: (json['sent'] as List<dynamic>).map((dynamic x) => TripLinkDelivery.fromJson(_map(x))).toList(),
+        shareUrl: json['shareUrl'] as String,
+      );
+
+  final List<TripLinkDelivery> sent;
+  final String shareUrl;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'sent': sent.map((x) => x.toJson()).toList(),
+        'shareUrl': shareUrl,
+      };
+}
+
+@immutable
 class SharedSosResponse {
   const SharedSosResponse({
     this.accuracyM,
@@ -6525,6 +6584,32 @@ class TriggerSosDto {
         'batteryPct': ?batteryPct,
         'lat': lat,
         'lng': lng,
+      };
+}
+
+@immutable
+class TripLinkDelivery {
+  const TripLinkDelivery({
+    required this.channel,
+    required this.contactId,
+    required this.name,
+  });
+
+  factory TripLinkDelivery.fromJson(Map<String, dynamic> json) => TripLinkDelivery(
+        channel: json['channel'] as String,
+        contactId: json['contactId'] as String,
+        name: json['name'] as String,
+      );
+
+  /// One of: whatsapp, sms.
+  final String channel;
+  final String contactId;
+  final String name;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'channel': channel,
+        'contactId': contactId,
+        'name': name,
       };
 }
 
@@ -7943,7 +8028,7 @@ class UpsertTemplateDto {
   /// DLT template id registered at the SMS gateway
   final String? dltTemplateId;
   final bool? isActive;
-  /// One of: order_confirmed, order_accepted, order_started, order_completed, order_cancelled, refund_processed, vendor_new_order, vendor_order_cancelled, review_reply, content_warning, vendor_status, payout_paid, payout_failed, aarti_live, aarti_reminder, sos_alert, sos_resolved, trip_started, trip_ended, family_trip_started, family_trip_ended, broadcast, emergency_broadcast.
+  /// One of: order_confirmed, order_accepted, order_started, order_completed, order_cancelled, refund_processed, vendor_new_order, vendor_order_cancelled, review_reply, content_warning, vendor_status, payout_paid, payout_failed, aarti_live, aarti_reminder, sos_alert, sos_resolved, trip_started, trip_ended, family_trip_started, family_trip_ended, trip_confirmation, trip_pickup, trip_drop, trip_share_link, broadcast, emergency_broadcast.
   final String key;
   final I18nTextDto? title;
   /// Approved WhatsApp template name

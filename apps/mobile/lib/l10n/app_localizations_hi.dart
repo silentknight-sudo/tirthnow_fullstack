@@ -3055,4 +3055,42 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get bookingFrom => 'कहाँ से';
+
+  @override
+  String get sendLinkToFamily => 'परिवार को लिंक भेजें';
+
+  @override
+  String get sendLinkHint =>
+      'उन्हें WhatsApp या SMS से ट्रैकिंग लिंक मिलेगा। यह किसी भी ब्राउज़र में खुलता है, ऐप की ज़रूरत नहीं।';
+
+  @override
+  String get sendLink => 'लिंक भेजें';
+
+  @override
+  String get addFamilyContactsFirst => 'पहले परिवार के संपर्क जोड़ें';
+
+  @override
+  String get waitingForGps => 'पहली GPS लोकेशन का इंतज़ार…';
+
+  @override
+  String get whatsappUpdates => 'WhatsApp अपडेट';
+
+  @override
+  String get whatsappUpdatesHint => 'बुकिंग, पिकअप और ड्रॉप संदेश WhatsApp पर';
+
+  @override
+  String get emailUpdates => 'ईमेल अपडेट';
+
+  @override
+  String get emailUpdatesHint => 'बुकिंग और यात्रा संदेश ईमेल पर';
+
+  @override
+  String linkSentTo(String names) {
+    return '$names को लिंक भेजा गया';
+  }
+
+  @override
+  String locationStale(int mins) {
+    return 'आख़िरी लोकेशन $mins मिनट पहले · पुरानी हो सकती है';
+  }
 }

@@ -15,6 +15,7 @@ import {
   type TripLocationDto,
   type TripPageResponse,
   type TripResponse,
+  type SendTripLinkResponse,
   type TripShareResponse,
 } from '../dto/trips.dto';
 
@@ -139,6 +140,36 @@ export class TripsService {
         ? `मेरी TirthNow तीर्थयात्रा "${trip.title}" शुरू हो गई है 🙏 यहाँ से मेरी यात्रा देखें: ${url}`
         : `My TirthNow pilgrimage "${trip.title}" has started 🙏 Follow my trip here: ${url}`;
     return { shareUrl: url, message };
+  }
+
+  /** Sends the link only to contacts the traveller picked (WhatsApp if they allowed it, else SMS). */
+  async sendLink(
+    user: AuthPrincipal,
+    id: string,
+    contactIds: string[],
+    lang: Lang,
+  ): Promise<SendTripLinkResponse> {
+    const { shareUrl } = await this.share(user, id, lang);
+    const token = shareUrl.split('/').pop() ?? '';
+    const chosen = (await this.identity.emergencyContacts(user.userId)).filter((c) =>
+      contactIds.includes(c.id),
+    );
+    if (!chosen.length) throw AppException.notFound('Choose at least one saved family contact');
+    const name = (await this.identity.publicProfiles([user.userId])).get(user.userId)?.displayName;
+    const sent: SendTripLinkResponse['sent'] = [];
+    for (const c of chosen) {
+      const channel = c.notifyWhatsapp ? 'whatsapp' : 'sms';
+      await this.notifications.notifyPhones({
+        recipients: [{ phone: c.phoneE164, lang }],
+        key: 'trip_share_link',
+        vars: { name: name ?? 'Your family member', link: shareUrl },
+        channels: [channel],
+        // Same contact within 10 minutes = a repeated tap or retry, not a new send.
+        dedupeKey: `trip:${id}:${token}:${c.id}:${String(Math.floor(Date.now() / 600_000))}`,
+      });
+      sent.push({ contactId: c.id, name: c.name, channel });
+    }
+    return { shareUrl, sent };
   }
 
   async unshare(user: AuthPrincipal, id: string): Promise<void> {
@@ -376,6 +407,17 @@ const esc = (s: string) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c,
   );
 
+/** Older than this, the browser page labels the location as possibly out of date. */
+export const STALE_LOCATION_MS = 5 * 60_000;
+
+function freshness(at: string | null, ist: (iso: string) => string): string {
+  if (!at) return '<p class="warn">Waiting for the first location update…</p>';
+  const mins = Math.floor((Date.now() - new Date(at).getTime()) / 60_000);
+  if (mins * 60_000 >= STALE_LOCATION_MS)
+    return `<p class="warn">Last updated ${String(mins)} min ago (${esc(ist(at))} IST) · may be out of date. The phone may be offline or the app closed.</p>`;
+  return `<p class="live">● Live · updated ${mins < 1 ? 'just now' : `${String(mins)} min ago`} (${esc(ist(at))} IST)</p>`;
+}
+
 /** Browser view of a shared trip link (auto-refreshes while live). */
 export function sharedTripHtml(v: SharedTripResponse): string {
   const ist = (iso: string) =>
@@ -386,7 +428,7 @@ export function sharedTripHtml(v: SharedTripResponse): string {
     });
   const loc =
     v.sharing && v.lat !== null && v.lng !== null
-      ? `<div class="card"><p class="muted">Live location · updated ${esc(v.locationAt ? ist(v.locationAt) : '')} IST</p>
+      ? `<div class="card">${freshness(v.locationAt, ist)}
          <iframe title="map" loading="lazy" src="https://www.google.com/maps?q=${String(v.lat)},${String(v.lng)}&z=15&output=embed"></iframe>
          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${String(v.lat)},${String(v.lng)}">Open in Google Maps</a></div>`
       : `<div class="card muted">${v.status === 'active' ? `${esc(v.name)} is not sharing their location right now.` : 'This trip has ended.'}</div>`;
@@ -394,7 +436,7 @@ export function sharedTripHtml(v: SharedTripResponse): string {
 <meta name="robots" content="noindex"><title>TirthNow · ${esc(v.title)}</title>${v.status === 'active' ? '<meta http-equiv="refresh" content="30">' : ''}
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#FFFCF7;color:#1F2333}header{background:#1B2A4E;color:#fff;padding:20px;border-bottom:4px solid #FF9933}
 header b{font-size:22px}header b span{color:#FF9933}main{max-width:34rem;margin:0 auto;padding:16px}.pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:700;color:#fff;background:${v.status === 'active' ? '#2F9E44' : '#6B7083'}}
-.card{background:#fff;border:1px solid #E7E2D9;border-radius:14px;padding:14px;margin:12px 0}.muted{color:#6B7083}iframe{width:100%;height:260px;border:0;border-radius:10px}
+.card{background:#fff;border:1px solid #E7E2D9;border-radius:14px;padding:14px;margin:12px 0}.muted{color:#6B7083}.warn{color:#B45309;background:#FEF3C7;padding:8px;border-radius:8px;font-weight:600}.live{color:#2F9E44;font-weight:700}iframe{width:100%;height:260px;border:0;border-radius:10px}
 .btn{display:block;text-align:center;margin-top:10px;padding:12px;background:#FF9933;color:#fff;border-radius:10px;text-decoration:none;font-weight:700}</style>
 </head><body><header><b>Tirth<span>Now</span></b><div>${esc(v.name)}'s pilgrimage</div></header><main>
 <h2>${esc(v.title)}</h2><span class="pill">${v.status === 'active' ? 'Trip in progress' : 'Completed'}</span>

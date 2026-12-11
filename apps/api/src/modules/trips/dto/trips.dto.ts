@@ -1,5 +1,8 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
+  ArrayMaxSize,
+  ArrayMinSize,
+  IsArray,
   IsBoolean,
   IsInt,
   IsLatitude,
@@ -76,6 +79,26 @@ export class TripPageResponse {
 export class TripShareResponse {
   @ApiProperty() shareUrl!: string;
   @ApiProperty({ description: 'Ready-made text for WhatsApp or SMS' }) message!: string;
+}
+
+export class SendTripLinkDto {
+  @ApiProperty({ type: [String], description: 'Emergency contact ids chosen by the traveller' })
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(10)
+  @IsUUID('4', { each: true })
+  contactIds!: string[];
+}
+
+export class TripLinkDelivery {
+  @ApiProperty() contactId!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty({ enum: ['whatsapp', 'sms'] }) channel!: 'whatsapp' | 'sms';
+}
+
+export class SendTripLinkResponse {
+  @ApiProperty() shareUrl!: string;
+  @ApiProperty({ type: [TripLinkDelivery] }) sent!: TripLinkDelivery[];
 }
 
 export class SharedTripResponse {

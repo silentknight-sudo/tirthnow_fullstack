@@ -440,6 +440,40 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/admin/messages': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Outbound message log (WhatsApp, SMS, email, push) */
+    get: operations['MessagesAdminController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/messages/{id}/retry': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Queue a failed message again */
+    post: operations['MessagesAdminController_retry'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/admin/moderation/{reportId}/action': {
     parameters: {
       query?: never;
@@ -2710,6 +2744,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/trips/{id}/share/send': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Send the tracking link to chosen emergency contacts (WhatsApp or SMS) */
+    post: operations['TripsController_sendLink'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/trips/{id}/sharing': {
     parameters: {
       query?: never;
@@ -4907,13 +4958,21 @@ export interface components {
       aartiReminders?: boolean;
       bookingUpdates?: boolean;
       defaultReminderMinutes?: number;
+      /** @description Booking emails (on unless turned off) */
+      emailUpdates?: boolean;
       marketing?: boolean;
+      /** @description Opt-in for WhatsApp booking, pickup and drop messages */
+      whatsappUpdates?: boolean;
     };
     NotificationPrefsDto: {
       aartiReminders?: boolean;
       bookingUpdates?: boolean;
       defaultReminderMinutes?: number;
+      /** @description Booking emails (on unless turned off) */
+      emailUpdates?: boolean;
       marketing?: boolean;
+      /** @description Opt-in for WhatsApp booking, pickup and drop messages */
+      whatsappUpdates?: boolean;
     };
     NotificationResponse: {
       body: string;
@@ -5441,6 +5500,14 @@ export interface components {
       /** @example temple */
       type: string;
     };
+    SendTripLinkDto: {
+      /** @description Emergency contact ids chosen by the traveller */
+      contactIds: string[];
+    };
+    SendTripLinkResponse: {
+      sent: components['schemas']['TripLinkDelivery'][];
+      shareUrl: string;
+    };
     SharedSosResponse: {
       accuracyM: number | null;
       batteryPct: number | null;
@@ -5677,6 +5744,12 @@ export interface components {
       lat: number;
       /** @example 77.6996 */
       lng: number;
+    };
+    TripLinkDelivery: {
+      /** @enum {string} */
+      channel: 'whatsapp' | 'sms';
+      contactId: string;
+      name: string;
     };
     TripLocationDto: {
       /** @example 12 */
@@ -6275,6 +6348,10 @@ export interface components {
         | 'trip_ended'
         | 'family_trip_started'
         | 'family_trip_ended'
+        | 'trip_confirmation'
+        | 'trip_pickup'
+        | 'trip_drop'
+        | 'trip_share_link'
         | 'broadcast'
         | 'emergency_broadcast';
       title?: components['schemas']['I18nTextDto'];
@@ -7127,6 +7204,42 @@ export interface operations {
     requestBody?: never;
     responses: {
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  MessagesAdminController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  MessagesAdminController_retry: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
         headers: {
           [name: string]: unknown;
         };
@@ -10942,6 +11055,31 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  TripsController_sendLink: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SendTripLinkDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SendTripLinkResponse'];
+        };
       };
     };
   };

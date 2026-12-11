@@ -29,6 +29,8 @@ import {
   TripLocationDto,
   TripPageResponse,
   TripResponse,
+  SendTripLinkDto,
+  SendTripLinkResponse,
   TripShareResponse,
   TripSharingDto,
 } from '../dto/trips.dto';
@@ -108,6 +110,21 @@ export class TripsController {
     @ReqLang() lang: Lang,
   ): Promise<TripShareResponse> {
     return this.trips.share(u, id, lang);
+  }
+
+  @Post(':id/share/send')
+  @HttpCode(200)
+  @ApiOperation({
+    summary: 'Send the tracking link to chosen emergency contacts (WhatsApp or SMS)',
+  })
+  @ApiOkResponse({ type: SendTripLinkResponse })
+  sendLink(
+    @CurrentUser() u: AuthPrincipal,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: SendTripLinkDto,
+    @ReqLang() lang: Lang,
+  ): Promise<SendTripLinkResponse> {
+    return this.trips.sendLink(u, id, dto.contactIds, lang);
   }
 
   @Delete(':id/share')

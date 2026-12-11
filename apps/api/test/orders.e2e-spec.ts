@@ -1,3 +1,4 @@
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { InventoryFacade } from '../src/modules/inventory';
 import { OrdersProcessor } from '../src/modules/orders';
 import { PaymentsProcessor, PayoutsProcessor } from '../src/modules/payments';
@@ -537,6 +538,46 @@ describe('orders and payments', () => {
       subStatus: 'driver_assigned',
       details: { cab: { vehicle: { registrationNo: 'UP85AT1001', driverName: 'Ramesh' } } },
     });
+    // Pickup and drop greetings come from the stored order, once each, even if events repeat.
+    const cabId = cabOrder.body.order.id as string;
+    for (const step of ['start', 'complete'])
+      await t.http
+        .post(`/v1/vendors/${cab.vendorId}/orders/${cabId}/${step}`)
+        .set(...bearer(cab.token))
+        .expect(200);
+    const tripRows = async () =>
+      (
+        await t.prisma.notification.findMany({
+          where: { data: { path: ['payload', 'orderId'], equals: cabId } },
+        })
+      )
+        .map((n) => (n.data as { template: string }).template)
+        .filter((k) => k.startsWith('trip_'));
+    for (let i = 0; i < 40 && (await tripRows()).length < 3; i++)
+      await new Promise((r) => setTimeout(r, 50));
+    expect([...new Set(await tripRows())].sort()).toEqual([
+      'trip_confirmation',
+      'trip_drop',
+      'trip_pickup',
+    ]);
+    const confirmation = await t.prisma.notification.findFirst({
+      where: {
+        data: { path: ['template'], equals: 'trip_confirmation' },
+        channel: { not: 'in_app' },
+      },
+    });
+    expect(confirmation?.body).toContain(cabOrder.body.order.code as string);
+    t.app.get(EventEmitter2).emit('order.completed', {
+      orderId: cabId,
+      userId: confirmation?.userId,
+      code: cabOrder.body.order.code,
+      type: 'cab',
+      status: 'completed',
+    });
+    await new Promise((r) => setTimeout(r, 300));
+    expect((await tripRows()).filter((k) => k === 'trip_drop')).toHaveLength(
+      (await tripRows()).filter((k) => k === 'trip_pickup').length,
+    );
     await book({
       type: 'cab',
       cab: {

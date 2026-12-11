@@ -14,6 +14,9 @@ class Fix {
 
 abstract interface class LocationService {
   Future<Fix> current();
+
+  /// Real GPS fixes as the phone moves (at most every [minMove] metres). Empty if not allowed.
+  Stream<Fix> watch({int minMove = 30});
 }
 
 class GeolocatorLocationService implements LocationService {
@@ -37,10 +40,20 @@ class GeolocatorLocationService implements LocationService {
       return Fix(p.latitude, p.longitude, accuracyM: p.accuracy);
     } on Object {
       final last = await Geolocator.getLastKnownPosition().catchError((Object _) => null);
-      return last == null
-          ? _fallback
-          : Fix(last.latitude, last.longitude, accuracyM: last.accuracy);
+      if (last == null) return _fallback;
+      // An old cached fix is not "where they are now": mark it so it is never shared as live.
+      final old = DateTime.now().difference(last.timestamp) > const Duration(minutes: 2);
+      return Fix(last.latitude, last.longitude, accuracyM: last.accuracy, approximate: old);
     }
+  }
+
+  @override
+  Stream<Fix> watch({int minMove = 30}) async* {
+    final perm = await Geolocator.checkPermission();
+    if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) return;
+    yield* Geolocator.getPositionStream(
+      locationSettings: LocationSettings(accuracy: LocationAccuracy.high, distanceFilter: minMove),
+    ).map((p) => Fix(p.latitude, p.longitude, accuracyM: p.accuracy));
   }
 }
 

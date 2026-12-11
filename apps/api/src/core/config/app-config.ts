@@ -53,6 +53,7 @@ export interface AppConfig {
     saleGstBps: number;
     platformFeeBps: number;
     vendorAutoApprove: boolean;
+    supportContact: string;
   };
   rewards: {
     signupCoins: number;
@@ -205,6 +206,7 @@ export function loadConfig(source: NodeJS.ProcessEnv): AppConfig {
       saleGstBps: e.SALE_GST_BPS,
       platformFeeBps: e.PLATFORM_FEE_BPS,
       vendorAutoApprove: e.VENDOR_AUTO_APPROVE,
+      supportContact: e.SUPPORT_CONTACT,
     },
     rewards: {
       signupCoins: e.REWARD_SIGNUP_COINS,

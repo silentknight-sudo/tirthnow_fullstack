@@ -15,6 +15,8 @@ export interface BuiltInTemplate {
   /** Android notification channel configured in the app. */
   androidChannel: 'orders' | 'aarti' | 'sos' | 'general';
   priority: 'normal' | 'high';
+  /** Channel to try once when WhatsApp fails for good (e.g. number not on WhatsApp). */
+  fallback?: 'sms';
 }
 
 /**
@@ -270,6 +272,62 @@ export const TEMPLATES = {
     variables: ['name', 'trip'],
     androidChannel: 'general',
     priority: 'normal',
+  },
+  // ── Trip messages (email + WhatsApp) — sent only from verified booking events ──
+  trip_confirmation: {
+    channels: ['email', 'whatsapp'],
+    category: 'orders',
+    title: {
+      en: 'Your TirthNow booking {{code}} is confirmed',
+      hi: 'आपकी TirthNow बुकिंग {{code}} की पुष्टि हो गई',
+    },
+    body: {
+      en: 'Radhe Radhe {{name}} 🙏\n\nYour booking is confirmed.\nBooking ID: {{code}}\nService: {{service}}\nDate: {{date}}\nPickup: {{pickup}}\nDrop: {{drop}}\nAmount paid: {{amount}}\n\nNeed help? {{support}}\nWishing you a blessed yatra — Team TirthNow',
+      hi: 'राधे राधे {{name}} 🙏\n\nआपकी बुकिंग की पुष्टि हो गई है।\nबुकिंग आईडी: {{code}}\nसेवा: {{service}}\nतारीख: {{date}}\nपिकअप: {{pickup}}\nड्रॉप: {{drop}}\nभुगतान: {{amount}}\n\nसहायता चाहिए? {{support}}\nआपकी यात्रा मंगलमय हो — टीम TirthNow',
+    },
+    variables: ['name', 'code', 'service', 'date', 'pickup', 'drop', 'amount', 'support'],
+    androidChannel: 'orders',
+    priority: 'high',
+    fallback: 'sms',
+  },
+  trip_pickup: {
+    channels: ['email', 'whatsapp'],
+    category: 'orders',
+    title: { en: 'Your yatra has begun 🙏', hi: 'आपकी यात्रा शुरू हो गई 🙏' },
+    body: {
+      en: 'Radhe Radhe {{name}} 🙏\nYou have been picked up from {{pickup}} for booking {{code}}. Sit back and enjoy the darshan of Braj. Have a safe and peaceful journey!\nHelp: {{support}}',
+      hi: 'राधे राधे {{name}} 🙏\nबुकिंग {{code}} के लिए आपको {{pickup}} से पिकअप कर लिया गया है। आराम से ब्रज के दर्शन का आनंद लें। आपकी यात्रा सुरक्षित और शांतिमय हो!\nसहायता: {{support}}',
+    },
+    variables: ['name', 'pickup', 'code', 'support'],
+    androidChannel: 'orders',
+    priority: 'high',
+    fallback: 'sms',
+  },
+  trip_drop: {
+    channels: ['email', 'whatsapp'],
+    category: 'orders',
+    title: { en: 'You have reached safely 🙏', hi: 'आप सुरक्षित पहुँच गए 🙏' },
+    body: {
+      en: 'Radhe Radhe {{name}} 🙏\nYou have been dropped at {{drop}} (booking {{code}}). Thank you for travelling with TirthNow. May Shri Radha Krishna bless your yatra!\nHelp: {{support}}',
+      hi: 'राधे राधे {{name}} 🙏\nआपको {{drop}} पर छोड़ दिया गया है (बुकिंग {{code}})। TirthNow के साथ यात्रा करने के लिए धन्यवाद। श्री राधा कृष्ण आपकी यात्रा सफल करें!\nसहायता: {{support}}',
+    },
+    variables: ['name', 'drop', 'code', 'support'],
+    androidChannel: 'orders',
+    priority: 'normal',
+    fallback: 'sms',
+  },
+  trip_share_link: {
+    channels: ['whatsapp', 'sms'],
+    category: 'safety',
+    title: { en: "Follow {{name}}'s yatra", hi: '{{name}} की यात्रा देखें' },
+    body: {
+      en: '{{name}} is sharing their live location with you on TirthNow 🙏 Open to see where they are: {{link}}',
+      hi: '{{name}} TirthNow पर आपके साथ अपनी लाइव लोकेशन साझा कर रहे हैं 🙏 वे कहाँ हैं, यहाँ देखें: {{link}}',
+    },
+    variables: ['name', 'link'],
+    androidChannel: 'general',
+    priority: 'high',
+    fallback: 'sms',
   },
   broadcast: {
     channels: ['push', 'in_app'],

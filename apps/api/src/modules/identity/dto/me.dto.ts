@@ -35,6 +35,14 @@ export class NotificationPrefsDto {
   @ApiPropertyOptional() @IsOptional() @IsBoolean() aartiReminders?: boolean;
   @ApiPropertyOptional() @IsOptional() @IsBoolean() bookingUpdates?: boolean;
   @ApiPropertyOptional() @IsOptional() @IsBoolean() marketing?: boolean;
+  @ApiPropertyOptional({ description: 'Opt-in for WhatsApp booking, pickup and drop messages' })
+  @IsOptional()
+  @IsBoolean()
+  whatsappUpdates?: boolean;
+  @ApiPropertyOptional({ description: 'Booking emails (on unless turned off)' })
+  @IsOptional()
+  @IsBoolean()
+  emailUpdates?: boolean;
   @ApiPropertyOptional({ minimum: 5, maximum: 120 })
   @IsOptional()
   @IsInt()

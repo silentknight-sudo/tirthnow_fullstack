@@ -127,3 +127,34 @@ export interface TempleRow {
   crowdLevel: number;
   tags: string[];
 }
+
+export type MessageRow = {
+  id: string;
+  channel: string;
+  status: string;
+  recipient: string | null;
+  template: string | null;
+  orderId: string | null;
+  title: string | null;
+  body: string;
+  error: string | null;
+  providerMessageId: string | null;
+  createdAt: string;
+  sentAt: string | null;
+};
+
+type I18n = { en: string; hi?: string };
+export type TemplateRow = {
+  key: string;
+  channels: string[];
+  category: string;
+  variables: string[];
+  builtIn: { title: I18n; body: I18n };
+  overrides: {
+    id: string;
+    channel: string;
+    bodyI18n: I18n | null;
+    whatsappTemplateName: string | null;
+    isActive: boolean;
+  }[];
+};

@@ -953,5 +953,16 @@
   "tripCompleted": "यात्रा पूरी हुई!",
   "thanksForTravelling": "TirthNow के साथ यात्रा करने के लिए धन्यवाद 🙏",
   "discount": "छूट",
-  "bookingFrom": "कहाँ से"
+  "bookingFrom": "कहाँ से",
+  "sendLinkToFamily": "परिवार को लिंक भेजें",
+  "sendLinkHint": "उन्हें WhatsApp या SMS से ट्रैकिंग लिंक मिलेगा। यह किसी भी ब्राउज़र में खुलता है, ऐप की ज़रूरत नहीं।",
+  "sendLink": "लिंक भेजें",
+  "addFamilyContactsFirst": "पहले परिवार के संपर्क जोड़ें",
+  "waitingForGps": "पहली GPS लोकेशन का इंतज़ार…",
+  "whatsappUpdates": "WhatsApp अपडेट",
+  "whatsappUpdatesHint": "बुकिंग, पिकअप और ड्रॉप संदेश WhatsApp पर",
+  "emailUpdates": "ईमेल अपडेट",
+  "emailUpdatesHint": "बुकिंग और यात्रा संदेश ईमेल पर",
+  "linkSentTo": "{names} को लिंक भेजा गया",
+  "locationStale": "आख़िरी लोकेशन {mins} मिनट पहले · पुरानी हो सकती है"
 }

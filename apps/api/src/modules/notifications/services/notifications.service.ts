@@ -30,6 +30,8 @@ export interface NotifyUsersInput {
   channels?: NotifChannel[];
   /** Deliver push immediately from the caller instead of via the queue (SOS). */
   enqueue?: boolean;
+  /** Send each channel once per key: a retried event finds the earlier row and sends nothing. */
+  dedupeKey?: string;
 }
 
 export interface NotifyPhonesInput {
@@ -38,6 +40,8 @@ export interface NotifyPhonesInput {
   vars: Vars;
   channels: ('sms' | 'whatsapp')[];
   enqueue?: boolean;
+  /** Per recipient: `${dedupeKey}:${phone}` is sent once per channel. */
+  dedupeKey?: string;
 }
 
 /** Stored on each row so the sender can re-render for gateways that need template params. */
@@ -66,6 +70,20 @@ export function allowedByPrefs(
   }
 }
 
+/**
+ * Consent per outside channel: WhatsApp needs the user's opt-in (WhatsApp Business rules);
+ * email goes to the registered address unless turned off.
+ */
+function firstName(u: UserContact): string {
+  return u.displayName?.trim().split(/\s+/)[0] || 'Yatri';
+}
+
+export function channelConsented(channel: NotifChannel, prefs: Record<string, unknown>): boolean {
+  if (channel === 'whatsapp') return prefs.whatsappUpdates === true;
+  if (channel === 'email') return prefs.emailUpdates !== false;
+  return true;
+}
+
 @Injectable()
 export class NotificationsService {
   constructor(
@@ -87,7 +105,16 @@ export class NotificationsService {
     const outbound: string[] = [];
     for (const user of users) {
       const lang = langOf(user);
-      for (const channel of channels) {
+      const vars = 'name' in input.vars ? input.vars : { ...input.vars, name: firstName(user) };
+      const userChannels = [...channels];
+      // No WhatsApp opt-in: transactional SMS carries the template instead.
+      if (
+        'fallback' in tpl &&
+        channels.includes('whatsapp') &&
+        !channelConsented('whatsapp', user.notificationPrefs)
+      )
+        userChannels.push('sms');
+      for (const channel of userChannels) {
         const recipient =
           channel === 'sms' || channel === 'whatsapp'
             ? user.phoneE164
@@ -96,16 +123,18 @@ export class NotificationsService {
               : null;
         if ((channel === 'sms' || channel === 'whatsapp' || channel === 'email') && !recipient)
           continue;
+        if (!channelConsented(channel, user.notificationPrefs)) continue;
         const row = await this.createRow(
           user.id,
           channel,
           recipient,
           input.key,
           lang,
-          input.vars,
+          vars,
           input.payload ?? {},
+          input.dedupeKey ? `${input.dedupeKey}:${user.id}` : null,
         );
-        if (channel !== 'in_app') outbound.push(row.id);
+        if (row && channel !== 'in_app') outbound.push(row.id);
       }
     }
     if (input.enqueue !== false) await this.enqueue(outbound, tpl.priority);
@@ -117,8 +146,17 @@ export class NotificationsService {
     const ids: string[] = [];
     for (const r of input.recipients) {
       for (const channel of input.channels) {
-        const row = await this.createRow(null, channel, r.phone, input.key, r.lang, input.vars, {});
-        ids.push(row.id);
+        const row = await this.createRow(
+          null,
+          channel,
+          r.phone,
+          input.key,
+          r.lang,
+          input.vars,
+          {},
+          input.dedupeKey ? `${input.dedupeKey}:${r.phone}` : null,
+        );
+        if (row) ids.push(row.id);
       }
     }
     if (input.enqueue !== false) await this.enqueue(ids, TEMPLATES[input.key].priority);
@@ -144,23 +182,38 @@ export class NotificationsService {
     lang: Lang,
     vars: Vars,
     payload: Record<string, string>,
-  ): Promise<Notification> {
+    dedupeKey: string | null = null,
+  ): Promise<Notification | null> {
+    if (dedupeKey) {
+      const seen = await this.prisma.notification.findUnique({
+        where: { dedupeKey_channel: { dedupeKey, channel } },
+        select: { id: true },
+      });
+      if (seen) return null;
+    }
     const r = await this.templates.resolve(key, channel, lang, vars);
     const data: NotificationData = { payload, template: key, vars };
-    return this.prisma.notification.create({
-      data: {
-        userId,
-        templateId: r.templateId,
-        channel,
-        recipient,
-        title: r.title,
-        body: r.body,
-        data: data as unknown as Prisma.InputJsonObject,
-        // In-app rows are delivered by being stored.
-        status: channel === 'in_app' ? 'delivered' : 'queued',
-        sentAt: channel === 'in_app' ? new Date() : null,
-      },
-    });
+    return this.prisma.notification
+      .create({
+        data: {
+          userId,
+          templateId: r.templateId,
+          channel,
+          recipient,
+          title: r.title,
+          body: r.body,
+          data: data as unknown as Prisma.InputJsonObject,
+          // In-app rows are delivered by being stored.
+          status: channel === 'in_app' ? 'delivered' : 'queued',
+          sentAt: channel === 'in_app' ? new Date() : null,
+          dedupeKey,
+        },
+      })
+      .catch((err: unknown) => {
+        // Two deliveries of the same event raced: the other one owns the message.
+        if (dedupeKey && (err as { code?: string }).code === 'P2002') return null;
+        throw err;
+      });
   }
 
   // ───────────── notification centre ─────────────

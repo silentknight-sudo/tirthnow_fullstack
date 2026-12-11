@@ -3062,4 +3062,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingFrom => 'From';
+
+  @override
+  String get sendLinkToFamily => 'Send link to family';
+
+  @override
+  String get sendLinkHint =>
+      'They get a tracking link by WhatsApp or SMS. It opens in any browser, no app needed.';
+
+  @override
+  String get sendLink => 'Send link';
+
+  @override
+  String get addFamilyContactsFirst => 'Add family contacts first';
+
+  @override
+  String get waitingForGps => 'Waiting for the first GPS fix…';
+
+  @override
+  String get whatsappUpdates => 'WhatsApp updates';
+
+  @override
+  String get whatsappUpdatesHint => 'Booking confirmation, pickup and drop messages on WhatsApp';
+
+  @override
+  String get emailUpdates => 'Email updates';
+
+  @override
+  String get emailUpdatesHint => 'Booking confirmation and trip messages by email';
+
+  @override
+  String linkSentTo(String names) {
+    return 'Link sent to $names';
+  }
+
+  @override
+  String locationStale(int mins) {
+    return 'Last location $mins min ago · may be out of date';
+  }
 }
