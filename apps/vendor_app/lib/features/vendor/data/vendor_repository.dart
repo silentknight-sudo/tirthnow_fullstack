@@ -73,14 +73,21 @@ class VendorRepository {
     ];
   }
 
-  Future<void> orderAction(String id, String orderId, String action, {String? reason}) async =>
-      _api.post(
-        '/vendors/$id/orders/$orderId/$action',
-        body: reason == null ? null : {'reason': reason},
-        idempotencyKey: action == 'cancel' || action == 'reject'
-            ? ApiClient.newIdempotencyKey()
-            : null,
-      );
+  Future<void> orderAction(
+    String id,
+    String orderId,
+    String action, {
+    String? reason,
+    String? otp,
+  }) async => _api.post(
+    '/vendors/$id/orders/$orderId/$action',
+    body: otp != null
+        ? {'otp': otp}
+        : reason == null
+        ? null
+        : {'reason': reason},
+    idempotencyKey: action == 'cancel' || action == 'reject' ? ApiClient.newIdempotencyKey() : null,
+  );
 
   Future<List<ReviewResponse>> reviews(String id) async {
     final page = await _api.getJson('/vendors/$id/reviews');

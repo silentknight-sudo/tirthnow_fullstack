@@ -582,6 +582,8 @@ class CabQuoteResponse {
     required this.farePaise,
     required this.fixedRoute,
     required this.nightSurchargeApplied,
+    required this.pickupEtaMin,
+    this.polyline,
     required this.seats,
     required this.vendorId,
     required this.vendorName,
@@ -595,6 +597,8 @@ class CabQuoteResponse {
         farePaise: json['farePaise'] as num,
         fixedRoute: json['fixedRoute'] as bool,
         nightSurchargeApplied: json['nightSurchargeApplied'] as bool,
+        pickupEtaMin: json['pickupEtaMin'] as num,
+        polyline: json['polyline'] == null ? null : json['polyline'] as String,
         seats: json['seats'] as num,
         vendorId: json['vendorId'] as String,
         vendorName: json['vendorName'] as String,
@@ -609,6 +613,10 @@ class CabQuoteResponse {
   final num farePaise;
   final bool fixedRoute;
   final bool nightSurchargeApplied;
+  /// Minutes until a driver can reach the pickup (estimate)
+  final num pickupEtaMin;
+  /// Encoded route polyline (Google)
+  final String? polyline;
   final num seats;
   final String vendorId;
   final String vendorName;
@@ -621,6 +629,8 @@ class CabQuoteResponse {
         'farePaise': farePaise,
         'fixedRoute': fixedRoute,
         'nightSurchargeApplied': nightSurchargeApplied,
+        'pickupEtaMin': pickupEtaMin,
+        'polyline': ?polyline,
         'seats': seats,
         'vendorId': vendorId,
         'vendorName': vendorName,
@@ -4402,6 +4412,39 @@ class PayoutResponse {
 }
 
 @immutable
+class PlaceDetailsResponse {
+  const PlaceDetailsResponse({
+    required this.address,
+    required this.lat,
+    required this.lng,
+    required this.name,
+    required this.placeId,
+  });
+
+  factory PlaceDetailsResponse.fromJson(Map<String, dynamic> json) => PlaceDetailsResponse(
+        address: json['address'] as String,
+        lat: json['lat'] as num,
+        lng: json['lng'] as num,
+        name: json['name'] as String,
+        placeId: json['placeId'] as String,
+      );
+
+  final String address;
+  final num lat;
+  final num lng;
+  final String name;
+  final String placeId;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'address': address,
+        'lat': lat,
+        'lng': lng,
+        'name': name,
+        'placeId': placeId,
+      };
+}
+
+@immutable
 class PlaceDto {
   const PlaceDto({
     this.address,
@@ -4423,6 +4466,31 @@ class PlaceDto {
         'address': ?address,
         'lat': lat,
         'lng': lng,
+      };
+}
+
+@immutable
+class PlaceSuggestionResponse {
+  const PlaceSuggestionResponse({
+    required this.placeId,
+    required this.subtitle,
+    required this.title,
+  });
+
+  factory PlaceSuggestionResponse.fromJson(Map<String, dynamic> json) => PlaceSuggestionResponse(
+        placeId: json['placeId'] as String,
+        subtitle: json['subtitle'] as String,
+        title: json['title'] as String,
+      );
+
+  final String placeId;
+  final String subtitle;
+  final String title;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'placeId': placeId,
+        'subtitle': subtitle,
+        'title': title,
       };
 }
 
@@ -5293,6 +5361,23 @@ class RestaurantResponse {
 }
 
 @immutable
+class ReverseGeocodeResponse {
+  const ReverseGeocodeResponse({
+    required this.address,
+  });
+
+  factory ReverseGeocodeResponse.fromJson(Map<String, dynamic> json) => ReverseGeocodeResponse(
+        address: json['address'] as String,
+      );
+
+  final String address;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'address': address,
+      };
+}
+
+@immutable
 class ReviewAuthorResponse {
   const ReviewAuthorResponse({
     this.avatarUrl,
@@ -6008,6 +6093,24 @@ class StaffResponse {
         'isActive': isActive,
         'permissions': permissions,
         'userId': userId,
+      };
+}
+
+@immutable
+class StartOrderDto {
+  const StartOrderDto({
+    this.otp,
+  });
+
+  factory StartOrderDto.fromJson(Map<String, dynamic> json) => StartOrderDto(
+        otp: json['otp'] == null ? null : json['otp'] as String,
+      );
+
+  /// Ride OTP the passenger reads out (required for cabs)
+  final String? otp;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'otp': ?otp,
       };
 }
 

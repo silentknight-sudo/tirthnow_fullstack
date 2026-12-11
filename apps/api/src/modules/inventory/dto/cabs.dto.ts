@@ -7,9 +7,12 @@ import {
   IsDateString,
   IsEnum,
   IsInt,
+  IsLatitude,
+  IsLongitude,
   IsOptional,
   IsString,
   IsUUID,
+  Length,
   Matches,
   Max,
   MaxLength,
@@ -113,6 +116,10 @@ export class CabQuoteResponse {
   @ApiProperty() nightSurchargeApplied!: boolean;
   @ApiProperty() fixedRoute!: boolean;
   @ApiProperty() seats!: number;
+  @ApiProperty({ type: String, nullable: true, description: 'Encoded route polyline (Google)' })
+  polyline!: string | null;
+  @ApiProperty({ description: 'Minutes until a driver can reach the pickup (estimate)' })
+  pickupEtaMin!: number;
 }
 
 export class CabFareResponse {
@@ -124,4 +131,36 @@ export class CabFareResponse {
   @ApiProperty() minFarePaise!: number;
   @ApiProperty() nightSurchargePct!: number;
   @ApiProperty({ type: [FixedRouteDto] }) fixedRoutes!: FixedRouteDto[];
+}
+
+export class PlaceSearchQueryDto {
+  @ApiProperty({ minLength: 2, maxLength: 120 })
+  @IsString()
+  @Length(2, 120)
+  q!: string;
+  @ApiPropertyOptional() @IsOptional() @Type(() => Number) @IsLatitude() lat?: number;
+  @ApiPropertyOptional() @IsOptional() @Type(() => Number) @IsLongitude() lng?: number;
+}
+
+export class ReverseGeocodeQueryDto {
+  @ApiProperty() @Type(() => Number) @IsLatitude() lat!: number;
+  @ApiProperty() @Type(() => Number) @IsLongitude() lng!: number;
+}
+
+export class PlaceSuggestionResponse {
+  @ApiProperty() placeId!: string;
+  @ApiProperty() title!: string;
+  @ApiProperty() subtitle!: string;
+}
+
+export class PlaceDetailsResponse {
+  @ApiProperty() placeId!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty() address!: string;
+  @ApiProperty() lat!: number;
+  @ApiProperty() lng!: number;
+}
+
+export class ReverseGeocodeResponse {
+  @ApiProperty() address!: string;
 }

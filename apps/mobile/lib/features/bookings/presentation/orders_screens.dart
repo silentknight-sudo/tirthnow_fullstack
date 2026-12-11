@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/api/api_client.dart';
 import '../../../core/api/api_models.dart';
@@ -665,7 +664,7 @@ class OrderDetailScreen extends ConsumerWidget {
                         OutlinedButton.icon(
                           icon: const Icon(Icons.my_location),
                           label: Text(l.trackRide),
-                          onPressed: () => _showTracking(context, ref, o.id),
+                          onPressed: () => context.push('/book/ride/${o.id}'),
                         ),
                       if (o.status == 'pending' || o.status == 'confirmed') ...[
                         const SizedBox(height: 8),
@@ -713,43 +712,6 @@ class OrderDetailScreen extends ConsumerWidget {
       ref
         ..invalidate(orderProvider(o.id))
         ..invalidate(ordersProvider);
-    } on Object catch (e) {
-      if (context.mounted) showSnack(context, errorText(context, e));
-    }
-  }
-
-  Future<void> _showTracking(BuildContext context, WidgetRef ref, String orderId) async {
-    try {
-      final t = await ref.read(bookingsRepositoryProvider).tracking(orderId);
-      if (!context.mounted) return;
-      final hasFix = t.lat != null && t.lng != null;
-      await showModalBottomSheet<void>(
-        useRootNavigator: true,
-        context: context,
-        showDragHandle: true,
-        builder: (_) => Padding(
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(context.l10n.driverLocation, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 12),
-              if (hasFix)
-                FilledButton.icon(
-                  icon: const Icon(Icons.map_outlined),
-                  label: Text(context.l10n.trackRide),
-                  onPressed: () => launchUrl(
-                    Uri.parse('https://www.google.com/maps/search/?api=1&query=${t.lat},${t.lng}'),
-                    mode: LaunchMode.externalApplication,
-                  ),
-                )
-              else
-                Text(context.l10n.loading),
-            ],
-          ),
-        ),
-      );
     } on Object catch (e) {
       if (context.mounted) showSnack(context, errorText(context, e));
     }

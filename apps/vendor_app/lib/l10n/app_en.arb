@@ -482,5 +482,7 @@
   "docsTitle": "Business documents",
   "docsAddFssai": "Add FSSAI licence",
   "docsFssaiHint": "Needed to list prasad, sweets and other food in the Temple Store.",
-  "docsNone": "No documents yet."
+  "docsNone": "No documents yet.",
+  "rideOtpTitle": "Enter ride OTP",
+  "rideOtpHelp": "Ask the passenger for the 4-digit OTP in their app"
 }

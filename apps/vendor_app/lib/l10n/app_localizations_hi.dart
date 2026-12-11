@@ -1069,4 +1069,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get docsNone => 'अभी कोई दस्तावेज़ नहीं।';
+
+  @override
+  String get rideOtpTitle => 'राइड OTP डालें';
+
+  @override
+  String get rideOtpHelp => 'यात्री से उनके ऐप में दिखा 4 अंकों का OTP पूछें';
 }

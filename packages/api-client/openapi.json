@@ -568,6 +568,15 @@
           "nightSurchargeApplied": {
             "type": "boolean"
           },
+          "pickupEtaMin": {
+            "description": "Minutes until a driver can reach the pickup (estimate)",
+            "type": "number"
+          },
+          "polyline": {
+            "description": "Encoded route polyline (Google)",
+            "nullable": true,
+            "type": "string"
+          },
           "seats": {
             "type": "number"
           },
@@ -589,7 +598,9 @@
           "durationS",
           "nightSurchargeApplied",
           "fixedRoute",
-          "seats"
+          "seats",
+          "polyline",
+          "pickupEtaMin"
         ],
         "type": "object"
       },
@@ -4358,6 +4369,33 @@
         ],
         "type": "object"
       },
+      "PlaceDetailsResponse": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "placeId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "placeId",
+          "name",
+          "address",
+          "lat",
+          "lng"
+        ],
+        "type": "object"
+      },
       "PlaceDto": {
         "properties": {
           "address": {
@@ -4374,6 +4412,25 @@
         "required": [
           "lat",
           "lng"
+        ],
+        "type": "object"
+      },
+      "PlaceSuggestionResponse": {
+        "properties": {
+          "placeId": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "placeId",
+          "title",
+          "subtitle"
         ],
         "type": "object"
       },
@@ -5254,6 +5311,17 @@
         ],
         "type": "object"
       },
+      "ReverseGeocodeResponse": {
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "type": "object"
+      },
       "ReviewAuthorResponse": {
         "properties": {
           "avatarUrl": {
@@ -5963,6 +6031,15 @@
           "permissions",
           "isActive"
         ],
+        "type": "object"
+      },
+      "StartOrderDto": {
+        "properties": {
+          "otp": {
+            "description": "Ride OTP the passenger reads out (required for cabs)",
+            "type": "string"
+          }
+        },
         "type": "object"
       },
       "StartTripDto": {
@@ -13949,6 +14026,127 @@
         ]
       }
     },
+    "/v1/places/autocomplete": {
+      "get": {
+        "operationId": "InventoryController_places",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "maxLength": 120,
+              "minLength": 2,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lat",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lng",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PlaceSuggestionResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Pickup / drop search as the user types (Google Places, India)",
+        "tags": [
+          "listings"
+        ]
+      }
+    },
+    "/v1/places/details/{placeId}": {
+      "get": {
+        "operationId": "InventoryController_place",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "placeId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceDetailsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "listings"
+        ]
+      }
+    },
+    "/v1/places/reverse": {
+      "get": {
+        "operationId": "InventoryController_reverse",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lng",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReverseGeocodeResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Address for a map point (pickup pin)",
+        "tags": [
+          "listings"
+        ]
+      }
+    },
     "/v1/pois": {
       "get": {
         "operationId": "CatalogController_pois",
@@ -17872,6 +18070,16 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartOrderDto"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "description": ""

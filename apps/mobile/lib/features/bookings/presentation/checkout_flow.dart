@@ -46,7 +46,8 @@ Future<void> placeOrder(
       await payForOrder(context, ref, created.order.id, intent, description: description);
     }
     ref.invalidate(ordersProvider);
-    if (context.mounted) await context.push('/book/orders/${created.order.id}');
+    final path = created.order.type == 'cab' ? '/book/ride' : '/book/orders';
+    if (context.mounted) await context.push('$path/${created.order.id}');
   } on Object catch (e) {
     if (context.mounted) showSnack(context, errorText(context, e));
   }

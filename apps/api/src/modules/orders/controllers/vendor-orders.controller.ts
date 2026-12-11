@@ -14,7 +14,13 @@ import { type AuthPrincipal, CurrentUser } from '../../../core/auth';
 import { type Page } from '../../../core/http';
 import { Idempotent } from '../../../core/idempotency';
 import { VendorAccessGuard, VendorPermissionRequired } from '../../vendors';
-import { CabLocationDto, OrderQueryDto, OrderResponse, ReasonDto } from '../dto/orders.dto';
+import {
+  CabLocationDto,
+  OrderQueryDto,
+  OrderResponse,
+  ReasonDto,
+  StartOrderDto,
+} from '../dto/orders.dto';
 import { type CabLocationEvent } from '../events';
 import { CabTrackingService } from '../services/cab-tracking.service';
 import { OrdersService } from '../services/orders.service';
@@ -82,8 +88,9 @@ export class VendorOrdersController {
     @CurrentUser() u: AuthPrincipal,
     @Param('vid', UUID) vid: string,
     @Param('id', UUID) id: string,
+    @Body() dto: StartOrderDto,
   ): Promise<OrderResponse> {
-    return this.orders.vendorAction(u, vid, id, 'start');
+    return this.orders.vendorAction(u, vid, id, 'start', undefined, dto.otp);
   }
 
   @Post(':id/complete')

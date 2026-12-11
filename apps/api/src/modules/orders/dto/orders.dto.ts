@@ -220,6 +220,13 @@ export class ReasonDto {
   @ApiProperty() @IsString() @MinLength(3) @MaxLength(500) reason!: string;
 }
 
+export class StartOrderDto {
+  @ApiPropertyOptional({ description: 'Ride OTP the passenger reads out (required for cabs)' })
+  @IsOptional()
+  @Matches(/^\d{4}$/)
+  otp?: string;
+}
+
 export class AdminRefundDto {
   @ApiProperty({ example: 50000 }) @IsInt() @Min(1) amountPaise!: number;
   @ApiProperty() @IsString() @MinLength(3) @MaxLength(500) reason!: string;

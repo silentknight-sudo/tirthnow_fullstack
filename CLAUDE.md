@@ -244,3 +244,10 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 - Admin → Messages (`GET /v1/admin/messages`, `POST /v1/admin/messages/:id/retry`): delivery log with status, times and errors; template editing via `admin/notification-templates`.
 - Tracking: the app sends location every minute, on ~30 m moves (≥20 s apart) and on resume; stale or cached fixes are never sent. `/t/:token` and the trip card say "may be out of date" after 5 min.
 
+
+## Cabs like Uber / Rapido (11 Dec 2026)
+
+- `MapsProvider` also does `autocomplete`, `place`, `reverse` (Google Places API (New) + Geocoding; mock has 16 Braj places). Public `GET /v1/places/autocomplete|details/:placeId|reverse`. Cab quotes carry `polyline` and `pickupEtaMin`.
+- Ride now: cab `pickupAt` may be the current minute (only past times are refused). On accept the order gets a 4-digit `details.cab.rideOtp`; the passenger sees it, the vendor side never does (`forVendor`). Start needs `{otp}` (partner app and vendor portal ask for it).
+- App: `CabScreen` = full-screen map + "Where to?" → `ride/place_search_screen.dart` (live search, set on map, temples, popular places) → vehicle list (ETA, drop time, fare, ride now / schedule). `placeOrder` opens `/book/ride/:id` (`ride/ride_screen.dart`, polls every 5 s: finding driver → driver + OTP + call → on trip → done; cancel, SOS).
+- Map: `google_maps_flutter` (`ride/ride_map.dart`); needs CI secret `MAPS_API_KEY` (manifest placeholder + `--dart-define=GOOGLE_MAPS=true`), otherwise a route sketch is drawn.

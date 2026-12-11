@@ -60,6 +60,18 @@ describe('inventory', () => {
   }
 
   describe('hotels', () => {
+    it('searches places, names a map point and returns quotes with an ETA', async () => {
+      const hits = await t.http
+        .get('/v1/places/autocomplete?q=prem&lat=27.58&lng=77.7')
+        .expect(200);
+      expect(hits.body[0]).toMatchObject({ placeId: 'mock:prem-mandir', title: 'Prem Mandir' });
+      const place = await t.http.get('/v1/places/details/mock:prem-mandir').expect(200);
+      expect(place.body).toMatchObject({ lat: 27.5714, lng: 77.6719 });
+      await t.http.get('/v1/places/details/mock:nowhere').expect(404);
+      const rev = await t.http.get('/v1/places/reverse?lat=27.5807&lng=77.7005').expect(200);
+      expect(rev.body.address).toContain('Banke Bihari');
+    });
+
     it('materialises a year of nights and edits the calendar', async () => {
       const { v, roomTypeId } = await hotelWithRooms();
       expect(await t.prisma.roomInventory.count({ where: { roomTypeId } })).toBe(365);

@@ -1,44 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart' show LatLng;
 
 import '../../../core/api/api_models.dart';
 import '../../../core/format/formatters.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../catalog/data/catalog_repository.dart';
 import '../../safety/data/location_service.dart';
 import '../data/bookings_repository.dart';
 import 'checkout_flow.dart';
+import 'ride/place_search_screen.dart';
+import 'ride/ride_map.dart';
 
-/// A pickup/drop point: GPS, a temple, or a common Braj destination.
-class _Place {
-  const _Place(this.name, this.lat, this.lng, {this.icon = Icons.place_rounded, this.sub});
-
-  final String name;
-  final num lat;
-  final num lng;
-  final IconData icon;
-  final String? sub;
-}
-
-/// Stations, bus stands and town centres pilgrims ride to most. Free-text
-/// address search needs a maps key (docs/CLIENT_SETUP_TODO.md).
-const _popular = <_Place>[
-  _Place('Mathura Junction (railway station)', 27.4806, 77.6736, icon: Icons.train_rounded),
-  _Place('Vrindavan railway station', 27.5714, 77.6735, icon: Icons.train_rounded),
-  _Place('Mathura Cantt station', 27.4934, 77.6667, icon: Icons.train_rounded),
-  _Place('Mathura new bus stand', 27.4833, 77.6800, icon: Icons.directions_bus_rounded),
-  _Place('Vrindavan bus stand', 27.5795, 77.6884, icon: Icons.directions_bus_rounded),
-  _Place('Govardhan bus stand', 27.4972, 77.4651, icon: Icons.directions_bus_rounded),
-  _Place('Barsana bus stand', 27.6487, 77.3779, icon: Icons.directions_bus_rounded),
-  _Place('Vishram Ghat, Mathura', 27.5110, 77.6853, icon: Icons.water_rounded),
-  _Place('Keshi Ghat, Vrindavan', 27.5843, 77.7012, icon: Icons.water_rounded),
-  _Place('Nidhivan, Vrindavan', 27.5823, 77.6987, icon: Icons.park_rounded),
-  _Place('Chhatikara (Vrindavan turn)', 27.5386, 77.6372, icon: Icons.alt_route_rounded),
-  _Place('Agra airport (Kheria)', 27.1558, 77.9609, icon: Icons.flight_rounded),
-];
-
+/// Ride booking like Uber / Rapido: map with your GPS pickup, "Where to?",
+/// then vehicle options with pickup ETA, drop time and fare.
 class CabScreen extends ConsumerStatefulWidget {
   const CabScreen({super.key});
 
@@ -47,74 +23,67 @@ class CabScreen extends ConsumerStatefulWidget {
 }
 
 class _CabScreenState extends ConsumerState<CabScreen> {
-  _Place? _pickup;
-  _Place? _drop;
+  RidePoint? _pickup;
+  RidePoint? _drop;
   List<CabQuoteResponse>? _quotes;
+  CabQuoteResponse? _selected;
   bool _loading = false;
-  bool _locating = false;
-  String _group = 'all';
+  bool _booking = false;
+  DateTime? _scheduled;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _useCurrentLocation());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _locate());
   }
 
-  Future<void> _useCurrentLocation() async {
-    setState(() => _locating = true);
+  Future<void> _locate() async {
+    final l = context.l10n;
     final fix = await ref.read(locationServiceProvider).current();
     if (!mounted) return;
-    final l = context.l10n;
-    setState(() {
-      _locating = false;
-      _quotes = null;
-      _pickup = _Place(
-        l.currentLocation,
-        fix.lat,
-        fix.lng,
-        icon: Icons.my_location_rounded,
-        sub: fix.approximate ? l.locationApprox : null,
-      );
-    });
+    setState(() => _pickup = RidePoint(l.currentLocation, '', fix.lat.toDouble(), fix.lng.toDouble()));
+    final address = await ref.read(bookingsRepositoryProvider).reverseGeocode(fix.lat, fix.lng);
+    if (!mounted || address.isEmpty) return;
+    final p = _pickup;
+    if (p != null && p.lat == fix.lat.toDouble() && p.lng == fix.lng.toDouble()) {
+      setState(() => _pickup = RidePoint(address.split(',').first, address, p.lat, p.lng));
+    }
   }
 
-  Future<void> _choose({required bool pickup}) async {
-    final temples = ref.read(templesProvider).value ?? const [];
-    final picked = await showModalBottomSheet<_Place>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => _PlaceSheet(
-        title: pickup ? context.l10n.pickup : context.l10n.whereTo,
-        temples: [
-          for (final t in temples) _Place(t.name, t.lat, t.lng, icon: Icons.temple_hindu_rounded),
-        ],
-        offerGps: pickup,
+  Future<void> _search({bool pickup = false}) async {
+    final r = await Navigator.push<(RidePoint, RidePoint)>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => PlaceSearchScreen(pickup: _pickup, drop: _drop, editPickup: pickup),
       ),
     );
-    if (picked == null) return;
-    if (picked.name == '__gps__') return _useCurrentLocation();
+    if (r == null) return;
     setState(() {
-      _quotes = null;
-      if (pickup) {
-        _pickup = picked;
-      } else {
-        _drop = picked;
-      }
+      _pickup = r.$1;
+      _drop = r.$2;
     });
-    if (_pickup != null && _drop != null) await _estimate();
+    await _estimate();
   }
 
   Future<void> _estimate() async {
     final p = _pickup;
     final d = _drop;
     if (p == null || d == null) return;
-    setState(() => _loading = true);
+    setState(() {
+      _loading = true;
+      _quotes = null;
+      _selected = null;
+    });
     try {
       final q = await ref
           .read(bookingsRepositoryProvider)
           .cabQuotes(PointDto(lat: p.lat, lng: p.lng), PointDto(lat: d.lat, lng: d.lng));
-      setState(() => _quotes = q);
+      q.sort((a, b) => a.displayFarePaise.compareTo(b.displayFarePaise));
+      if (!mounted) return;
+      setState(() {
+        _quotes = q;
+        _selected = q.isEmpty ? null : q.first;
+      });
     } on Object catch (e) {
       if (mounted) showSnack(context, errorText(context, e));
     } finally {
@@ -122,269 +91,409 @@ class _CabScreenState extends ConsumerState<CabScreen> {
     }
   }
 
+  Future<void> _pickTime() async {
+    final now = DateTime.now();
+    final date = await showDatePicker(
+      context: context,
+      firstDate: now,
+      lastDate: now.add(const Duration(days: 30)),
+      initialDate: _scheduled ?? now,
+    );
+    if (date == null || !mounted) return;
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(now.add(const Duration(minutes: 30))),
+    );
+    if (time == null) return;
+    final at = DateTime(date.year, date.month, date.day, time.hour, time.minute);
+    setState(() => _scheduled = at.isAfter(now.add(const Duration(minutes: 5))) ? at : null);
+  }
+
+  Future<void> _book() async {
+    final q = _selected;
+    final p = _pickup;
+    final d = _drop;
+    if (q == null || p == null || d == null) return;
+    setState(() => _booking = true);
+    try {
+      await placeOrder(
+        context,
+        ref,
+        CreateOrderDto(
+          type: 'cab',
+          cab: CabOrderDto(
+            vendorId: q.vendorId,
+            vehicleClass: q.class_,
+            pickup: PlaceDto(lat: p.lat, lng: p.lng, address: p.address.isEmpty ? p.name : p.address),
+            drop: PlaceDto(lat: d.lat, lng: d.lng, address: d.address.isEmpty ? d.name : d.address),
+            pickupAt: (_scheduled ?? DateTime.now()).toUtc().toIso8601String(),
+          ),
+        ),
+        description: '${p.name} → ${d.name}',
+      );
+    } finally {
+      if (mounted) setState(() => _booking = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    ref.watch(templesProvider);
-    final same = _pickup != null && _drop != null && _pickup!.name == _drop!.name;
+    final quotes = _quotes;
+    final route = _selected?.polyline ?? quotes?.firstOrNull?.polyline;
+    final panelOpen = _drop != null;
     return Scaffold(
-      appBar: AppBar(title: Text(l.cabs)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+      body: Stack(
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: TnColors.line),
-              boxShadow: const [
-                BoxShadow(color: Color(0x141C3C6B), blurRadius: 12, offset: Offset(0, 4)),
-              ],
-            ),
-            child: Column(
-              children: [
-                _PointRow(
-                  dot: const Color(0xFF2F9E44),
-                  label: l.pickup,
-                  value: _locating ? l.locating : _pickup?.name,
-                  sub: _pickup?.sub,
-                  hint: l.currentLocation,
-                  onTap: () => _choose(pickup: true),
-                  trailing: IconButton(
-                    tooltip: l.currentLocation,
-                    onPressed: _locating ? null : _useCurrentLocation,
-                    icon: const Icon(Icons.my_location_rounded, color: TnColors.saffron),
-                  ),
-                ),
-                const Divider(height: 1, indent: 48),
-                _PointRow(
-                  dot: TnColors.sos,
-                  label: l.drop,
-                  value: _drop?.name,
-                  hint: l.whereTo,
-                  onTap: () => _choose(pickup: false),
-                  trailing: const Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Icon(Icons.search_rounded, color: TnColors.muted),
-                  ),
-                ),
-              ],
+          Positioned.fill(
+            child: RideMap(
+              pickup: _pickup?.latLng,
+              drop: _drop?.latLng,
+              route: route == null ? null : decodePolyline(route),
+              bottomPadding: panelOpen ? 380 : 220,
             ),
           ),
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: _pickup != null && _drop != null && !same && !_loading ? _estimate : null,
-            child: Text(l.getQuotes),
-          ),
-          if (_loading)
-            const Padding(padding: EdgeInsets.all(16), child: LinearProgressIndicator()),
-          if (_quotes != null) ...[
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final (g, icon, label) in [
-                  ('all', Icons.apps_rounded, l.cabAll),
-                  ('bike', Icons.two_wheeler_rounded, l.cabBike),
-                  ('auto', Icons.electric_rickshaw_rounded, l.cabAuto),
-                  ('car', Icons.local_taxi_rounded, l.cabCar),
-                ])
-                  ChoiceChip(
-                    avatar: Icon(icon, size: 18),
-                    label: Text(label),
-                    selected: _group == g,
-                    onSelected: (_) => setState(() => _group = g),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                children: [
+                  CircleAvatar(backgroundColor: Colors.white, child: BackButton(onPressed: () => Navigator.maybePop(context))),
+                  const Spacer(),
+                  CircleAvatar(
+                    backgroundColor: Colors.white,
+                    child: IconButton(
+                      icon: const Icon(Icons.my_location_rounded, color: TnColors.navy),
+                      onPressed: () async {
+                        setState(() {
+                          _quotes = null;
+                          _selected = null;
+                        });
+                        await _locate();
+                        await _estimate();
+                      },
+                    ),
                   ),
-              ],
+                ],
+              ),
             ),
-            const SizedBox(height: 12),
-            if (_quotes!.where((q) => _group == 'all' || cabGroup(q.class_) == _group).isEmpty)
-              const EmptyState(icon: Icons.local_taxi_outlined),
-            for (final q in _quotes!.where((q) => _group == 'all' || cabGroup(q.class_) == _group))
-              _QuoteTile(quote: q, pickup: _pickup!, drop: _drop!),
-          ],
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: _Panel(
+              child: !panelOpen
+                  ? _WhereTo(pickup: _pickup, onPickup: () => _search(pickup: true), onDrop: _search)
+                  : _Options(
+                      pickup: _pickup,
+                      drop: _drop!,
+                      quotes: quotes,
+                      loading: _loading,
+                      selected: _selected,
+                      scheduled: _scheduled,
+                      booking: _booking,
+                      onEdit: _search,
+                      onSelect: (q) => setState(() => _selected = q),
+                      onSchedule: _pickTime,
+                      onNow: () => setState(() => _scheduled = null),
+                      onBook: _book,
+                    ),
+            ),
+          ),
+          if (!kGoogleMaps)
+            Positioned(
+              top: MediaQuery.paddingOf(context).top + 64,
+              left: 16,
+              right: 16,
+              child: Text(
+                l.rideMapNeedsKey,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 11, color: TnColors.muted),
+              ),
+            ),
         ],
       ),
     );
   }
 }
 
-class _PointRow extends StatelessWidget {
-  const _PointRow({
-    required this.dot,
-    required this.label,
-    required this.value,
-    required this.hint,
-    required this.onTap,
-    required this.trailing,
-    this.sub,
-  });
+class _Panel extends StatelessWidget {
+  const _Panel({required this.child});
 
-  final Color dot;
-  final String label;
-  final String? value;
-  final String hint;
-  final String? sub;
-  final VoidCallback onTap;
-  final Widget trailing;
+  final Widget child;
 
   @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    child: Padding(
-      padding: const EdgeInsets.only(left: 16),
-      child: Row(
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.62),
+    padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+    decoration: const BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 18)],
+    ),
+    child: SafeArea(
+      top: false,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 12,
-            height: 12,
-            decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+            width: 40,
+            height: 4,
+            margin: const EdgeInsets.only(bottom: 12),
+            decoration: BoxDecoration(color: TnColors.line, borderRadius: BorderRadius.circular(2)),
           ),
-          const SizedBox(width: 20),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(label, style: const TextStyle(fontSize: 11.5, color: TnColors.muted)),
-                  Text(
-                    value ?? hint,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: value == null ? TnColors.muted : TnColors.ink,
-                    ),
-                  ),
-                  if (sub != null)
-                    Text(sub!, style: const TextStyle(fontSize: 11, color: TnColors.accent)),
-                ],
-              ),
-            ),
-          ),
-          trailing,
+          Flexible(child: child),
         ],
       ),
     ),
   );
 }
 
-/// Search temples and popular destinations (stations, bus stands, ghats).
-class _PlaceSheet extends StatefulWidget {
-  const _PlaceSheet({required this.title, required this.temples, required this.offerGps});
+class _WhereTo extends StatelessWidget {
+  const _WhereTo({required this.pickup, required this.onPickup, required this.onDrop});
 
-  final String title;
-  final List<_Place> temples;
-  final bool offerGps;
-
-  @override
-  State<_PlaceSheet> createState() => _PlaceSheetState();
-}
-
-class _PlaceSheetState extends State<_PlaceSheet> {
-  String _q = '';
+  final RidePoint? pickup;
+  final VoidCallback onPickup;
+  final VoidCallback onDrop;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    bool hit(_Place p) => _q.isEmpty || p.name.toLowerCase().contains(_q);
-    final popular = _popular.where(hit).toList();
-    final temples = widget.temples.where(hit).toList();
-    Widget tile(_Place p) => ListTile(
-      leading: CircleAvatar(
-        backgroundColor: const Color(0xFFFFF1E4),
-        child: Icon(p.icon, color: TnColors.saffron, size: 20),
-      ),
-      title: Text(p.name),
-      onTap: () => Navigator.pop(context, p),
-    );
-    return DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.85,
-      maxChildSize: 0.95,
-      builder: (_, controller) => Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: TextField(
-              autofocus: true,
-              onChanged: (v) => setState(() => _q = v.trim().toLowerCase()),
-              decoration: InputDecoration(
-                hintText: l.searchPlaces,
-                labelText: widget.title,
-                prefixIcon: const Icon(Icons.search_rounded),
-              ),
-            ),
-          ),
-          Expanded(
-            child: ListView(
-              controller: controller,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.rideGreeting, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: TnColors.navy)),
+        const SizedBox(height: 10),
+        InkWell(
+          onTap: onPickup,
+          borderRadius: BorderRadius.circular(12),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Row(
               children: [
-                if (widget.offerGps)
-                  ListTile(
-                    leading: const CircleAvatar(
-                      backgroundColor: Color(0xFFEAF7EE),
-                      child: Icon(Icons.my_location_rounded, color: Color(0xFF2F9E44)),
-                    ),
-                    title: Text(l.currentLocation),
-                    onTap: () => Navigator.pop(context, const _Place('__gps__', 0, 0)),
+                const Icon(Icons.circle, size: 12, color: Color(0xFF16A34A)),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    pickup?.name ?? l.loading,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
-                if (popular.isNotEmpty) SectionTitle(l.popularPlaces),
-                for (final p in popular) tile(p),
-                if (temples.isNotEmpty) SectionTitle(l.temples),
-                for (final p in temples) tile(p),
+                ),
+                const Icon(Icons.edit_rounded, size: 16, color: TnColors.muted),
               ],
             ),
           ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 8),
+        InkWell(
+          onTap: onDrop,
+          borderRadius: BorderRadius.circular(14),
+          child: Ink(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            decoration: BoxDecoration(color: const Color(0xFFF2F4F7), borderRadius: BorderRadius.circular(14)),
+            child: Row(
+              children: [
+                const Icon(Icons.search_rounded, color: TnColors.navy),
+                const SizedBox(width: 10),
+                Text(l.whereTo, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            for (final c in ['bike', 'auto', 'sedan'])
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Column(
+                    children: [
+                      CircleAvatar(
+                        radius: 24,
+                        backgroundColor: TnColors.accent.withValues(alpha: 0.12),
+                        child: Icon(cabIcon(c), color: TnColors.accent),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(cabLabel(l, c), style: const TextStyle(fontSize: 12)),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }
 
-class _QuoteTile extends ConsumerWidget {
-  const _QuoteTile({required this.quote, required this.pickup, required this.drop});
+class _Options extends StatelessWidget {
+  const _Options({
+    required this.pickup,
+    required this.drop,
+    required this.quotes,
+    required this.loading,
+    required this.selected,
+    required this.scheduled,
+    required this.booking,
+    required this.onEdit,
+    required this.onSelect,
+    required this.onSchedule,
+    required this.onNow,
+    required this.onBook,
+  });
 
-  final CabQuoteResponse quote;
-  final _Place pickup;
-  final _Place drop;
+  final RidePoint? pickup;
+  final RidePoint drop;
+  final List<CabQuoteResponse>? quotes;
+  final bool loading;
+  final CabQuoteResponse? selected;
+  final DateTime? scheduled;
+  final bool booking;
+  final VoidCallback onEdit;
+  final ValueChanged<CabQuoteResponse> onSelect;
+  final VoidCallback onSchedule;
+  final VoidCallback onNow;
+  final VoidCallback onBook;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = context.l10n;
-    final mins = (quote.durationS / 60).round();
-    final km = (quote.distanceM / 1000).toStringAsFixed(1);
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor: const Color(0xFFFFF1E4),
-          child: Icon(cabIcon(quote.class_), color: TnColors.saffron),
-        ),
-        title: Text('${cabLabel(l, quote.class_)} · ${quote.vendorName}'),
-        subtitle: Text(
-          '$km km · $mins min · ${l.seats}: ${quote.seats}${quote.nightSurchargeApplied ? ' · ${l.nightFare}' : ''}',
-        ),
-        trailing: FilledButton(
-          onPressed: () => placeOrder(
-            context,
-            ref,
-            CreateOrderDto(
-              type: 'cab',
-              cab: CabOrderDto(
-                vendorId: quote.vendorId,
-                vehicleClass: quote.class_,
-                pickup: PlaceDto(lat: pickup.lat, lng: pickup.lng, address: pickup.name),
-                drop: PlaceDto(lat: drop.lat, lng: drop.lng, address: drop.name),
-                pickupAt: DateTime.now().toUtc().add(const Duration(minutes: 15)).toIso8601String(),
+    final q = quotes;
+    final sel = selected;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        InkWell(
+          onTap: onEdit,
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '${pickup?.name ?? ''}  →  ${drop.name}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
               ),
-            ),
-            description: '${pickup.name} → ${drop.name}',
+              const Icon(Icons.edit_rounded, size: 16, color: TnColors.muted),
+            ],
           ),
-          child: Text(formatRupees(quote.displayFarePaise, locale: context.lang)),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            ChoiceChip(
+              label: Text(l.rideNow),
+              selected: scheduled == null,
+              onSelected: (_) => onNow(),
+            ),
+            const SizedBox(width: 8),
+            ChoiceChip(
+              avatar: const Icon(Icons.schedule_rounded, size: 16),
+              label: Text(scheduled == null ? l.rideSchedule : formatIstTime(scheduled!.toUtc())),
+              selected: scheduled != null,
+              onSelected: (_) => onSchedule(),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        if (loading || q == null)
+          const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
+        else if (q.isEmpty)
+          Padding(padding: const EdgeInsets.all(20), child: Text(l.noCabs, textAlign: TextAlign.center))
+        else
+          Flexible(
+            child: ListView(
+              shrinkWrap: true,
+              children: [for (final x in q) _QuoteTile(quote: x, selected: identical(x, sel), onTap: () => onSelect(x))],
+            ),
+          ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            const Icon(Icons.account_balance_wallet_outlined, size: 18, color: TnColors.muted),
+            const SizedBox(width: 6),
+            Expanded(child: Text(l.ridePayOnline, style: const TextStyle(color: TnColors.muted, fontSize: 13))),
+          ],
+        ),
+        const SizedBox(height: 8),
+        FilledButton(
+          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+          onPressed: sel == null || booking ? null : onBook,
+          child: booking
+              ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+              : Text(sel == null ? l.rideChoose : l.rideBook(cabLabel(l, sel.class_))),
+        ),
+      ],
+    );
+  }
+}
+
+class _QuoteTile extends StatelessWidget {
+  const _QuoteTile({required this.quote, required this.selected, required this.onTap});
+
+  final CabQuoteResponse quote;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final dropBy = DateTime.now().toUtc().add(
+      Duration(minutes: quote.pickupEtaMin.toInt(), seconds: quote.durationS.toInt()),
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Ink(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: selected ? TnColors.accent.withValues(alpha: 0.08) : Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: selected ? TnColors.accent : TnColors.line, width: selected ? 2 : 1),
+          ),
+          child: Row(
+            children: [
+              Icon(cabIcon(quote.class_), size: 34, color: TnColors.navy),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text(cabLabel(l, quote.class_), style: const TextStyle(fontWeight: FontWeight.w800)),
+                        const SizedBox(width: 6),
+                        const Icon(Icons.person_rounded, size: 14, color: TnColors.muted),
+                        Text('${quote.seats}', style: const TextStyle(fontSize: 12, color: TnColors.muted)),
+                      ],
+                    ),
+                    Text(
+                      '${l.rideMinAway(quote.pickupEtaMin.toInt())} · ${l.rideDropBy(formatIstTime(dropBy))}',
+                      style: const TextStyle(fontSize: 12, color: TnColors.muted),
+                    ),
+                    Text(
+                      '${quote.vendorName}${quote.nightSurchargeApplied ? ' · ${l.nightFare}' : ''}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 11, color: TnColors.muted),
+                    ),
+                  ],
+                ),
+              ),
+              Text(
+                formatRupees(quote.displayFarePaise, locale: context.lang),
+                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -413,3 +522,10 @@ String cabLabel(AppLocalizations l, String cls) => switch (cls) {
   'suv' => l.cabSuv,
   _ => l.cabTempo,
 };
+
+LatLng? latLngOf(Object? p) {
+  if (p is! Map) return null;
+  final lat = p['lat'];
+  final lng = p['lng'];
+  return lat is num && lng is num ? LatLng(lat.toDouble(), lng.toDouble()) : null;
+}

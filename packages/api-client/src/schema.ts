@@ -2062,6 +2062,56 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/places/autocomplete': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Pickup / drop search as the user types (Google Places, India) */
+    get: operations['InventoryController_places'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/places/details/{placeId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['InventoryController_place'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/places/reverse': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Address for a map point (pickup pin) */
+    get: operations['InventoryController_reverse'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/pois': {
     parameters: {
       query?: never;
@@ -3773,6 +3823,10 @@ export interface components {
       farePaise: number;
       fixedRoute: boolean;
       nightSurchargeApplied: boolean;
+      /** @description Minutes until a driver can reach the pickup (estimate) */
+      pickupEtaMin: number;
+      /** @description Encoded route polyline (Google) */
+      polyline: string | null;
       seats: number;
       /** Format: uuid */
       vendorId: string;
@@ -5129,11 +5183,23 @@ export interface components {
       /** Format: uuid */
       vendorId: string;
     };
+    PlaceDetailsResponse: {
+      address: string;
+      lat: number;
+      lng: number;
+      name: string;
+      placeId: string;
+    };
     PlaceDto: {
       /** @example Banke Bihari gate 2 */
       address?: string;
       lat: number;
       lng: number;
+    };
+    PlaceSuggestionResponse: {
+      placeId: string;
+      subtitle: string;
+      title: string;
     };
     PlatformRoleDto: {
       /** @enum {string} */
@@ -5411,6 +5477,9 @@ export interface components {
       /** Format: uuid */
       vendorId: string;
     };
+    ReverseGeocodeResponse: {
+      address: string;
+    };
     ReviewAuthorResponse: {
       avatarUrl: string | null;
       displayName: string;
@@ -5601,6 +5670,10 @@ export interface components {
       permissions: string[];
       /** Format: uuid */
       userId: string;
+    };
+    StartOrderDto: {
+      /** @description Ride OTP the passenger reads out (required for cabs) */
+      otp?: string;
     };
     StartTripDto: {
       /** @example Delhi */
@@ -9870,6 +9943,72 @@ export interface operations {
       };
     };
   };
+  InventoryController_places: {
+    parameters: {
+      query: {
+        q: string;
+        lat?: number;
+        lng?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PlaceSuggestionResponse'][];
+        };
+      };
+    };
+  };
+  InventoryController_place: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        placeId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PlaceDetailsResponse'];
+        };
+      };
+    };
+  };
+  InventoryController_reverse: {
+    parameters: {
+      query: {
+        lat: number;
+        lng: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReverseGeocodeResponse'];
+        };
+      };
+    };
+  };
   CatalogController_pois: {
     parameters: {
       query?: {
@@ -12031,7 +12170,11 @@ export interface operations {
       };
       cookie?: never;
     };
-    requestBody?: never;
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['StartOrderDto'];
+      };
+    };
     responses: {
       200: {
         headers: {

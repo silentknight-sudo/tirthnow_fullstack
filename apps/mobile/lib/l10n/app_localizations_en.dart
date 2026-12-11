@@ -3155,4 +3155,97 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideCallQ3 => 'Best temples to see in Kashi';
+
+  @override
+  String get ridePickupHint => 'Pickup location';
+
+  @override
+  String get rideDropHint => 'Where to?';
+
+  @override
+  String get rideNoResults => 'No places found. Try another name or set on map.';
+
+  @override
+  String get rideSetOnMap => 'Set location on map';
+
+  @override
+  String get ridePopular => 'Popular places';
+
+  @override
+  String get rideDroppedPin => 'Pinned location';
+
+  @override
+  String get rideMapNeedsKey => 'Live map appears once the Google Maps key is added.';
+
+  @override
+  String get rideConfirmLocation => 'Confirm location';
+
+  @override
+  String get rideGreeting => 'Ride anywhere in Braj';
+
+  @override
+  String get rideNow => 'Ride now';
+
+  @override
+  String get rideSchedule => 'Schedule';
+
+  @override
+  String get noCabs => 'No rides available on this route right now.';
+
+  @override
+  String get ridePayOnline => 'Pay online · fare fixed before you ride';
+
+  @override
+  String get rideChoose => 'Choose a ride';
+
+  @override
+  String get rideFinding => 'Finding your driver…';
+
+  @override
+  String get rideFindingSub => 'Nearby drivers are seeing your request';
+
+  @override
+  String get rideDriverComing => 'Driver is on the way';
+
+  @override
+  String get rideShareOtp => 'Share the OTP with your driver to start the ride';
+
+  @override
+  String get rideOnTrip => 'On the way to';
+
+  @override
+  String get rideDone => 'You have arrived. Jai Shri Krishna!';
+
+  @override
+  String get rideCancelled => 'Ride cancelled';
+
+  @override
+  String get ridePaying => 'Completing payment…';
+
+  @override
+  String get rideDriver => 'Your driver';
+
+  @override
+  String get rideOtp => 'Ride OTP';
+
+  @override
+  String get rideCancel => 'Cancel ride';
+
+  @override
+  String get rideRate => 'Rate your ride';
+
+  @override
+  String rideBook(String vehicle) {
+    return 'Book $vehicle';
+  }
+
+  @override
+  String rideMinAway(int minutes) {
+    return '$minutes min away';
+  }
+
+  @override
+  String rideDropBy(String time) {
+    return 'Drop $time';
+  }
 }

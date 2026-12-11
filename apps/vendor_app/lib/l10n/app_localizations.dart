@@ -2108,6 +2108,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No documents yet.'**
   String get docsNone;
+
+  /// No description provided for @rideOtpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter ride OTP'**
+  String get rideOtpTitle;
+
+  /// No description provided for @rideOtpHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the passenger for the 4-digit OTP in their app'**
+  String get rideOtpHelp;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

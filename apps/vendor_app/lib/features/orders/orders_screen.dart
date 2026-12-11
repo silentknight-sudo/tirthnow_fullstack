@@ -175,11 +175,16 @@ class _OrderCardState extends ConsumerState<_OrderCard> {
       reason = await _askReason();
       if (reason == null) return;
     }
+    String? otp;
+    if (action == 'start' && widget.order.type == 'cab') {
+      otp = await _askOtp();
+      if (otp == null) return;
+    }
     setState(() => _busy = true);
     try {
       await ref
           .read(vendorRepositoryProvider)
-          .orderAction(widget.vendorId, widget.order.id, action, reason: reason);
+          .orderAction(widget.vendorId, widget.order.id, action, reason: reason, otp: otp);
       for (final s in _statuses) {
         ref.invalidate(vendorOrdersProvider((widget.vendorId, s)));
       }
@@ -188,6 +193,35 @@ class _OrderCardState extends ConsumerState<_OrderCard> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<String?> _askOtp() {
+    final c = TextEditingController();
+    final l = context.l10n;
+    return showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.rideOtpTitle),
+        content: TextField(
+          controller: c,
+          keyboardType: TextInputType.number,
+          maxLength: 4,
+          autofocus: true,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 28, letterSpacing: 12, fontWeight: FontWeight.w700),
+          decoration: InputDecoration(helperText: l.rideOtpHelp, counterText: ''),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+          FilledButton(
+            onPressed: () => RegExp(r'^\d{4}$').hasMatch(c.text.trim())
+                ? Navigator.pop(ctx, c.text.trim())
+                : null,
+            child: Text(l.start),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<String?> _askReason() {

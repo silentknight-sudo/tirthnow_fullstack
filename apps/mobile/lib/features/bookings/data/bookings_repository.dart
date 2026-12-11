@@ -110,6 +110,27 @@ class BookingsRepository {
         ),
       );
 
+  /// Pickup / drop search as the user types (Google Places through the API).
+  Future<List<PlaceSuggestionResponse>> searchPlaces(String q, {num? lat, num? lng}) async =>
+      (await _api.getList(
+        '/places/autocomplete',
+        query: {'q': q, 'lat': ?lat, 'lng': ?lng},
+      )).map(PlaceSuggestionResponse.fromJson).toList();
+
+  Future<PlaceDetailsResponse> place(String placeId) async => PlaceDetailsResponse.fromJson(
+    await _api.getJson('/places/details/${Uri.encodeComponent(placeId)}'),
+  );
+
+  /// Address for a map point; empty when unknown.
+  Future<String> reverseGeocode(num lat, num lng) async {
+    try {
+      final j = await _api.getJson('/places/reverse', query: {'lat': lat, 'lng': lng});
+      return (j['address'] as String?) ?? '';
+    } on Object {
+      return '';
+    }
+  }
+
   Future<CabTrackingResponse> tracking(String orderId) async =>
       CabTrackingResponse.fromJson(await _api.getJson('/orders/$orderId/tracking'));
 

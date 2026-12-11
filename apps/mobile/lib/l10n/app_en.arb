@@ -1489,5 +1489,55 @@
   "guideCallTry": "YOU CAN ASK",
   "guideCallQ1": "When should I visit Banke Bihari?",
   "guideCallQ2": "Tell me the story of Govardhan",
-  "guideCallQ3": "Best temples to see in Kashi"
+  "guideCallQ3": "Best temples to see in Kashi",
+  "ridePickupHint": "Pickup location",
+  "rideDropHint": "Where to?",
+  "rideNoResults": "No places found. Try another name or set on map.",
+  "rideSetOnMap": "Set location on map",
+  "ridePopular": "Popular places",
+  "rideDroppedPin": "Pinned location",
+  "rideMapNeedsKey": "Live map appears once the Google Maps key is added.",
+  "rideConfirmLocation": "Confirm location",
+  "rideGreeting": "Ride anywhere in Braj",
+  "rideNow": "Ride now",
+  "rideSchedule": "Schedule",
+  "noCabs": "No rides available on this route right now.",
+  "ridePayOnline": "Pay online · fare fixed before you ride",
+  "rideChoose": "Choose a ride",
+  "rideFinding": "Finding your driver…",
+  "rideFindingSub": "Nearby drivers are seeing your request",
+  "rideDriverComing": "Driver is on the way",
+  "rideShareOtp": "Share the OTP with your driver to start the ride",
+  "rideOnTrip": "On the way to",
+  "rideDone": "You have arrived. Jai Shri Krishna!",
+  "rideCancelled": "Ride cancelled",
+  "ridePaying": "Completing payment…",
+  "rideDriver": "Your driver",
+  "rideOtp": "Ride OTP",
+  "rideCancel": "Cancel ride",
+  "rideRate": "Rate your ride",
+  "rideBook": "Book {vehicle}",
+  "@rideBook": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "rideMinAway": "{minutes} min away",
+  "@rideMinAway": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "rideDropBy": "Drop {time}",
+  "@rideDropBy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

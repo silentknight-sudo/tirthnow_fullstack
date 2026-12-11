@@ -1067,4 +1067,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docsNone => 'No documents yet.';
+
+  @override
+  String get rideOtpTitle => 'Enter ride OTP';
+
+  @override
+  String get rideOtpHelp => 'Ask the passenger for the 4-digit OTP in their app';
 }

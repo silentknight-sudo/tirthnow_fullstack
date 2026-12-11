@@ -2,8 +2,17 @@ import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Query } fr
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { type Lang } from '@tirth-now/shared-types';
 import { Public } from '../../../core/auth';
+import { AppException } from '../../../core/http';
 import { ReqLang } from '../../../core/i18n';
-import { CabEstimateDto, CabQuoteResponse } from '../dto/cabs.dto';
+import {
+  CabEstimateDto,
+  CabQuoteResponse,
+  PlaceDetailsResponse,
+  PlaceSearchQueryDto,
+  PlaceSuggestionResponse,
+  ReverseGeocodeQueryDto,
+  ReverseGeocodeResponse,
+} from '../dto/cabs.dto';
 import { ExperienceQueryDto, ExperienceResponse, SlotQueryDto } from '../dto/experiences.dto';
 import { RestaurantQueryDto, RestaurantResponse } from '../dto/food.dto';
 import { HotelResponse, HotelSearchQueryDto, StayQueryDto } from '../dto/hotels.dto';
@@ -46,6 +55,29 @@ export class InventoryController {
   @ApiOkResponse({ type: [CabQuoteResponse] })
   estimate(@Body() dto: CabEstimateDto): Promise<CabQuoteResponse[]> {
     return this.cabs.estimate(dto);
+  }
+
+  @Get('places/autocomplete')
+  @ApiOperation({ summary: 'Pickup / drop search as the user types (Google Places, India)' })
+  @ApiOkResponse({ type: [PlaceSuggestionResponse] })
+  places(@Query() q: PlaceSearchQueryDto): Promise<PlaceSuggestionResponse[]> {
+    const near =
+      q.lat !== undefined && q.lng !== undefined ? { lat: q.lat, lng: q.lng } : undefined;
+    return this.cabs.searchPlaces(q.q, near);
+  }
+
+  @Get('places/reverse')
+  @ApiOperation({ summary: 'Address for a map point (pickup pin)' })
+  @ApiOkResponse({ type: ReverseGeocodeResponse })
+  async reverse(@Query() q: ReverseGeocodeQueryDto): Promise<ReverseGeocodeResponse> {
+    return { address: await this.cabs.reverseGeocode({ lat: q.lat, lng: q.lng }) };
+  }
+
+  @Get('places/details/:placeId')
+  @ApiOkResponse({ type: PlaceDetailsResponse })
+  place(@Param('placeId') placeId: string): Promise<PlaceDetailsResponse> {
+    if (!/^[\w:.-]{1,300}$/.test(placeId)) throw AppException.badRequest('Invalid place id');
+    return this.cabs.placeDetails(placeId);
   }
 
   @Get('restaurants')

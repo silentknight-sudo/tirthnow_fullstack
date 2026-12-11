@@ -17,6 +17,7 @@ import '../../features/bookings/presentation/experience_screens.dart';
 import '../../features/bookings/presentation/food_screens.dart';
 import '../../features/bookings/presentation/hotels_screens.dart';
 import '../../features/bookings/presentation/orders_screens.dart';
+import '../../features/bookings/presentation/ride/ride_screen.dart';
 import '../../features/catalog/presentation/temple_detail_screen.dart';
 import '../../features/catalog/presentation/temples_screen.dart';
 import '../../features/chadhava/presentation/chadhava_screen.dart';
@@ -131,6 +132,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     ],
                   ),
                   GoRoute(path: 'cabs', builder: (_, _) => const CabScreen()),
+                  GoRoute(
+                    path: 'ride/:id',
+                    builder: (_, st) => RideScreen(orderId: st.pathParameters['id']!),
+                  ),
                   GoRoute(
                     path: 'restaurants',
                     builder: (_, _) => const RestaurantsScreen(),

@@ -44,17 +44,23 @@ export function useOrderAction(vid: string) {
       id,
       action,
       reason,
+      otp,
     }: {
       id: string;
       action: OrderAction;
       reason?: string;
+      /** Ride OTP from the passenger (cabs). */
+      otp?: string;
     }) => {
       const path = { vid, id };
       switch (action) {
         case 'accept':
           return api.POST('/v1/vendors/{vid}/orders/{id}/accept', { params: { path } });
         case 'start':
-          return api.POST('/v1/vendors/{vid}/orders/{id}/start', { params: { path } });
+          return api.POST('/v1/vendors/{vid}/orders/{id}/start', {
+            params: { path },
+            body: otp ? { otp } : {},
+          });
         case 'complete':
           return api.POST('/v1/vendors/{vid}/orders/{id}/complete', { params: { path } });
         case 'reject':

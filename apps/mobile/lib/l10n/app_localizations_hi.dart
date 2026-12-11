@@ -3148,4 +3148,97 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guideCallQ3 => 'काशी में कौन से मंदिर देखें?';
+
+  @override
+  String get ridePickupHint => 'पिकअप स्थान';
+
+  @override
+  String get rideDropHint => 'कहाँ जाना है?';
+
+  @override
+  String get rideNoResults => 'कोई जगह नहीं मिली। दूसरा नाम लिखें या मैप पर चुनें।';
+
+  @override
+  String get rideSetOnMap => 'मैप पर जगह चुनें';
+
+  @override
+  String get ridePopular => 'लोकप्रिय जगहें';
+
+  @override
+  String get rideDroppedPin => 'चुनी हुई जगह';
+
+  @override
+  String get rideMapNeedsKey => 'Google Maps key जुड़ते ही लाइव मैप दिखेगा।';
+
+  @override
+  String get rideConfirmLocation => 'जगह पक्की करें';
+
+  @override
+  String get rideGreeting => 'ब्रज में कहीं भी सवारी';
+
+  @override
+  String get rideNow => 'अभी चलें';
+
+  @override
+  String get rideSchedule => 'समय चुनें';
+
+  @override
+  String get noCabs => 'इस रास्ते पर अभी कोई सवारी उपलब्ध नहीं है।';
+
+  @override
+  String get ridePayOnline => 'ऑनलाइन भुगतान · किराया पहले से तय';
+
+  @override
+  String get rideChoose => 'सवारी चुनें';
+
+  @override
+  String get rideFinding => 'ड्राइवर ढूँढ रहे हैं…';
+
+  @override
+  String get rideFindingSub => 'पास के ड्राइवरों को आपका अनुरोध दिख रहा है';
+
+  @override
+  String get rideDriverComing => 'ड्राइवर आ रहे हैं';
+
+  @override
+  String get rideShareOtp => 'सवारी शुरू करने के लिए ड्राइवर को OTP बताएँ';
+
+  @override
+  String get rideOnTrip => 'जा रहे हैं';
+
+  @override
+  String get rideDone => 'आप पहुँच गए। जय श्री कृष्ण!';
+
+  @override
+  String get rideCancelled => 'सवारी रद्द';
+
+  @override
+  String get ridePaying => 'भुगतान पूरा हो रहा है…';
+
+  @override
+  String get rideDriver => 'आपके ड्राइवर';
+
+  @override
+  String get rideOtp => 'सवारी OTP';
+
+  @override
+  String get rideCancel => 'सवारी रद्द करें';
+
+  @override
+  String get rideRate => 'सवारी को रेट करें';
+
+  @override
+  String rideBook(String vehicle) {
+    return '$vehicle बुक करें';
+  }
+
+  @override
+  String rideMinAway(int minutes) {
+    return '$minutes मिनट दूर';
+  }
+
+  @override
+  String rideDropBy(String time) {
+    return '$time तक पहुँचें';
+  }
 }

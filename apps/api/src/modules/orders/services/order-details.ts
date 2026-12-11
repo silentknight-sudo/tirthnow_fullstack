@@ -32,6 +32,8 @@ export interface OrderDetails {
     durationS: number;
     fixedRoute: boolean;
     passengers?: number;
+    /** 4 digits the passenger reads to the driver to start the ride. */
+    rideOtp?: string;
     vehicle?: {
       id: string;
       registrationNo: string;

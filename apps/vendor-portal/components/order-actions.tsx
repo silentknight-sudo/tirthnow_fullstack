@@ -30,10 +30,15 @@ export function OrderActions({
   const actions = availableActions(order);
   if (actions.length === 0 || disabled) return null;
 
+  const needsOtp = (a: OrderAction) => a === 'start' && order.type === 'cab';
   const run = async (action: OrderAction, why?: string) => {
     setError(null);
     try {
-      await mutation.mutateAsync({ id: order.id, action, ...(why ? { reason: why } : {}) });
+      await mutation.mutateAsync({
+        id: order.id,
+        action,
+        ...(needsOtp(action) ? { otp: why } : why ? { reason: why } : {}),
+      });
       setAsking(null);
       setReason('');
     } catch (e) {
@@ -51,7 +56,7 @@ export function OrderActions({
           }
           loading={mutation.isPending && mutation.variables.action === a}
           onClick={() => {
-            if (a === 'reject' || a === 'cancel') setAsking(a);
+            if (a === 'reject' || a === 'cancel' || needsOtp(a)) setAsking(a);
             else void run(a);
           }}
         >
@@ -67,9 +72,11 @@ export function OrderActions({
         }}
       >
         <p className="mb-3 text-sm text-muted">
-          The guest is told why and refunded according to the cancellation policy.
+          {asking && needsOtp(asking)
+            ? 'Ask the passenger for the 4-digit ride OTP shown in their app.'
+            : 'The guest is told why and refunded according to the cancellation policy.'}
         </p>
-        <Field label="Reason">
+        <Field label={asking && needsOtp(asking) ? 'Ride OTP' : 'Reason'}>
           <Textarea
             rows={3}
             value={reason}
@@ -92,8 +99,10 @@ export function OrderActions({
             Back
           </Button>
           <Button
-            variant="danger"
-            disabled={reason.trim().length < 3}
+            variant={asking && needsOtp(asking) ? 'primary' : 'danger'}
+            disabled={
+              asking && needsOtp(asking) ? !/^\d{4}$/.test(reason.trim()) : reason.trim().length < 3
+            }
             loading={mutation.isPending}
             onClick={() => asking && void run(asking, reason.trim())}
           >

@@ -5990,6 +5990,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Best temples to see in Kashi'**
   String get guideCallQ3;
+
+  /// No description provided for @ridePickupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup location'**
+  String get ridePickupHint;
+
+  /// No description provided for @rideDropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to?'**
+  String get rideDropHint;
+
+  /// No description provided for @rideNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No places found. Try another name or set on map.'**
+  String get rideNoResults;
+
+  /// No description provided for @rideSetOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Set location on map'**
+  String get rideSetOnMap;
+
+  /// No description provided for @ridePopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular places'**
+  String get ridePopular;
+
+  /// No description provided for @rideDroppedPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned location'**
+  String get rideDroppedPin;
+
+  /// No description provided for @rideMapNeedsKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Live map appears once the Google Maps key is added.'**
+  String get rideMapNeedsKey;
+
+  /// No description provided for @rideConfirmLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm location'**
+  String get rideConfirmLocation;
+
+  /// No description provided for @rideGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride anywhere in Braj'**
+  String get rideGreeting;
+
+  /// No description provided for @rideNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride now'**
+  String get rideNow;
+
+  /// No description provided for @rideSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get rideSchedule;
+
+  /// No description provided for @noCabs.
+  ///
+  /// In en, this message translates to:
+  /// **'No rides available on this route right now.'**
+  String get noCabs;
+
+  /// No description provided for @ridePayOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay online · fare fixed before you ride'**
+  String get ridePayOnline;
+
+  /// No description provided for @rideChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a ride'**
+  String get rideChoose;
+
+  /// No description provided for @rideFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your driver…'**
+  String get rideFinding;
+
+  /// No description provided for @rideFindingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby drivers are seeing your request'**
+  String get rideFindingSub;
+
+  /// No description provided for @rideDriverComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver is on the way'**
+  String get rideDriverComing;
+
+  /// No description provided for @rideShareOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the OTP with your driver to start the ride'**
+  String get rideShareOtp;
+
+  /// No description provided for @rideOnTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way to'**
+  String get rideOnTrip;
+
+  /// No description provided for @rideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have arrived. Jai Shri Krishna!'**
+  String get rideDone;
+
+  /// No description provided for @rideCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride cancelled'**
+  String get rideCancelled;
+
+  /// No description provided for @ridePaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Completing payment…'**
+  String get ridePaying;
+
+  /// No description provided for @rideDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver'**
+  String get rideDriver;
+
+  /// No description provided for @rideOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride OTP'**
+  String get rideOtp;
+
+  /// No description provided for @rideCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel ride'**
+  String get rideCancel;
+
+  /// No description provided for @rideRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your ride'**
+  String get rideRate;
+
+  /// No description provided for @rideBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book {vehicle}'**
+  String rideBook(String vehicle);
+
+  /// No description provided for @rideMinAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min away'**
+  String rideMinAway(int minutes);
+
+  /// No description provided for @rideDropBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop {time}'**
+  String rideDropBy(String time);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

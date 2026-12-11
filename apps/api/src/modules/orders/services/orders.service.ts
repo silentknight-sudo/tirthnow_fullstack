@@ -267,8 +267,9 @@ export class OrdersService {
         const c = dto.cab;
         if (!c) throw AppException.badRequest('cab details are required');
         const at = new Date(c.pickupAt);
-        if (at.getTime() < Date.now() + 10 * 60_000)
-          throw AppException.badRequest('Pickup must be at least 10 minutes from now');
+        // "Ride now" books for the current minute, like any ride-hailing app.
+        if (at.getTime() < Date.now() - 2 * 60_000)
+          throw AppException.badRequest('Pickup time is in the past');
         if (at.getTime() > Date.now() + 30 * 86_400_000)
           throw AppException.badRequest('Pickup can be booked up to 30 days ahead');
         const [quote] = await this.inventory.cabQuotes({
@@ -558,10 +559,11 @@ export class OrdersService {
 
   async listForVendor(vendorId: string, q: OrderQueryDto): Promise<Page<OrderResponse>> {
     // Unpaid holds are not actionable for vendors.
-    return this.list(
+    const page = await this.list(
       { vendorId, status: q.status ?? { not: 'pending' }, ...(q.type ? { type: q.type } : {}) },
       q,
     );
+    return { ...page, data: page.data.map(forVendor) };
   }
 
   async getForVendor(vendorId: string, orderId: string): Promise<OrderResponse> {
@@ -569,7 +571,7 @@ export class OrdersService {
       where: { id: orderId, vendorId, status: { not: 'pending' } },
     });
     if (!order) throw AppException.notFound('Order not found');
-    return this.response(orderId);
+    return forVendor(await this.response(orderId));
   }
 
   async vendorAction(
@@ -578,6 +580,7 @@ export class OrdersService {
     orderId: string,
     action: 'accept' | 'reject' | 'start' | 'complete' | 'cancel',
     reason?: string,
+    otp?: string,
   ): Promise<OrderResponse> {
     const order = await this.prisma.order.findFirst({
       where: { id: orderId, vendorId, status: { not: 'pending' } },
@@ -595,9 +598,19 @@ export class OrdersService {
           expectFrom: ['confirmed'],
         });
         break;
-      case 'start':
+      case 'start': {
+        // Cabs start only when the driver enters the OTP the passenger reads out.
+        const rideOtp = readDetails(order.details).cab?.rideOtp;
+        if (order.type === 'cab' && rideOtp && otp !== rideOtp) {
+          throw new AppException(
+            ERROR_CODES.VALIDATION_FAILED,
+            HttpStatus.BAD_REQUEST,
+            'Wrong ride OTP',
+          );
+        }
         await this.transitions.transition(orderId, 'in_progress', who, reason ? { reason } : {});
         break;
+      }
       case 'complete':
         await this.transitions.transition(orderId, 'completed', who);
         break;
@@ -615,7 +628,7 @@ export class OrdersService {
       entityId: orderId,
       after: { reason },
     });
-    return this.response(orderId);
+    return forVendor(await this.response(orderId));
   }
 
   /** Vendor acknowledges a confirmed order; cabs get a vehicle and driver assigned. */
@@ -642,6 +655,7 @@ export class OrdersService {
         driverPhoneE164: vehicle.driverPhoneE164,
         driverUserId: vehicle.driverUserId,
       };
+      details.cab.rideOtp = String(randomInt(1000, 10_000));
     }
     const updated = await this.prisma.order.update({
       where: { id: order.id },
@@ -978,4 +992,12 @@ export class OrdersService {
     }
     return n;
   }
+}
+
+/** The ride OTP is the passenger's to read out; never show it to the driver side. */
+function forVendor(r: OrderResponse): OrderResponse {
+  const d = r.details as { cab?: { rideOtp?: string } } | null;
+  if (!d?.cab?.rideOtp) return r;
+  const { rideOtp: _hidden, ...cab } = d.cab;
+  return Object.assign(r, { details: { ...d, cab } });
 }

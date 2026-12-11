@@ -8,7 +8,12 @@ import { AppException } from '../../../core/http';
 import { APP_CONFIG, type AppConfig } from '../../../core/config';
 import { displayPrice } from '../../../core/pricing';
 import { PrismaService } from '../../../core/prisma';
-import { MAPS_PROVIDER, type MapsProvider } from '../../../core/providers';
+import {
+  MAPS_PROVIDER,
+  type MapsProvider,
+  type PlaceDetails,
+  type PlaceSuggestion,
+} from '../../../core/providers';
 import { CatalogFacade } from '../../catalog';
 import { VendorsFacade } from '../../vendors';
 import {
@@ -23,6 +28,11 @@ import {
 import { meteredFare } from './fare';
 
 const CITY_RADIUS_KM = 8;
+
+/** Rough minutes for a nearby driver to arrive, by class (bikes and autos are quicker). */
+function pickupEta(c: VehicleClass): number {
+  return ({ bike: 3, auto: 4 } as Partial<Record<VehicleClass, number>>)[c] ?? 6;
+}
 const MAX_TRIP_KM = 300;
 
 export interface CabQuoteInput {
@@ -163,6 +173,28 @@ export class CabsService {
     return fare;
   }
 
+  // ───────────── places (Google Maps) ─────────────
+
+  searchPlaces(q: string, near?: LatLng): Promise<PlaceSuggestion[]> {
+    return this.maps.autocomplete(q, near);
+  }
+
+  async placeDetails(placeId: string): Promise<PlaceDetails> {
+    try {
+      return await this.maps.place(placeId);
+    } catch {
+      throw AppException.notFound('Place not found');
+    }
+  }
+
+  async reverseGeocode(point: LatLng): Promise<string> {
+    try {
+      return await this.maps.reverse(point);
+    } catch {
+      return '';
+    }
+  }
+
   // ───────────── quotes ─────────────
 
   estimate(dto: CabEstimateDto): Promise<CabQuoteResponse[]> {
@@ -223,6 +255,8 @@ export class CabsService {
         nightSurchargeApplied: fixed === null && metered.night,
         fixedRoute: fixed !== null,
         seats: Math.max(...fleet.map((v) => v.seats)),
+        polyline: route.polyline,
+        pickupEtaMin: pickupEta(fare.class),
       };
       const current = best.get(fare.class);
       if (!current || quote.farePaise < current.farePaise) best.set(fare.class, quote);

@@ -540,11 +540,28 @@ describe('orders and payments', () => {
     });
     // Pickup and drop greetings come from the stored order, once each, even if events repeat.
     const cabId = cabOrder.body.order.id as string;
-    for (const step of ['start', 'complete'])
-      await t.http
-        .post(`/v1/vendors/${cab.vendorId}/orders/${cabId}/${step}`)
-        .set(...bearer(cab.token))
-        .expect(200);
+    // The ride OTP is shown to the traveller only; the driver needs it to start.
+    expect(assigned.body.details.cab.rideOtp).toBeUndefined();
+    const mine = await t.http
+      .get(`/v1/orders/${cabId}`)
+      .set(...bearer(user.token))
+      .expect(200);
+    const otp = mine.body.details.cab.rideOtp as string;
+    expect(otp).toMatch(/^\d{4}$/);
+    await t.http
+      .post(`/v1/vendors/${cab.vendorId}/orders/${cabId}/start`)
+      .set(...bearer(cab.token))
+      .send({ otp: otp === '1234' ? '4321' : '1234' })
+      .expect(400);
+    await t.http
+      .post(`/v1/vendors/${cab.vendorId}/orders/${cabId}/start`)
+      .set(...bearer(cab.token))
+      .send({ otp })
+      .expect(200);
+    await t.http
+      .post(`/v1/vendors/${cab.vendorId}/orders/${cabId}/complete`)
+      .set(...bearer(cab.token))
+      .expect(200);
     const tripRows = async () =>
       (
         await t.prisma.notification.findMany({
