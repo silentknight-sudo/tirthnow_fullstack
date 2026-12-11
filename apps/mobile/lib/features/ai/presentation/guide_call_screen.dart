@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:record/record.dart';
 
+import '../../../core/api/api_exception.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../data/ai_repository.dart';
@@ -48,7 +49,7 @@ class _GuideCallScreenState extends ConsumerState<GuideCallScreen>
         });
       },
       onError: (message, [_]) {
-        if (mounted) showSnack(context, context.l10n.guideCallFailed);
+        if (mounted) showSnack(context, '${context.l10n.guideCallFailed} ($message)');
       },
     ),
   )..addListener(_changed);
@@ -87,8 +88,17 @@ class _GuideCallScreenState extends ConsumerState<GuideCallScreen>
       }
       final session = await ref.read(aiRepositoryProvider).agentSession();
       await _client.startSession(conversationToken: session.token);
+    } on ApiException catch (e) {
+      if (mounted) showSnack(context, '${context.l10n.guideCallFailed} (${e.code})');
     } on Object catch (e) {
-      if (mounted) showSnack(context, errorText(context, e));
+      debugPrint('voice call start failed: $e');
+      final why = e.toString().split('\n').first;
+      if (mounted) {
+        showSnack(
+          context,
+          '${context.l10n.guideCallFailed} (${why.length > 80 ? why.substring(0, 80) : why})',
+        );
+      }
     } finally {
       if (mounted) setState(() => _starting = false);
     }

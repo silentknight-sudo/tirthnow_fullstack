@@ -60,6 +60,8 @@ android {
         release {
             // Release key when configured, otherwise the debug key (local builds).
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // Keep WebRTC (live voice call) classes that R8 would otherwise strip.
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }
