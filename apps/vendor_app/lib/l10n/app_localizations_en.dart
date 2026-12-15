@@ -1167,4 +1167,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyFoodHint => 'Add your restaurant, then the menu with photos and prices.';
+
+  @override
+  String get storeTitle => 'Temple Store';
+
+  @override
+  String get storeProducts => 'Products';
+
+  @override
+  String get storeLive => 'Live';
+
+  @override
+  String get storeLow => 'Low stock';
+
+  @override
+  String get outOfStock => 'Out of stock';
+
+  @override
+  String get emptyStore => 'Add your first product';
+
+  @override
+  String get emptyStoreHint =>
+      'Pooja items, prasad, poshak, murtis — add photos and prices. Pilgrims order from the Temple Store.';
+
+  @override
+  String get cabTitle => 'Cabs & fares';
+
+  @override
+  String get cabOnline => 'Online';
+
+  @override
+  String get cabOffline => 'Offline';
+
+  @override
+  String get cabNoDriver => 'No driver set';
+
+  @override
+  String get emptyCab => 'Add your first vehicle';
+
+  @override
+  String get emptyCabHint =>
+      'Add your bike, auto or car with its number and driver, then set per-km fares.';
 }

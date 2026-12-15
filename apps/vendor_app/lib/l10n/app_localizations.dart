@@ -2300,6 +2300,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add your restaurant, then the menu with photos and prices.'**
   String get emptyFoodHint;
+
+  /// No description provided for @storeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple Store'**
+  String get storeTitle;
+
+  /// No description provided for @storeProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get storeProducts;
+
+  /// No description provided for @storeLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get storeLive;
+
+  /// No description provided for @storeLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get storeLow;
+
+  /// No description provided for @outOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get outOfStock;
+
+  /// No description provided for @emptyStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first product'**
+  String get emptyStore;
+
+  /// No description provided for @emptyStoreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pooja items, prasad, poshak, murtis — add photos and prices. Pilgrims order from the Temple Store.'**
+  String get emptyStoreHint;
+
+  /// No description provided for @cabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cabs & fares'**
+  String get cabTitle;
+
+  /// No description provided for @cabOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get cabOnline;
+
+  /// No description provided for @cabOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get cabOffline;
+
+  /// No description provided for @cabNoDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'No driver set'**
+  String get cabNoDriver;
+
+  /// No description provided for @emptyCab.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first vehicle'**
+  String get emptyCab;
+
+  /// No description provided for @emptyCabHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your bike, auto or car with its number and driver, then set per-km fares.'**
+  String get emptyCabHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

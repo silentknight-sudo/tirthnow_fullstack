@@ -514,5 +514,18 @@
   "emptyStays": "Add your first property",
   "emptyStaysHint": "Add your hotel or dharamshala, then its rooms and prices. Pilgrims can book as soon as it is live.",
   "emptyFood": "Add your restaurant",
-  "emptyFoodHint": "Add your restaurant, then the menu with photos and prices."
+  "emptyFoodHint": "Add your restaurant, then the menu with photos and prices.",
+  "storeTitle": "Temple Store",
+  "storeProducts": "Products",
+  "storeLive": "Live",
+  "storeLow": "Low stock",
+  "outOfStock": "Out of stock",
+  "emptyStore": "Add your first product",
+  "emptyStoreHint": "Pooja items, prasad, poshak, murtis — add photos and prices. Pilgrims order from the Temple Store.",
+  "cabTitle": "Cabs & fares",
+  "cabOnline": "Online",
+  "cabOffline": "Offline",
+  "cabNoDriver": "No driver set",
+  "emptyCab": "Add your first vehicle",
+  "emptyCabHint": "Add your bike, auto or car with its number and driver, then set per-km fares."
 }

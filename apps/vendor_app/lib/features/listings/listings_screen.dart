@@ -77,27 +77,38 @@ class _StoreListingsState extends ConsumerState<_StoreListings> {
     ref.watch(storeCatalogueProvider); // preload for the product form
     final items = list.value ?? const <ProductResponse>[];
     final active = items.where((p) => p.isPublished).length;
+    final lowStock = items.where((p) => p.stock <= 3).length;
     return Scaffold(
+      floatingActionButton: items.isEmpty
+          ? null
+          : _AddFab(label: l.addProduct, onTap: () => _productForm(context, ref, vid, null)),
       body: Column(
         children: [
           DuskHeader(
-            title: l.tabListings,
-            bottom: Row(
+            title: l.storeTitle,
+            subtitle: l.listingsSub,
+            bottom: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (final (key, label) in [
-                  ('all', '${l.all} (${items.length})'),
-                  ('active', '${l.active} ($active)'),
-                  ('draft', '${l.draft} (${items.length - active})'),
-                ])
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChip(
-                      label: Text(label),
-                      selected: _filter == key,
-                      showCheckmark: false,
-                      onSelected: (_) => setState(() => _filter = key),
-                    ),
-                  ),
+                Row(
+                  children: [
+                    _HeadStat(Icons.inventory_2_rounded, '${items.length}', l.storeProducts),
+                    const SizedBox(width: 8),
+                    _HeadStat(Icons.visibility_rounded, '$active', l.storeLive),
+                    const SizedBox(width: 8),
+                    _HeadStat(Icons.warning_amber_rounded, '$lowStock', l.storeLow),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                _Segments(
+                  value: _filter,
+                  onChanged: (v) => setState(() => _filter = v),
+                  options: [
+                    ('all', '${l.all} (${items.length})'),
+                    ('active', '${l.active} ($active)'),
+                    ('draft', '${l.draft} (${items.length - active})'),
+                  ],
+                ),
               ],
             ),
           ),
@@ -109,39 +120,40 @@ class _StoreListingsState extends ConsumerState<_StoreListings> {
                 final shown = all
                     .where((p) => _filter == 'all' || (_filter == 'active') == p.isPublished)
                     .toList();
-                return shown.isEmpty
-                    ? EmptyState(icon: Icons.storefront_outlined, message: l.emptyList)
-                    : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
-                        itemCount: shown.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 10),
-                        itemBuilder: (_, i) => _ProductRow(
-                          p: shown[i],
-                          onTap: () => _productForm(context, ref, vid, shown[i]),
-                          onToggle: (on) async {
-                            try {
-                              await ref.read(vendorRepositoryProvider).saveProduct(vid, {
-                                'isPublished': on,
-                              }, productId: shown[i].id);
-                              ref.invalidate(_productsProvider(vid));
-                            } on Object catch (e) {
-                              if (context.mounted) showSnack(context, errorText(context, e));
-                            }
-                          },
-                        ),
-                      );
+                if (shown.isEmpty) {
+                  return EmptyState(
+                    icon: Icons.storefront_outlined,
+                    message: all.isEmpty ? l.emptyStore : l.emptyList,
+                    hint: all.isEmpty ? l.emptyStoreHint : null,
+                    actionLabel: l.addProduct,
+                    onAction: () => _productForm(context, ref, vid, null),
+                  );
+                }
+                return GridView.builder(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 170),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    childAspectRatio: 0.66,
+                  ),
+                  itemCount: shown.length,
+                  itemBuilder: (_, i) => _ProductCard(
+                    p: shown[i],
+                    onTap: () => _productForm(context, ref, vid, shown[i]),
+                    onToggle: (on) async {
+                      try {
+                        await ref.read(vendorRepositoryProvider).saveProduct(vid, {
+                          'isPublished': on,
+                        }, productId: shown[i].id);
+                        ref.invalidate(_productsProvider(vid));
+                      } on Object catch (e) {
+                        if (context.mounted) showSnack(context, errorText(context, e));
+                      }
+                    },
+                  ),
+                );
               },
-            ),
-          ),
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-              child: GoldButton(
-                label: l.addProduct,
-                icon: Icons.add_rounded,
-                onPressed: () => _productForm(context, ref, vid, null),
-              ),
             ),
           ),
         ],
@@ -150,8 +162,8 @@ class _StoreListingsState extends ConsumerState<_StoreListings> {
   }
 }
 
-class _ProductRow extends StatelessWidget {
-  const _ProductRow({required this.p, required this.onTap, required this.onToggle});
+class _ProductCard extends StatelessWidget {
+  const _ProductCard({required this.p, required this.onTap, required this.onToggle});
 
   final ProductResponse p;
   final VoidCallback onTap;
@@ -160,54 +172,262 @@ class _ProductRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return PanelCard(
-      onTap: onTap,
-      padding: const EdgeInsets.all(10),
+    final out = p.stock == 0;
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(20),
+      elevation: 0,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Ink(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: TnColors.line),
+            boxShadow: const [
+              BoxShadow(color: Color(0x141C3C6B), blurRadius: 14, offset: Offset(0, 6)),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    if (p.imageUrls.isNotEmpty)
+                      Image.network(
+                        p.imageUrls.first,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => const _NoImage(),
+                      )
+                    else
+                      const _NoImage(),
+                    Positioned(
+                      left: 8,
+                      top: 8,
+                      child: _Tag(
+                        p.isPublished ? l.storeLive : l.draft,
+                        p.isPublished ? const Color(0xFF2E9E5B) : TnColors.muted,
+                      ),
+                    ),
+                    if (out || p.stock <= 3)
+                      Positioned(
+                        right: 8,
+                        top: 8,
+                        child: _Tag(out ? l.outOfStock : l.inStock('${p.stock}'), TnColors.sos),
+                      ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 10, 6, 6),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      p.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: PColors.night,
+                        height: 1.2,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      formatRupees(p.displayPricePaise),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 16,
+                        color: TnColors.saffron,
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            '${l.sold('${p.soldCount}')} · ${l.inStock('${p.stock}')}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 11, color: TnColors.muted),
+                          ),
+                        ),
+                        Transform.scale(
+                          scale: 0.75,
+                          child: Switch(value: p.isPublished, onChanged: onToggle),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Tag extends StatelessWidget {
+  const _Tag(this.text, this.color);
+
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(20)),
+    child: Text(
+      text,
+      style: const TextStyle(color: Colors.white, fontSize: 10.5, fontWeight: FontWeight.w700),
+    ),
+  );
+}
+
+/// Small number + label on the night header.
+class _HeadStat extends StatelessWidget {
+  const _HeadStat(this.icon, this.value, this.label);
+
+  final IconData icon;
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+      ),
       child: Row(
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: SizedBox(
-              width: 64,
-              height: 64,
-              child: p.imageUrls.isNotEmpty
-                  ? Image.network(
-                      p.imageUrls.first,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => const _NoImage(),
-                    )
-                  : const _NoImage(),
-            ),
-          ),
-          const SizedBox(width: 12),
+          Icon(icon, size: 18, color: PColors.gold),
+          const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  p.name,
+                  value,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16,
+                  ),
+                ),
+                Text(
+                  label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontWeight: FontWeight.w700, color: PColors.night),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '${formatRupees(p.pricePaise)} · ${l.customerPays(formatRupees(p.displayPricePaise))}',
-                  style: const TextStyle(fontSize: 12, color: TnColors.muted),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '${l.inStock('${p.stock}')} · ${l.sold('${p.soldCount}')}',
-                  style: TextStyle(fontSize: 11.5, color: p.stock == 0 ? TnColors.sos : PColors.up),
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.65), fontSize: 10.5),
                 ),
               ],
             ),
           ),
-          Switch(value: p.isPublished, onChanged: onToggle),
         ],
       ),
-    );
-  }
+    ),
+  );
+}
+
+/// Pill segmented control for the night header.
+class _Segments extends StatelessWidget {
+  const _Segments({required this.value, required this.onChanged, required this.options});
+
+  final String value;
+  final ValueChanged<String> onChanged;
+  final List<(String, String)> options;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(4),
+    decoration: BoxDecoration(
+      color: Colors.white.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Row(
+      children: [
+        for (final (key, label) in options)
+          Expanded(
+            child: GestureDetector(
+              onTap: () => onChanged(key),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                padding: const EdgeInsets.symmetric(vertical: 9),
+                decoration: BoxDecoration(
+                  gradient: value == key ? PColors.goldGradient : null,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: value == key ? PColors.night : Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+/// Add button that sits above the floating bottom bar.
+class _AddFab extends StatelessWidget {
+  const _AddFab({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 90),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(colors: [TnColors.accentSoft, TnColors.saffron]),
+        borderRadius: BorderRadius.circular(30),
+        boxShadow: [
+          BoxShadow(
+            color: TnColors.saffron.withValues(alpha: 0.4),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(30),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.add_rounded, color: Colors.white),
+                const SizedBox(width: 8),
+                Text(
+                  label,
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _NoImage extends StatelessWidget {
@@ -445,78 +665,83 @@ Future<void> _productForm(BuildContext context, WidgetRef ref, String vid, Produ
 
 // ───────────────────────── Cabs ─────────────────────────
 
-class _CabListings extends ConsumerWidget {
+class _CabListings extends ConsumerStatefulWidget {
   const _CabListings({required this.vendor});
 
   final VendorResponse vendor;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_CabListings> createState() => _CabListingsState();
+}
+
+class _CabListingsState extends ConsumerState<_CabListings> {
+  String _tab = 'vehicles';
+
+  @override
+  Widget build(BuildContext context) {
     final l = context.l10n;
-    return DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(l.tabListings),
-          bottom: TabBar(
-            tabs: [
-              Tab(text: l.vehicles),
-              Tab(text: l.fares),
-            ],
+    final vendor = widget.vendor;
+    final vehicles = ref.watch(_vehiclesProvider(vendor.id));
+    final fares = ref.watch(_faresProvider(vendor.id));
+    final list = vehicles.value ?? const <VehicleResponse>[];
+    final online = list.where((v) => v.isActive).length;
+    final priced = fares.value?.length ?? 0;
+    return Scaffold(
+      floatingActionButton: _tab == 'vehicles' && list.isNotEmpty
+          ? _AddFab(label: l.addVehicle, onTap: () => _vehicleForm(context, ref, vendor.id))
+          : null,
+      body: Column(
+        children: [
+          DuskHeader(
+            title: l.cabTitle,
+            subtitle: l.listingsSub,
+            bottom: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    _HeadStat(Icons.local_taxi_rounded, '${list.length}', l.vehicles),
+                    const SizedBox(width: 8),
+                    _HeadStat(Icons.wifi_tethering_rounded, '$online', l.cabOnline),
+                    const SizedBox(width: 8),
+                    _HeadStat(
+                      Icons.currency_rupee_rounded,
+                      '$priced/${cabClasses.length}',
+                      l.fares,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                _Segments(
+                  value: _tab,
+                  onChanged: (v) => setState(() => _tab = v),
+                  options: [('vehicles', l.vehicles), ('fares', l.fares)],
+                ),
+              ],
+            ),
           ),
-        ),
-        floatingActionButton: FloatingActionButton.extended(
-          onPressed: () => _vehicleForm(context, ref, vendor.id),
-          icon: const Icon(Icons.add),
-          label: Text(l.addVehicle),
-        ),
-        body: TabBarView(
-          children: [
-            AsyncView(
-              value: ref.watch(_vehiclesProvider(vendor.id)),
-              onRetry: () => ref.invalidate(_vehiclesProvider(vendor.id)),
-              builder: (list) => list.isEmpty
-                  ? EmptyState(icon: Icons.local_taxi_outlined, message: l.emptyList)
-                  : ListView(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
-                      children: [
-                        for (final v in list)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: PanelCard(
-                              child: Row(
-                                children: [
-                                  CircleAvatar(
-                                    backgroundColor: const Color(0xFFFFF1E4),
-                                    child: Icon(cabIcon(v.class_), color: TnColors.accent),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          v.registrationNo,
-                                          style: const TextStyle(fontWeight: FontWeight.w700),
-                                        ),
-                                        Text(
-                                          '${cabLabel(l, v.class_)} · ${v.model ?? ''} · ${l.seats}: ${v.seats}',
-                                          style: const TextStyle(
-                                            color: TnColors.muted,
-                                            fontSize: 13,
-                                          ),
-                                        ),
-                                        if (v.driverName != null)
-                                          Text(
-                                            '👤 ${v.driverName}',
-                                            style: const TextStyle(fontSize: 13),
-                                          ),
-                                      ],
-                                    ),
-                                  ),
-                                  Switch(
-                                    value: v.isActive,
-                                    onChanged: (on) async {
+          Expanded(
+            child: _tab == 'vehicles'
+                ? AsyncView(
+                    value: vehicles,
+                    onRetry: () => ref.invalidate(_vehiclesProvider(vendor.id)),
+                    builder: (list) => list.isEmpty
+                        ? EmptyState(
+                            icon: Icons.local_taxi_outlined,
+                            message: l.emptyCab,
+                            hint: l.emptyCabHint,
+                            actionLabel: l.addVehicle,
+                            onAction: () => _vehicleForm(context, ref, vendor.id),
+                          )
+                        : ListView(
+                            padding: const EdgeInsets.fromLTRB(16, 14, 16, 170),
+                            children: [
+                              for (final v in list)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 12),
+                                  child: _VehicleCard(
+                                    v: v,
+                                    onToggle: (on) async {
                                       try {
                                         await ref.read(vendorRepositoryProvider).saveVehicle(
                                           vendor.id,
@@ -531,41 +756,169 @@ class _CabListings extends ConsumerWidget {
                                       }
                                     },
                                   ),
-                                ],
+                                ),
+                            ],
+                          ),
+                  )
+                : AsyncView(
+                    value: fares,
+                    onRetry: () => ref.invalidate(_faresProvider(vendor.id)),
+                    builder: (fares) => ListView(
+                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 120),
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFFF4E6),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.info_outline_rounded, color: TnColors.saffron),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  l.priceNote,
+                                  style: const TextStyle(color: TnColors.ink, fontSize: 12.5),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        for (final cls in cabClasses)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: _FareTile(
+                              cls: cls,
+                              fare: fares.where((f) => f.class_ == cls).firstOrNull,
+                              onTap: () => _fareForm(
+                                context,
+                                ref,
+                                vendor.id,
+                                cls,
+                                fares.where((f) => f.class_ == cls).firstOrNull,
                               ),
                             ),
                           ),
                       ],
                     ),
-            ),
-            AsyncView(
-              value: ref.watch(_faresProvider(vendor.id)),
-              onRetry: () => ref.invalidate(_faresProvider(vendor.id)),
-              builder: (fares) => ListView(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
-                children: [
-                  Text(l.priceNote, style: const TextStyle(color: TnColors.muted, fontSize: 13)),
-                  const SizedBox(height: 10),
-                  for (final cls in cabClasses)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: _FareTile(
-                        cls: cls,
-                        fare: fares.where((f) => f.class_ == cls).firstOrNull,
-                        onTap: () => _fareForm(
-                          context,
-                          ref,
-                          vendor.id,
-                          cls,
-                          fares.where((f) => f.class_ == cls).firstOrNull,
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _VehicleCard extends StatelessWidget {
+  const _VehicleCard({required this.v, required this.onToggle});
+
+  final VehicleResponse v;
+  final ValueChanged<bool> onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: TnColors.line),
+        boxShadow: const [
+          BoxShadow(color: Color(0x141C3C6B), blurRadius: 14, offset: Offset(0, 6)),
+        ],
+      ),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 8, 10),
+            child: Row(
+              children: [
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(
+                    gradient: PColors.goldGradient,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Icon(cabIcon(v.class_), color: PColors.night, size: 28),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFD84D),
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(color: PColors.night, width: 1.2),
+                        ),
+                        child: Text(
+                          v.registrationNo.toUpperCase(),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1,
+                            fontSize: 13,
+                            color: PColors.night,
+                          ),
                         ),
                       ),
+                      const SizedBox(height: 6),
+                      Text(
+                        [
+                          cabLabel(l, v.class_),
+                          if ((v.model ?? '').isNotEmpty) v.model!,
+                        ].join(' · '),
+                        style: const TextStyle(fontWeight: FontWeight.w700, color: PColors.night),
+                      ),
+                    ],
+                  ),
+                ),
+                Column(
+                  children: [
+                    Switch(value: v.isActive, onChanged: onToggle),
+                    Text(
+                      v.isActive ? l.cabOnline : l.cabOffline,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: v.isActive ? const Color(0xFF2E9E5B) : TnColors.muted,
+                      ),
                     ),
-                ],
-              ),
+                  ],
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: const BoxDecoration(
+              color: Color(0xFFFBF6EC),
+              borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.event_seat_rounded, size: 16, color: TnColors.muted),
+                const SizedBox(width: 4),
+                Text('${l.seats}: ${v.seats}', style: const TextStyle(fontSize: 12.5)),
+                const SizedBox(width: 16),
+                const Icon(Icons.person_rounded, size: 16, color: TnColors.muted),
+                const SizedBox(width: 4),
+                Expanded(
+                  child: Text(
+                    v.driverName ?? l.cabNoDriver,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 12.5),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

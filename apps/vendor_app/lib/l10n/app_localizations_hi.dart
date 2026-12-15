@@ -1169,4 +1169,45 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get emptyFoodHint => 'अपना रेस्टोरेंट जोड़ें, फिर फ़ोटो और दाम के साथ मेन्यू।';
+
+  @override
+  String get storeTitle => 'मंदिर स्टोर';
+
+  @override
+  String get storeProducts => 'प्रोडक्ट';
+
+  @override
+  String get storeLive => 'लाइव';
+
+  @override
+  String get storeLow => 'कम स्टॉक';
+
+  @override
+  String get outOfStock => 'स्टॉक खत्म';
+
+  @override
+  String get emptyStore => 'पहला प्रोडक्ट जोड़ें';
+
+  @override
+  String get emptyStoreHint =>
+      'पूजा सामग्री, प्रसाद, पोशाक, मूर्तियाँ — फ़ोटो और दाम के साथ जोड़ें। तीर्थयात्री मंदिर स्टोर से ऑर्डर करते हैं।';
+
+  @override
+  String get cabTitle => 'कैब और किराया';
+
+  @override
+  String get cabOnline => 'ऑनलाइन';
+
+  @override
+  String get cabOffline => 'ऑफ़लाइन';
+
+  @override
+  String get cabNoDriver => 'ड्राइवर नहीं जोड़ा';
+
+  @override
+  String get emptyCab => 'पहली गाड़ी जोड़ें';
+
+  @override
+  String get emptyCabHint =>
+      'अपनी बाइक, ऑटो या कार नंबर और ड्राइवर के साथ जोड़ें, फिर प्रति किमी किराया तय करें।';
 }
