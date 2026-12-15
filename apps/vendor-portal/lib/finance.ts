@@ -19,3 +19,15 @@ export function useBankAccounts(vid: string) {
       must(await api.GET('/v1/vendors/{vid}/bank-accounts', { params: { path: { vid } } })),
   });
 }
+
+export function useAnalytics(vid: string, days: 7 | 30 | 90) {
+  return useQuery({
+    queryKey: ['analytics', vid, days],
+    queryFn: async () =>
+      must(
+        await api.GET('/v1/vendors/{vid}/analytics', {
+          params: { path: { vid }, query: { days } },
+        }),
+      ),
+  });
+}

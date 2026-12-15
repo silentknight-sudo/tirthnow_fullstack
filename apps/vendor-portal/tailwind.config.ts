@@ -8,7 +8,9 @@ const config: Config = {
       colors: {
         navy: { DEFAULT: '#1C3C6B', 600: '#27508A', 900: '#0C1A30' },
         saffron: { DEFAULT: '#E07A2E', deep: '#C9692A', soft: '#E9A15F' },
-        paper: { DEFAULT: '#F7F6F1', 2: '#EDEAE0' },
+        paper: { DEFAULT: '#FBF6EC', 2: '#F2EADA' },
+        cream: '#FBF6EC',
+        gold: { DEFAULT: '#D9A441', soft: '#F3DFB0' },
         ink: '#14233D',
         muted: '#5E6B80',
         line: 'rgba(28, 60, 107, 0.14)',
@@ -17,8 +19,12 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'Segoe UI', 'sans-serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
       },
-      boxShadow: { card: '0 4px 14px rgba(28, 60, 107, 0.08)' },
+      boxShadow: {
+        card: '0 1px 2px rgba(28, 60, 107, 0.04), 0 8px 24px rgba(28, 60, 107, 0.06)',
+        lift: '0 12px 32px rgba(28, 60, 107, 0.14)',
+      },
     },
   },
   plugins: [],
