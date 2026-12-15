@@ -78,7 +78,11 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
                     ? ListView(
                         children: [
                           const SizedBox(height: 80),
-                          EmptyState(icon: Icons.inbox_outlined, message: l.emptyList),
+                          EmptyState(
+                            icon: Icons.inbox_outlined,
+                            message: l.ordersEmpty,
+                            hint: l.ordersEmptyHint,
+                          ),
                         ],
                       )
                     : ListView.separated(

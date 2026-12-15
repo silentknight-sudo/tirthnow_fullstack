@@ -177,6 +177,7 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 - Pandit Ji: `features/pandit` (profile editor reused in onboarding and Account, services list with templates, open dates & times sheet); order cards show when / where / sankalp notes from `details.experience`.
 - Listings per service type in `features/listings`; every price field shows the pilgrim price (`customerPrice`: +18% GST +5% fee). Coupons, reviews with replies, analytics dashboard.
 - Experiences (boat rides, darshan tours, parikrama guides, cooking, workshops) reuse the Pandit Ji listing screen with `experienceKinds` and their own templates (`kindsFor(vendor)`). Account → Business documents (`onboarding/documents_screen.dart`) shows KYC status and lets a live store/restaurant add its FSSAI licence.
+- Splash = the pilgrim app's (`features/splash/splash_screen.dart`: logo, pranam + petals, "राधे राधे" sound from `assets/audio/radhe_welcome.mp3`), held 3.2 s via `splashDoneProvider` in `partnerStage`. Register asks for the partner's name and saves it with `PATCH /v1/me` after OTP. Dashboard shows a "Get your first booking" checklist until the first order; `EmptyState` takes `hint` + `actionLabel`/`onAction`.
 - Online KYC options and the accounts they need: `docs/CLIENT_SETUP_TODO.md`. Image sources: `docs/IMAGE_CREDITS.md`.
 
 ## Admin panel (apps/admin-portal, Nov 2026)

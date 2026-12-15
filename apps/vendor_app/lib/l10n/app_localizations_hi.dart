@@ -1075,4 +1075,98 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get rideOtpHelp => 'यात्री से उनके ऐप में दिखा 4 अंकों का OTP पूछें';
+
+  @override
+  String get splashPartnerBadge => 'पार्टनर';
+
+  @override
+  String get splashPartnerSub => 'ब्रज के हर तीर्थयात्री की सेवा';
+
+  @override
+  String get registerNameNeeded => 'कृपया अपना नाम लिखें';
+
+  @override
+  String get loginIntro => 'फिर से स्वागत है। अपने रजिस्टर्ड मोबाइल नंबर से लॉगिन करें।';
+
+  @override
+  String get registerIntro =>
+      'तीर्थनाउ पार्टनर बनें और ब्रज आने वाले तीर्थयात्रियों तक पहुँचें। जुड़ना मुफ़्त है।';
+
+  @override
+  String get registerName => 'आपका पूरा नाम';
+
+  @override
+  String get registerNameHint => 'जैसे श्याम शर्मा';
+
+  @override
+  String get registerStep1 => 'OTP से मोबाइल वेरिफ़ाई करें';
+
+  @override
+  String get registerStep2 => 'अपनी सेवा चुनें और व्यवसाय की जानकारी दें';
+
+  @override
+  String get registerStep3 => 'KYC और बैंक जोड़ें — मंज़ूरी के बाद लाइव';
+
+  @override
+  String get haveAccount => 'पहले से पार्टनर हैं? लॉगिन करें';
+
+  @override
+  String get newPartner => 'नए पार्टनर? रजिस्टर करें';
+
+  @override
+  String get gsTitle => 'पहली बुकिंग पाएँ';
+
+  @override
+  String get gsSub => 'कमाई शुरू करने के चार आसान कदम';
+
+  @override
+  String get gsVerified => 'व्यवसाय वेरिफ़ाइड';
+
+  @override
+  String get gsVerifiedSub => 'आपका KYC मंज़ूर है';
+
+  @override
+  String get gsListing => 'पहली लिस्टिंग जोड़ें';
+
+  @override
+  String get gsListingSub => 'वह दाम रखें जो तीर्थयात्री ऐप में देखेंगे';
+
+  @override
+  String get gsBank => 'दस्तावेज़ और बैंक जाँचें';
+
+  @override
+  String get gsBankSub => 'हर हफ़्ते भुगतान इसी खाते में आता है';
+
+  @override
+  String get gsCoupon => 'स्वागत कूपन बनाएँ';
+
+  @override
+  String get gsCouponSub => 'छोटी छूट से पहले तीर्थयात्री जल्दी आते हैं';
+
+  @override
+  String get emptyHint =>
+      'जोड़ने के लिए नीचे + दबाएँ। पब्लिश होते ही यह तीर्थयात्री ऐप में दिखेगा।';
+
+  @override
+  String get ordersEmpty => 'अभी यहाँ कोई बुकिंग नहीं';
+
+  @override
+  String get ordersEmptyHint =>
+      'नई बुकिंग आने पर नोटिफ़िकेशन आएगा। जल्दी स्वीकार करें — तीर्थयात्री आपका जवाब देने का समय देखते हैं।';
+
+  @override
+  String get listingsSub => 'तीर्थयात्री आपसे क्या बुक कर सकते हैं';
+
+  @override
+  String get emptyStays => 'अपनी पहली प्रॉपर्टी जोड़ें';
+
+  @override
+  String get emptyStaysHint =>
+      'अपना होटल या धर्मशाला जोड़ें, फिर कमरे और दाम। लाइव होते ही तीर्थयात्री बुक कर सकेंगे।';
+
+  @override
+  String get emptyFood => 'अपना रेस्टोरेंट जोड़ें';
+
+  @override
+  String get emptyFoodHint => 'अपना रेस्टोरेंट जोड़ें, फिर फ़ोटो और दाम के साथ मेन्यू।';
 }

@@ -83,22 +83,73 @@ class SectionTitle extends StatelessWidget {
 }
 
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, this.message, this.icon = Icons.spa_outlined});
+  const EmptyState({
+    super.key,
+    this.message,
+    this.icon = Icons.spa_outlined,
+    this.hint,
+    this.actionLabel,
+    this.onAction,
+  });
 
   final String? message;
   final IconData icon;
+  final String? hint;
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 40, color: TnColors.accentSoft),
-            const SizedBox(height: 12),
-            Text(message ?? context.l10n.emptyList, textAlign: TextAlign.center),
+            Container(
+              width: 96,
+              height: 96,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    TnColors.accentSoft.withValues(alpha: 0.35),
+                    TnColors.accentSoft.withValues(alpha: 0.08),
+                  ],
+                ),
+                border: Border.all(color: TnColors.accentSoft.withValues(alpha: 0.4)),
+              ),
+              child: Icon(icon, size: 42, color: TnColors.saffron),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              message ?? context.l10n.emptyList,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontFamily: 'Cormorant',
+                fontSize: 24,
+                fontWeight: FontWeight.w700,
+                color: TnColors.navy,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              hint ?? context.l10n.emptyHint,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: TnColors.muted, height: 1.4),
+            ),
+            if (onAction != null && actionLabel != null) ...[
+              const SizedBox(height: 18),
+              FilledButton.icon(
+                onPressed: onAction,
+                icon: const Icon(Icons.add_rounded),
+                label: Text(actionLabel!),
+                style: FilledButton.styleFrom(
+                  backgroundColor: TnColors.saffron,
+                  padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+                ),
+              ),
+            ],
           ],
         ),
       ),

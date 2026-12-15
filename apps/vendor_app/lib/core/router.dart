@@ -8,13 +8,14 @@ import '../features/dashboard/home_shell.dart';
 import '../features/onboarding/kyc_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/onboarding/waiting_screen.dart';
+import '../features/splash/splash_screen.dart';
 import '../features/vendor/data/vendor_repository.dart';
 
 /// Where a partner belongs right now: login → choose service → KYC →
 /// waiting for approval → dashboard.
 String? partnerStage(Ref ref) {
   final s = ref.read(sessionProvider);
-  if (s.restoring) return '/splash';
+  if (s.restoring || !ref.read(splashDoneProvider)) return '/splash';
   if (!s.signedIn || s.isGuest) return '/login';
   final v = ref.read(myVendorProvider);
   if (v.isLoading && !v.hasValue) return '/splash';
@@ -36,6 +37,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref
     ..listen(sessionProvider, (_, _) => refresh.ping())
     ..listen(myVendorProvider, (_, _) => refresh.ping())
+    ..listen(splashDoneProvider, (_, _) => refresh.ping())
     ..onDispose(refresh.dispose);
   return GoRouter(
     initialLocation: '/splash',
@@ -51,7 +53,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       return loc == stage ? null : stage;
     },
     routes: [
-      GoRoute(path: '/splash', builder: (_, _) => const _Splash()),
+      GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: '/kyc', builder: (_, _) => const KycScreen()),
@@ -60,11 +62,3 @@ final routerProvider = Provider<GoRouter>((ref) {
     ],
   );
 });
-
-class _Splash extends StatelessWidget {
-  const _Splash();
-
-  @override
-  Widget build(BuildContext context) =>
-      Scaffold(body: Center(child: Image.asset('assets/images/logo.png', width: 96)));
-}

@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../coupons/coupons_screen.dart';
 import '../growth/analytics_screen.dart';
 import '../growth/marketing_screen.dart';
+import '../onboarding/documents_screen.dart';
 import '../orders/orders_screen.dart';
 import '../profile/reviews_screen.dart';
 import '../shared/partner_ui.dart';
@@ -201,6 +202,10 @@ class _Body extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (a.ordersCount == 0) ...[
+          _GettingStarted(vendor: vendor, onOpenTab: onOpenTab, open: open),
+          const SizedBox(height: 22),
+        ],
         // ── Earnings hero ──
         DuskTile(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
@@ -752,4 +757,131 @@ List<String> businessTips(AppLocalizations l, VendorAnalyticsResponse a, Halves 
   if (a.discountsPaise == 0 && !tips.contains(l.tipCoupon)) tips.add(l.tipCoupon);
   tips.add(l.tipRating);
   return tips;
+}
+
+/// Shown until the first booking: what a new partner should do next.
+class _GettingStarted extends StatelessWidget {
+  const _GettingStarted({required this.vendor, required this.onOpenTab, required this.open});
+
+  final VendorResponse vendor;
+  final ValueChanged<int> onOpenTab;
+  final void Function(Widget) open;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final svc = serviceFor(vendor.type);
+    final steps = [
+      (Icons.verified_rounded, l.gsVerified, l.gsVerifiedSub, true, null),
+      (svc.icon, l.gsListing, l.gsListingSub, false, () => onOpenTab(2)),
+      (
+        Icons.account_balance_rounded,
+        l.gsBank,
+        l.gsBankSub,
+        false,
+        () => open(const DocumentsScreen()),
+      ),
+      (
+        Icons.local_offer_rounded,
+        l.gsCoupon,
+        l.gsCouponSub,
+        false,
+        () => open(CouponsScreen(vendorId: vendor.id)),
+      ),
+    ];
+    return DuskTile(
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
+      gradient: const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0x40E07A2E), Color(0x14FFFFFF)],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Image.asset(svc.image, width: 52, height: 52, fit: BoxFit.cover),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.gsTitle,
+                      style: const TextStyle(
+                        fontFamily: 'Cormorant',
+                        fontSize: 24,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                    Text(
+                      l.gsSub,
+                      style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 12.5),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          for (final (i, (icon, title, sub, done, onTap)) in steps.indexed)
+            InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 9),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: done ? null : PColors.goldGradient,
+                        color: done ? const Color(0xFF3FAE6A) : null,
+                      ),
+                      child: Icon(
+                        done ? Icons.check_rounded : icon,
+                        size: 18,
+                        color: done ? Colors.white : PColors.night,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${i + 1}. $title',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              decoration: done ? TextDecoration.lineThrough : null,
+                              decorationColor: Colors.white54,
+                            ),
+                          ),
+                          Text(
+                            sub,
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.6),
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (onTap != null) const Icon(Icons.chevron_right_rounded, color: PColors.gold),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

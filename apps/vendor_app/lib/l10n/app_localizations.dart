@@ -2120,6 +2120,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask the passenger for the 4-digit OTP in their app'**
   String get rideOtpHelp;
+
+  /// No description provided for @splashPartnerBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'PARTNER'**
+  String get splashPartnerBadge;
+
+  /// No description provided for @splashPartnerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Serve every pilgrim of Braj'**
+  String get splashPartnerSub;
+
+  /// No description provided for @registerNameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your name'**
+  String get registerNameNeeded;
+
+  /// No description provided for @loginIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back. Sign in with the mobile number you registered with.'**
+  String get loginIntro;
+
+  /// No description provided for @registerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Join TirthNow as a partner and reach pilgrims coming to Braj. Free to join.'**
+  String get registerIntro;
+
+  /// No description provided for @registerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your full name'**
+  String get registerName;
+
+  /// No description provided for @registerNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Shyam Sharma'**
+  String get registerNameHint;
+
+  /// No description provided for @registerStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your mobile with OTP'**
+  String get registerStep1;
+
+  /// No description provided for @registerStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your service and add business details'**
+  String get registerStep2;
+
+  /// No description provided for @registerStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload KYC and bank — go live after approval'**
+  String get registerStep3;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already a partner? Login'**
+  String get haveAccount;
+
+  /// No description provided for @newPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'New partner? Register'**
+  String get newPartner;
+
+  /// No description provided for @gsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get your first booking'**
+  String get gsTitle;
+
+  /// No description provided for @gsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Four quick steps to start earning'**
+  String get gsSub;
+
+  /// No description provided for @gsVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Business verified'**
+  String get gsVerified;
+
+  /// No description provided for @gsVerifiedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your KYC is approved'**
+  String get gsVerifiedSub;
+
+  /// No description provided for @gsListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first listing'**
+  String get gsListing;
+
+  /// No description provided for @gsListingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Set prices pilgrims will see in the app'**
+  String get gsListingSub;
+
+  /// No description provided for @gsBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Check documents & bank'**
+  String get gsBank;
+
+  /// No description provided for @gsBankSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts go to this account every week'**
+  String get gsBankSub;
+
+  /// No description provided for @gsCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a welcome coupon'**
+  String get gsCoupon;
+
+  /// No description provided for @gsCouponSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A small discount brings first pilgrims faster'**
+  String get gsCouponSub;
+
+  /// No description provided for @emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + below to add one. It shows in the pilgrim app as soon as it is published.'**
+  String get emptyHint;
+
+  /// No description provided for @ordersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings here yet'**
+  String get ordersEmpty;
+
+  /// No description provided for @ordersEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New bookings ring here with a notification. Accept them quickly — pilgrims see your response time.'**
+  String get ordersEmptyHint;
+
+  /// No description provided for @listingsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'What pilgrims can book from you'**
+  String get listingsSub;
+
+  /// No description provided for @emptyStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first property'**
+  String get emptyStays;
+
+  /// No description provided for @emptyStaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your hotel or dharamshala, then its rooms and prices. Pilgrims can book as soon as it is live.'**
+  String get emptyStaysHint;
+
+  /// No description provided for @emptyFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your restaurant'**
+  String get emptyFood;
+
+  /// No description provided for @emptyFoodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your restaurant, then the menu with photos and prices.'**
+  String get emptyFoodHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

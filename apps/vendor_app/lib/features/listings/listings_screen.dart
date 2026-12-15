@@ -773,117 +773,145 @@ class _StayListings extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    final hotels = ref.watch(_hotelsProvider(vendor.id));
     return Scaffold(
-      appBar: AppBar(title: Text(l.properties)),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _propertyForm(context, ref, vendor),
-        icon: const Icon(Icons.add),
-        label: Text(l.addProperty),
-      ),
-      body: AsyncView(
-        value: ref.watch(_hotelsProvider(vendor.id)),
-        onRetry: () => ref.invalidate(_hotelsProvider(vendor.id)),
-        builder: (list) => list.isEmpty
-            ? EmptyState(icon: Icons.hotel_outlined, message: l.emptyList)
-            : ListView(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
-                children: [
-                  for (final h in list)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 14),
-                      child: PanelCard(
-                        padding: EdgeInsets.zero,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            SizedBox(
-                              height: 120,
-                              child: h.coverUrl != null
-                                  ? Image.network(
-                                      h.coverUrl!,
-                                      fit: BoxFit.cover,
-                                      errorBuilder: (_, _, _) => Image.asset(
-                                        serviceFor(vendor.type).image,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    )
-                                  : Image.asset(serviceFor(vendor.type).image, fit: BoxFit.cover),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(14),
+      floatingActionButton: (hotels.value?.isEmpty ?? true)
+          ? null
+          : Padding(
+              padding: const EdgeInsets.only(bottom: 90),
+              child: FloatingActionButton.extended(
+                onPressed: () => _propertyForm(context, ref, vendor),
+                icon: const Icon(Icons.add),
+                label: Text(l.addProperty),
+              ),
+            ),
+      body: Column(
+        children: [
+          DuskHeader(title: l.properties, subtitle: l.listingsSub),
+          Expanded(
+            child: AsyncView(
+              value: hotels,
+              onRetry: () => ref.invalidate(_hotelsProvider(vendor.id)),
+              builder: (list) => list.isEmpty
+                  ? EmptyState(
+                      icon: Icons.hotel_outlined,
+                      message: l.emptyStays,
+                      hint: l.emptyStaysHint,
+                      actionLabel: l.addProperty,
+                      onAction: () => _propertyForm(context, ref, vendor),
+                    )
+                  : ListView(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
+                      children: [
+                        for (final h in list)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 14),
+                            child: PanelCard(
+                              padding: EdgeInsets.zero,
                               child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: Text(
-                                          h.name,
+                                  SizedBox(
+                                    height: 120,
+                                    child: h.coverUrl != null
+                                        ? Image.network(
+                                            h.coverUrl!,
+                                            fit: BoxFit.cover,
+                                            errorBuilder: (_, _, _) => Image.asset(
+                                              serviceFor(vendor.type).image,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          )
+                                        : Image.asset(
+                                            serviceFor(vendor.type).image,
+                                            fit: BoxFit.cover,
+                                          ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.all(14),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                h.name,
+                                                style: const TextStyle(
+                                                  fontWeight: FontWeight.w700,
+                                                  fontSize: 16,
+                                                ),
+                                              ),
+                                            ),
+                                            Pill(
+                                              h.isPublished ? l.published : l.hidden,
+                                              color: h.isPublished
+                                                  ? TnColors.success
+                                                  : TnColors.muted,
+                                            ),
+                                          ],
+                                        ),
+                                        Text(
+                                          h.address,
                                           style: const TextStyle(
-                                            fontWeight: FontWeight.w700,
-                                            fontSize: 16,
+                                            color: TnColors.muted,
+                                            fontSize: 13,
                                           ),
                                         ),
-                                      ),
-                                      Pill(
-                                        h.isPublished ? l.published : l.hidden,
-                                        color: h.isPublished ? TnColors.success : TnColors.muted,
-                                      ),
-                                    ],
-                                  ),
-                                  Text(
-                                    h.address,
-                                    style: const TextStyle(color: TnColors.muted, fontSize: 13),
-                                  ),
-                                  const SizedBox(height: 10),
-                                  Text(
-                                    l.roomTypes,
-                                    style: const TextStyle(fontWeight: FontWeight.w600),
-                                  ),
-                                  for (final r in h.roomTypes ?? const <RoomTypeResponse>[])
-                                    ListTile(
-                                      dense: true,
-                                      contentPadding: EdgeInsets.zero,
-                                      leading: const Icon(
-                                        Icons.bed_rounded,
-                                        color: TnColors.accent,
-                                      ),
-                                      title: Text(r.name),
-                                      subtitle: Text(
-                                        '${l.maxGuests}: ${r.maxGuests} · ${l.totalRooms}: ${r.totalRooms}',
-                                      ),
-                                      trailing: Column(
-                                        mainAxisAlignment: MainAxisAlignment.center,
-                                        crossAxisAlignment: CrossAxisAlignment.end,
-                                        children: [
-                                          Text(
-                                            formatRupees(r.basePricePaise),
-                                            style: const TextStyle(fontWeight: FontWeight.w700),
-                                          ),
-                                          Text(
-                                            l.customerPays(formatRupees(r.displayPricePaise)),
-                                            style: const TextStyle(
-                                              fontSize: 10.5,
-                                              color: TnColors.muted,
+                                        const SizedBox(height: 10),
+                                        Text(
+                                          l.roomTypes,
+                                          style: const TextStyle(fontWeight: FontWeight.w600),
+                                        ),
+                                        for (final r in h.roomTypes ?? const <RoomTypeResponse>[])
+                                          ListTile(
+                                            dense: true,
+                                            contentPadding: EdgeInsets.zero,
+                                            leading: const Icon(
+                                              Icons.bed_rounded,
+                                              color: TnColors.accent,
+                                            ),
+                                            title: Text(r.name),
+                                            subtitle: Text(
+                                              '${l.maxGuests}: ${r.maxGuests} · ${l.totalRooms}: ${r.totalRooms}',
+                                            ),
+                                            trailing: Column(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              crossAxisAlignment: CrossAxisAlignment.end,
+                                              children: [
+                                                Text(
+                                                  formatRupees(r.basePricePaise),
+                                                  style: const TextStyle(
+                                                    fontWeight: FontWeight.w700,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  l.customerPays(formatRupees(r.displayPricePaise)),
+                                                  style: const TextStyle(
+                                                    fontSize: 10.5,
+                                                    color: TnColors.muted,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ),
-                                        ],
-                                      ),
+                                        TextButton.icon(
+                                          onPressed: () => _roomForm(context, ref, vendor.id, h.id),
+                                          icon: const Icon(Icons.add),
+                                          label: Text(l.addRoomType),
+                                        ),
+                                      ],
                                     ),
-                                  TextButton.icon(
-                                    onPressed: () => _roomForm(context, ref, vendor.id, h.id),
-                                    icon: const Icon(Icons.add),
-                                    label: Text(l.addRoomType),
                                   ),
                                 ],
                               ),
                             ),
-                          ],
-                        ),
-                      ),
+                          ),
+                      ],
                     ),
-                ],
-              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -1048,117 +1076,130 @@ class _FoodListings extends ConsumerWidget {
     final l = context.l10n;
     final data = ref.watch(_restaurantsProvider(vendor.id));
     return Scaffold(
-      appBar: AppBar(title: Text(l.restaurants)),
-      floatingActionButton: data.value?.isEmpty ?? false
-          ? FloatingActionButton.extended(
-              onPressed: () => _restaurantForm(context, ref, vendor),
-              icon: const Icon(Icons.add),
-              label: Text(l.addRestaurant),
-            )
-          : null,
-      body: AsyncView(
-        value: data,
-        onRetry: () => ref.invalidate(_restaurantsProvider(vendor.id)),
-        builder: (list) => list.isEmpty
-            ? EmptyState(icon: Icons.restaurant_outlined, message: l.emptyList)
-            : ListView(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
-                children: [
-                  for (final r in list) ...[
-                    PanelCard(
-                      child: Row(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: Image.asset(
-                              serviceFor('restaurant').image,
-                              width: 64,
-                              height: 50,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+      body: Column(
+        children: [
+          DuskHeader(title: l.restaurants, subtitle: l.listingsSub),
+          Expanded(
+            child: AsyncView(
+              value: data,
+              onRetry: () => ref.invalidate(_restaurantsProvider(vendor.id)),
+              builder: (list) => list.isEmpty
+                  ? EmptyState(
+                      icon: Icons.restaurant_outlined,
+                      message: l.emptyFood,
+                      hint: l.emptyFoodHint,
+                      actionLabel: l.addRestaurant,
+                      onAction: () => _restaurantForm(context, ref, vendor),
+                    )
+                  : ListView(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
+                      children: [
+                        for (final r in list) ...[
+                          PanelCard(
+                            child: Row(
                               children: [
-                                Text(
-                                  r.name,
-                                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: Image.asset(
+                                    serviceFor('restaurant').image,
+                                    width: 64,
+                                    height: 50,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
-                                Wrap(
-                                  spacing: 6,
-                                  children: [
-                                    if (r.isPureVeg) Pill(l.pureVeg, color: TnColors.success),
-                                    if (r.isSatvik) Pill(l.satvik, color: TnColors.accent),
-                                  ],
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        r.name,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 16,
+                                        ),
+                                      ),
+                                      Wrap(
+                                        spacing: 6,
+                                        children: [
+                                          if (r.isPureVeg) Pill(l.pureVeg, color: TnColors.success),
+                                          if (r.isSatvik) Pill(l.satvik, color: TnColors.accent),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),
                           ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    SectionTitle(
-                      l.menu,
-                      action: l.addMenuItem,
-                      onAction: () => _menuForm(context, ref, vendor.id, r.id),
-                    ),
-                    for (final m in r.menu ?? const <MenuItemResponse>[])
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: PanelCard(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                          child: Row(
-                            children: [
-                              const Icon(
-                                Icons.crop_square_rounded,
-                                color: TnColors.success,
-                                size: 18,
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                          const SizedBox(height: 12),
+                          SectionTitle(
+                            l.menu,
+                            action: l.addMenuItem,
+                            onAction: () => _menuForm(context, ref, vendor.id, r.id),
+                          ),
+                          for (final m in r.menu ?? const <MenuItemResponse>[])
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: PanelCard(
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                child: Row(
                                   children: [
-                                    Text(
-                                      m.name,
-                                      style: const TextStyle(fontWeight: FontWeight.w600),
+                                    const Icon(
+                                      Icons.crop_square_rounded,
+                                      color: TnColors.success,
+                                      size: 18,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            m.name,
+                                            style: const TextStyle(fontWeight: FontWeight.w600),
+                                          ),
+                                          Text(
+                                            '${m.category}${m.isJain ? ' · ${l.jain}' : ''} · ${l.customerPays(formatRupees(m.displayPricePaise))}',
+                                            style: const TextStyle(
+                                              fontSize: 12,
+                                              color: TnColors.muted,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                     Text(
-                                      '${m.category}${m.isJain ? ' · ${l.jain}' : ''} · ${l.customerPays(formatRupees(m.displayPricePaise))}',
-                                      style: const TextStyle(fontSize: 12, color: TnColors.muted),
+                                      formatRupees(m.pricePaise),
+                                      style: const TextStyle(fontWeight: FontWeight.w700),
+                                    ),
+                                    Switch(
+                                      value: m.isAvailable,
+                                      onChanged: (on) async {
+                                        try {
+                                          await ref.read(vendorRepositoryProvider).updateMenuItem(
+                                            vendor.id,
+                                            m.id,
+                                            {'isAvailable': on},
+                                          );
+                                          ref.invalidate(_restaurantsProvider(vendor.id));
+                                        } on Object catch (e) {
+                                          if (context.mounted) {
+                                            showSnack(context, errorText(context, e));
+                                          }
+                                        }
+                                      },
                                     ),
                                   ],
                                 ),
                               ),
-                              Text(
-                                formatRupees(m.pricePaise),
-                                style: const TextStyle(fontWeight: FontWeight.w700),
-                              ),
-                              Switch(
-                                value: m.isAvailable,
-                                onChanged: (on) async {
-                                  try {
-                                    await ref.read(vendorRepositoryProvider).updateMenuItem(
-                                      vendor.id,
-                                      m.id,
-                                      {'isAvailable': on},
-                                    );
-                                    ref.invalidate(_restaurantsProvider(vendor.id));
-                                  } on Object catch (e) {
-                                    if (context.mounted) showSnack(context, errorText(context, e));
-                                  }
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                  ],
-                ],
-              ),
+                            ),
+                        ],
+                      ],
+                    ),
+            ),
+          ),
+        ],
       ),
     );
   }

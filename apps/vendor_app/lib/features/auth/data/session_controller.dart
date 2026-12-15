@@ -53,14 +53,15 @@ class SessionController extends Notifier<Session> {
 
   Future<PhoneChallenge> startPhone(String phoneE164) => _identity.startPhoneSignIn(phoneE164);
 
-  Future<void> confirmOtp(PhoneChallenge challenge, String code) async {
+  /// [name] is set on new (register) accounts before the session goes live.
+  Future<void> confirmOtp(PhoneChallenge challenge, String code, {String? name}) async {
     final idToken = await _identity.confirmOtp(challenge, code);
-    await _exchange(idToken);
+    await _exchange(idToken, name: name);
   }
 
   Future<void> continueAsGuest() async => _exchange(await _identity.signInAsGuest());
 
-  Future<void> _exchange(String idToken) async {
+  Future<void> _exchange(String idToken, {String? name}) async {
     final res = AuthResultResponse.fromJson(
       asJson(
         await _api.post(
@@ -80,6 +81,16 @@ class SessionController extends Notifier<Session> {
       ),
     );
     await _tokens.write(TokenPair(accessToken: res.accessToken, refreshToken: res.refreshToken));
+    final n = name?.trim() ?? '';
+    if (n.isNotEmpty && n != res.user.displayName) {
+      try {
+        await _api.patch('/me', body: UpdateProfileDto(displayName: n).toJson());
+        await _setUser(AuthUserResponse.fromJson(await _api.getJson('/me')));
+        return;
+      } on Object {
+        // The name can be set again from Account; signing in must not fail on it.
+      }
+    }
     await _setUser(res.user);
   }
 

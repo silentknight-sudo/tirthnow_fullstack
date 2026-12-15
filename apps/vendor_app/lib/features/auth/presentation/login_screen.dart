@@ -27,6 +27,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   _Step _step = _Step.splash;
   bool _register = false;
   final _phone = TextEditingController();
+  final _name = TextEditingController();
   final _otp = TextEditingController();
   final _otpFocus = FocusNode();
   PhoneChallenge? _challenge;
@@ -38,6 +39,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   void dispose() {
     _timer?.cancel();
     _phone.dispose();
+    _name.dispose();
     _otp.dispose();
     _otpFocus.dispose();
     super.dispose();
@@ -55,6 +57,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _send() async {
     final e164 = toIndianE164(_phone.text);
+    if (_register && _name.text.trim().length < 2) {
+      showSnack(context, context.l10n.registerNameNeeded);
+      return;
+    }
     if (e164 == null) {
       showSnack(context, context.l10n.invalidValue);
       return;
@@ -81,7 +87,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (c == null || _otp.text.length != 6) return;
     setState(() => _busy = true);
     try {
-      await ref.read(sessionProvider.notifier).confirmOtp(c, _otp.text);
+      await ref
+          .read(sessionProvider.notifier)
+          .confirmOtp(c, _otp.text, name: _register ? _name.text : null);
     } on Object catch (e) {
       if (mounted) showSnack(context, errorText(context, e));
     } finally {
@@ -278,7 +286,59 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
+                Text(
+                  _register ? l.registerIntro : l.loginIntro,
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.8), height: 1.4),
+                ),
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 220),
+                  child: !_register
+                      ? const SizedBox(width: double.infinity)
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const SizedBox(height: 18),
+                            Text(
+                              l.registerName,
+                              style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.75),
+                                fontSize: 13,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            TextField(
+                              controller: _name,
+                              textCapitalization: TextCapitalization.words,
+                              style: const TextStyle(color: Colors.white, fontSize: 16),
+                              decoration: InputDecoration(
+                                hintText: l.registerNameHint,
+                                hintStyle: const TextStyle(color: Colors.white38),
+                                prefixIcon: const Icon(Icons.person_outline, color: PColors.gold),
+                                filled: true,
+                                fillColor: Colors.white.withValues(alpha: 0.1),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                  borderSide: BorderSide(
+                                    color: Colors.white.withValues(alpha: 0.2),
+                                  ),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                  borderSide: BorderSide(
+                                    color: Colors.white.withValues(alpha: 0.2),
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                  borderSide: const BorderSide(color: PColors.gold, width: 1.5),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                ),
+                const SizedBox(height: 18),
                 Text(
                   l.phoneLabel,
                   style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 13),
@@ -332,8 +392,51 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 const SizedBox(height: 20),
                 GoldButton(label: l.sendOtp, busy: _busy, onPressed: _send),
+                if (_register) ...[
+                  const SizedBox(height: 18),
+                  for (final (i, step) in [
+                    l.registerStep1,
+                    l.registerStep2,
+                    l.registerStep3,
+                  ].indexed)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 11,
+                            backgroundColor: PColors.gold,
+                            child: Text(
+                              '${i + 1}',
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                                color: PColors.night,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              step,
+                              style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.8),
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
               ],
             ),
+          ),
+          const SizedBox(height: 16),
+          TextButton(
+            onPressed: () => setState(() => _register = !_register),
+            style: TextButton.styleFrom(foregroundColor: PColors.gold),
+            child: Text(_register ? l.haveAccount : l.newPartner),
           ),
         ],
       ),

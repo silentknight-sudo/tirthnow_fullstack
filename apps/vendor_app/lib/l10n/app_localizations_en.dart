@@ -1073,4 +1073,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rideOtpHelp => 'Ask the passenger for the 4-digit OTP in their app';
+
+  @override
+  String get splashPartnerBadge => 'PARTNER';
+
+  @override
+  String get splashPartnerSub => 'Serve every pilgrim of Braj';
+
+  @override
+  String get registerNameNeeded => 'Please enter your name';
+
+  @override
+  String get loginIntro => 'Welcome back. Sign in with the mobile number you registered with.';
+
+  @override
+  String get registerIntro =>
+      'Join TirthNow as a partner and reach pilgrims coming to Braj. Free to join.';
+
+  @override
+  String get registerName => 'Your full name';
+
+  @override
+  String get registerNameHint => 'e.g. Shyam Sharma';
+
+  @override
+  String get registerStep1 => 'Verify your mobile with OTP';
+
+  @override
+  String get registerStep2 => 'Pick your service and add business details';
+
+  @override
+  String get registerStep3 => 'Upload KYC and bank — go live after approval';
+
+  @override
+  String get haveAccount => 'Already a partner? Login';
+
+  @override
+  String get newPartner => 'New partner? Register';
+
+  @override
+  String get gsTitle => 'Get your first booking';
+
+  @override
+  String get gsSub => 'Four quick steps to start earning';
+
+  @override
+  String get gsVerified => 'Business verified';
+
+  @override
+  String get gsVerifiedSub => 'Your KYC is approved';
+
+  @override
+  String get gsListing => 'Add your first listing';
+
+  @override
+  String get gsListingSub => 'Set prices pilgrims will see in the app';
+
+  @override
+  String get gsBank => 'Check documents & bank';
+
+  @override
+  String get gsBankSub => 'Payouts go to this account every week';
+
+  @override
+  String get gsCoupon => 'Create a welcome coupon';
+
+  @override
+  String get gsCouponSub => 'A small discount brings first pilgrims faster';
+
+  @override
+  String get emptyHint =>
+      'Tap + below to add one. It shows in the pilgrim app as soon as it is published.';
+
+  @override
+  String get ordersEmpty => 'No bookings here yet';
+
+  @override
+  String get ordersEmptyHint =>
+      'New bookings ring here with a notification. Accept them quickly — pilgrims see your response time.';
+
+  @override
+  String get listingsSub => 'What pilgrims can book from you';
+
+  @override
+  String get emptyStays => 'Add your first property';
+
+  @override
+  String get emptyStaysHint =>
+      'Add your hotel or dharamshala, then its rooms and prices. Pilgrims can book as soon as it is live.';
+
+  @override
+  String get emptyFood => 'Add your restaurant';
+
+  @override
+  String get emptyFoodHint => 'Add your restaurant, then the menu with photos and prices.';
 }
