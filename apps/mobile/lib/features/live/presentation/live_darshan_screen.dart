@@ -324,8 +324,18 @@ class _LiveAartiBannerState extends State<LiveAartiBanner> {
             // Header
             Row(
               children: [
-                const Icon(Icons.spa_rounded, color: gold, size: 26),
-                const SizedBox(width: 8),
+                Container(
+                  width: 40,
+                  height: 40,
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: TnColors.paper,
+                    border: Border.all(color: gold, width: 1.5),
+                  ),
+                  child: Image.asset('assets/images/logo.png'),
+                ),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     l.liveHomeTitle,
