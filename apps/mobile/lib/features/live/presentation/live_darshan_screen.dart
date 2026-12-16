@@ -20,15 +20,81 @@ class LiveDarshanScreen extends StatelessWidget {
     final lang = Localizations.localeOf(context).languageCode;
     return Scaffold(
       backgroundColor: TnColors.paper,
-      appBar: AppBar(title: Text(l.liveTitle)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-        children: [
-          Text(l.liveSub, style: const TextStyle(color: TnColors.muted)),
-          const SizedBox(height: 14),
-          for (final c in liveChannels) _LiveCard(c: c, lang: lang),
-          const SizedBox(height: 8),
-          Text(l.liveNote, style: const TextStyle(color: TnColors.muted, fontSize: 12)),
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            pinned: true,
+            expandedHeight: 230,
+            backgroundColor: TnColors.night,
+            foregroundColor: Colors.white,
+            flexibleSpace: FlexibleSpaceBar(
+              titlePadding: const EdgeInsetsDirectional.only(start: 56, bottom: 14),
+              title: Text(
+                l.liveTitle,
+                style: const TextStyle(
+                  fontFamily: 'Cormorant',
+                  fontWeight: FontWeight.w700,
+                  fontSize: 22,
+                  color: Colors.white,
+                ),
+              ),
+              background: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(liveChannels.first.image, fit: BoxFit.cover),
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0x660C1A30), Color(0xF00C1A30)],
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    left: 20,
+                    right: 20,
+                    bottom: 78,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const LivePill(),
+                        const SizedBox(height: 8),
+                        Text(
+                          l.liveSub,
+                          style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.3),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
+            sliver: SliverList.list(
+              children: [for (final c in liveChannels) _LiveCard(c: c, lang: lang)],
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.info_outline_rounded, size: 16, color: TnColors.muted),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      l.liveNote,
+                      style: const TextStyle(color: TnColors.muted, fontSize: 12),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -43,65 +109,111 @@ class _LiveCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      height: 200,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: const [
+          BoxShadow(color: Color(0x261C3C6B), blurRadius: 20, offset: Offset(0, 8)),
+        ],
+      ),
       child: Material(
-        color: TnColors.card,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () => context.push('/live/${c.id}'),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Stack(
+            fit: StackFit.expand,
             children: [
-              Stack(
-                children: [
-                  Image.asset(c.image, height: 160, width: double.infinity, fit: BoxFit.cover),
-                  const Positioned(left: 12, top: 12, child: LivePill()),
-                  const Positioned.fill(
-                    child: Center(
-                      child: CircleAvatar(
-                        radius: 28,
-                        backgroundColor: Color(0xCCB3261E),
-                        child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 36),
-                      ),
-                    ),
+              Image.asset(c.image, fit: BoxFit.cover),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: [0.35, 1],
+                    colors: [Color(0x00000000), Color(0xE60C1A30)],
                   ),
-                ],
+                ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+              const Positioned(left: 14, top: 14, child: LivePill()),
+              Positioned(
+                right: 14,
+                top: 14,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: const Color(0x8C000000),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.smart_display_rounded, size: 14, color: Colors.white),
+                      SizedBox(width: 4),
+                      Text('YouTube', style: TextStyle(color: Colors.white, fontSize: 11)),
+                    ],
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 14,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text(
-                      c.name(lang),
-                      style: const TextStyle(
-                        fontFamily: 'Cormorant',
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
-                        color: TnColors.navy,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            c.name(lang),
+                            maxLines: 2,
+                            style: const TextStyle(
+                              fontFamily: 'Cormorant',
+                              fontSize: 24,
+                              height: 1.05,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            c.place(lang),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(color: Colors.white70, fontSize: 12),
+                          ),
+                        ],
                       ),
                     ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            c.place(lang),
-                            style: const TextStyle(color: TnColors.muted, fontSize: 13),
+                    const SizedBox(width: 10),
+                    Container(
+                      padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
+                      decoration: BoxDecoration(
+                        color: TnColors.sos,
+                        borderRadius: BorderRadius.circular(30),
+                        boxShadow: const [
+                          BoxShadow(color: Color(0x66B3261E), blurRadius: 12, offset: Offset(0, 4)),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 20),
+                          const SizedBox(width: 2),
+                          Text(
+                            l.liveWatch,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        FilledButton.icon(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: TnColors.sos,
-                            visualDensity: VisualDensity.compact,
-                          ),
-                          onPressed: () => context.push('/live/${c.id}'),
-                          icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                          label: Text(l.liveWatch),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -114,18 +226,38 @@ class _LiveCard extends StatelessWidget {
   }
 }
 
-class LivePill extends StatelessWidget {
+/// Red "LIVE" pill with a softly pulsing dot.
+class LivePill extends StatefulWidget {
   const LivePill({super.key});
 
   @override
+  State<LivePill> createState() => _LivePillState();
+}
+
+class _LivePillState extends State<LivePill> with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
     decoration: BoxDecoration(color: TnColors.sos, borderRadius: BorderRadius.circular(20)),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.circle, size: 8, color: Colors.white),
-        const SizedBox(width: 4),
+        FadeTransition(
+          opacity: Tween(begin: 0.35, end: 1.0).animate(_pulse),
+          child: const Icon(Icons.circle, size: 8, color: Colors.white),
+        ),
+        const SizedBox(width: 5),
         Text(
           context.l10n.liveBadge,
           style: const TextStyle(
@@ -150,60 +282,84 @@ class LiveAartiBanner extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: Material(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(22),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () => context.push('/live'),
-          child: Ink(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(colors: [TnColors.night, TnColors.navy]),
-            ),
-            padding: const EdgeInsets.all(14),
-            child: Row(
+          child: SizedBox(
+            height: 96,
+            child: Stack(
+              fit: StackFit.expand,
               children: [
-                SizedBox(
-                  width: 84,
-                  height: 44,
-                  child: Stack(
+                Image.asset(liveChannels[1].image, fit: BoxFit.cover),
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Color(0xFA0C1A30), Color(0xE61C3C6B), Color(0x661C3C6B)],
+                      stops: [0, 0.6, 1],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Row(
                     children: [
-                      for (var i = 0; i < liveChannels.length; i++)
-                        Positioned(
-                          left: i * 20.0,
-                          child: CircleAvatar(
-                            radius: 22,
-                            backgroundColor: Colors.white,
-                            child: CircleAvatar(
-                              radius: 20,
-                              backgroundImage: AssetImage(liveChannels[i].image),
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const LivePill(),
+                            const SizedBox(height: 6),
+                            Text(
+                              l.liveBannerTitle,
+                              style: const TextStyle(
+                                fontFamily: 'Cormorant',
+                                color: Colors.white,
+                                fontSize: 22,
+                                height: 1,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
-                          ),
+                            const SizedBox(height: 3),
+                            Text(
+                              l.liveBannerSub,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(color: Colors.white70, fontSize: 12),
+                            ),
+                          ],
                         ),
+                      ),
+                      SizedBox(
+                        width: 86,
+                        height: 40,
+                        child: Stack(
+                          children: [
+                            for (var i = 0; i < liveChannels.length; i++)
+                              Positioned(
+                                left: i * 22.0,
+                                child: CircleAvatar(
+                                  radius: 20,
+                                  backgroundColor: TnColors.saffron,
+                                  child: CircleAvatar(
+                                    radius: 18,
+                                    backgroundImage: AssetImage(liveChannels[i].image),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      const CircleAvatar(
+                        radius: 16,
+                        backgroundColor: Colors.white,
+                        child: Icon(Icons.play_arrow_rounded, color: TnColors.sos, size: 22),
+                      ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const LivePill(),
-                      const SizedBox(height: 4),
-                      Text(
-                        l.liveBannerTitle,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        l.liveBannerSub,
-                        style: const TextStyle(color: Colors.white70, fontSize: 12),
-                      ),
-                    ],
-                  ),
-                ),
-                const Icon(Icons.chevron_right_rounded, color: Colors.white),
               ],
             ),
           ),

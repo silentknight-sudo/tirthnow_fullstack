@@ -65,9 +65,22 @@ class _LivePlayerScreenState extends State<LivePlayerScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
+    final others = liveChannels.where((c) => c.id != _channel.id).toList();
     return Scaffold(
-      backgroundColor: TnColors.paper,
-      appBar: AppBar(title: Text(l.liveTitle)),
+      backgroundColor: TnColors.night,
+      appBar: AppBar(
+        backgroundColor: TnColors.night,
+        foregroundColor: Colors.white,
+        title: Text(
+          l.liveTitle,
+          style: const TextStyle(
+            fontFamily: 'Cormorant',
+            fontWeight: FontWeight.w700,
+            fontSize: 22,
+            color: Colors.white,
+          ),
+        ),
+      ),
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
@@ -77,73 +90,149 @@ class _LivePlayerScreenState extends State<LivePlayerScreen> {
               children: [
                 Positioned.fill(child: WebViewWidget(controller: _web)),
                 if (_loading)
-                  const Positioned.fill(
-                    child: ColoredBox(
-                      color: Colors.black,
-                      child: Center(child: CircularProgressIndicator(color: Colors.white)),
+                  Positioned.fill(
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Image.asset(_channel.image, fit: BoxFit.cover),
+                        const ColoredBox(color: Color(0xB3000000)),
+                        const Center(child: CircularProgressIndicator(color: Colors.white)),
+                      ],
                     ),
                   ),
               ],
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
-            child: Row(
+          Container(
+            margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: const Color(0xFF14284A),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const LivePill(),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    _channel.name(lang),
-                    style: const TextStyle(
-                      fontFamily: 'Cormorant',
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
-                      color: TnColors.navy,
+                Row(
+                  children: [
+                    const LivePill(),
+                    const Spacer(),
+                    TextButton.icon(
+                      style: TextButton.styleFrom(foregroundColor: Colors.white70),
+                      onPressed: () => openLiveChannel(_channel),
+                      icon: const Icon(Icons.open_in_new_rounded, size: 16),
+                      label: Text(l.liveOpenYoutube, style: const TextStyle(fontSize: 12)),
                     ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  _channel.name(lang),
+                  style: const TextStyle(
+                    fontFamily: 'Cormorant',
+                    fontSize: 28,
+                    height: 1.05,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
                   ),
                 ),
-                IconButton(
-                  tooltip: l.liveOpenYoutube,
-                  icon: const Icon(Icons.open_in_new_rounded, color: TnColors.navy),
-                  onPressed: () => openLiveChannel(_channel),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    const Icon(Icons.place_rounded, size: 14, color: TnColors.accentSoft),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(
+                        _channel.place(lang),
+                        style: const TextStyle(color: Colors.white70, fontSize: 13),
+                      ),
+                    ),
+                  ],
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 12),
+                  child: Divider(height: 1, color: Color(0x33FFFFFF)),
+                ),
+                Text(
+                  l.livePlayerHint,
+                  style: const TextStyle(color: Colors.white54, fontSize: 12, height: 1.35),
                 ),
               ],
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              l.livePlayerHint,
-              style: const TextStyle(color: TnColors.muted, fontSize: 12),
-            ),
-          ),
-          const SizedBox(height: 14),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.fromLTRB(20, 22, 20, 10),
             child: Text(
               l.liveMore,
-              style: const TextStyle(fontWeight: FontWeight.w700, color: TnColors.navy),
+              style: const TextStyle(
+                fontFamily: 'Cormorant',
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
             ),
           ),
-          for (final c in liveChannels)
-            ListTile(
-              selected: c.id == _channel.id,
-              selectedTileColor: TnColors.paper2,
-              leading: CircleAvatar(backgroundImage: AssetImage(c.image)),
-              title: Text(c.name(lang)),
-              subtitle: Text(c.place(lang), maxLines: 1, overflow: TextOverflow.ellipsis),
-              trailing: Icon(
-                c.id == _channel.id ? Icons.graphic_eq_rounded : Icons.play_circle_fill_rounded,
-                color: TnColors.sos,
-              ),
-              onTap: () {
-                if (c.id == _channel.id) return;
-                setState(() => _channel = c);
-                _load();
+          SizedBox(
+            height: 170,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: others.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 12),
+              itemBuilder: (_, i) {
+                final c = others[i];
+                return SizedBox(
+                  width: 210,
+                  child: Material(
+                    color: const Color(0xFF14284A),
+                    borderRadius: BorderRadius.circular(18),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: () {
+                        setState(() => _channel = c);
+                        _load();
+                      },
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                Image.asset(c.image, fit: BoxFit.cover),
+                                const Positioned(left: 8, top: 8, child: LivePill()),
+                                const Center(
+                                  child: CircleAvatar(
+                                    radius: 18,
+                                    backgroundColor: Color(0xCCB3261E),
+                                    child: Icon(Icons.play_arrow_rounded, color: Colors.white),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                            child: Text(
+                              c.name(lang),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
               },
             ),
-          const SizedBox(height: 24),
+          ),
+          const SizedBox(height: 32),
         ],
       ),
     );
