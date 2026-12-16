@@ -368,7 +368,7 @@ const en: Content = {
         body: 'Only guests who completed a booking can review — and you can reply.',
       },
     ],
-    cta: 'Become a partner',
+    cta: 'Become a partner · Download the Partner app',
   },
   faq: {
     kicker: 'Questions',
@@ -675,7 +675,7 @@ const hi: Content = {
         body: 'सिर्फ़ बुकिंग पूरी करने वाले मेहमान समीक्षा कर सकते हैं — और आप जवाब दे सकते हैं।',
       },
     ],
-    cta: 'पार्टनर बनें',
+    cta: 'पार्टनर बनें · पार्टनर ऐप डाउनलोड करें',
   },
   faq: {
     kicker: 'सवाल',

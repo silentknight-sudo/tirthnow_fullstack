@@ -685,7 +685,7 @@ export function Partners({ c }: { c: Content }) {
       </div>
       <Reveal>
         <div className="center">
-          <a className="btn" href="#download">
+          <a className="btn" href={PARTNER_APK_URL} download>
             {c.partners.cta}
           </a>
         </div>
