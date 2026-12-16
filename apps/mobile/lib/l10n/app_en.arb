@@ -1649,5 +1649,9 @@
   "liveNow": "Live now",
   "liveTemples": "Temples streaming",
   "liveAlertsTitle": "Daily aarti alerts",
-  "liveAlertsSub": "Open a temple and turn on its aarti alert"
+  "liveAlertsSub": "Open a temple and turn on its aarti alert",
+  "profileSectionApp": "App & preferences",
+  "profileSectionSafety": "Safety & support",
+  "profileSectionAccount": "Account",
+  "profileSosSub": "Instant help in an emergency"
 }

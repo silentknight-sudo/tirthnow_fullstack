@@ -3495,4 +3495,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get liveAlertsSub => 'Open a temple and turn on its aarti alert';
+
+  @override
+  String get profileSectionApp => 'App & preferences';
+
+  @override
+  String get profileSectionSafety => 'Safety & support';
+
+  @override
+  String get profileSectionAccount => 'Account';
+
+  @override
+  String get profileSosSub => 'Instant help in an emergency';
 }

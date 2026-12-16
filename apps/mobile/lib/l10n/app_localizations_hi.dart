@@ -3486,4 +3486,16 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get liveAlertsSub => 'मंदिर खोलें और उसकी आरती सूचना चालू करें';
+
+  @override
+  String get profileSectionApp => 'ऐप और पसंद';
+
+  @override
+  String get profileSectionSafety => 'सुरक्षा और सहायता';
+
+  @override
+  String get profileSectionAccount => 'खाता';
+
+  @override
+  String get profileSosSub => 'आपात स्थिति में तुरंत मदद';
 }

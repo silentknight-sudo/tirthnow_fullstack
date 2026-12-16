@@ -17,211 +17,319 @@ class ProfileScreen extends ConsumerWidget {
     final session = ref.watch(sessionProvider);
     final user = session.user;
     final locale = ref.watch(localeProvider).languageCode;
+    final name = session.isGuest ? l.guestUser : (user?.displayName ?? user?.phoneE164 ?? '');
+    final initial = (user?.displayName?.isNotEmpty ?? false) ? user!.displayName![0] : '🙏';
+    Future<void> setLang(String v) async {
+      ref.read(localeProvider.notifier).set(v);
+      if (!session.isGuest) {
+        try {
+          await ref
+              .read(apiClientProvider)
+              .patch('/me/profile', body: UpdateProfileDto(preferredLang: v).toJson());
+        } on Object {
+          // Language is still switched locally.
+        }
+      }
+    }
+
     return Scaffold(
-      appBar: AppBar(title: Text(l.profile)),
+      backgroundColor: TnColors.paper,
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 110),
+        padding: EdgeInsets.zero,
         children: [
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [TnColors.navy, Color(0xFF27508A)]),
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          // Hero
+          SizedBox(
+            height: 250,
+            child: Stack(
+              fit: StackFit.expand,
               children: [
-                Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 30,
-                      backgroundColor: TnColors.saffron,
-                      child: Text(
-                        (user?.displayName?.isNotEmpty ?? false) ? user!.displayName![0] : '🙏',
-                        style: const TextStyle(
-                          fontSize: 24,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                Image.asset('assets/images/trips/trips_header.jpg', fit: BoxFit.cover),
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0x990C1A30), Color(0xF20C1A30)],
                     ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            session.isGuest
-                                ? l.guestUser
-                                : (user?.displayName ?? user?.phoneE164 ?? ''),
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
+                  ),
+                ),
+                SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 12, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              width: 34,
+                              height: 34,
+                              padding: const EdgeInsets.all(3),
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: TnColors.paper,
+                              ),
+                              child: Image.asset('assets/images/logo.png'),
                             ),
-                          ),
-                          Text(
-                            session.isGuest ? l.guestNote : (user?.phoneE164 ?? ''),
-                            style: const TextStyle(color: Color(0xFFDFE5EF), fontSize: 13),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                l.profile,
+                                style: const TextStyle(
+                                  fontFamily: 'Cormorant',
+                                  fontSize: 26,
+                                  fontWeight: FontWeight.w700,
+                                  color: TnColors.accentSoft,
+                                ),
+                              ),
+                            ),
+                            if (!session.isGuest)
+                              IconButton(
+                                tooltip: l.displayName,
+                                icon: const Icon(Icons.edit_rounded, color: Colors.white),
+                                onPressed: () => _editName(context, ref),
+                              ),
+                          ],
+                        ),
+                        const Spacer(),
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(3),
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                gradient: LinearGradient(
+                                  colors: [TnColors.accentSoft, TnColors.saffron],
+                                ),
+                              ),
+                              child: CircleAvatar(
+                                radius: 32,
+                                backgroundColor: TnColors.night,
+                                child: Text(
+                                  initial,
+                                  style: const TextStyle(
+                                    fontFamily: 'Cormorant',
+                                    fontSize: 32,
+                                    color: TnColors.accentSoft,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    name,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontFamily: 'Cormorant',
+                                      color: Colors.white,
+                                      fontSize: 28,
+                                      height: 1.05,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    session.isGuest ? l.guestNote : (user?.phoneE164 ?? ''),
+                                    style: const TextStyle(color: Colors.white70, fontSize: 13),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        if (session.isGuest) ...[
+                          const SizedBox(height: 10),
+                          FilledButton(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: TnColors.saffron,
+                              foregroundColor: Colors.white,
+                            ),
+                            onPressed: () => ref.read(sessionProvider.notifier).signOut(),
+                            child: Text(l.signIn),
                           ),
                         ],
-                      ),
+                        const SizedBox(height: 22),
+                      ],
                     ),
-                    if (!session.isGuest)
-                      IconButton(
-                        tooltip: l.displayName,
-                        icon: const Icon(Icons.edit_rounded, color: Colors.white),
-                        onPressed: () => _editName(context, ref),
-                      ),
-                  ],
-                ),
-                if (session.isGuest) ...[
-                  const SizedBox(height: 14),
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: TnColors.saffron,
-                      foregroundColor: Colors.white,
-                    ),
-                    onPressed: () => ref.read(sessionProvider.notifier).signOut(),
-                    child: Text(l.signIn),
                   ),
-                ],
+                ),
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          _Group(
-            children: [
-              _Row(
-                icon: Icons.translate_rounded,
-                label: l.language,
-                color: const Color(0xFF4338CA),
-                tint: const Color(0xFFEEF0FF),
-                trailing: SegmentedButton<String>(
-                  segments: const [
-                    ButtonSegment(value: 'en', label: Text('EN')),
-                    ButtonSegment(value: 'hi', label: Text('हि')),
+          // Quick tiles overlapping the hero edge
+          Transform.translate(
+            offset: const Offset(0, -14),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  _Tile(
+                    Icons.receipt_long_rounded,
+                    l.myBookings,
+                    () => context.push('/book/orders'),
+                  ),
+                  const SizedBox(width: 10),
+                  _Tile(Icons.luggage_rounded, l.myTrips, () => context.push('/trips')),
+                  const SizedBox(width: 10),
+                  _Tile(
+                    Icons.account_balance_wallet_rounded,
+                    l.walletTitle,
+                    () => context.push('/wallet'),
+                  ),
+                  const SizedBox(width: 10),
+                  _Tile(Icons.bookmark_rounded, l.saved, () => context.push('/reels/saved')),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 110),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Language
+                _Group(
+                  children: [
+                    _Row(
+                      icon: Icons.translate_rounded,
+                      label: l.language,
+                      trailing: Container(
+                        padding: const EdgeInsets.all(3),
+                        decoration: BoxDecoration(
+                          color: TnColors.paper2,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (final (v, t) in [('en', 'EN'), ('hi', 'हि')])
+                              GestureDetector(
+                                onTap: () => setLang(v),
+                                child: AnimatedContainer(
+                                  duration: const Duration(milliseconds: 200),
+                                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                                  decoration: BoxDecoration(
+                                    color: locale == v ? TnColors.navy : Colors.transparent,
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  child: Text(
+                                    t,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      color: locale == v ? Colors.white : TnColors.muted,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ],
-                  selected: {locale},
-                  showSelectedIcon: false,
-                  onSelectionChanged: (s) async {
-                    ref.read(localeProvider.notifier).set(s.first);
-                    if (!session.isGuest) {
-                      try {
-                        await ref
-                            .read(apiClientProvider)
-                            .patch(
-                              '/me/profile',
-                              body: UpdateProfileDto(preferredLang: s.first).toJson(),
-                            );
-                      } on Object {
-                        // Language is still switched locally.
-                      }
-                    }
-                  },
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          _Group(
-            children: [
-              _Row.nav(
-                context,
-                Icons.receipt_long_rounded,
-                l.myBookings,
-                '/book/orders',
-                TnColors.navy,
-                const Color(0xFFEFF3FA),
-              ),
-              _Row.nav(
-                context,
-                Icons.bookmark_rounded,
-                l.saved,
-                '/reels/saved',
-                const Color(0xFF7C3AED),
-                const Color(0xFFF3EEFF),
-              ),
-              _Row.nav(
-                context,
-                Icons.notifications_rounded,
-                l.notificationPrefs,
-                '/notifications/settings',
-                TnColors.accent,
-                const Color(0xFFFFF1E4),
-              ),
-              _Row.nav(
-                context,
-                Icons.wb_sunny_rounded,
-                l.weatherAndTrains,
-                '/weather',
-                const Color(0xFF0E7490),
-                const Color(0xFFE7F6F8),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          _Group(
-            children: [
-              _Row.nav(
-                context,
-                Icons.contact_phone_rounded,
-                l.emergencyContacts,
-                '/profile/contacts',
-                const Color(0xFF15803D),
-                const Color(0xFFEAF7EE),
-              ),
-              _Row.nav(
-                context,
-                Icons.sos_rounded,
-                l.sosTitle,
-                '/sos',
-                TnColors.sos,
-                const Color(0xFFFDECEA),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          _Group(
-            children: [
-              _Row(
-                icon: Icons.account_balance_wallet_rounded,
-                label: l.walletTitle,
-                color: TnColors.saffron,
-                tint: const Color(0xFFFFF1E2),
-                onTap: () => context.push('/wallet'),
-              ),
-              _Row(
-                icon: Icons.tour_rounded,
-                label: l.tourMenu,
-                color: TnColors.accent,
-                tint: const Color(0xFFFFF1E2),
-                onTap: () => context.push('/welcome'),
-              ),
-              _Row(
-                icon: Icons.gavel_rounded,
-                label: l.legalTitle,
-                color: TnColors.navy,
-                tint: const Color(0xFFEAF0F8),
-                onTap: () => context.push('/legal'),
-              ),
-              _Row(
-                icon: Icons.logout_rounded,
-                label: l.signOut,
-                color: TnColors.muted,
-                tint: const Color(0xFFF1F0EC),
-                onTap: () => ref.read(sessionProvider.notifier).signOut(),
-              ),
-              if (!session.isGuest)
-                _Row(
-                  icon: Icons.delete_forever_rounded,
-                  label: l.deleteAccount,
-                  color: TnColors.sos,
-                  tint: const Color(0xFFFDECEA),
-                  labelColor: TnColors.sos,
-                  onTap: () => _delete(context, ref),
+                _Heading(l.profileSectionApp),
+                _Group(
+                  children: [
+                    _Row.nav(
+                      context,
+                      Icons.notifications_rounded,
+                      l.notificationPrefs,
+                      '/notifications/settings',
+                    ),
+                    _Row.nav(context, Icons.wb_sunny_rounded, l.weatherAndTrains, '/weather'),
+                    _Row.nav(context, Icons.tour_rounded, l.tourMenu, '/welcome'),
+                  ],
                 ),
-            ],
+                _Heading(l.profileSectionSafety),
+                // SOS card
+                Material(
+                  borderRadius: BorderRadius.circular(20),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => context.push('/sos'),
+                    child: Ink(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(colors: [Color(0xFFB3261E), Color(0xFFD84A2B)]),
+                      ),
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        children: [
+                          const CircleAvatar(
+                            radius: 22,
+                            backgroundColor: Colors.white,
+                            child: Icon(Icons.sos_rounded, color: TnColors.sos),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l.sosTitle,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                Text(
+                                  l.profileSosSub,
+                                  style: const TextStyle(color: Colors.white70, fontSize: 12),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(Icons.chevron_right_rounded, color: Colors.white),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                _Group(
+                  children: [
+                    _Row.nav(
+                      context,
+                      Icons.contact_phone_rounded,
+                      l.emergencyContacts,
+                      '/profile/contacts',
+                    ),
+                    _Row.nav(context, Icons.gavel_rounded, l.legalTitle, '/legal'),
+                  ],
+                ),
+                _Heading(l.profileSectionAccount),
+                _Group(
+                  children: [
+                    _Row(
+                      icon: Icons.logout_rounded,
+                      label: l.signOut,
+                      onTap: () => ref.read(sessionProvider.notifier).signOut(),
+                    ),
+                    if (!session.isGuest)
+                      _Row(
+                        icon: Icons.delete_forever_rounded,
+                        label: l.deleteAccount,
+                        danger: true,
+                        onTap: () => _delete(context, ref),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                Center(
+                  child: Opacity(
+                    opacity: 0.55,
+                    child: Image.asset('assets/images/logo_full.png', height: 34),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -280,6 +388,78 @@ class ProfileScreen extends ConsumerWidget {
   }
 }
 
+class _Heading extends StatelessWidget {
+  const _Heading(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
+    child: Text(
+      text,
+      style: const TextStyle(
+        fontFamily: 'Cormorant',
+        fontSize: 22,
+        fontWeight: FontWeight.w700,
+        color: TnColors.navy,
+      ),
+    ),
+  );
+}
+
+class _Tile extends StatelessWidget {
+  const _Tile(this.icon, this.label, this.onTap);
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+    child: Material(
+      color: TnColors.card,
+      borderRadius: BorderRadius.circular(18),
+      elevation: 0,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Container(
+          height: 84,
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: TnColors.line),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(colors: [TnColors.accentSoft, TnColors.saffron]),
+                ),
+                child: Icon(icon, color: Colors.white, size: 19),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  color: TnColors.ink,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 /// White rounded card holding a group of rows, separated by hairlines.
 class _Group extends StatelessWidget {
   const _Group({required this.children});
@@ -287,12 +467,17 @@ class _Group extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => Card(
+  Widget build(BuildContext context) => Material(
+    color: TnColors.card,
     clipBehavior: Clip.antiAlias,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(20),
+      side: const BorderSide(color: TnColors.line),
+    ),
     child: Column(
       children: [
         for (var i = 0; i < children.length; i++) ...[
-          if (i > 0) const Divider(height: 1, indent: 64),
+          if (i > 0) const Divider(height: 1, indent: 64, color: TnColors.line),
           children[i],
         ],
       ],
@@ -304,44 +489,44 @@ class _Row extends StatelessWidget {
   const _Row({
     required this.icon,
     required this.label,
-    required this.color,
-    required this.tint,
     this.trailing,
     this.onTap,
-    this.labelColor,
+    this.danger = false,
   });
 
-  _Row.nav(BuildContext context, IconData icon, String label, String path, Color color, Color tint)
+  _Row.nav(BuildContext context, IconData icon, String label, String path)
     : this(
         icon: icon,
         label: label,
-        color: color,
-        tint: tint,
         trailing: const Icon(Icons.chevron_right_rounded, color: TnColors.muted),
         onTap: () => context.push(path),
       );
 
   final IconData icon;
   final String label;
-  final Color color;
-  final Color tint;
   final Widget? trailing;
   final VoidCallback? onTap;
-  final Color? labelColor;
+  final bool danger;
 
   @override
-  Widget build(BuildContext context) => ListTile(
-    onTap: onTap,
-    leading: Container(
-      width: 38,
-      height: 38,
-      decoration: BoxDecoration(color: tint, shape: BoxShape.circle),
-      child: Icon(icon, color: color, size: 20),
-    ),
-    title: Text(
-      label,
-      style: TextStyle(fontWeight: FontWeight.w600, color: labelColor ?? TnColors.ink),
-    ),
-    trailing: trailing,
-  );
+  Widget build(BuildContext context) {
+    final fg = danger ? TnColors.sos : TnColors.navy;
+    return ListTile(
+      onTap: onTap,
+      leading: Container(
+        width: 38,
+        height: 38,
+        decoration: BoxDecoration(
+          color: danger ? const Color(0xFFFDECEA) : const Color(0xFFEFF3FA),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Icon(icon, color: fg, size: 20),
+      ),
+      title: Text(
+        label,
+        style: TextStyle(fontWeight: FontWeight.w600, color: danger ? TnColors.sos : TnColors.ink),
+      ),
+      trailing: trailing,
+    );
+  }
 }

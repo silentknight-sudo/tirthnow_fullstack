@@ -6614,6 +6614,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open a temple and turn on its aarti alert'**
   String get liveAlertsSub;
+
+  /// No description provided for @profileSectionApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App & preferences'**
+  String get profileSectionApp;
+
+  /// No description provided for @profileSectionSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety & support'**
+  String get profileSectionSafety;
+
+  /// No description provided for @profileSectionAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get profileSectionAccount;
+
+  /// No description provided for @profileSosSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant help in an emergency'**
+  String get profileSosSub;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
