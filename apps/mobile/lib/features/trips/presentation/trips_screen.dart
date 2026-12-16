@@ -364,8 +364,8 @@ class _NavyCard extends StatelessWidget {
             Positioned(
               right: -10,
               top: 0,
-              width: 190,
-              height: 190,
+              width: 150,
+              height: 150,
               child: Opacity(
                 opacity: 0.75,
                 child: ShaderMask(
@@ -378,7 +378,7 @@ class _NavyCard extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(padding: const EdgeInsets.all(20), child: child),
+            Padding(padding: const EdgeInsets.all(16), child: child),
           ],
         ),
       ),
@@ -755,7 +755,7 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.fromLTRB(8, 5, 14, 5),
+                padding: const EdgeInsets.fromLTRB(6, 3, 10, 3),
                 decoration: BoxDecoration(
                   color: const Color(0xFF3F8F3A),
                   borderRadius: BorderRadius.circular(20),
@@ -763,7 +763,7 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.location_on_rounded, color: Colors.white, size: 16),
+                    const Icon(Icons.location_on_rounded, color: Colors.white, size: 13),
                     const SizedBox(width: 4),
                     Text(
                       l.tripInProgress,
@@ -771,7 +771,7 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
                         fontFamily: 'Cormorant',
                         color: Colors.white,
                         fontWeight: FontWeight.w700,
-                        fontSize: 15,
+                        fontSize: 13,
                       ),
                     ),
                   ],
@@ -785,7 +785,7 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
             style: const TextStyle(
               fontFamily: 'Cormorant',
               color: Colors.white,
-              fontSize: 36,
+              fontSize: 28,
               height: 1.1,
               fontWeight: FontWeight.w700,
             ),
@@ -793,7 +793,7 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
           const SizedBox(height: 4),
           Row(
             children: [
-              const Icon(Icons.calendar_month_rounded, color: Colors.white70, size: 18),
+              const Icon(Icons.calendar_month_rounded, color: Colors.white70, size: 15),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
@@ -804,20 +804,21 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
                   style: const TextStyle(
                     fontFamily: 'Cormorant',
                     color: Colors.white,
-                    fontSize: 17,
+                    fontSize: 14.5,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           Material(
             color: Colors.white,
             clipBehavior: Clip.antiAlias,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(18),
             child: SwitchListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+              dense: true,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 10),
               activeThumbColor: TnColors.success,
               secondary: Icon(
                 t.sharingLocation ? Icons.location_on_rounded : Icons.location_off_rounded,
@@ -827,7 +828,7 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
                 t.sharingLocation ? l.sharingOn : l.sharingPaused,
                 style: const TextStyle(
                   fontFamily: 'Cormorant',
-                  fontSize: 19,
+                  fontSize: 16,
                   fontWeight: FontWeight.w700,
                   color: TnColors.navy,
                 ),
@@ -839,13 +840,13 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
                   : (v) => _run(() => ref.read(activeTripProvider.notifier).setSharing(v)),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           _GradientButton(
             onTap: _busy ? null : _sendToFamily,
             icon: Icons.family_restroom_rounded,
             label: l.sendLinkToFamily,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Row(
             children: [
               Expanded(
@@ -853,8 +854,8 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
                   style: FilledButton.styleFrom(
                     backgroundColor: Colors.white,
                     foregroundColor: TnColors.navy,
-                    minimumSize: const Size.fromHeight(52),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                    minimumSize: const Size.fromHeight(44),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
                   ),
                   onPressed: _busy ? null : _whatsapp,
                   icon: Container(
@@ -872,10 +873,10 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
               Expanded(
                 child: OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(52),
+                    minimumSize: const Size.fromHeight(44),
                     foregroundColor: Colors.white,
                     side: const BorderSide(color: Colors.white54),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
                   ),
                   onPressed: _busy ? null : _end,
                   icon: const Icon(Icons.flag_rounded),
@@ -900,7 +901,7 @@ class _Freshness extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     if (!trip.sharingLocation) {
-      return Text(l.shareConsent, style: const TextStyle(fontSize: 12));
+      return Text(l.shareConsent, style: const TextStyle(fontSize: 11));
     }
     final at = trip.lastLocationAt == null ? null : DateTime.parse(trip.lastLocationAt!);
     if (at == null) {
@@ -971,7 +972,7 @@ class _PickContactsSheetState extends State<_PickContactsSheet> {
   }
 }
 
-const _btnText = TextStyle(fontFamily: 'Cormorant', fontSize: 19, fontWeight: FontWeight.w700);
+const _btnText = TextStyle(fontFamily: 'Cormorant', fontSize: 16, fontWeight: FontWeight.w700);
 
 /// Saffron gradient pill button with a trailing chevron.
 class _GradientButton extends StatelessWidget {
@@ -987,23 +988,23 @@ class _GradientButton extends StatelessWidget {
     child: Material(
       color: Colors.transparent,
       child: Ink(
-        height: 54,
+        height: 46,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(27),
+          borderRadius: BorderRadius.circular(23),
           gradient: const LinearGradient(colors: [Color(0xFFF59F1E), Color(0xFFE27A1F)]),
           boxShadow: const [
             BoxShadow(color: Color(0x55E07A2E), blurRadius: 14, offset: Offset(0, 5)),
           ],
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(27),
+          borderRadius: BorderRadius.circular(23),
           onTap: onTap,
           child: Row(
             children: [
               const Spacer(),
-              Icon(icon, color: Colors.white),
-              const SizedBox(width: 10),
-              Text(label, style: _btnText.copyWith(color: Colors.white, fontSize: 20)),
+              Icon(icon, color: Colors.white, size: 20),
+              const SizedBox(width: 8),
+              Text(label, style: _btnText.copyWith(color: Colors.white, fontSize: 17)),
               const Spacer(),
               const Icon(Icons.chevron_right_rounded, color: Colors.white),
               const SizedBox(width: 14),
