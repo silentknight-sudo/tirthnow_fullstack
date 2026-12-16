@@ -3422,4 +3422,29 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get guideCallUnavailable =>
       'वॉइस गाइड अभी उपलब्ध नहीं है। कृपया बाद में फिर कोशिश करें, या AI गाइड में अपना सवाल लिखें।';
+
+  @override
+  String get liveTitle => 'लाइव आरती दर्शन';
+
+  @override
+  String get liveSub => 'ब्रज के मंदिरों की आरती उनके अपने YouTube चैनल पर लाइव देखें।';
+
+  @override
+  String get liveNote =>
+      'स्ट्रीम मंदिरों के YouTube चैनल से आती है और YouTube में खुलती है। अगर अभी लाइव नहीं है, तो चैनल की हाल की आरतियाँ खुलेंगी।';
+
+  @override
+  String get liveWatch => 'देखें';
+
+  @override
+  String get liveBadge => 'लाइव';
+
+  @override
+  String get liveBannerTitle => 'ब्रज से लाइव आरती';
+
+  @override
+  String get liveBannerSub => 'बांके बिहारी · इस्कॉन · चंद्रोदय';
+
+  @override
+  String get liveTempleAction => 'लाइव';
 }

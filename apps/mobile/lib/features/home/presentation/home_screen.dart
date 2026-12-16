@@ -12,6 +12,7 @@ import '../../../core/widgets/common.dart';
 import '../../auth/data/session_controller.dart';
 import '../../catalog/data/catalog_repository.dart';
 import '../../catalog/presentation/temples_screen.dart' show TempleCard;
+import '../../live/presentation/live_darshan_screen.dart';
 import '../../onboarding/walkthrough_screen.dart';
 import '../../reels/data/reels_repository.dart';
 import '../../rewards/presentation/wallet_screen.dart';
@@ -51,6 +52,7 @@ class HomeScreen extends ConsumerWidget {
               const _GuideSearch(),
               const _HeroCarousel(),
               const _GlanceCards(),
+              const LiveAartiBanner(),
               _SectionHeader(l.quickAccess),
               const _QuickAccess(),
               const SizedBox(height: 8),

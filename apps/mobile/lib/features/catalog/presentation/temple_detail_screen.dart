@@ -14,6 +14,8 @@ import '../../auth/data/session_controller.dart';
 import '../../bookings/presentation/checkout_flow.dart';
 import '../../crowd/data/crowd_level.dart';
 import '../../legal/legal_screens.dart';
+import '../../live/data/live_darshan.dart';
+import '../../live/presentation/live_darshan_screen.dart';
 import '../../reviews/presentation/reviews_section.dart';
 import '../data/catalog_repository.dart';
 import 'aarti_widgets.dart';
@@ -525,6 +527,14 @@ class _Header extends ConsumerWidget {
                 color,
                 () => context.push('/crowd'),
               ),
+              if (liveChannelForTemple(temple.slug) case final live?)
+                action(
+                  Icons.live_tv_rounded,
+                  l.liveTempleAction,
+                  TnColors.sos.withValues(alpha: 0.12),
+                  TnColors.sos,
+                  () => openLiveChannel(live),
+                ),
               action(
                 Icons.ios_share_rounded,
                 l.share,

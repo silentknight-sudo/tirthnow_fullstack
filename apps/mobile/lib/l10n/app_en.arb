@@ -1628,5 +1628,13 @@
   "aartiFilterDeity": "Filter by deity",
   "tripsHeroSub": "Plan your next Braj Yatra",
   "tripsTagline": "Travel • Explore • Devote",
-  "guideCallUnavailable": "The voice guide is not available right now. Please try again later, or type your question in the AI Guide."
+  "guideCallUnavailable": "The voice guide is not available right now. Please try again later, or type your question in the AI Guide.",
+  "liveTitle": "Live Aarti Darshan",
+  "liveSub": "Watch aarti live from Braj temples on their own YouTube channels.",
+  "liveNote": "Streams come from the temples' YouTube channels and open in YouTube. If a temple is not live right now, its channel opens with recent aartis.",
+  "liveWatch": "Watch",
+  "liveBadge": "LIVE",
+  "liveBannerTitle": "Live Aarti from Braj",
+  "liveBannerSub": "Banke Bihari · ISKCON · Chandrodaya",
+  "liveTempleAction": "Live"
 }

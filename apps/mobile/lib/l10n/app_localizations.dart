@@ -6488,6 +6488,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The voice guide is not available right now. Please try again later, or type your question in the AI Guide.'**
   String get guideCallUnavailable;
+
+  /// No description provided for @liveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Aarti Darshan'**
+  String get liveTitle;
+
+  /// No description provided for @liveSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch aarti live from Braj temples on their own YouTube channels.'**
+  String get liveSub;
+
+  /// No description provided for @liveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Streams come from the temples\' YouTube channels and open in YouTube. If a temple is not live right now, its channel opens with recent aartis.'**
+  String get liveNote;
+
+  /// No description provided for @liveWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get liveWatch;
+
+  /// No description provided for @liveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE'**
+  String get liveBadge;
+
+  /// No description provided for @liveBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Aarti from Braj'**
+  String get liveBannerTitle;
+
+  /// No description provided for @liveBannerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Banke Bihari · ISKCON · Chandrodaya'**
+  String get liveBannerSub;
+
+  /// No description provided for @liveTempleAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get liveTempleAction;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

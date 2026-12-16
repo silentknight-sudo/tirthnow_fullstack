@@ -186,3 +186,10 @@ Needs the client:
 7. Phones with the old debug-signed APK must uninstall it once; later updates install over it.
 
 - **Chadhava seva partner**: the seeded "Braj Chadhava Seva" vendor is a demo. Onboard a real seva partner (store vendor, category `chadhava`) who places offerings at the temples and shares proof with pilgrims.
+
+## Live aarti channels (mobile `/live`)
+
+The list is in `apps/mobile/lib/features/live/data/live_darshan.dart`. Confirm with each temple that these are
+their official channels: Banke Bihari (`@Thakurji.ShriBankeBihariji`), ISKCON Vrindavan (`@iskconvrndavan`),
+Vrindavan Chandrodaya Mandir (channel `UCFi2lv2x3yo8Ha2jciDzD2w`). No official channel was found yet for Prem
+Mandir, Shri Krishna Janmabhoomi, Radha Raman, Radha Vallabh or Shriji (Barsana); add them once confirmed.

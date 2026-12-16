@@ -237,6 +237,10 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 - AI Guide: after a voice question in the app language, finished sentences are spoken while the answer streams (`_feedSpeech` queue; server audio prefetched per sentence, phone TTS fallback).
 - Food menu items have photos: seed MediaAssets with `storageKey demo-reels/food/<key>.jpg`, served from `/demo-media/` by `restaurants.service`.
 
+## Live aarti (16 Dec 2026)
+
+- `/live` (`features/live`): temples' own YouTube channels (`…/live` URLs open the current stream or the channel), opened in YouTube. Home banner `LiveAartiBanner` under the glance cards; temple page shows a Live action when `liveChannelForTemple(slug)` matches. Channels to verify: `docs/CLIENT_SETUP_TODO.md`.
+
 ## Trip messages and family links (11 Dec 2026)
 
 - Templates `trip_confirmation` (order.confirmed, every order), `trip_pickup` (in_progress) and `trip_drop` (completed) — cab only for pickup/drop — go by WhatsApp + email, built only from the stored order; `SUPPORT_CONTACT` env. `trip_share_link` goes to emergency contacts the traveller picks (`POST /v1/trips/:id/share/send`).

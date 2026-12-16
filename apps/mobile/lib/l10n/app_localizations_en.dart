@@ -3430,4 +3430,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideCallUnavailable =>
       'The voice guide is not available right now. Please try again later, or type your question in the AI Guide.';
+
+  @override
+  String get liveTitle => 'Live Aarti Darshan';
+
+  @override
+  String get liveSub => 'Watch aarti live from Braj temples on their own YouTube channels.';
+
+  @override
+  String get liveNote =>
+      'Streams come from the temples\' YouTube channels and open in YouTube. If a temple is not live right now, its channel opens with recent aartis.';
+
+  @override
+  String get liveWatch => 'Watch';
+
+  @override
+  String get liveBadge => 'LIVE';
+
+  @override
+  String get liveBannerTitle => 'Live Aarti from Braj';
+
+  @override
+  String get liveBannerSub => 'Banke Bihari · ISKCON · Chandrodaya';
+
+  @override
+  String get liveTempleAction => 'Live';
 }
