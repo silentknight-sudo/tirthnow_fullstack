@@ -3456,4 +3456,34 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get liveMore => 'और लाइव दर्शन';
+
+  @override
+  String get liveHomeTitle => 'ब्रज लाइव दर्शन';
+
+  @override
+  String get liveBadgeChip => 'लाइव';
+
+  @override
+  String get liveChipAarti => 'आरती';
+
+  @override
+  String get liveChipDarshan => 'दर्शन';
+
+  @override
+  String get liveChipKirtan => 'कीर्तन';
+
+  @override
+  String get liveChipLibrary => 'संग्रह';
+
+  @override
+  String get liveNow => 'अभी लाइव';
+
+  @override
+  String get liveTemples => 'लाइव मंदिर';
+
+  @override
+  String get liveAlertsTitle => 'रोज़ की आरती सूचना';
+
+  @override
+  String get liveAlertsSub => 'मंदिर खोलें और उसकी आरती सूचना चालू करें';
 }

@@ -6554,6 +6554,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More live darshan'**
   String get liveMore;
+
+  /// No description provided for @liveHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Braj Live Darshan'**
+  String get liveHomeTitle;
+
+  /// No description provided for @liveBadgeChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get liveBadgeChip;
+
+  /// No description provided for @liveChipAarti.
+  ///
+  /// In en, this message translates to:
+  /// **'Aarti'**
+  String get liveChipAarti;
+
+  /// No description provided for @liveChipDarshan.
+  ///
+  /// In en, this message translates to:
+  /// **'Darshan'**
+  String get liveChipDarshan;
+
+  /// No description provided for @liveChipKirtan.
+  ///
+  /// In en, this message translates to:
+  /// **'Kirtan'**
+  String get liveChipKirtan;
+
+  /// No description provided for @liveChipLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get liveChipLibrary;
+
+  /// No description provided for @liveNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Live now'**
+  String get liveNow;
+
+  /// No description provided for @liveTemples.
+  ///
+  /// In en, this message translates to:
+  /// **'Temples streaming'**
+  String get liveTemples;
+
+  /// No description provided for @liveAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily aarti alerts'**
+  String get liveAlertsTitle;
+
+  /// No description provided for @liveAlertsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a temple and turn on its aarti alert'**
+  String get liveAlertsSub;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

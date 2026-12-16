@@ -3465,4 +3465,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get liveMore => 'More live darshan';
+
+  @override
+  String get liveHomeTitle => 'Braj Live Darshan';
+
+  @override
+  String get liveBadgeChip => 'Live';
+
+  @override
+  String get liveChipAarti => 'Aarti';
+
+  @override
+  String get liveChipDarshan => 'Darshan';
+
+  @override
+  String get liveChipKirtan => 'Kirtan';
+
+  @override
+  String get liveChipLibrary => 'Library';
+
+  @override
+  String get liveNow => 'Live now';
+
+  @override
+  String get liveTemples => 'Temples streaming';
+
+  @override
+  String get liveAlertsTitle => 'Daily aarti alerts';
+
+  @override
+  String get liveAlertsSub => 'Open a temple and turn on its aarti alert';
 }

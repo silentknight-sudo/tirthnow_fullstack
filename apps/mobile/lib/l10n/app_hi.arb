@@ -1076,5 +1076,15 @@
   "liveTempleAction": "लाइव",
   "liveOpenYoutube": "YouTube में खोलें",
   "livePlayerHint": "अगर मंदिर अभी लाइव नहीं है तो प्लेयर बताएगा; हाल की आरतियों के लिए YouTube में खोलें दबाएँ।",
-  "liveMore": "और लाइव दर्शन"
+  "liveMore": "और लाइव दर्शन",
+  "liveHomeTitle": "ब्रज लाइव दर्शन",
+  "liveBadgeChip": "लाइव",
+  "liveChipAarti": "आरती",
+  "liveChipDarshan": "दर्शन",
+  "liveChipKirtan": "कीर्तन",
+  "liveChipLibrary": "संग्रह",
+  "liveNow": "अभी लाइव",
+  "liveTemples": "लाइव मंदिर",
+  "liveAlertsTitle": "रोज़ की आरती सूचना",
+  "liveAlertsSub": "मंदिर खोलें और उसकी आरती सूचना चालू करें"
 }

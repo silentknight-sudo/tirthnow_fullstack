@@ -1639,5 +1639,15 @@
   "liveTempleAction": "Live",
   "liveOpenYoutube": "Open in YouTube",
   "livePlayerHint": "If the temple is not live right now the player says so; tap Open in YouTube for its recent aartis.",
-  "liveMore": "More live darshan"
+  "liveMore": "More live darshan",
+  "liveHomeTitle": "Braj Live Darshan",
+  "liveBadgeChip": "Live",
+  "liveChipAarti": "Aarti",
+  "liveChipDarshan": "Darshan",
+  "liveChipKirtan": "Kirtan",
+  "liveChipLibrary": "Library",
+  "liveNow": "Live now",
+  "liveTemples": "Temples streaming",
+  "liveAlertsTitle": "Daily aarti alerts",
+  "liveAlertsSub": "Open a temple and turn on its aarti alert"
 }

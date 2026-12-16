@@ -239,7 +239,7 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 
 ## Live aarti (16 Dec 2026)
 
-- `/live` (`features/live`): temples' own YouTube channels (`…/live` URLs open the current stream or the channel), played in-app at `/live/:id` (`live_player_screen.dart`: webview_flutter + `embed/live_stream?channel=<UC id>` inside an iframe page with an https baseUrl, switch channels below; open-in-YouTube fallback). Home banner `LiveAartiBanner` under the glance cards; temple page shows a Live action when `liveChannelForTemple(slug)` matches. Channels to verify: `docs/CLIENT_SETUP_TODO.md`.
+- `/live` (`features/live`): temples' own YouTube channels (`…/live` URLs open the current stream or the channel), played in-app at `/live/:id` (`live_player_screen.dart`: webview_flutter + `embed/live_stream?channel=<UC id>` inside an iframe page with an https baseUrl, switch channels below; open-in-YouTube fallback). Home section `LiveAartiBanner` under the glance cards (navy panel: shortcut chips, "Live now" carousel, temples row, aarti-alerts card; no made-up viewer counts); temple page shows a Live action when `liveChannelForTemple(slug)` matches. Channels to verify: `docs/CLIENT_SETUP_TODO.md`.
 
 ## Trip messages and family links (11 Dec 2026)
 

@@ -272,97 +272,370 @@ class _LivePillState extends State<LivePill> with SingleTickerProviderStateMixin
   );
 }
 
-/// Home banner that opens [LiveDarshanScreen].
-class LiveAartiBanner extends StatelessWidget {
+/// Home "Live Darshan" section: header, shortcuts, a "Live now" carousel,
+/// the temples row and an aarti-alerts card. Navy panel in the app theme.
+class LiveAartiBanner extends StatefulWidget {
   const LiveAartiBanner({super.key});
+
+  @override
+  State<LiveAartiBanner> createState() => _LiveAartiBannerState();
+}
+
+class _LiveAartiBannerState extends State<LiveAartiBanner> {
+  final _pages = PageController(viewportFraction: 1);
+  int _page = 0;
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final lang = Localizations.localeOf(context).languageCode;
+    const gold = TnColors.accentSoft;
+    final chips = <(IconData, String, String?)>[
+      (Icons.sensors_rounded, l.liveBadgeChip, null),
+      (Icons.local_fire_department_rounded, l.liveChipAarti, '/aarti'),
+      (Icons.temple_hindu_rounded, l.liveChipDarshan, '/temples'),
+      (Icons.music_note_rounded, l.liveChipKirtan, '/chant'),
+      (Icons.grid_view_rounded, l.liveChipLibrary, '/aarti'),
+    ];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-      child: Material(
-        borderRadius: BorderRadius.circular(22),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => context.push('/live'),
-          child: SizedBox(
-            height: 96,
-            child: Stack(
-              fit: StackFit.expand,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(26),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [TnColors.night, Color(0xFF16305A)],
+          ),
+          boxShadow: const [
+            BoxShadow(color: Color(0x331C3C6B), blurRadius: 22, offset: Offset(0, 10)),
+          ],
+        ),
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Header
+            Row(
               children: [
-                Image.asset(liveChannels[1].image, fit: BoxFit.cover),
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [Color(0xFA0C1A30), Color(0xE61C3C6B), Color(0x661C3C6B)],
-                      stops: [0, 0.6, 1],
+                const Icon(Icons.spa_rounded, color: gold, size: 26),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    l.liveHomeTitle,
+                    style: const TextStyle(
+                      fontFamily: 'Cormorant',
+                      fontSize: 24,
+                      height: 1,
+                      fontWeight: FontWeight.w700,
+                      color: gold,
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                TextButton(
+                  style: TextButton.styleFrom(foregroundColor: Colors.white70),
+                  onPressed: () => context.push('/live'),
                   child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const LivePill(),
-                            const SizedBox(height: 6),
-                            Text(
-                              l.liveBannerTitle,
-                              style: const TextStyle(
-                                fontFamily: 'Cormorant',
-                                color: Colors.white,
-                                fontSize: 22,
-                                height: 1,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            const SizedBox(height: 3),
-                            Text(
-                              l.liveBannerSub,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(color: Colors.white70, fontSize: 12),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(
-                        width: 86,
-                        height: 40,
-                        child: Stack(
-                          children: [
-                            for (var i = 0; i < liveChannels.length; i++)
-                              Positioned(
-                                left: i * 22.0,
-                                child: CircleAvatar(
-                                  radius: 20,
-                                  backgroundColor: TnColors.saffron,
-                                  child: CircleAvatar(
-                                    radius: 18,
-                                    backgroundImage: AssetImage(liveChannels[i].image),
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      const CircleAvatar(
-                        radius: 16,
-                        backgroundColor: Colors.white,
-                        child: Icon(Icons.play_arrow_rounded, color: TnColors.sos, size: 22),
-                      ),
+                      Text(l.viewAll, style: const TextStyle(fontSize: 12)),
+                      const Icon(Icons.arrow_forward_rounded, size: 14),
                     ],
                   ),
                 ),
               ],
             ),
-          ),
+            const SizedBox(height: 10),
+            // Shortcut chips
+            Container(
+              padding: const EdgeInsets.all(5),
+              decoration: BoxDecoration(
+                color: const Color(0x14FFFFFF),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: const Color(0x1FFFFFFF)),
+              ),
+              child: Row(
+                children: [
+                  for (var i = 0; i < chips.length; i++)
+                    Expanded(
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: () => context.push(chips[i].$3 ?? '/live'),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          decoration: i == 0
+                              ? BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  gradient: const LinearGradient(
+                                    colors: [TnColors.accentSoft, TnColors.saffron],
+                                  ),
+                                )
+                              : null,
+                          child: Column(
+                            children: [
+                              Icon(chips[i].$1, size: 20, color: i == 0 ? TnColors.night : gold),
+                              const SizedBox(height: 3),
+                              Text(
+                                chips[i].$2,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: i == 0 ? TnColors.night : Colors.white,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            // Live now carousel
+            Row(
+              children: [
+                Text(
+                  l.liveNow,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                const Icon(Icons.circle, size: 10, color: TnColors.sos),
+              ],
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 178,
+              child: PageView.builder(
+                controller: _pages,
+                itemCount: liveChannels.length,
+                onPageChanged: (i) => setState(() => _page = i),
+                itemBuilder: (_, i) {
+                  final c = liveChannels[i];
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: Material(
+                      borderRadius: BorderRadius.circular(20),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () => context.push('/live/${c.id}'),
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Image.asset(c.image, fit: BoxFit.cover),
+                            const DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  stops: [0.4, 1],
+                                  colors: [Color(0x00000000), Color(0xE60C1A30)],
+                                ),
+                              ),
+                            ),
+                            const Positioned(left: 12, top: 12, child: LivePill()),
+                            Center(
+                              child: Container(
+                                width: 52,
+                                height: 52,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: const Color(0x55000000),
+                                  border: Border.all(color: Colors.white, width: 2),
+                                ),
+                                child: const Icon(
+                                  Icons.play_arrow_rounded,
+                                  color: Colors.white,
+                                  size: 32,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              left: 14,
+                              right: 14,
+                              bottom: 12,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    c.name(lang),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Row(
+                                    children: [
+                                      const Icon(Icons.place_rounded, size: 13, color: gold),
+                                      const SizedBox(width: 3),
+                                      Expanded(
+                                        child: Text(
+                                          c.place(lang),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            color: Colors.white70,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < liveChannels.length; i++)
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    margin: const EdgeInsets.symmetric(horizontal: 3),
+                    width: i == _page ? 18 : 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: i == _page ? gold : const Color(0x55FFFFFF),
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            // Temples row
+            Text(
+              l.liveTemples,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 118,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: liveChannels.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 10),
+                itemBuilder: (_, i) {
+                  final c = liveChannels[i];
+                  return SizedBox(
+                    width: 132,
+                    child: Material(
+                      borderRadius: BorderRadius.circular(16),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () => context.push('/live/${c.id}'),
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Image.asset(c.image, fit: BoxFit.cover),
+                            const DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [Color(0x00000000), Color(0xD90C1A30)],
+                                ),
+                              ),
+                            ),
+                            const Positioned(left: 8, top: 8, child: LivePill()),
+                            Positioned(
+                              left: 8,
+                              right: 8,
+                              bottom: 8,
+                              child: Text(
+                                c.name(lang),
+                                maxLines: 2,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 13,
+                                  height: 1.15,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 14),
+            // Aarti alerts
+            Material(
+              color: const Color(0x1AFFFFFF),
+              borderRadius: BorderRadius.circular(18),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(18),
+                onTap: () => context.push('/temples'),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 42,
+                        height: 42,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: LinearGradient(colors: [TnColors.accentSoft, TnColors.saffron]),
+                        ),
+                        child: const Icon(Icons.notifications_active_rounded, color: Colors.white),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l.liveAlertsTitle,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            Text(
+                              l.liveAlertsSub,
+                              style: const TextStyle(color: Colors.white70, fontSize: 12),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right_rounded, color: gold),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
