@@ -6,6 +6,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../data/live_darshan.dart';
 
+/// Opens the channel in the YouTube app (fallback from the in-app player).
 Future<void> openLiveChannel(LiveChannel c) =>
     launchUrl(Uri.parse(c.url), mode: LaunchMode.externalApplication);
 
@@ -49,7 +50,7 @@ class _LiveCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => openLiveChannel(c),
+          onTap: () => context.push('/live/${c.id}'),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -93,7 +94,7 @@ class _LiveCard extends StatelessWidget {
                       ),
                     ),
                     FilledButton.icon(
-                      onPressed: () => openLiveChannel(c),
+                      onPressed: () => context.push('/live/${c.id}'),
                       icon: const Icon(Icons.smart_display_rounded, size: 18),
                       label: Text(l.liveWatch),
                     ),

@@ -1631,10 +1631,13 @@
   "guideCallUnavailable": "The voice guide is not available right now. Please try again later, or type your question in the AI Guide.",
   "liveTitle": "Live Aarti Darshan",
   "liveSub": "Watch aarti live from Braj temples on their own YouTube channels.",
-  "liveNote": "Streams come from the temples' YouTube channels and open in YouTube. If a temple is not live right now, its channel opens with recent aartis.",
-  "liveWatch": "Watch",
+  "liveNote": "Streams come from the temples' own YouTube channels and play here in the app.",
+  "liveWatch": "Watch live",
   "liveBadge": "LIVE",
   "liveBannerTitle": "Live Aarti from Braj",
   "liveBannerSub": "Banke Bihari · ISKCON · Chandrodaya",
-  "liveTempleAction": "Live"
+  "liveTempleAction": "Live",
+  "liveOpenYoutube": "Open in YouTube",
+  "livePlayerHint": "If the temple is not live right now the player says so; tap Open in YouTube for its recent aartis.",
+  "liveMore": "More live darshan"
 }

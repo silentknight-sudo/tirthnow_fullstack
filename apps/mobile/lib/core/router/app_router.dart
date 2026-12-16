@@ -29,6 +29,7 @@ import '../../features/crowd/presentation/live_crowd_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/legal/legal_screens.dart';
 import '../../features/live/presentation/live_darshan_screen.dart';
+import '../../features/live/presentation/live_player_screen.dart';
 import '../../features/nearby/presentation/nearby_temples_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/onboarding/walkthrough_screen.dart';
@@ -202,7 +203,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
-      GoRoute(path: '/live', builder: (_, _) => const LiveDarshanScreen()),
+      GoRoute(
+        path: '/live',
+        builder: (_, _) => const LiveDarshanScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (_, s) => LivePlayerScreen(channelId: s.pathParameters['id']!),
+          ),
+        ],
+      ),
       GoRoute(
         path: '/aarti',
         builder: (_, _) => const AartiListScreen(),

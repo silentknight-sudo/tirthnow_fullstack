@@ -15,7 +15,6 @@ import '../../bookings/presentation/checkout_flow.dart';
 import '../../crowd/data/crowd_level.dart';
 import '../../legal/legal_screens.dart';
 import '../../live/data/live_darshan.dart';
-import '../../live/presentation/live_darshan_screen.dart';
 import '../../reviews/presentation/reviews_section.dart';
 import '../data/catalog_repository.dart';
 import 'aarti_widgets.dart';
@@ -533,7 +532,7 @@ class _Header extends ConsumerWidget {
                   l.liveTempleAction,
                   TnColors.sos.withValues(alpha: 0.12),
                   TnColors.sos,
-                  () => openLiveChannel(live),
+                  () => context.push('/live/${live.id}'),
                 ),
               action(
                 Icons.ios_share_rounded,

@@ -12,6 +12,7 @@ class LiveChannel {
     required this.placeHi,
     required this.url,
     required this.image,
+    required this.channelId,
     this.templeSlug,
   });
 
@@ -23,8 +24,15 @@ class LiveChannel {
   final String url;
   final String image;
 
+  /// YouTube channel id (UC…), used by the in-app player's live embed.
+  final String channelId;
+
   /// The temple in our catalogue, so its page can show "Watch live".
   final String? templeSlug;
+
+  /// Embed URL that plays whatever the channel is streaming now.
+  String get embedUrl =>
+      'https://www.youtube.com/embed/live_stream?channel=$channelId&autoplay=1&playsinline=1&rel=0';
 
   String name(String lang) => lang == 'hi' ? nameHi : nameEn;
   String place(String lang) => lang == 'hi' ? placeHi : placeEn;
@@ -37,6 +45,7 @@ const liveChannels = [
     nameHi: 'श्री बांके बिहारी जी',
     placeEn: 'Vrindavan · Official temple channel',
     placeHi: 'वृंदावन · मंदिर का आधिकारिक चैनल',
+    channelId: 'UCwh96MUAk0m81vEXaHVm6Ng',
     url: 'https://www.youtube.com/@Thakurji.ShriBankeBihariji/live',
     image: 'assets/images/temples/banke-bihari.jpg',
     templeSlug: 'banke-bihari',
@@ -47,6 +56,7 @@ const liveChannels = [
     nameHi: 'इस्कॉन कृष्ण बलराम मंदिर',
     placeEn: 'Vrindavan · ISKCON Vrindavan channel',
     placeHi: 'वृंदावन · इस्कॉन वृंदावन चैनल',
+    channelId: 'UCAA6IsLVfbHrP1I_lzxv09Q',
     url: 'https://www.youtube.com/@iskconvrndavan/live',
     image: 'assets/images/temples/iskcon-krishna-balaram-mandir.jpg',
     templeSlug: 'iskcon-krishna-balaram-mandir',
@@ -57,6 +67,7 @@ const liveChannels = [
     nameHi: 'वृंदावन चंद्रोदय मंदिर',
     placeEn: 'Vrindavan · Sri Radha Vrindavan Chandra',
     placeHi: 'वृंदावन · श्री राधा वृंदावन चंद्र',
+    channelId: 'UCFi2lv2x3yo8Ha2jciDzD2w',
     url: 'https://www.youtube.com/channel/UCFi2lv2x3yo8Ha2jciDzD2w/live',
     image: 'assets/images/temples/prem-mandir.jpg',
   ),

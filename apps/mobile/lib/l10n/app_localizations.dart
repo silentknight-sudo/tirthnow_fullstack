@@ -6504,13 +6504,13 @@ abstract class AppLocalizations {
   /// No description provided for @liveNote.
   ///
   /// In en, this message translates to:
-  /// **'Streams come from the temples\' YouTube channels and open in YouTube. If a temple is not live right now, its channel opens with recent aartis.'**
+  /// **'Streams come from the temples\' own YouTube channels and play here in the app.'**
   String get liveNote;
 
   /// No description provided for @liveWatch.
   ///
   /// In en, this message translates to:
-  /// **'Watch'**
+  /// **'Watch live'**
   String get liveWatch;
 
   /// No description provided for @liveBadge.
@@ -6536,6 +6536,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Live'**
   String get liveTempleAction;
+
+  /// No description provided for @liveOpenYoutube.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in YouTube'**
+  String get liveOpenYoutube;
+
+  /// No description provided for @livePlayerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If the temple is not live right now the player says so; tap Open in YouTube for its recent aartis.'**
+  String get livePlayerHint;
+
+  /// No description provided for @liveMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More live darshan'**
+  String get liveMore;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

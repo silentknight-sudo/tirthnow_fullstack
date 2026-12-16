@@ -3439,10 +3439,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get liveNote =>
-      'Streams come from the temples\' YouTube channels and open in YouTube. If a temple is not live right now, its channel opens with recent aartis.';
+      'Streams come from the temples\' own YouTube channels and play here in the app.';
 
   @override
-  String get liveWatch => 'Watch';
+  String get liveWatch => 'Watch live';
 
   @override
   String get liveBadge => 'LIVE';
@@ -3455,4 +3455,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get liveTempleAction => 'Live';
+
+  @override
+  String get liveOpenYoutube => 'Open in YouTube';
+
+  @override
+  String get livePlayerHint =>
+      'If the temple is not live right now the player says so; tap Open in YouTube for its recent aartis.';
+
+  @override
+  String get liveMore => 'More live darshan';
 }

@@ -3430,11 +3430,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get liveSub => 'ब्रज के मंदिरों की आरती उनके अपने YouTube चैनल पर लाइव देखें।';
 
   @override
-  String get liveNote =>
-      'स्ट्रीम मंदिरों के YouTube चैनल से आती है और YouTube में खुलती है। अगर अभी लाइव नहीं है, तो चैनल की हाल की आरतियाँ खुलेंगी।';
+  String get liveNote => 'स्ट्रीम मंदिरों के अपने YouTube चैनल से आती है और ऐप में ही चलती है।';
 
   @override
-  String get liveWatch => 'देखें';
+  String get liveWatch => 'लाइव देखें';
 
   @override
   String get liveBadge => 'लाइव';
@@ -3447,4 +3446,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get liveTempleAction => 'लाइव';
+
+  @override
+  String get liveOpenYoutube => 'YouTube में खोलें';
+
+  @override
+  String get livePlayerHint =>
+      'अगर मंदिर अभी लाइव नहीं है तो प्लेयर बताएगा; हाल की आरतियों के लिए YouTube में खोलें दबाएँ।';
+
+  @override
+  String get liveMore => 'और लाइव दर्शन';
 }
