@@ -71,32 +71,37 @@ class _LiveCard extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-                child: Row(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            c.name(lang),
-                            style: const TextStyle(
-                              fontFamily: 'Cormorant',
-                              fontSize: 22,
-                              fontWeight: FontWeight.w700,
-                              color: TnColors.navy,
-                            ),
-                          ),
-                          Text(
+                    Text(
+                      c.name(lang),
+                      style: const TextStyle(
+                        fontFamily: 'Cormorant',
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                        color: TnColors.navy,
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
                             c.place(lang),
                             style: const TextStyle(color: TnColors.muted, fontSize: 13),
                           ),
-                        ],
-                      ),
-                    ),
-                    FilledButton.icon(
-                      onPressed: () => context.push('/live/${c.id}'),
-                      icon: const Icon(Icons.smart_display_rounded, size: 18),
-                      label: Text(l.liveWatch),
+                        ),
+                        const SizedBox(width: 8),
+                        FilledButton.icon(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: TnColors.sos,
+                            visualDensity: VisualDensity.compact,
+                          ),
+                          onPressed: () => context.push('/live/${c.id}'),
+                          icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                          label: Text(l.liveWatch),
+                        ),
+                      ],
                     ),
                   ],
                 ),
