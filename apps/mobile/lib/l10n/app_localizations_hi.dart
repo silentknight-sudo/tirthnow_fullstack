@@ -3565,7 +3565,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sankalpPickSlot => 'तिथि और समय चुनें';
 
   @override
-  String get sankalpHomeLine => 'मंत्र जाप के साथ संकल्प';
+  String get sankalpHomeLine => 'गिरिराज जी सेवा →';
 
   @override
   String get sankalpNotesName => 'नाम';

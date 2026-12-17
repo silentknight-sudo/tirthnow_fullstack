@@ -3574,7 +3574,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sankalpPickSlot => 'Choose a date and time';
 
   @override
-  String get sankalpHomeLine => 'Sankalp with mantra jaap';
+  String get sankalpHomeLine => 'Giriraj Ji seva →';
 
   @override
   String get sankalpNotesName => 'Name';

@@ -6762,7 +6762,7 @@ abstract class AppLocalizations {
   /// No description provided for @sankalpHomeLine.
   ///
   /// In en, this message translates to:
-  /// **'Sankalp with mantra jaap'**
+  /// **'Giriraj Ji seva →'**
   String get sankalpHomeLine;
 
   /// No description provided for @sankalpNotesName.
