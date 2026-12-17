@@ -1020,7 +1020,7 @@ async function seedPandits(adminId: string, password: string): Promise<void> {
     await grantRoles(owner, [{ key: 'vendor_owner', vendorId }]);
     ids[p.key] = { vendorId, cityId: sid(`city:${p.city}`) };
   }
-  type Kind = 'puja' | 'path' | 'jyotish' | 'palmistry' | 'astrology';
+  type Kind = 'puja' | 'path' | 'jyotish' | 'palmistry' | 'astrology' | 'sankalp';
   const services: {
     key: string;
     pandit: string;
@@ -1031,7 +1031,38 @@ async function seedPandits(adminId: string, password: string): Promise<void> {
     price: number;
     min: number;
     times: number[]; // IST hours
+    capacity?: number; // families per slot (default 1)
   }[] = [
+    {
+      key: 'giriraj-sankalp',
+      pandit: 'pandit-radheshyam',
+      kind: 'sankalp',
+      en: 'Giriraj Ji Sankalp Seva',
+      hi: 'गिरिराज जी संकल्प सेवा',
+      desc: [
+        'Panditji takes your sankalp at Giriraj Ji in Govardhan and does the jaap for your wish. Mantra and jaap count follow your sankalp; a photo and video of the sankalp are shared after the seva.',
+        'पंडित जी गोवर्धन में गिरिराज जी के सामने आपका संकल्प लेकर आपकी मनोकामना के लिए जाप करेंगे। मंत्र और जाप संख्या आपके संकल्प के अनुसार; सेवा के बाद फोटो और वीडियो भेजे जाएँगे।',
+      ],
+      price: 1100_00,
+      min: 60,
+      times: [7, 18],
+      capacity: 25,
+    },
+    {
+      key: 'mathura-sankalp',
+      pandit: 'pandit-keshav',
+      kind: 'sankalp',
+      en: 'Vishram Ghat Sankalp & Jaap',
+      hi: 'विश्राम घाट संकल्प एवं जाप',
+      desc: [
+        'Sankalp on the Yamuna at Vishram Ghat, Mathura, with mantra jaap by Acharya ji for your wish.',
+        'मथुरा के विश्राम घाट पर यमुना तट पर संकल्प, आपकी मनोकामना के लिए आचार्य जी द्वारा मंत्र जाप।',
+      ],
+      price: 2100_00,
+      min: 90,
+      times: [6, 17],
+      capacity: 15,
+    },
     {
       key: 'satyanarayan',
       pandit: 'pandit-radheshyam',
@@ -1210,11 +1241,110 @@ async function seedPandits(adminId: string, password: string): Promise<void> {
         const startsAt = new Date(utcMidnight(d).getTime() + (h * 60 - 330) * 60_000);
         await prisma.experienceSlot.upsert({
           where: { experienceId_startsAt: { experienceId: id, startsAt } },
-          create: { experienceId: id, startsAt, capacity: 1 },
+          create: { experienceId: id, startsAt, capacity: sv.capacity ?? 1 },
           update: {},
         });
       }
     }
+  }
+}
+
+/** Sankalp Seva mantras the demo pandits chant per category. */
+async function seedSankalpMantras(): Promise<void> {
+  const rows: [string, string, string, string, number, string][] = [
+    [
+      'pandit-radheshyam',
+      'health',
+      'महामृत्युंजय मंत्र',
+      'ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात्॥',
+      1100,
+      'पं. राधेश्याम शास्त्री',
+    ],
+    [
+      'pandit-radheshyam',
+      'marriage',
+      'कात्यायनी मंत्र',
+      'ॐ कात्यायनि महामाये महायोगिन्यधीश्वरि। नन्दगोपसुतं देवि पतिं मे कुरु ते नमः॥',
+      1008,
+      'पं. राधेश्याम शास्त्री',
+    ],
+    [
+      'pandit-radheshyam',
+      'santan',
+      'संतान गोपाल मंत्र',
+      'ॐ देवकीसुत गोविन्द वासुदेव जगत्पते। देहि मे तनयं कृष्ण त्वामहं शरणं गतः॥',
+      1008,
+      'पं. राधेश्याम शास्त्री',
+    ],
+    [
+      'pandit-radheshyam',
+      'manokamna',
+      'गिरिराज मंत्र',
+      'ॐ श्री गिरिराज धरणाय नमः',
+      1100,
+      'पं. राधेश्याम शास्त्री',
+    ],
+    [
+      'pandit-radheshyam',
+      'family',
+      'कृष्ण मंत्र',
+      'ॐ कृष्णाय वासुदेवाय हरये परमात्मने। प्रणतः क्लेशनाशाय गोविन्दाय नमो नमः॥',
+      108,
+      'पं. राधेश्याम शास्त्री',
+    ],
+    [
+      'pandit-keshav',
+      'education',
+      'सरस्वती मंत्र',
+      'ॐ ऐं सरस्वत्यै नमः',
+      1008,
+      'आचार्य केशव देव मिश्र',
+    ],
+    ['pandit-keshav', 'career', 'हनुमान मंत्र', 'ॐ हं हनुमते नमः', 1008, 'आचार्य केशव देव मिश्र'],
+    [
+      'pandit-keshav',
+      'wealth',
+      'श्री लक्ष्मी मंत्र',
+      'ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद श्रीं ह्रीं श्रीं ॐ महालक्ष्म्यै नमः',
+      1008,
+      'आचार्य केशव देव मिश्र',
+    ],
+    [
+      'pandit-keshav',
+      'griha_pravesh',
+      'वास्तु शांति मंत्र',
+      'ॐ वास्तोष्पते प्रति जानीह्यस्मान्',
+      108,
+      'आचार्य केशव देव मिश्र',
+    ],
+    [
+      'pandit-keshav',
+      'rin_mukti',
+      'ऋणमोचन मंगल स्तोत्र',
+      'ॐ अं अंगारकाय नमः',
+      1008,
+      'आचार्य केशव देव मिश्र',
+    ],
+    [
+      'pandit-keshav',
+      'pitru_shanti',
+      'पितृ गायत्री',
+      'ॐ पितृगणाय विद्महे जगत् धारिणी धीमहि तन्नो पितृो प्रचोदयात्',
+      1008,
+      'आचार्य केशव देव मिश्र',
+    ],
+  ];
+  for (const [pandit, category, name, mantraText, japCount, panditName] of rows) {
+    const id = sid(`sankalp-mantra:${pandit}:${category}`);
+    const data = {
+      vendorId: sid(`vendor:${pandit}`),
+      category,
+      name,
+      mantraText,
+      japCount,
+      panditName,
+    };
+    await prisma.sankalpMantra.upsert({ where: { id }, create: { id, ...data }, update: data });
   }
 }
 
@@ -1482,6 +1612,7 @@ async function main(): Promise<void> {
   await seedTransportAndFoodVendor(adminId, vendorPassword);
   await seedDharamshalaAndStore(adminId, vendorPassword);
   await seedPandits(adminId, vendorPassword);
+  await seedSankalpMantras();
   await seedPlatform();
   if (DEMO_CONTENT) {
     await seedDemoUser();

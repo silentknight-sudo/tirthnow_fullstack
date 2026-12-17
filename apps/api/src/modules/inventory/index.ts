@@ -9,3 +9,4 @@ export {
 } from './inventory.facade';
 export { InventoryModule } from './inventory.module';
 export type { ProductLine } from './services/store.service';
+export { SANKALP_CATEGORIES, SANKALP_KEYS } from './sankalp-catalogue';

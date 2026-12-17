@@ -66,6 +66,11 @@ export interface OrderDetails {
     mode?: 'at_home' | 'at_temple' | 'online';
     address?: string;
     notes?: string;
+    /** Sankalp Seva: category and the partner's mantra at booking time. */
+    sankalp?: {
+      category: string;
+      mantra?: { name: string; mantraText: string; japCount: number; panditName: string | null };
+    };
   };
 }
 

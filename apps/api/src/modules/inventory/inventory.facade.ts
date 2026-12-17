@@ -13,6 +13,7 @@ import { VendorsFacade } from '../vendors';
 import { type CabQuoteResponse } from './dto/cabs.dto';
 import { type CabQuoteInput, CabsService } from './services/cabs.service';
 import { ExperiencesService } from './services/experiences.service';
+import { SankalpService } from './services/sankalp.service';
 import { StoreService } from './services/store.service';
 import { type CancellationPolicy, parsePolicy } from './services/policy';
 import { type FoodLine, RestaurantsService } from './services/restaurants.service';
@@ -48,7 +49,24 @@ export class InventoryFacade {
     private readonly restaurants: RestaurantsService,
     private readonly experiences: ExperiencesService,
     private readonly store: StoreService,
+    private readonly sankalp: SankalpService,
   ) {}
+
+  /** The vendor's active mantra for a sankalp category (snapshotted onto the order). */
+  async sankalpMantra(
+    vendorId: string,
+    category: string,
+  ): Promise<{
+    name: string;
+    mantraText: string;
+    japCount: number;
+    panditName: string | null;
+  } | null> {
+    const m = await this.sankalp.activeFor(vendorId, category);
+    return m
+      ? { name: m.name, mantraText: m.mantraText, japCount: m.japCount, panditName: m.panditName }
+      : null;
+  }
 
   /** Cheapest listed hotel and dharamshala in a city (trip planner's night stay). */
   async stayOptions(

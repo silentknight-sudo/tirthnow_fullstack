@@ -414,6 +414,12 @@ export class OrdersService {
         if (e.mode === 'at_home' && !e.address)
           throw AppException.badRequest('Add the address for an at-home puja');
         const ctx = await this.inventory.experienceForSlot(e.slotId);
+        if (ctx.experience.kind === 'sankalp' && !e.sankalpCategory)
+          throw AppException.badRequest('Choose a sankalp category');
+        const sankalpMantra =
+          ctx.experience.kind === 'sankalp' && e.sankalpCategory
+            ? await this.inventory.sankalpMantra(ctx.experience.vendorId, e.sankalpCategory)
+            : null;
         return {
           vendorId: ctx.experience.vendorId,
           cityId: ctx.experience.cityId,
@@ -434,6 +440,14 @@ export class OrdersService {
               ...(e.mode ? { mode: e.mode } : {}),
               ...(e.address ? { address: e.address } : {}),
               ...(e.notes ? { notes: e.notes } : {}),
+              ...(ctx.experience.kind === 'sankalp' && e.sankalpCategory
+                ? {
+                    sankalp: {
+                      category: e.sankalpCategory,
+                      ...(sankalpMantra ? { mantra: sankalpMantra } : {}),
+                    },
+                  }
+                : {}),
             },
           },
           hold: async (tx) => {

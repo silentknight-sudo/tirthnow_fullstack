@@ -183,6 +183,8 @@ enum ExperienceKind {
   jyotish
   palmistry
   astrology
+  /// Sankalp Seva: a pandit or temple takes the pilgrim's sankalp and does the jaap.
+  sankalp
 
   @@map("experience_kind")
 }
@@ -836,6 +838,7 @@ model Vendor {
   experiences    Experience[]
   products       Product[]
   coupons        Coupon[]
+  sankalpMantras SankalpMantra[]
   orders         Order[]
   ledgerEntries  LedgerEntry[]
   payouts        Payout[]
@@ -1003,6 +1006,27 @@ model Product {
 }
 
 /// Vendor-run discount code, applied to the base price of that vendor's orders.
+/// Mantra a pandit or temple chants for one sankalp category (inventory module, ADR-0022).
+model SankalpMantra {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  vendorId   String   @map("vendor_id") @db.Uuid
+  /// Key from inventory/sankalp-catalogue.ts (health, marriage, …).
+  category   String
+  name       String
+  mantraText String   @map("mantra_text")
+  meaning    String?
+  japCount   Int      @map("jap_count")
+  panditName String?  @map("pandit_name")
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  vendor Vendor @relation(fields: [vendorId], references: [id])
+
+  @@index([vendorId, category])
+  @@map("sankalp_mantras")
+}
+
 model Coupon {
   id               String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   vendorId         String     @map("vendor_id") @db.Uuid

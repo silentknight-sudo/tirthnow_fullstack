@@ -1290,7 +1290,8 @@
               "path",
               "jyotish",
               "palmistry",
-              "astrology"
+              "astrology",
+              "sankalp"
             ],
             "type": "string"
           },
@@ -2166,6 +2167,57 @@
         ],
         "type": "object"
       },
+      "CreateSankalpMantraDto": {
+        "properties": {
+          "category": {
+            "enum": [
+              "health",
+              "marriage",
+              "santan",
+              "education",
+              "career",
+              "wealth",
+              "family",
+              "griha_pravesh",
+              "rin_mukti",
+              "pitru_shanti",
+              "manokamna",
+              "other"
+            ],
+            "type": "string"
+          },
+          "isActive": {
+            "default": true,
+            "type": "boolean"
+          },
+          "japCount": {
+            "example": 108,
+            "type": "number"
+          },
+          "mantraText": {
+            "example": "ॐ त्र्यम्बकं यजामहे…",
+            "type": "string"
+          },
+          "meaning": {
+            "type": "string"
+          },
+          "name": {
+            "example": "महामृत्युंजय मंत्र",
+            "type": "string"
+          },
+          "panditName": {
+            "example": "पं. रमेश शास्त्री",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "name",
+          "mantraText",
+          "japCount"
+        ],
+        "type": "object"
+      },
       "CreateSlotsDto": {
         "properties": {
           "capacity": {
@@ -2825,6 +2877,24 @@
             "maxLength": 500,
             "type": "string"
           },
+          "sankalpCategory": {
+            "description": "Sankalp Seva: the category of the wish (required for sankalp services)",
+            "enum": [
+              "health",
+              "marriage",
+              "santan",
+              "education",
+              "career",
+              "wealth",
+              "family",
+              "griha_pravesh",
+              "rin_mukti",
+              "pitru_shanti",
+              "manokamna",
+              "other"
+            ],
+            "type": "string"
+          },
           "seats": {
             "example": 2,
             "type": "number"
@@ -2879,7 +2949,8 @@
               "path",
               "jyotish",
               "palmistry",
-              "astrology"
+              "astrology",
+              "sankalp"
             ],
             "type": "string"
           },
@@ -5666,6 +5737,83 @@
         ],
         "type": "object"
       },
+      "SankalpCategoryResponse": {
+        "properties": {
+          "en": {
+            "type": "string"
+          },
+          "hi": {
+            "type": "string"
+          },
+          "key": {
+            "example": "health",
+            "type": "string"
+          },
+          "mantraCount": {
+            "description": "Active mantras across listed vendors",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "en",
+          "hi",
+          "mantraCount"
+        ],
+        "type": "object"
+      },
+      "SankalpMantraResponse": {
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "japCount": {
+            "type": "number"
+          },
+          "mantraText": {
+            "type": "string"
+          },
+          "meaning": {
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "panditName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "vendorId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "vendorId",
+          "category",
+          "name",
+          "mantraText",
+          "meaning",
+          "japCount",
+          "panditName",
+          "isActive",
+          "updatedAt"
+        ],
+        "type": "object"
+      },
       "SearchResultResponse": {
         "properties": {
           "id": {
@@ -7151,7 +7299,8 @@
               "path",
               "jyotish",
               "palmistry",
-              "astrology"
+              "astrology",
+              "sankalp"
             ],
             "type": "string"
           },
@@ -7706,6 +7855,51 @@
           "totalRooms": {
             "example": 10,
             "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "UpdateSankalpMantraDto": {
+        "properties": {
+          "category": {
+            "enum": [
+              "health",
+              "marriage",
+              "santan",
+              "education",
+              "career",
+              "wealth",
+              "family",
+              "griha_pravesh",
+              "rin_mukti",
+              "pitru_shanti",
+              "manokamna",
+              "other"
+            ],
+            "type": "string"
+          },
+          "isActive": {
+            "default": true,
+            "type": "boolean"
+          },
+          "japCount": {
+            "example": 108,
+            "type": "number"
+          },
+          "mantraText": {
+            "example": "ॐ त्र्यम्बकं यजामहे…",
+            "type": "string"
+          },
+          "meaning": {
+            "type": "string"
+          },
+          "name": {
+            "example": "महामृत्युंजय मंत्र",
+            "type": "string"
+          },
+          "panditName": {
+            "example": "पं. रमेश शास्त्री",
+            "type": "string"
           }
         },
         "type": "object"
@@ -12276,13 +12470,14 @@
                 "path",
                 "jyotish",
                 "palmistry",
-                "astrology"
+                "astrology",
+                "sankalp"
               ],
               "type": "string"
             }
           },
           {
-            "description": "pandit = Pandit Ji services (puja, path, jyotish, palmistry, astrology); experiences = everything else",
+            "description": "pandit = Pandit Ji services (puja, path, jyotish, palmistry, astrology, sankalp); experiences = everything else",
             "in": "query",
             "name": "group",
             "required": false,
@@ -15484,6 +15679,97 @@
         "summary": "I am safe: ends the SOS and tells the contacts",
         "tags": [
           "safety"
+        ]
+      }
+    },
+    "/v1/sankalp/categories": {
+      "get": {
+        "operationId": "SankalpController_categories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SankalpCategoryResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Sankalp Seva categories (names en/hi) with active mantra counts",
+        "tags": [
+          "sankalp"
+        ]
+      }
+    },
+    "/v1/sankalp/mantras": {
+      "get": {
+        "operationId": "SankalpController_mantras",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "vendorId",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "enum": [
+                "health",
+                "marriage",
+                "santan",
+                "education",
+                "career",
+                "wealth",
+                "family",
+                "griha_pravesh",
+                "rin_mukti",
+                "pitru_shanti",
+                "manokamna",
+                "other"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SankalpMantraResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Active sankalp mantras of listed partners",
+        "tags": [
+          "sankalp"
         ]
       }
     },
@@ -18831,6 +19117,174 @@
         "summary": "Bulk-edit nights: price, rooms in inventory, stop-sell (optionally only some weekdays)",
         "tags": [
           "vendor · listings"
+        ]
+      }
+    },
+    "/v1/vendors/{vid}/sankalp-mantras": {
+      "get": {
+        "operationId": "VendorSankalpController_list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SankalpMantraResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "vendor · sankalp"
+        ]
+      },
+      "post": {
+        "operationId": "VendorSankalpController_create",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSankalpMantraDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SankalpMantraResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "vendor · sankalp"
+        ]
+      }
+    },
+    "/v1/vendors/{vid}/sankalp-mantras/{id}": {
+      "delete": {
+        "operationId": "VendorSankalpController_remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "vendor · sankalp"
+        ]
+      },
+      "patch": {
+        "operationId": "VendorSankalpController_update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSankalpMantraDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SankalpMantraResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "vendor · sankalp"
         ]
       }
     },

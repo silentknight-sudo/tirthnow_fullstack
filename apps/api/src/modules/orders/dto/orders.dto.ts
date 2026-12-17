@@ -22,6 +22,7 @@ import {
   ValidateIf,
   ValidateNested,
 } from 'class-validator';
+import { SANKALP_KEYS } from '../../inventory';
 import { OrderStatus, OrderType, VehicleClass } from '@prisma/client';
 import { CursorQueryDto } from '../../../core/http';
 
@@ -119,6 +120,14 @@ export class ExperienceOrderDto {
   @IsString()
   @MaxLength(500)
   notes?: string;
+
+  @ApiPropertyOptional({
+    enum: SANKALP_KEYS,
+    description: 'Sankalp Seva: the category of the wish (required for sankalp services)',
+  })
+  @IsOptional()
+  @IsIn(SANKALP_KEYS)
+  sankalpCategory?: string;
 }
 
 export class DeliveryAddressDto {

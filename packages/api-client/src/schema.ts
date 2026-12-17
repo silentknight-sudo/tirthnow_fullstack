@@ -2541,6 +2541,40 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/sankalp/categories': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Sankalp Seva categories (names en/hi) with active mantra counts */
+    get: operations['SankalpController_categories'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/sankalp/mantras': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Active sankalp mantras of listed partners */
+    get: operations['SankalpController_mantras'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/search': {
     parameters: {
       query?: never;
@@ -3504,6 +3538,38 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/vendors/{vid}/sankalp-mantras': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['VendorSankalpController_list'];
+    put?: never;
+    post: operations['VendorSankalpController_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/vendors/{vid}/sankalp-mantras/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['VendorSankalpController_remove'];
+    options?: never;
+    head?: never;
+    patch: operations['VendorSankalpController_update'];
+    trace?: never;
+  };
   '/v1/vendors/{vid}/staff': {
     parameters: {
       query?: never;
@@ -4100,7 +4166,8 @@ export interface components {
         | 'path'
         | 'jyotish'
         | 'palmistry'
-        | 'astrology';
+        | 'astrology'
+        | 'sankalp';
       /** @example 8 */
       maxGroupSize: number;
       /**
@@ -4498,6 +4565,33 @@ export interface components {
       /** @example 10 */
       totalRooms: number;
     };
+    CreateSankalpMantraDto: {
+      /** @enum {string} */
+      category:
+        | 'health'
+        | 'marriage'
+        | 'santan'
+        | 'education'
+        | 'career'
+        | 'wealth'
+        | 'family'
+        | 'griha_pravesh'
+        | 'rin_mukti'
+        | 'pitru_shanti'
+        | 'manokamna'
+        | 'other';
+      /** @default true */
+      isActive: boolean;
+      /** @example 108 */
+      japCount: number;
+      /** @example ॐ त्र्यम्बकं यजामहे… */
+      mantraText: string;
+      meaning?: string;
+      /** @example महामृत्युंजय मंत्र */
+      name: string;
+      /** @example पं. रमेश शास्त्री */
+      panditName?: string;
+    };
     CreateSlotsDto: {
       /** @example 8 */
       capacity: number;
@@ -4733,6 +4827,23 @@ export interface components {
       mode?: 'at_home' | 'at_temple' | 'online';
       /** @description Sankalp names and gotra, or birth date, time and place for jyotish */
       notes?: string;
+      /**
+       * @description Sankalp Seva: the category of the wish (required for sankalp services)
+       * @enum {string}
+       */
+      sankalpCategory?:
+        | 'health'
+        | 'marriage'
+        | 'santan'
+        | 'education'
+        | 'career'
+        | 'wealth'
+        | 'family'
+        | 'griha_pravesh'
+        | 'rin_mukti'
+        | 'pitru_shanti'
+        | 'manokamna'
+        | 'other';
       /** @example 2 */
       seats: number;
       /** Format: uuid */
@@ -4761,7 +4872,8 @@ export interface components {
         | 'path'
         | 'jyotish'
         | 'palmistry'
-        | 'astrology';
+        | 'astrology'
+        | 'sankalp';
       maxGroupSize: number;
       /** @description Pandit Ji services only */
       pandit?: components['schemas']['PanditProfileDto'];
@@ -5574,6 +5686,29 @@ export interface components {
       /** Format: date-time */
       updatedAt: string;
     };
+    SankalpCategoryResponse: {
+      en: string;
+      hi: string;
+      /** @example health */
+      key: string;
+      /** @description Active mantras across listed vendors */
+      mantraCount: number;
+    };
+    SankalpMantraResponse: {
+      category: string;
+      /** Format: uuid */
+      id: string;
+      isActive: boolean;
+      japCount: number;
+      mantraText: string;
+      meaning: string | null;
+      name: string;
+      panditName: string | null;
+      /** Format: date-time */
+      updatedAt: string;
+      /** Format: uuid */
+      vendorId: string;
+    };
     SearchResultResponse: {
       /** Format: uuid */
       id: string;
@@ -6048,7 +6183,8 @@ export interface components {
         | 'path'
         | 'jyotish'
         | 'palmistry'
-        | 'astrology';
+        | 'astrology'
+        | 'sankalp';
       /** @example 8 */
       maxGroupSize?: number;
       /**
@@ -6340,6 +6476,33 @@ export interface components {
       name?: components['schemas']['I18nTextDto'];
       /** @example 10 */
       totalRooms?: number;
+    };
+    UpdateSankalpMantraDto: {
+      /** @enum {string} */
+      category?:
+        | 'health'
+        | 'marriage'
+        | 'santan'
+        | 'education'
+        | 'career'
+        | 'wealth'
+        | 'family'
+        | 'griha_pravesh'
+        | 'rin_mukti'
+        | 'pitru_shanti'
+        | 'manokamna'
+        | 'other';
+      /** @default true */
+      isActive: boolean;
+      /** @example 108 */
+      japCount?: number;
+      /** @example ॐ त्र्यम्बकं यजामहे… */
+      mantraText?: string;
+      meaning?: string;
+      /** @example महामृत्युंजय मंत्र */
+      name?: string;
+      /** @example पं. रमेश शास्त्री */
+      panditName?: string;
     };
     UpdateStaffDto: {
       isActive?: boolean;
@@ -8990,8 +9153,9 @@ export interface operations {
           | 'path'
           | 'jyotish'
           | 'palmistry'
-          | 'astrology';
-        /** @description pandit = Pandit Ji services (puja, path, jyotish, palmistry, astrology); experiences = everything else */
+          | 'astrology'
+          | 'sankalp';
+        /** @description pandit = Pandit Ji services (puja, path, jyotish, palmistry, astrology, sankalp); experiences = everything else */
         group?: 'pandit' | 'experiences';
       };
       header?: never;
@@ -10744,6 +10908,60 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['SosResponse'];
+        };
+      };
+    };
+  };
+  SankalpController_categories: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SankalpCategoryResponse'][];
+        };
+      };
+    };
+  };
+  SankalpController_mantras: {
+    parameters: {
+      query?: {
+        vendorId?: string;
+        category?:
+          | 'health'
+          | 'marriage'
+          | 'santan'
+          | 'education'
+          | 'career'
+          | 'wealth'
+          | 'family'
+          | 'griha_pravesh'
+          | 'rin_mukti'
+          | 'pitru_shanti'
+          | 'manokamna'
+          | 'other';
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SankalpMantraResponse'][];
         };
       };
     };
@@ -12557,6 +12775,98 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['CalendarDayResponse'][];
+        };
+      };
+    };
+  };
+  VendorSankalpController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        vid: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SankalpMantraResponse'][];
+        };
+      };
+    };
+  };
+  VendorSankalpController_create: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        vid: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateSankalpMantraDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SankalpMantraResponse'];
+        };
+      };
+    };
+  };
+  VendorSankalpController_remove: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        vid: string;
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  VendorSankalpController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        vid: string;
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateSankalpMantraDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SankalpMantraResponse'];
         };
       };
     };

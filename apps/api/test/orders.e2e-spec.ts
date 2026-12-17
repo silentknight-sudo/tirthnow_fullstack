@@ -740,6 +740,89 @@ describe('orders and payments', () => {
     expect(saved.details).toMatchObject({
       experience: { kind: 'puja', mode: 'at_home', notes: 'Sharma parivar, gotra Kashyap' },
     });
+
+    // Sankalp Seva: the pandit keeps a mantra per category; the order snapshots it.
+    const cats = await t.http.get('/v1/sankalp/categories').expect(200);
+    expect(cats.body).toHaveLength(12);
+    expect(cats.body[0]).toMatchObject({ key: 'health', mantraCount: 0 });
+    await t.http
+      .post(`/v1/vendors/${pandit.vendorId}/sankalp-mantras`)
+      .set(...bearer(pandit.token))
+      .send({ category: 'nope', name: 'x', mantraText: 'y', japCount: 1 })
+      .expect(400);
+    const mantra = await t.http
+      .post(`/v1/vendors/${pandit.vendorId}/sankalp-mantras`)
+      .set(...bearer(pandit.token))
+      .send({
+        category: 'health',
+        name: 'महामृत्युंजय मंत्र',
+        mantraText: 'ॐ त्र्यम्बकं यजामहे',
+        japCount: 108,
+        panditName: 'पं. रमेश शास्त्री',
+      })
+      .expect(201);
+    const archived = await t.http
+      .post(`/v1/vendors/${pandit.vendorId}/sankalp-mantras`)
+      .set(...bearer(pandit.token))
+      .send({ category: 'wealth', name: 'Lakshmi', mantraText: 'ॐ श्रीं', japCount: 108 })
+      .expect(201);
+    await t.http
+      .patch(`/v1/vendors/${pandit.vendorId}/sankalp-mantras/${archived.body.id as string}`)
+      .set(...bearer(pandit.token))
+      .send({ isActive: false })
+      .expect(200);
+    const pub = await t.http.get('/v1/sankalp/mantras').expect(200);
+    expect(pub.body.map((m: { id: string }) => m.id)).toEqual([mantra.body.id]);
+    const ownMantras = await t.http
+      .get(`/v1/vendors/${pandit.vendorId}/sankalp-mantras`)
+      .set(...bearer(pandit.token))
+      .expect(200);
+    expect(ownMantras.body).toHaveLength(2);
+    const sankalp = await t.http
+      .post(`/v1/vendors/${pandit.vendorId}/experiences`)
+      .set(...bearer(pandit.token))
+      .send({
+        cityId: fx.vrindavan,
+        kind: 'sankalp',
+        title: { en: 'Giriraj Ji Sankalp Seva' },
+        pricePaise: 1100_00,
+        durationMin: 60,
+        maxGroupSize: 20,
+        isPublished: true,
+      })
+      .expect(201);
+    const sSlots = await t.http
+      .post(`/v1/vendors/${pandit.vendorId}/experiences/${sankalp.body.id as string}/slots`)
+      .set(...bearer(pandit.token))
+      .send({ dates: [d(7)], times: ['07:00'], capacity: 20 })
+      .expect(201);
+    const sSlot = sSlots.body[0].id as string;
+    await book({ type: 'experience', experience: { slotId: sSlot, seats: 1 } }).expect(400);
+    const sOrder = await book({
+      type: 'experience',
+      experience: {
+        slotId: sSlot,
+        seats: 1,
+        mode: 'at_temple',
+        sankalpCategory: 'health',
+        notes: 'Name: Radha Sharma · Gotra: Kashyap · Wish: good health for mother',
+      },
+    }).expect(201);
+    const sSaved = await t.prisma.order.findUniqueOrThrow({
+      where: { id: sOrder.body.order.id as string },
+    });
+    expect(sSaved.details).toMatchObject({
+      experience: {
+        kind: 'sankalp',
+        sankalp: { category: 'health', mantra: { name: 'महामृत्युंजय मंत्र', japCount: 108 } },
+      },
+    });
+    const cats2 = await t.http.get('/v1/sankalp/categories').expect(200);
+    expect(cats2.body[0].mantraCount).toBe(1);
+    await t.http
+      .delete(`/v1/vendors/${pandit.vendorId}/sankalp-mantras/${archived.body.id as string}`)
+      .set(...bearer(pandit.token))
+      .expect(204);
   });
 
   it('enforces the state machine and validation', async () => {

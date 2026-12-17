@@ -1357,7 +1357,7 @@ class CreateExperienceDto {
   final I18nTextDto? description;
   final num durationMin;
   final bool? isPublished;
-  /// One of: guided_tour, boat_ride, parikrama_guide, cooking, workshop, other, puja, path, jyotish, palmistry, astrology.
+  /// One of: guided_tour, boat_ride, parikrama_guide, cooking, workshop, other, puja, path, jyotish, palmistry, astrology, sankalp.
   final String kind;
   final num maxGroupSize;
   /// Per person, paise
@@ -2131,6 +2131,48 @@ class CreateRoomTypeDto {
 }
 
 @immutable
+class CreateSankalpMantraDto {
+  const CreateSankalpMantraDto({
+    required this.category,
+    this.isActive,
+    required this.japCount,
+    required this.mantraText,
+    this.meaning,
+    required this.name,
+    this.panditName,
+  });
+
+  factory CreateSankalpMantraDto.fromJson(Map<String, dynamic> json) => CreateSankalpMantraDto(
+        category: json['category'] as String,
+        isActive: json['isActive'] == null ? null : json['isActive'] as bool,
+        japCount: json['japCount'] as num,
+        mantraText: json['mantraText'] as String,
+        meaning: json['meaning'] == null ? null : json['meaning'] as String,
+        name: json['name'] as String,
+        panditName: json['panditName'] == null ? null : json['panditName'] as String,
+      );
+
+  /// One of: health, marriage, santan, education, career, wealth, family, griha_pravesh, rin_mukti, pitru_shanti, manokamna, other.
+  final String category;
+  final bool? isActive;
+  final num japCount;
+  final String mantraText;
+  final String? meaning;
+  final String name;
+  final String? panditName;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'category': category,
+        'isActive': ?isActive,
+        'japCount': japCount,
+        'mantraText': mantraText,
+        'meaning': ?meaning,
+        'name': name,
+        'panditName': ?panditName,
+      };
+}
+
+@immutable
 class CreateSlotsDto {
   const CreateSlotsDto({
     required this.capacity,
@@ -2795,6 +2837,7 @@ class ExperienceOrderDto {
     this.address,
     this.mode,
     this.notes,
+    this.sankalpCategory,
     required this.seats,
     required this.slotId,
   });
@@ -2803,6 +2846,7 @@ class ExperienceOrderDto {
         address: json['address'] == null ? null : json['address'] as String,
         mode: json['mode'] == null ? null : json['mode'] as String,
         notes: json['notes'] == null ? null : json['notes'] as String,
+        sankalpCategory: json['sankalpCategory'] == null ? null : json['sankalpCategory'] as String,
         seats: json['seats'] as num,
         slotId: json['slotId'] as String,
       );
@@ -2813,6 +2857,8 @@ class ExperienceOrderDto {
   final String? mode;
   /// Sankalp names and gotra, or birth date, time and place for jyotish
   final String? notes;
+  /// Sankalp Seva: the category of the wish (required for sankalp services) One of: health, marriage, santan, education, career, wealth, family, griha_pravesh, rin_mukti, pitru_shanti, manokamna, other.
+  final String? sankalpCategory;
   final num seats;
   final String slotId;
 
@@ -2820,6 +2866,7 @@ class ExperienceOrderDto {
         'address': ?address,
         'mode': ?mode,
         'notes': ?notes,
+        'sankalpCategory': ?sankalpCategory,
         'seats': seats,
         'slotId': slotId,
       };
@@ -2871,7 +2918,7 @@ class ExperienceResponse {
   final num durationMin;
   final String id;
   final bool isPublished;
-  /// One of: guided_tour, boat_ride, parikrama_guide, cooking, workshop, other, puja, path, jyotish, palmistry, astrology.
+  /// One of: guided_tour, boat_ride, parikrama_guide, cooking, workshop, other, puja, path, jyotish, palmistry, astrology, sankalp.
   final String kind;
   final num maxGroupSize;
   /// Pandit Ji services only
@@ -5726,6 +5773,89 @@ class SafetyDirectoryResponse {
 }
 
 @immutable
+class SankalpCategoryResponse {
+  const SankalpCategoryResponse({
+    required this.en,
+    required this.hi,
+    required this.key,
+    required this.mantraCount,
+  });
+
+  factory SankalpCategoryResponse.fromJson(Map<String, dynamic> json) => SankalpCategoryResponse(
+        en: json['en'] as String,
+        hi: json['hi'] as String,
+        key: json['key'] as String,
+        mantraCount: json['mantraCount'] as num,
+      );
+
+  final String en;
+  final String hi;
+  final String key;
+  /// Active mantras across listed vendors
+  final num mantraCount;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'en': en,
+        'hi': hi,
+        'key': key,
+        'mantraCount': mantraCount,
+      };
+}
+
+@immutable
+class SankalpMantraResponse {
+  const SankalpMantraResponse({
+    required this.category,
+    required this.id,
+    required this.isActive,
+    required this.japCount,
+    required this.mantraText,
+    this.meaning,
+    required this.name,
+    this.panditName,
+    required this.updatedAt,
+    required this.vendorId,
+  });
+
+  factory SankalpMantraResponse.fromJson(Map<String, dynamic> json) => SankalpMantraResponse(
+        category: json['category'] as String,
+        id: json['id'] as String,
+        isActive: json['isActive'] as bool,
+        japCount: json['japCount'] as num,
+        mantraText: json['mantraText'] as String,
+        meaning: json['meaning'] == null ? null : json['meaning'] as String,
+        name: json['name'] as String,
+        panditName: json['panditName'] == null ? null : json['panditName'] as String,
+        updatedAt: json['updatedAt'] as String,
+        vendorId: json['vendorId'] as String,
+      );
+
+  final String category;
+  final String id;
+  final bool isActive;
+  final num japCount;
+  final String mantraText;
+  final String? meaning;
+  final String name;
+  final String? panditName;
+  final String updatedAt;
+  final String vendorId;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'category': category,
+        'id': id,
+        'isActive': isActive,
+        'japCount': japCount,
+        'mantraText': mantraText,
+        'meaning': ?meaning,
+        'name': name,
+        'panditName': ?panditName,
+        'updatedAt': updatedAt,
+        'vendorId': vendorId,
+      };
+}
+
+@immutable
 class SearchResultResponse {
   const SearchResultResponse({
     required this.id,
@@ -7291,7 +7421,7 @@ class UpdateExperienceDto {
   final I18nTextDto? description;
   final num? durationMin;
   final bool? isPublished;
-  /// One of: guided_tour, boat_ride, parikrama_guide, cooking, workshop, other, puja, path, jyotish, palmistry, astrology.
+  /// One of: guided_tour, boat_ride, parikrama_guide, cooking, workshop, other, puja, path, jyotish, palmistry, astrology, sankalp.
   final String? kind;
   final num? maxGroupSize;
   /// Per person, paise
@@ -7853,6 +7983,48 @@ class UpdateRoomTypeDto {
         'mediaIds': ?mediaIds,
         'name': ?name?.toJson(),
         'totalRooms': ?totalRooms,
+      };
+}
+
+@immutable
+class UpdateSankalpMantraDto {
+  const UpdateSankalpMantraDto({
+    this.category,
+    this.isActive,
+    this.japCount,
+    this.mantraText,
+    this.meaning,
+    this.name,
+    this.panditName,
+  });
+
+  factory UpdateSankalpMantraDto.fromJson(Map<String, dynamic> json) => UpdateSankalpMantraDto(
+        category: json['category'] == null ? null : json['category'] as String,
+        isActive: json['isActive'] == null ? null : json['isActive'] as bool,
+        japCount: json['japCount'] == null ? null : json['japCount'] as num,
+        mantraText: json['mantraText'] == null ? null : json['mantraText'] as String,
+        meaning: json['meaning'] == null ? null : json['meaning'] as String,
+        name: json['name'] == null ? null : json['name'] as String,
+        panditName: json['panditName'] == null ? null : json['panditName'] as String,
+      );
+
+  /// One of: health, marriage, santan, education, career, wealth, family, griha_pravesh, rin_mukti, pitru_shanti, manokamna, other.
+  final String? category;
+  final bool? isActive;
+  final num? japCount;
+  final String? mantraText;
+  final String? meaning;
+  final String? name;
+  final String? panditName;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'category': ?category,
+        'isActive': ?isActive,
+        'japCount': ?japCount,
+        'mantraText': ?mantraText,
+        'meaning': ?meaning,
+        'name': ?name,
+        'panditName': ?panditName,
       };
 }
 
