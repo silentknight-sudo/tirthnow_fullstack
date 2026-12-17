@@ -16,7 +16,6 @@ import '../../live/presentation/live_darshan_screen.dart';
 import '../../onboarding/walkthrough_screen.dart';
 import '../../reels/data/reels_repository.dart';
 import '../../rewards/presentation/wallet_screen.dart';
-import '../../trips/data/trips_repository.dart';
 import 'chant_banner.dart';
 
 /// Home: guide search, at-a-glance cards (weather, crowd, next aarti, darshan),
@@ -262,7 +261,6 @@ class _GlanceCards extends ConsumerWidget {
     final l = context.l10n;
     final crowd = ref.watch(crowdProvider).value;
     final busiest = (crowd?.temples.isEmpty ?? true) ? null : crowd!.temples.first;
-    final trip = ref.watch(activeTripProvider).value;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
       child: SizedBox(
@@ -312,15 +310,17 @@ class _GlanceCards extends ConsumerWidget {
             const SizedBox(width: 7),
             Expanded(
               child: _GlanceCard(
-                border: const Color(0xFFD7E3D2),
-                onTap: () => context.push(trip == null ? '/guide/planner' : '/trips'),
+                border: const Color(0xFFC9D6EA),
+                tint: const Color(0xFFF3F6FC),
+                onTap: () => context.push('/sankalp'),
                 child: _Compact(
-                  icon: const Icon(Icons.route_rounded, color: Color(0xFF2F9E44), size: 18),
-                  title: l.myTrip,
-                  line: trip != null
-                      ? l.startedAt(formatIstTime(DateTime.parse(trip.startedAt)))
-                      : '${l.heroPlanTrip} →',
-                  dot: trip != null ? const Color(0xFF2F9E44) : null,
+                  icon: const Icon(Icons.self_improvement_rounded, color: TnColors.navy, size: 18),
+                  title: l.sankalpTitle,
+                  line: l.sankalpHomeLine,
+                  trailing: const Text(
+                    'ॐ',
+                    style: TextStyle(fontSize: 14, color: TnColors.saffron),
+                  ),
                 ),
               ),
             ),
@@ -500,7 +500,14 @@ class _QuickAccessState extends State<_QuickAccess> {
         const Color(0xFFFFF1E2),
       ),
       (
-        Icons.volunteer_activism_rounded,
+        Icons.self_improvement_rounded,
+        l.sankalpTitle,
+        '/sankalp',
+        const Color(0xFF1C3C6B),
+        const Color(0xFFFFE8CC),
+      ),
+      (
+        Icons.spa_rounded,
         l.chadhavaTitle,
         '/chadhava',
         const Color(0xFFD9480F),

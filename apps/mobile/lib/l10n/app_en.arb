@@ -1653,5 +1653,41 @@
   "profileSectionApp": "App & preferences",
   "profileSectionSafety": "Safety & support",
   "profileSectionAccount": "Account",
-  "profileSosSub": "Instant help in an emergency"
+  "profileSosSub": "Instant help in an emergency",
+  "sankalpTitle": "Sankalp Seva",
+  "sankalpTagline": "Your wish, offered at Giriraj Ji by a pandit with mantra jaap",
+  "sankalpChoose": "Choose your sankalp",
+  "sankalpChooseService": "Where the sankalp is taken",
+  "sankalpMantraTitle": "Mantra and jaap",
+  "sankalpJapCount": "{count} jaap",
+  "@sankalpJapCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sankalpByPandit": "By {name}",
+  "@sankalpByPandit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sankalpNoMantra": "Panditji chooses the mantra for this sankalp and tells you before the seva.",
+  "sankalpDetails": "Booking details",
+  "sankalpName": "Devotee's name *",
+  "sankalpGotra": "Gotra",
+  "sankalpWish": "Your wish (manokamna)",
+  "sankalpDate": "Puja date",
+  "sankalpTime": "Time",
+  "sankalpFee": "Seva fee",
+  "sankalpContinue": "Continue",
+  "sankalpTrust": "Confirmed by the temple • Secure booking",
+  "sankalpNone": "No sankalp seva is open right now. Please check again soon.",
+  "sankalpPickCategory": "Choose a sankalp first",
+  "sankalpPickSlot": "Choose a date and time",
+  "sankalpHomeLine": "Sankalp with mantra jaap",
+  "sankalpNotesName": "Name"
 }

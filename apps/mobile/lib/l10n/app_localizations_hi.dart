@@ -3498,4 +3498,75 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get profileSosSub => 'आपात स्थिति में तुरंत मदद';
+
+  @override
+  String get sankalpTitle => 'संकल्प सेवा';
+
+  @override
+  String get sankalpTagline =>
+      'आपकी मनोकामना, गिरिराज जी के सामने पंडित जी द्वारा मंत्र जाप के साथ';
+
+  @override
+  String get sankalpChoose => 'अपना संकल्प चुनें';
+
+  @override
+  String get sankalpChooseService => 'संकल्प कहाँ लिया जाएगा';
+
+  @override
+  String get sankalpMantraTitle => 'मंत्र और जाप विधि';
+
+  @override
+  String sankalpJapCount(String count) {
+    return '$count जाप';
+  }
+
+  @override
+  String sankalpByPandit(String name) {
+    return '$name द्वारा';
+  }
+
+  @override
+  String get sankalpNoMantra => 'इस संकल्प का मंत्र पंडित जी चुनेंगे और सेवा से पहले आपको बताएँगे।';
+
+  @override
+  String get sankalpDetails => 'बुकिंग विवरण';
+
+  @override
+  String get sankalpName => 'भक्त का नाम *';
+
+  @override
+  String get sankalpGotra => 'गोत्र';
+
+  @override
+  String get sankalpWish => 'मनोकामना';
+
+  @override
+  String get sankalpDate => 'पूजा तिथि';
+
+  @override
+  String get sankalpTime => 'समय';
+
+  @override
+  String get sankalpFee => 'सेवा शुल्क';
+
+  @override
+  String get sankalpContinue => 'आगे बढ़ें';
+
+  @override
+  String get sankalpTrust => 'मंदिर द्वारा पुष्टि • सुरक्षित बुकिंग';
+
+  @override
+  String get sankalpNone => 'अभी कोई संकल्प सेवा उपलब्ध नहीं है। कृपया जल्द फिर देखें।';
+
+  @override
+  String get sankalpPickCategory => 'पहले संकल्प चुनें';
+
+  @override
+  String get sankalpPickSlot => 'तिथि और समय चुनें';
+
+  @override
+  String get sankalpHomeLine => 'मंत्र जाप के साथ संकल्प';
+
+  @override
+  String get sankalpNotesName => 'नाम';
 }

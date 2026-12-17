@@ -12,10 +12,11 @@ final panditServicesProvider = FutureProvider<List<ExperienceResponse>>((ref) as
       .watch(apiClientProvider)
       .getList('/experiences', query: {'group': 'pandit'});
   // Puja first, then path, then the consultations; cheapest first inside each.
-  return list.map(ExperienceResponse.fromJson).toList()..sort((a, b) {
-    final k = panditKinds.indexOf(a.kind).compareTo(panditKinds.indexOf(b.kind));
-    return k != 0 ? k : a.pricePaise.compareTo(b.pricePaise);
-  });
+  return list.map(ExperienceResponse.fromJson).where((x) => x.kind != 'sankalp').toList()
+    ..sort((a, b) {
+      final k = panditKinds.indexOf(a.kind).compareTo(panditKinds.indexOf(b.kind));
+      return k != 0 ? k : a.pricePaise.compareTo(b.pricePaise);
+    });
 });
 
 /// Selected category chip on the Pandit Ji screen (null = all).

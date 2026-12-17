@@ -45,6 +45,7 @@ import '../../features/reels/presentation/reel_composer_screen.dart';
 import '../../features/reels/presentation/reels_screen.dart';
 import '../../features/rewards/presentation/wallet_screen.dart';
 import '../../features/safety/presentation/sos_screen.dart';
+import '../../features/sankalp/presentation/sankalp_screen.dart';
 import '../../features/store/presentation/cart_screen.dart';
 import '../../features/store/presentation/store_screen.dart';
 import '../../features/travel/presentation/weather_screen.dart';
@@ -225,6 +226,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/pooja', builder: (_, _) => const StoreScreen()),
       GoRoute(path: '/chadhava', builder: (_, _) => const ChadhavaScreen()),
+      GoRoute(path: '/sankalp', builder: (_, _) => const SankalpScreen()),
       GoRoute(path: '/panchang', builder: (_, _) => const PanchangScreen()),
       GoRoute(path: '/chant', builder: (_, _) => const ChantHubScreen()),
       GoRoute(path: '/wallet', builder: (_, _) => const WalletScreen()),

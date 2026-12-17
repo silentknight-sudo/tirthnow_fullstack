@@ -3507,4 +3507,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileSosSub => 'Instant help in an emergency';
+
+  @override
+  String get sankalpTitle => 'Sankalp Seva';
+
+  @override
+  String get sankalpTagline => 'Your wish, offered at Giriraj Ji by a pandit with mantra jaap';
+
+  @override
+  String get sankalpChoose => 'Choose your sankalp';
+
+  @override
+  String get sankalpChooseService => 'Where the sankalp is taken';
+
+  @override
+  String get sankalpMantraTitle => 'Mantra and jaap';
+
+  @override
+  String sankalpJapCount(String count) {
+    return '$count jaap';
+  }
+
+  @override
+  String sankalpByPandit(String name) {
+    return 'By $name';
+  }
+
+  @override
+  String get sankalpNoMantra =>
+      'Panditji chooses the mantra for this sankalp and tells you before the seva.';
+
+  @override
+  String get sankalpDetails => 'Booking details';
+
+  @override
+  String get sankalpName => 'Devotee\'s name *';
+
+  @override
+  String get sankalpGotra => 'Gotra';
+
+  @override
+  String get sankalpWish => 'Your wish (manokamna)';
+
+  @override
+  String get sankalpDate => 'Puja date';
+
+  @override
+  String get sankalpTime => 'Time';
+
+  @override
+  String get sankalpFee => 'Seva fee';
+
+  @override
+  String get sankalpContinue => 'Continue';
+
+  @override
+  String get sankalpTrust => 'Confirmed by the temple • Secure booking';
+
+  @override
+  String get sankalpNone => 'No sankalp seva is open right now. Please check again soon.';
+
+  @override
+  String get sankalpPickCategory => 'Choose a sankalp first';
+
+  @override
+  String get sankalpPickSlot => 'Choose a date and time';
+
+  @override
+  String get sankalpHomeLine => 'Sankalp with mantra jaap';
+
+  @override
+  String get sankalpNotesName => 'Name';
 }

@@ -6638,6 +6638,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Instant help in an emergency'**
   String get profileSosSub;
+
+  /// No description provided for @sankalpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalp Seva'**
+  String get sankalpTitle;
+
+  /// No description provided for @sankalpTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wish, offered at Giriraj Ji by a pandit with mantra jaap'**
+  String get sankalpTagline;
+
+  /// No description provided for @sankalpChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your sankalp'**
+  String get sankalpChoose;
+
+  /// No description provided for @sankalpChooseService.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the sankalp is taken'**
+  String get sankalpChooseService;
+
+  /// No description provided for @sankalpMantraTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mantra and jaap'**
+  String get sankalpMantraTitle;
+
+  /// No description provided for @sankalpJapCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} jaap'**
+  String sankalpJapCount(String count);
+
+  /// No description provided for @sankalpByPandit.
+  ///
+  /// In en, this message translates to:
+  /// **'By {name}'**
+  String sankalpByPandit(String name);
+
+  /// No description provided for @sankalpNoMantra.
+  ///
+  /// In en, this message translates to:
+  /// **'Panditji chooses the mantra for this sankalp and tells you before the seva.'**
+  String get sankalpNoMantra;
+
+  /// No description provided for @sankalpDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking details'**
+  String get sankalpDetails;
+
+  /// No description provided for @sankalpName.
+  ///
+  /// In en, this message translates to:
+  /// **'Devotee\'s name *'**
+  String get sankalpName;
+
+  /// No description provided for @sankalpGotra.
+  ///
+  /// In en, this message translates to:
+  /// **'Gotra'**
+  String get sankalpGotra;
+
+  /// No description provided for @sankalpWish.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wish (manokamna)'**
+  String get sankalpWish;
+
+  /// No description provided for @sankalpDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Puja date'**
+  String get sankalpDate;
+
+  /// No description provided for @sankalpTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get sankalpTime;
+
+  /// No description provided for @sankalpFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Seva fee'**
+  String get sankalpFee;
+
+  /// No description provided for @sankalpContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get sankalpContinue;
+
+  /// No description provided for @sankalpTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by the temple • Secure booking'**
+  String get sankalpTrust;
+
+  /// No description provided for @sankalpNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No sankalp seva is open right now. Please check again soon.'**
+  String get sankalpNone;
+
+  /// No description provided for @sankalpPickCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sankalp first'**
+  String get sankalpPickCategory;
+
+  /// No description provided for @sankalpPickSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date and time'**
+  String get sankalpPickSlot;
+
+  /// No description provided for @sankalpHomeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalp with mantra jaap'**
+  String get sankalpHomeLine;
+
+  /// No description provided for @sankalpNotesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sankalpNotesName;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
