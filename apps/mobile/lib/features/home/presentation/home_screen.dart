@@ -394,16 +394,19 @@ class _CardTitle extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Text(
-    text,
-    maxLines: 1,
-    overflow: TextOverflow.ellipsis,
-    style: const TextStyle(
-      fontFamily: 'Cormorant',
-      fontSize: 16.5,
-      fontWeight: FontWeight.w700,
-      color: TnColors.ink,
-      height: 1.1,
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: Alignment.centerLeft,
+    child: Text(
+      text,
+      maxLines: 1,
+      style: const TextStyle(
+        fontFamily: 'Cormorant',
+        fontSize: 16.5,
+        fontWeight: FontWeight.w700,
+        color: TnColors.ink,
+        height: 1.1,
+      ),
     ),
   );
 }
