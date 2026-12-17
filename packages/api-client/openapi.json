@@ -1291,7 +1291,8 @@
               "jyotish",
               "palmistry",
               "astrology",
-              "sankalp"
+              "sankalp",
+              "abhishek"
             ],
             "type": "string"
           },
@@ -2950,7 +2951,8 @@
               "jyotish",
               "palmistry",
               "astrology",
-              "sankalp"
+              "sankalp",
+              "abhishek"
             ],
             "type": "string"
           },
@@ -7300,7 +7302,8 @@
               "jyotish",
               "palmistry",
               "astrology",
-              "sankalp"
+              "sankalp",
+              "abhishek"
             ],
             "type": "string"
           },
@@ -12471,7 +12474,8 @@
                 "jyotish",
                 "palmistry",
                 "astrology",
-                "sankalp"
+                "sankalp",
+                "abhishek"
               ],
               "type": "string"
             }

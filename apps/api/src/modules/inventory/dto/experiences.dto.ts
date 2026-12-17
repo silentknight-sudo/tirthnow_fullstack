@@ -92,6 +92,7 @@ export const PANDIT_KINDS: ExperienceKind[] = [
   'palmistry',
   'astrology',
   'sankalp',
+  'abhishek',
 ];
 
 export class SlotQueryDto extends LocalizedQueryDto {

@@ -12,7 +12,10 @@ final panditServicesProvider = FutureProvider<List<ExperienceResponse>>((ref) as
       .watch(apiClientProvider)
       .getList('/experiences', query: {'group': 'pandit'});
   // Puja first, then path, then the consultations; cheapest first inside each.
-  return list.map(ExperienceResponse.fromJson).where((x) => x.kind != 'sankalp').toList()
+  return list
+      .map(ExperienceResponse.fromJson)
+      .where((x) => x.kind != 'sankalp' && x.kind != 'abhishek')
+      .toList()
     ..sort((a, b) {
       final k = panditKinds.indexOf(a.kind).compareTo(panditKinds.indexOf(b.kind));
       return k != 0 ? k : a.pricePaise.compareTo(b.pricePaise);

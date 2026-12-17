@@ -6770,6 +6770,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name'**
   String get sankalpNotesName;
+
+  /// No description provided for @abhTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Giriraj Ji Abhishek Seva'**
+  String get abhTitle;
+
+  /// No description provided for @abhPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Danghati Mandir · Govardhan'**
+  String get abhPlace;
+
+  /// No description provided for @abhDeity.
+  ///
+  /// In en, this message translates to:
+  /// **'Shri Giriraj Ji Maharaj'**
+  String get abhDeity;
+
+  /// No description provided for @abhSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer abhishek at Danghati Mandir and seek the blessings of Shri Giriraj Ji Maharaj.'**
+  String get abhSub;
+
+  /// No description provided for @abhFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting from'**
+  String get abhFrom;
+
+  /// No description provided for @abhIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s included'**
+  String get abhIncluded;
+
+  /// No description provided for @abhGanga.
+  ///
+  /// In en, this message translates to:
+  /// **'Ganga jal abhishek'**
+  String get abhGanga;
+
+  /// No description provided for @abhRabdi.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabdi abhishek'**
+  String get abhRabdi;
+
+  /// No description provided for @abhItar.
+  ///
+  /// In en, this message translates to:
+  /// **'Itar samarpan'**
+  String get abhItar;
+
+  /// No description provided for @abhLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live video darshan'**
+  String get abhLive;
+
+  /// No description provided for @abhRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Video recording'**
+  String get abhRecording;
+
+  /// No description provided for @abhPrasad.
+  ///
+  /// In en, this message translates to:
+  /// **'Prasad & blessings'**
+  String get abhPrasad;
+
+  /// No description provided for @abhPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard Abhishek Seva'**
+  String get abhPackage;
+
+  /// No description provided for @abhPackageSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Ganga jal, rabdi, itar + live darshan & recording'**
+  String get abhPackageSub;
+
+  /// No description provided for @abhAtTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Seva at Danghati Mandir'**
+  String get abhAtTemple;
+
+  /// No description provided for @abhSecure.
+  ///
+  /// In en, this message translates to:
+  /// **'100% secure payment'**
+  String get abhSecure;
+
+  /// No description provided for @abhPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date & book'**
+  String get abhPickDate;
+
+  /// No description provided for @abhBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book now'**
+  String get abhBook;
+
+  /// No description provided for @abhCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Abhishek at Danghati Mandir, live darshan'**
+  String get abhCard;
+
+  /// No description provided for @abhNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Abhishek Seva is not open right now. Please check again soon.'**
+  String get abhNone;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

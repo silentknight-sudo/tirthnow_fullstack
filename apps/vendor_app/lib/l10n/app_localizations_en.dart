@@ -1284,4 +1284,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pkSankalpSub => 'Sankalp and mantra jaap for the pilgrim\'s wish';
+
+  @override
+  String get pkAbhishek => 'Abhishek Seva';
+
+  @override
+  String get pkAbhishekSub => 'Abhishek at the temple with live darshan, recording and prasad';
 }

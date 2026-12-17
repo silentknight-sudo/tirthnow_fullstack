@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_models.dart';
 import '../../../core/format/formatters.dart';
 import '../../../core/theme/app_theme.dart';
+
 import '../../../core/widgets/common.dart';
 import '../../bookings/data/bookings_repository.dart';
 import '../../bookings/presentation/checkout_flow.dart';
@@ -172,6 +174,8 @@ class _SankalpScreenState extends ConsumerState<SankalpScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const _AbhishekCard(),
+            const SizedBox(height: 16),
             if (services.length > 1) ...[
               _Heading(l.sankalpChooseService),
               SizedBox(
@@ -675,4 +679,58 @@ class _Field extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Entry to Giriraj Ji Abhishek Seva (Danghati Mandir).
+class _AbhishekCard extends StatelessWidget {
+  const _AbhishekCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Material(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: Color(0xFFF2C38B), width: 1.4),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.push('/abhishek'),
+        child: Row(
+          children: [
+            Image.asset(
+              'assets/images/giriraj_abhishek.jpg',
+              width: 96,
+              height: 92,
+              fit: BoxFit.cover,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l.abhTitle,
+                    style: const TextStyle(
+                      fontFamily: 'Cormorant',
+                      fontSize: 19,
+                      fontWeight: FontWeight.w700,
+                      color: TnColors.navy,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(l.abhCard, style: const TextStyle(fontSize: 12, color: TnColors.muted)),
+                ],
+              ),
+            ),
+            const Padding(
+              padding: EdgeInsets.only(right: 10),
+              child: Icon(Icons.chevron_right_rounded, color: TnColors.saffron),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

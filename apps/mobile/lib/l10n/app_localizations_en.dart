@@ -3578,4 +3578,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sankalpNotesName => 'Name';
+
+  @override
+  String get abhTitle => 'Giriraj Ji Abhishek Seva';
+
+  @override
+  String get abhPlace => 'Danghati Mandir · Govardhan';
+
+  @override
+  String get abhDeity => 'Shri Giriraj Ji Maharaj';
+
+  @override
+  String get abhSub =>
+      'Offer abhishek at Danghati Mandir and seek the blessings of Shri Giriraj Ji Maharaj.';
+
+  @override
+  String get abhFrom => 'Starting from';
+
+  @override
+  String get abhIncluded => 'What\'s included';
+
+  @override
+  String get abhGanga => 'Ganga jal abhishek';
+
+  @override
+  String get abhRabdi => 'Rabdi abhishek';
+
+  @override
+  String get abhItar => 'Itar samarpan';
+
+  @override
+  String get abhLive => 'Live video darshan';
+
+  @override
+  String get abhRecording => 'Video recording';
+
+  @override
+  String get abhPrasad => 'Prasad & blessings';
+
+  @override
+  String get abhPackage => 'Standard Abhishek Seva';
+
+  @override
+  String get abhPackageSub => 'Ganga jal, rabdi, itar + live darshan & recording';
+
+  @override
+  String get abhAtTemple => 'Seva at Danghati Mandir';
+
+  @override
+  String get abhSecure => '100% secure payment';
+
+  @override
+  String get abhPickDate => 'Select date & book';
+
+  @override
+  String get abhBook => 'Book now';
+
+  @override
+  String get abhCard => 'Abhishek at Danghati Mandir, live darshan';
+
+  @override
+  String get abhNone => 'Abhishek Seva is not open right now. Please check again soon.';
 }

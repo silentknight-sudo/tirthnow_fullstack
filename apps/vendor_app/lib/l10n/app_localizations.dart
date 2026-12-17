@@ -2522,6 +2522,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sankalp and mantra jaap for the pilgrim\'s wish'**
   String get pkSankalpSub;
+
+  /// No description provided for @pkAbhishek.
+  ///
+  /// In en, this message translates to:
+  /// **'Abhishek Seva'**
+  String get pkAbhishek;
+
+  /// No description provided for @pkAbhishekSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Abhishek at the temple with live darshan, recording and prasad'**
+  String get pkAbhishekSub;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

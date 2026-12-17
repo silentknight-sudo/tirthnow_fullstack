@@ -1286,4 +1286,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pkSankalpSub => 'भक्त की मनोकामना के लिए संकल्प और मंत्र जाप';
+
+  @override
+  String get pkAbhishek => 'अभिषेक सेवा';
+
+  @override
+  String get pkAbhishekSub => 'मंदिर में अभिषेक, लाइव दर्शन, रिकॉर्डिंग और प्रसाद';
 }

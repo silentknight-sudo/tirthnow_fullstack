@@ -77,6 +77,13 @@ const _templates = [
     'Sankalp at Giriraj Ji with mantra jaap for the wish. Photo and video shared after the seva.',
   ),
   _Template(
+    'abhishek',
+    'Giriraj Ji Abhishek Seva',
+    90,
+    13008,
+    'Ganga jal and rabdi abhishek, itar samarpan, live video darshan, recording, prasad.',
+  ),
+  _Template(
     'jyotish',
     'Kundli Reading',
     45,

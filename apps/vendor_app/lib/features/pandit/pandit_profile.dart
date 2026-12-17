@@ -12,7 +12,7 @@ import '../vendor/data/vendor_repository.dart';
 const panditLanguages = ['hi', 'braj', 'sa', 'en', 'bn', 'gu', 'mr', 'pa', 'ta', 'te'];
 
 /// Pandit Ji service kinds (= experience kinds).
-const panditKinds = ['puja', 'path', 'sankalp', 'jyotish', 'palmistry', 'astrology'];
+const panditKinds = ['puja', 'path', 'sankalp', 'abhishek', 'jyotish', 'palmistry', 'astrology'];
 
 /// Darshan, boat rides and other Braj experiences (vendor type `experience`).
 const experienceKinds = [
@@ -51,6 +51,7 @@ String panditKindName(AppLocalizations l, String k) => switch (k) {
   'jyotish' => l.pkJyotish,
   'palmistry' => l.pkPalmistry,
   'sankalp' => l.pkSankalp,
+  'abhishek' => l.pkAbhishek,
   'boat_ride' => l.ekBoat,
   'guided_tour' => l.ekTour,
   'parikrama_guide' => l.ekParikrama,
@@ -66,6 +67,7 @@ String panditKindSub(AppLocalizations l, String k) => switch (k) {
   'jyotish' => l.pkJyotishSub,
   'palmistry' => l.pkPalmistrySub,
   'sankalp' => l.pkSankalpSub,
+  'abhishek' => l.pkAbhishekSub,
   _ => l.pkAstrologySub,
 };
 
@@ -75,6 +77,7 @@ IconData panditKindIcon(String k) => switch (k) {
   'jyotish' => Icons.auto_awesome_rounded,
   'palmistry' => Icons.back_hand_rounded,
   'sankalp' => Icons.self_improvement_rounded,
+  'abhishek' => Icons.water_drop_rounded,
   _ => Icons.brightness_4_rounded,
 };
 

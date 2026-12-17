@@ -3569,4 +3569,64 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sankalpNotesName => 'नाम';
+
+  @override
+  String get abhTitle => 'गिरिराज जी अभिषेक सेवा';
+
+  @override
+  String get abhPlace => 'दानघाटी मंदिर · गोवर्धन';
+
+  @override
+  String get abhDeity => 'श्री गिरिराज जी महाराज';
+
+  @override
+  String get abhSub => 'दानघाटी मंदिर में अभिषेक कराएँ और श्री गिरिराज जी महाराज का आशीर्वाद पाएँ।';
+
+  @override
+  String get abhFrom => 'शुरुआत';
+
+  @override
+  String get abhIncluded => 'सेवा में शामिल';
+
+  @override
+  String get abhGanga => 'गंगा जल से अभिषेक';
+
+  @override
+  String get abhRabdi => 'रबड़ी से अभिषेक';
+
+  @override
+  String get abhItar => 'इत्र समर्पण';
+
+  @override
+  String get abhLive => 'लाइव वीडियो दर्शन';
+
+  @override
+  String get abhRecording => 'वीडियो रिकॉर्डिंग';
+
+  @override
+  String get abhPrasad => 'प्रसाद और आशीर्वाद';
+
+  @override
+  String get abhPackage => 'स्टैंडर्ड अभिषेक सेवा';
+
+  @override
+  String get abhPackageSub => 'गंगा जल, रबड़ी, इत्र + लाइव दर्शन और रिकॉर्डिंग';
+
+  @override
+  String get abhAtTemple => 'दानघाटी मंदिर में सेवा';
+
+  @override
+  String get abhSecure => '100% सुरक्षित भुगतान';
+
+  @override
+  String get abhPickDate => 'तिथि चुनें और बुक करें';
+
+  @override
+  String get abhBook => 'अभी बुक करें';
+
+  @override
+  String get abhCard => 'दानघाटी मंदिर में अभिषेक, लाइव दर्शन';
+
+  @override
+  String get abhNone => 'अभिषेक सेवा अभी उपलब्ध नहीं है। कृपया जल्द फिर देखें।';
 }

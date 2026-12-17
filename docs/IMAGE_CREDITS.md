@@ -39,3 +39,5 @@ generated in Canva for this project.
 
 - `apps/mobile/assets/images/aarti/aarti_hero.jpg`: Krishna with flute, AI-generated (ElevenLabs, Seedream 5 Pro), Dec 2026.
 - `apps/mobile/assets/images/trips/` (trips_header.jpg, krishna_line.jpg, peacock_feather.png): AI-generated (ElevenLabs, Seedream 5.5), Dec 2026.
+
+- `apps/mobile/assets/images/giriraj_abhishek.jpg`: cropped from the client's Abhishek Seva mockup (Dec 2026).

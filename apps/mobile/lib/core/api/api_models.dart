@@ -1357,7 +1357,7 @@ class CreateExperienceDto {
   final I18nTextDto? description;
   final num durationMin;
   final bool? isPublished;
-  /// One of: guided_tour, boat_ride, parikrama_guide, cooking, workshop, other, puja, path, jyotish, palmistry, astrology, sankalp.
+  /// One of: guided_tour, boat_ride, parikrama_guide, cooking, workshop, other, puja, path, jyotish, palmistry, astrology, sankalp, abhishek.
   final String kind;
   final num maxGroupSize;
   /// Per person, paise
@@ -2918,7 +2918,7 @@ class ExperienceResponse {
   final num durationMin;
   final String id;
   final bool isPublished;
-  /// One of: guided_tour, boat_ride, parikrama_guide, cooking, workshop, other, puja, path, jyotish, palmistry, astrology, sankalp.
+  /// One of: guided_tour, boat_ride, parikrama_guide, cooking, workshop, other, puja, path, jyotish, palmistry, astrology, sankalp, abhishek.
   final String kind;
   final num maxGroupSize;
   /// Pandit Ji services only
@@ -7421,7 +7421,7 @@ class UpdateExperienceDto {
   final I18nTextDto? description;
   final num? durationMin;
   final bool? isPublished;
-  /// One of: guided_tour, boat_ride, parikrama_guide, cooking, workshop, other, puja, path, jyotish, palmistry, astrology, sankalp.
+  /// One of: guided_tour, boat_ride, parikrama_guide, cooking, workshop, other, puja, path, jyotish, palmistry, astrology, sankalp, abhishek.
   final String? kind;
   final num? maxGroupSize;
   /// Per person, paise

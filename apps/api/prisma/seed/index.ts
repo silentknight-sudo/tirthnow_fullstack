@@ -1020,7 +1020,7 @@ async function seedPandits(adminId: string, password: string): Promise<void> {
     await grantRoles(owner, [{ key: 'vendor_owner', vendorId }]);
     ids[p.key] = { vendorId, cityId: sid(`city:${p.city}`) };
   }
-  type Kind = 'puja' | 'path' | 'jyotish' | 'palmistry' | 'astrology' | 'sankalp';
+  type Kind = 'puja' | 'path' | 'jyotish' | 'palmistry' | 'astrology' | 'sankalp' | 'abhishek';
   const services: {
     key: string;
     pandit: string;
@@ -1047,6 +1047,21 @@ async function seedPandits(adminId: string, password: string): Promise<void> {
       min: 60,
       times: [7, 18],
       capacity: 25,
+    },
+    {
+      key: 'giriraj-abhishek',
+      pandit: 'pandit-radheshyam',
+      kind: 'abhishek',
+      en: 'Giriraj Ji Abhishek Seva',
+      hi: 'गिरिराज जी अभिषेक सेवा',
+      desc: [
+        'Abhishek of Shri Giriraj Ji Maharaj at Danghati Mandir, Govardhan: Ganga jal and rabdi abhishek, itar samarpan, live video darshan, a recording of the seva and prasad with blessings.',
+        'दानघाटी मंदिर, गोवर्धन में श्री गिरिराज जी महाराज का अभिषेक: गंगा जल और रबड़ी से अभिषेक, इत्र समर्पण, लाइव वीडियो दर्शन, सेवा की रिकॉर्डिंग और प्रसाद व आशीर्वाद।',
+      ],
+      price: 13_008_13, // = ₹16,000 for the pilgrim with GST and platform fee
+      min: 90,
+      times: [6, 16],
+      capacity: 2,
     },
     {
       key: 'mathura-sankalp',

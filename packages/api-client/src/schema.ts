@@ -4167,7 +4167,8 @@ export interface components {
         | 'jyotish'
         | 'palmistry'
         | 'astrology'
-        | 'sankalp';
+        | 'sankalp'
+        | 'abhishek';
       /** @example 8 */
       maxGroupSize: number;
       /**
@@ -4873,7 +4874,8 @@ export interface components {
         | 'jyotish'
         | 'palmistry'
         | 'astrology'
-        | 'sankalp';
+        | 'sankalp'
+        | 'abhishek';
       maxGroupSize: number;
       /** @description Pandit Ji services only */
       pandit?: components['schemas']['PanditProfileDto'];
@@ -6184,7 +6186,8 @@ export interface components {
         | 'jyotish'
         | 'palmistry'
         | 'astrology'
-        | 'sankalp';
+        | 'sankalp'
+        | 'abhishek';
       /** @example 8 */
       maxGroupSize?: number;
       /**
@@ -9154,7 +9157,8 @@ export interface operations {
           | 'jyotish'
           | 'palmistry'
           | 'astrology'
-          | 'sankalp';
+          | 'sankalp'
+          | 'abhishek';
         /** @description pandit = Pandit Ji services (puja, path, jyotish, palmistry, astrology, sankalp); experiences = everything else */
         group?: 'pandit' | 'experiences';
       };

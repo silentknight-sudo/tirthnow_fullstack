@@ -185,6 +185,8 @@ enum ExperienceKind {
   astrology
   /// Sankalp Seva: a pandit or temple takes the pilgrim's sankalp and does the jaap.
   sankalp
+  /// Abhishek Seva at a temple (e.g. Giriraj Ji at Danghati): abhishek, live darshan, recording, prasad.
+  abhishek
 
   @@map("experience_kind")
 }

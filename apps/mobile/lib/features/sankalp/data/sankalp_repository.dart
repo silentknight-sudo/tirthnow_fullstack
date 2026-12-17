@@ -14,6 +14,14 @@ final sankalpServicesProvider = FutureProvider<List<ExperienceResponse>>((ref) a
     ..sort((a, b) => a.pricePaise.compareTo(b.pricePaise));
 });
 
+/// Giriraj Ji Abhishek Seva (experience kind `abhishek`).
+final abhishekServicesProvider = FutureProvider<List<ExperienceResponse>>((ref) async {
+  final list = await ref
+      .watch(apiClientProvider)
+      .getList('/experiences', query: {'group': 'pandit'});
+  return list.map(ExperienceResponse.fromJson).where((x) => x.kind == 'abhishek').toList();
+});
+
 final sankalpCategoriesProvider = FutureProvider<List<SankalpCategoryResponse>>((ref) async {
   final list = await ref.watch(apiClientProvider).getList('/sankalp/categories');
   return list.map(SankalpCategoryResponse.fromJson).toList();
