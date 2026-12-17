@@ -29,6 +29,22 @@ Color orderStatusColor(String status) => switch (status) {
   _ => TnColors.muted,
 };
 
+/// Icon for an order; experiences use their kind (puja, sankalp, abhishek, boat ride…).
+IconData orderIconFor(OrderResponse o) {
+  if (o.type == 'experience') {
+    final exp = o.details['experience'];
+    final kind = exp is Map ? exp['kind'] : null;
+    return switch (kind) {
+      'boat_ride' => Icons.sailing_outlined,
+      'puja' || 'path' || 'sankalp' || 'abhishek' => Icons.spa_outlined,
+      'jyotish' || 'astrology' || 'palmistry' => Icons.auto_awesome_outlined,
+      'guided_tour' || 'parikrama_guide' => Icons.temple_hindu_outlined,
+      _ => Icons.local_activity_outlined,
+    };
+  }
+  return orderIconFor(o);
+}
+
 IconData orderIcon(String type) => switch (type) {
   'hotel' => Icons.bed_outlined,
   'cab' => Icons.local_taxi_outlined,
@@ -279,7 +295,7 @@ class _OrderCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  _IconBox(orderIcon(o.type)),
+                  _IconBox(orderIconFor(o)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -464,7 +480,7 @@ class OrderDetailScreen extends ConsumerWidget {
                         padding: const EdgeInsets.all(16),
                         child: Row(
                           children: [
-                            _IconBox(orderIcon(o.type)),
+                            _IconBox(orderIconFor(o)),
                             const SizedBox(width: 12),
                             Expanded(
                               child: Column(
@@ -516,7 +532,7 @@ class OrderDetailScreen extends ConsumerWidget {
                             ],
                             for (final it in o.items)
                               _Line(
-                                orderIcon(o.type),
+                                orderIconFor(o),
                                 '${_itemLabel(it)}${it.stayDate != null ? ' · ${it.stayDate}' : ''}',
                                 '${it.quantity} × ${formatRupees(it.unitPricePaise, locale: money)}',
                               ),
