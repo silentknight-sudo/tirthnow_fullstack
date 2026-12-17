@@ -527,5 +527,43 @@
   "cabOffline": "Offline",
   "cabNoDriver": "No driver set",
   "emptyCab": "Add your first vehicle",
-  "emptyCabHint": "Add your bike, auto or car with its number and driver, then set per-km fares."
+  "emptyCabHint": "Add your bike, auto or car with its number and driver, then set per-km fares.",
+  "skTitle": "Sankalp mantras",
+  "skSub": "Mantra, jaap count and pandit for each sankalp",
+  "skTotal": "Total",
+  "skActive": "Active",
+  "skArchived": "Archived",
+  "skAll": "All",
+  "skSearch": "Search mantra or category",
+  "skAdd": "Add mantra",
+  "skEdit": "Edit mantra",
+  "skCategory": "Sankalp category",
+  "skName": "Mantra name",
+  "skText": "Mantra (Sanskrit)",
+  "skMeaning": "Meaning (optional)",
+  "skJap": "Jaap count",
+  "skPandit": "Pandit Ji (optional)",
+  "skStatus": "Active — shown to pilgrims",
+  "skSave": "Save mantra",
+  "skDelete": "Delete this mantra?",
+  "skEmpty": "No mantras yet. Add one for each sankalp you offer.",
+  "skRequired": "Required",
+  "skJapN": "{count} jaap",
+  "@skJapN": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "skOrderSankalp": "Sankalp: {category}",
+  "@skOrderSankalp": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "pkSankalp": "Sankalp Seva",
+  "pkSankalpSub": "Sankalp and mantra jaap for the pilgrim's wish"
 }

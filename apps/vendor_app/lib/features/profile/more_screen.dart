@@ -12,6 +12,7 @@ import '../growth/marketing_screen.dart';
 import '../growth/support_screen.dart';
 import '../onboarding/documents_screen.dart';
 import '../pandit/pandit_profile.dart';
+import '../pandit/sankalp_mantras_screen.dart';
 import '../shared/partner_ui.dart';
 import '../shared/signature.dart';
 import 'reviews_screen.dart';
@@ -96,6 +97,13 @@ class MoreScreen extends ConsumerWidget {
                         ? l.pandProfileSub
                         : '${l.pandYearsShort('${vendor.panditProfile!.experienceYears}')} · ${vendor.panditProfile!.languages.map(panditLanguageName).join(', ')}',
                     onTap: () => open(PanditProfileScreen(vendor: vendor)),
+                  ),
+                if (vendor.type == 'pandit' || vendor.type == 'experience')
+                  _Tile(
+                    icon: Icons.menu_book_rounded,
+                    title: l.skTitle,
+                    subtitle: l.skSub,
+                    onTap: () => open(SankalpMantrasScreen(vendorId: vendor.id)),
                   ),
                 _Tile(
                   icon: Icons.insights_rounded,

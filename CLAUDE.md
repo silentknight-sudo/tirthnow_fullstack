@@ -266,3 +266,10 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 - The Book hub screen is gone; `/book` redirects to Home.
 - My Trips and Aarti use cream backgrounds, Cormorant headings and generated art in `assets/images/trips/`
   and `assets/images/aarti/`.
+
+## Sankalp Seva (17 Dec 2026)
+
+- Read ADR-0022. Experience kind `sankalp` (pandit/experience vendors); 12 categories in `inventory/sankalp-catalogue.ts` (`GET /v1/sankalp/categories`, public `GET /v1/sankalp/mantras?vendorId&category`). Vendors manage `sankalp_mantras` (category, name, text, meaning, jaap count, pandit, active) at `/v1/vendors/:vid/sankalp-mantras`.
+- A sankalp booking needs `experience.sankalpCategory`; the active mantra is snapshotted into `details.experience.sankalp`. Seed: two sankalp services + 11 mantras for the demo pandits.
+- App `/sankalp` (`features/sankalp`): category grid, mantra card, name / gotra / wish (in `notes`), date + time, seva fee → `placeOrder`. Home: the third glance card is Sankalp (replaced My Trip, next to Aarti, above Live Aarti); Quick access shows Jaap · Sankalp · Chadhava (spa icon) · Panchang · Temples. Pandit Ji list hides sankalp services.
+- Partner app: More → Sankalp mantras (`pandit/sankalp_mantras_screen.dart`: stats, All/Active/Archived, search, add/edit sheet, delete); `sankalp` kind + template in Pandit services; order cards show the sankalp and mantra.

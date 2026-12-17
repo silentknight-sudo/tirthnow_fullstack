@@ -1210,4 +1210,80 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get emptyCabHint =>
       'अपनी बाइक, ऑटो या कार नंबर और ड्राइवर के साथ जोड़ें, फिर प्रति किमी किराया तय करें।';
+
+  @override
+  String get skTitle => 'संकल्प मंत्र';
+
+  @override
+  String get skSub => 'हर संकल्प के लिए मंत्र, जाप संख्या और पंडित';
+
+  @override
+  String get skTotal => 'कुल';
+
+  @override
+  String get skActive => 'सक्रिय';
+
+  @override
+  String get skArchived => 'संग्रहित';
+
+  @override
+  String get skAll => 'सभी';
+
+  @override
+  String get skSearch => 'मंत्र या श्रेणी खोजें';
+
+  @override
+  String get skAdd => 'मंत्र जोड़ें';
+
+  @override
+  String get skEdit => 'मंत्र बदलें';
+
+  @override
+  String get skCategory => 'संकल्प श्रेणी';
+
+  @override
+  String get skName => 'मंत्र का नाम';
+
+  @override
+  String get skText => 'मंत्र (संस्कृत)';
+
+  @override
+  String get skMeaning => 'अर्थ (वैकल्पिक)';
+
+  @override
+  String get skJap => 'जाप संख्या';
+
+  @override
+  String get skPandit => 'पंडित जी (वैकल्पिक)';
+
+  @override
+  String get skStatus => 'सक्रिय — भक्तों को दिखेगा';
+
+  @override
+  String get skSave => 'मंत्र सहेजें';
+
+  @override
+  String get skDelete => 'यह मंत्र हटाएँ?';
+
+  @override
+  String get skEmpty => 'अभी कोई मंत्र नहीं। हर संकल्प के लिए मंत्र जोड़ें।';
+
+  @override
+  String get skRequired => 'आवश्यक';
+
+  @override
+  String skJapN(String count) {
+    return '$count जाप';
+  }
+
+  @override
+  String skOrderSankalp(String category) {
+    return 'संकल्प: $category';
+  }
+
+  @override
+  String get pkSankalp => 'संकल्प सेवा';
+
+  @override
+  String get pkSankalpSub => 'भक्त की मनोकामना के लिए संकल्प और मंत्र जाप';
 }

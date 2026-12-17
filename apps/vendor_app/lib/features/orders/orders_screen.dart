@@ -496,6 +496,8 @@ class _ServiceDetails extends StatelessWidget {
     final mode = e['mode'] as String?;
     final address = e['address'] as String?;
     final notes = e['notes'] as String?;
+    final sankalp = e['sankalp'] is Map ? e['sankalp'] as Map : null;
+    final mantra = sankalp?['mantra'] is Map ? sankalp!['mantra'] as Map : null;
     if (starts == null && mode == null && notes == null) return const SizedBox.shrink();
     Widget row(IconData icon, String text) => Padding(
       padding: const EdgeInsets.only(bottom: 4),
@@ -539,6 +541,14 @@ class _ServiceDetails extends StatelessWidget {
                 },
                 ?address,
               ].join(' · '),
+            ),
+          if (sankalp != null)
+            row(
+              Icons.self_improvement_rounded,
+              [
+                l.skOrderSankalp('${sankalp['category']}'.replaceAll('_', ' ')),
+                if (mantra != null) '${mantra['name']} · ${l.skJapN('${mantra['japCount']}')}',
+              ].join('\n'),
             ),
           if (notes != null) row(Icons.edit_note_rounded, notes),
         ],

@@ -70,6 +70,13 @@ const _templates = [
     'Complete Bhagavad Gita recitation with Hindi meaning.',
   ),
   _Template(
+    'sankalp',
+    'Giriraj Ji Sankalp Seva',
+    60,
+    1100,
+    'Sankalp at Giriraj Ji with mantra jaap for the wish. Photo and video shared after the seva.',
+  ),
+  _Template(
     'jyotish',
     'Kundli Reading',
     45,

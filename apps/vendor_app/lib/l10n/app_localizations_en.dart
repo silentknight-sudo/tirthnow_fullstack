@@ -1208,4 +1208,80 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get emptyCabHint =>
       'Add your bike, auto or car with its number and driver, then set per-km fares.';
+
+  @override
+  String get skTitle => 'Sankalp mantras';
+
+  @override
+  String get skSub => 'Mantra, jaap count and pandit for each sankalp';
+
+  @override
+  String get skTotal => 'Total';
+
+  @override
+  String get skActive => 'Active';
+
+  @override
+  String get skArchived => 'Archived';
+
+  @override
+  String get skAll => 'All';
+
+  @override
+  String get skSearch => 'Search mantra or category';
+
+  @override
+  String get skAdd => 'Add mantra';
+
+  @override
+  String get skEdit => 'Edit mantra';
+
+  @override
+  String get skCategory => 'Sankalp category';
+
+  @override
+  String get skName => 'Mantra name';
+
+  @override
+  String get skText => 'Mantra (Sanskrit)';
+
+  @override
+  String get skMeaning => 'Meaning (optional)';
+
+  @override
+  String get skJap => 'Jaap count';
+
+  @override
+  String get skPandit => 'Pandit Ji (optional)';
+
+  @override
+  String get skStatus => 'Active — shown to pilgrims';
+
+  @override
+  String get skSave => 'Save mantra';
+
+  @override
+  String get skDelete => 'Delete this mantra?';
+
+  @override
+  String get skEmpty => 'No mantras yet. Add one for each sankalp you offer.';
+
+  @override
+  String get skRequired => 'Required';
+
+  @override
+  String skJapN(String count) {
+    return '$count jaap';
+  }
+
+  @override
+  String skOrderSankalp(String category) {
+    return 'Sankalp: $category';
+  }
+
+  @override
+  String get pkSankalp => 'Sankalp Seva';
+
+  @override
+  String get pkSankalpSub => 'Sankalp and mantra jaap for the pilgrim\'s wish';
 }

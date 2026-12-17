@@ -2378,6 +2378,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add your bike, auto or car with its number and driver, then set per-km fares.'**
   String get emptyCabHint;
+
+  /// No description provided for @skTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalp mantras'**
+  String get skTitle;
+
+  /// No description provided for @skSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Mantra, jaap count and pandit for each sankalp'**
+  String get skSub;
+
+  /// No description provided for @skTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get skTotal;
+
+  /// No description provided for @skActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get skActive;
+
+  /// No description provided for @skArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get skArchived;
+
+  /// No description provided for @skAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get skAll;
+
+  /// No description provided for @skSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search mantra or category'**
+  String get skSearch;
+
+  /// No description provided for @skAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add mantra'**
+  String get skAdd;
+
+  /// No description provided for @skEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit mantra'**
+  String get skEdit;
+
+  /// No description provided for @skCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalp category'**
+  String get skCategory;
+
+  /// No description provided for @skName.
+  ///
+  /// In en, this message translates to:
+  /// **'Mantra name'**
+  String get skName;
+
+  /// No description provided for @skText.
+  ///
+  /// In en, this message translates to:
+  /// **'Mantra (Sanskrit)'**
+  String get skText;
+
+  /// No description provided for @skMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning (optional)'**
+  String get skMeaning;
+
+  /// No description provided for @skJap.
+  ///
+  /// In en, this message translates to:
+  /// **'Jaap count'**
+  String get skJap;
+
+  /// No description provided for @skPandit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit Ji (optional)'**
+  String get skPandit;
+
+  /// No description provided for @skStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Active — shown to pilgrims'**
+  String get skStatus;
+
+  /// No description provided for @skSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save mantra'**
+  String get skSave;
+
+  /// No description provided for @skDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this mantra?'**
+  String get skDelete;
+
+  /// No description provided for @skEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No mantras yet. Add one for each sankalp you offer.'**
+  String get skEmpty;
+
+  /// No description provided for @skRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get skRequired;
+
+  /// No description provided for @skJapN.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} jaap'**
+  String skJapN(String count);
+
+  /// No description provided for @skOrderSankalp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalp: {category}'**
+  String skOrderSankalp(String category);
+
+  /// No description provided for @pkSankalp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalp Seva'**
+  String get pkSankalp;
+
+  /// No description provided for @pkSankalpSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalp and mantra jaap for the pilgrim\'s wish'**
+  String get pkSankalpSub;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
