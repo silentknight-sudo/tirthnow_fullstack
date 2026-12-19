@@ -631,12 +631,14 @@ class _StartTripState extends ConsumerState<_StartTrip> {
           TextField(
             controller: _title,
             maxLength: 80,
+            style: const TextStyle(fontSize: 14),
             decoration: _field(l.tripTitleHint, Icons.edit_road_rounded),
           ),
           const SizedBox(height: 8),
           TextField(
             controller: _from,
             maxLength: 80,
+            style: const TextStyle(fontSize: 14),
             decoration: _field(l.travellingFrom, Icons.my_location_rounded),
           ),
           SwitchListTile(
@@ -1109,9 +1111,13 @@ class _LinkTile extends StatelessWidget {
 
 InputDecoration _field(String hint, IconData icon) => InputDecoration(
   hintText: hint,
+  hintStyle: const TextStyle(fontSize: 14, color: TnColors.muted),
   counterText: '',
+  isDense: true,
+  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+  prefixIconConstraints: const BoxConstraints(minWidth: 40, minHeight: 40),
   filled: true,
   fillColor: Colors.white,
-  prefixIcon: Icon(icon, color: TnColors.navy),
+  prefixIcon: Icon(icon, color: TnColors.navy, size: 20),
   border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
 );
