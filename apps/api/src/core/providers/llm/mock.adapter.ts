@@ -118,13 +118,20 @@ export class MockLlmAdapter implements LlmProvider {
         };
       }
     }
-    const sources = [...req.system.matchAll(/^\[(\d+)\] (.+)$/gm)].map((m) => ({
+    const sources = [...req.system.matchAll(/^\[(\d+)\] (.+)$\n?([^\n]*)/gm)].map((m) => ({
       n: m[1] ?? '',
       title: m[2] ?? '',
+      body: m[3] ?? '',
     }));
     const parts: string[] = [];
     if (results.length) parts.push(`From the temple's published schedule: ${results.join(' ')}`);
-    if (sources[0]) parts.push(`${sources[0].title} [${sources[0].n}].`);
+    // Offline answer: the first source's text (the local India guide writes speakable text).
+    if (sources[0])
+      parts.push(
+        sources[0].body.length > 40
+          ? `${sources[0].body} [${sources[0].n}]`
+          : `${sources[0].title} [${sources[0].n}].`,
+      );
     if (parts.length === 0)
       parts.push(
         'I could not find that in my Braj guide yet. Please check with the temple office.',

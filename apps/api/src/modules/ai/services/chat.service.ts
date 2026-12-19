@@ -19,6 +19,7 @@ import { CatalogFacade } from '../../catalog';
 import { type CreateChatSessionDto } from '../dto/ai.dto';
 import { AI_TOOLS, AiToolsService } from './ai-tools';
 import { KnowledgeService, type RetrievedChunk } from './knowledge.service';
+import { localAnswer, localSources } from './local-guide';
 import { QuotaService } from './quota.service';
 
 const HISTORY_TURNS = 10;
@@ -50,7 +51,7 @@ const CLASSIFY_SCHEMA = {
 };
 
 const CLASSIFY_SYSTEM = `[task:classify]
-Decide whether a message to a pilgrimage travel guide for the Braj region (Mathura, Vrindavan, Govardhan, Barsana, Nandgaon, Gokul) is on topic.
+Decide whether a message to a pilgrimage travel guide for India (temples and tirthas across the country, with detailed data for Braj: Mathura, Vrindavan, Govardhan, Barsana, Nandgaon, Gokul) is on topic.
 On topic: temples, deities and their stories, aarti/darshan, festivals, rituals and etiquette, parikrama, food, stays, transport, weather, shopping, safety, and greetings or follow-ups in an ongoing chat.
 Off topic: anything unrelated (coding, finance, politics, homework, general trivia). Reply with JSON only.`;
 
@@ -180,7 +181,9 @@ export class ChatService {
         );
       };
       const [sources, history, priorCount] = await Promise.all([
-        this.knowledge.search(question, { cityId: p.session.cityId }),
+        this.knowledge
+          .search(question, { cityId: p.session.cityId })
+          .then((found) => [...localSources(question), ...found].slice(0, 8)),
         this.history(p.session.id, p.userMessage.id),
         this.prisma.chatMessage.count({
           where: { sessionId: p.session.id, id: { not: p.userMessage.id } },
@@ -222,37 +225,54 @@ export class ChatService {
       const toolLog: { name: string; input: unknown; output: string }[] = [];
       let text = '';
       let model = '';
-      for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
-        const res = await this.llm.stream(
-          {
-            tier: 'default',
-            system,
-            messages,
-            tools: round < MAX_TOOL_ROUNDS ? AI_TOOLS : [],
-            maxTokens: 4_000,
-          },
-          (delta) => {
-            if (g.gate === 'on') emit('token', { text: delta });
-            else if (g.gate === 'pending') held.push(delta);
-          },
-        );
-        inputTokens += res.usage.inputTokens;
-        outputTokens += res.usage.outputTokens;
-        model = res.model;
-        text += res.text;
-        if (g.gate === 'off') break;
-        if (res.stopReason !== 'tool_use' || res.toolCalls.length === 0) {
-          if (res.stopReason === 'refusal' && !text.trim()) text = UNSAFE[p.lang];
-          break;
+      let usedLocal = false;
+      try {
+        for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
+          const res = await this.llm.stream(
+            {
+              tier: 'default',
+              system,
+              messages,
+              tools: round < MAX_TOOL_ROUNDS ? AI_TOOLS : [],
+              maxTokens: 4_000,
+            },
+            (delta) => {
+              if (g.gate === 'on') emit('token', { text: delta });
+              else if (g.gate === 'pending') held.push(delta);
+            },
+          );
+          inputTokens += res.usage.inputTokens;
+          outputTokens += res.usage.outputTokens;
+          model = res.model;
+          text += res.text;
+          if (g.gate === 'off') break;
+          if (res.stopReason !== 'tool_use' || res.toolCalls.length === 0) {
+            if (res.stopReason === 'refusal' && !text.trim()) text = UNSAFE[p.lang];
+            break;
+          }
+          const results = await Promise.all(res.toolCalls.map((c) => this.tools.run(c, p.lang)));
+          res.toolCalls.forEach((c, i) =>
+            toolLog.push({ name: c.name, input: c.input, output: results[i]?.content ?? '' }),
+          );
+          messages.push(
+            { role: 'assistant', raw: res.raw },
+            { role: 'user', toolResults: results },
+          );
         }
-        const results = await Promise.all(res.toolCalls.map((c) => this.tools.run(c, p.lang)));
-        res.toolCalls.forEach((c, i) =>
-          toolLog.push({ name: c.name, input: c.input, output: results[i]?.content ?? '' }),
-        );
-        messages.push({ role: 'assistant', raw: res.raw }, { role: 'user', toolResults: results });
+      } catch (err) {
+        // The AI provider is down or has no key: answer from the offline India temple guide.
+        const local = text.trim() ? null : localAnswer(question, p.lang);
+        if (!local) throw err;
+        this.logger.warn({ err, sessionId: p.session.id }, 'llm failed, answered from local guide');
+        usedLocal = true;
+        text = local;
+        model = 'local-guide';
+        g.gate = 'on';
+        held.length = 0;
+        for (const word of local.match(/\S+\s*/g) ?? []) emit('token', { text: word });
       }
 
-      await gated;
+      if (!usedLocal) await gated;
       if (g.gate === 'off') {
         await refuse();
         return;
@@ -370,7 +390,7 @@ export class ChatService {
     );
     const parts = [
       `[task:chat]
-You are the Tirth Now guide for pilgrims and travellers in Braj: Mathura, Vrindavan, Govardhan, Barsana, Nandgaon and Gokul.
+You are the Tirth Now guide for pilgrims and travellers visiting temples and tirthas across India, with the most detailed knowledge of Braj: Mathura, Vrindavan, Govardhan, Barsana, Nandgaon and Gokul. For routes, say how to reach by air, train and road from the SOURCES.
 Answer in ${lang === 'hi' ? 'Hindi (Devanagari), or Hinglish if the traveller writes in Hinglish' : 'English, switching to Hindi if the traveller writes in Hindi'}. Talk like a friendly, knowledgeable companion in a natural conversation: warm, direct and practical. Start with the answer in the first sentence, then add only what helps. Use short, natural sentences that sound good read aloud; avoid headings, tables and long lists unless asked. Keep most replies to 2-5 sentences, and offer one short follow-up when useful. Remember what was said earlier in the conversation.
 
 Aarti and darshan times: state only times returned by get_aarti_schedule for the specific temple and date. If it returns nothing, say the time is not published and suggest checking with the temple. Never estimate or recall times from memory; they change by season and festival.

@@ -193,3 +193,8 @@ The list is in `apps/mobile/lib/features/live/data/live_darshan.dart`. Confirm w
 their official channels: Banke Bihari (`@Thakurji.ShriBankeBihariji`), ISKCON Vrindavan (`@iskconvrndavan`),
 Vrindavan Chandrodaya Mandir (channel `UCFi2lv2x3yo8Ha2jciDzD2w`). No official channel was found yet for Prem
 Mandir, Shri Krishna Janmabhoomi, Radha Raman, Radha Vallabh or Shriji (Barsana); add them once confirmed.
+
+## AI guide: India temple data (Dec 2026)
+
+- `apps/api/src/modules/ai/data/india-temples.ts` holds about 60 major temples and tirthas outside Braj (place, deity, short history, how to reach, best season). It uses general published facts; the content team should check each entry and add temples the client wants. No aarti or darshan times are stored there.
+- Better free-form answers need a real model: set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY` on Render. ElevenLabs keys only give the voice (speech and the live call), not the text answers.
