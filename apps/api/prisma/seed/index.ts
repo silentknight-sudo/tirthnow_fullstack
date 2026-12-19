@@ -1650,9 +1650,9 @@ async function main(): Promise<void> {
   console.log('Seed complete', counts);
   console.log(`
 Portal logins (local only):
-  admin   admin@tirthnow.local        ${adminPassword}
-  vendor  hotel.owner@tirthnow.local  ${vendorPassword}
-  vendor  cabs.owner@tirthnow.local   ${vendorPassword}
+  admin   admin@tirthnow.local        ${process.env.SEED_ADMIN_PASSWORD ? '(SEED_ADMIN_PASSWORD)' : adminPassword}
+  vendor  hotel.owner@tirthnow.local  ${process.env.SEED_VENDOR_PASSWORD ? '(SEED_VENDOR_PASSWORD)' : vendorPassword}
+  vendor  cabs.owner@tirthnow.local   ${process.env.SEED_VENDOR_PASSWORD ? '(SEED_VENDOR_PASSWORD)' : vendorPassword}
 Mobile demo user (mock Firebase token):
   mock:demo-user:+919999900001`);
 }
