@@ -148,6 +148,20 @@ describe('AI guide', () => {
     expect(cached.find((e) => e.event === 'done')?.data.model).toBe('cache');
     expect(llm.calls.filter((c) => c.system.startsWith('[task:chat]')).length).toBe(callsBefore);
 
+    // Answer language: Malayalam is asked for in the prompt and skips the English cache.
+    await t.http
+      .post(`/v1/ai/chat/sessions/${s2.body.id as string}/messages`)
+      .set(...bearer(user.token))
+      .send({ content: 'tell me about keshi ghat on the yamuna!', replyLang: 'ml' })
+      .buffer(true)
+      .expect(200);
+    expect(llm.calls.at(-1)?.system).toContain('Answer in Malayalam');
+    await t.http
+      .post(`/v1/ai/chat/sessions/${s2.body.id as string}/messages`)
+      .set(...bearer(user.token))
+      .send({ content: 'hello', replyLang: 'xx' })
+      .expect(400);
+
     const history = await t.http
       .get(`/v1/ai/chat/sessions/${session.body.id as string}`)
       .set(...bearer(user.token))

@@ -3977,6 +3977,11 @@ export interface components {
     };
     ChatMessageDto: {
       content: string;
+      /**
+       * @description Answer in this language
+       * @enum {string}
+       */
+      replyLang?: 'en' | 'hi' | 'mr' | 'gu' | 'bn' | 'pa' | 'ta' | 'te' | 'kn' | 'ml' | 'or';
     };
     CityResponse: {
       /** Format: uuid */

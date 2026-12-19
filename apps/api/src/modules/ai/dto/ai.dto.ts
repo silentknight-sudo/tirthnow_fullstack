@@ -27,8 +27,28 @@ export class CreateChatSessionDto {
   @ApiPropertyOptional({ enum: ['en', 'hi'] }) @IsOptional() @IsIn(['en', 'hi']) lang?: 'en' | 'hi';
 }
 
+/** Languages the guide can answer in (ISO 639-1). The session language stays en | hi. */
+export const REPLY_LANGS = [
+  'en',
+  'hi',
+  'mr',
+  'gu',
+  'bn',
+  'pa',
+  'ta',
+  'te',
+  'kn',
+  'ml',
+  'or',
+] as const;
+export type ReplyLang = (typeof REPLY_LANGS)[number];
+
 export class ChatMessageDto {
   @ApiProperty({ maxLength: 2000 }) @IsString() @MinLength(1) @MaxLength(2000) content!: string;
+  @ApiPropertyOptional({ enum: REPLY_LANGS, description: 'Answer in this language' })
+  @IsOptional()
+  @IsIn(REPLY_LANGS)
+  replyLang?: ReplyLang;
 }
 
 export class AccessibilityDto {

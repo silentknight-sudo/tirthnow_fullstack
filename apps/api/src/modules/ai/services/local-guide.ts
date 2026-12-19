@@ -1,4 +1,7 @@
 import { INDIA_TEMPLES, type IndiaTemple } from '../data/india-temples';
+import { UP_TEMPLES } from '../data/up-temples';
+
+const ALL_TEMPLES: IndiaTemple[] = [...INDIA_TEMPLES, ...UP_TEMPLES];
 import { type RetrievedChunk } from './knowledge.service';
 
 /** What the traveller wants to know about a temple. */
@@ -52,6 +55,25 @@ const STOP = new Set([
   'please',
 ]);
 
+/** Words too common to identify a temple on their own ("ghat", "yamuna", "temple"). */
+const GENERIC = new Set([
+  'ghat',
+  'ghats',
+  'yamuna',
+  'ganga',
+  'river',
+  'temple',
+  'temples',
+  'mandir',
+  'lord',
+  'goddess',
+  'shri',
+  'sri',
+  'uttar',
+  'pradesh',
+  'india',
+]);
+
 const norm = (s: string) =>
   s
     .toLowerCase()
@@ -69,8 +91,8 @@ export function intentOf(question: string): LocalIntent {
 /** Temples the question names, best match first (names and aliases, then place). */
 export function findLocalTemples(question: string, limit = 3): IndiaTemple[] {
   const q = ` ${norm(question)} `;
-  const words = q.split(' ').filter((w) => w.length > 2 && !STOP.has(w));
-  const scored = INDIA_TEMPLES.map((t) => {
+  const words = q.split(' ').filter((w) => w.length > 2 && !STOP.has(w) && !GENERIC.has(w));
+  const scored = ALL_TEMPLES.map((t) => {
     let score = 0;
     for (const a of t.aliases)
       if (q.includes(` ${norm(a)} `)) score = Math.max(score, 10 + a.length);

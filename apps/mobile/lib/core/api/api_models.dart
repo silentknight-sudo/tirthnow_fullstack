@@ -833,16 +833,21 @@ class CategoryResponse {
 class ChatMessageDto {
   const ChatMessageDto({
     required this.content,
+    this.replyLang,
   });
 
   factory ChatMessageDto.fromJson(Map<String, dynamic> json) => ChatMessageDto(
         content: json['content'] as String,
+        replyLang: json['replyLang'] == null ? null : json['replyLang'] as String,
       );
 
   final String content;
+  /// Answer in this language One of: en, hi, mr, gu, bn, pa, ta, te, kn, ml, or.
+  final String? replyLang;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'content': content,
+        'replyLang': ?replyLang,
       };
 }
 

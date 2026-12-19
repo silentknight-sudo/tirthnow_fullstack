@@ -67,6 +67,14 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   bool _callMode = false;
   bool _lastWasVoice = false;
   String? _voiceLang;
+
+  /// Language the guide answers in (null = app language). Speech follows it.
+  String? _answerLang;
+
+  String get _speechLang => _answerLang ?? _voiceLang ?? ref.read(localeProvider).languageCode;
+
+  /// The server voice speaks English and Hindi; other languages use the phone's voice.
+  static bool _serverVoice(String lang) => lang == 'en' || lang == 'hi';
   // Speak-as-you-stream: finished sentences are voiced while the rest of the
   // answer is still arriving. Server audio is requested as soon as a
   // sentence is queued, so the next clip is usually ready when one ends.
@@ -115,7 +123,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     if (mounted) setState(() => _speaking = _paused = false);
   }
 
-  String _langTag(String lang) => lang == 'hi' ? 'hi-IN' : 'en-IN';
+  String _langTag(String lang) => '$lang-IN';
 
   /// Speaks with the phone's own voice; false when the device has none.
   Future<bool> _speakOnDevice(String text, String lang) async {
@@ -185,7 +193,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
       await _ensureSession();
       final done = Completer<void>();
       _sub = _ai
-          .ask(_sessionId!, q)
+          .ask(_sessionId!, q, replyLang: _answerLang)
           .listen(
             (e) {
               switch (e) {
@@ -267,8 +275,11 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
         .replaceAll(RegExp(r'\(https?://[^)]*\)'), '')
         .trim();
     if (text.isEmpty) return;
-    final lang = ref.read(localeProvider).languageCode;
-    _speechQueue.add((text: text, url: _human ? _ai.speak(text, lang) : null));
+    final lang = _speechLang;
+    _speechQueue.add((
+      text: text,
+      url: _human && _serverVoice(lang) ? _ai.speak(text, lang) : null,
+    ));
     _lastSpoken = _streaming;
     if (!_queueRunning) unawaited(_runSpeechQueue());
   }
@@ -276,7 +287,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   Future<void> _runSpeechQueue() async {
     _queueRunning = true;
     final gen = _speechGen;
-    final lang = ref.read(localeProvider).languageCode;
+    final lang = _speechLang;
     if (mounted) setState(() => _speaking = true);
     try {
       Future<bool>? preloaded;
@@ -329,20 +340,20 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   }
 
   Future<void> _speak(String text) async {
-    final lang = _voiceLang ?? ref.read(localeProvider).languageCode;
+    final lang = _speechLang;
     setState(() => _speaking = true);
     // Voice translation: hear the answer in the chosen language. If the
     // translation service is unavailable, speak the original answer.
     var spoken = text;
     try {
-      spoken = await _ai.translate(text, lang);
+      if (_answerLang == null) spoken = await _ai.translate(text, lang);
     } on Object {
       spoken = text;
     }
     // Human voice (ElevenLabs) when the server has it; otherwise the phone's
     // own voice first, and the server voice only if the phone has none.
     final human = await ref.read(humanVoiceProvider.future);
-    if (!human && await _speakOnDevice(spoken, lang)) return;
+    if ((!human || !_serverVoice(lang)) && await _speakOnDevice(spoken, lang)) return;
     try {
       final url = await _ai.speak(spoken, lang);
       _ttsActive = false;
@@ -406,14 +417,14 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
       },
     );
     if (_sttReady == true) {
-      final lang = _voiceLang ?? ref.read(localeProvider).languageCode;
+      final lang = _speechLang;
       _heard = '';
       _sentHeard = false;
       setState(() => _recording = true);
       await _stt.listen(
         onResult: _onHeard,
         listenOptions: SpeechListenOptions(
-          localeId: lang == 'hi' ? 'hi_IN' : 'en_IN',
+          localeId: '${lang}_IN',
           partialResults: true,
           cancelOnError: true,
           pauseFor: const Duration(milliseconds: 1600),
@@ -790,6 +801,13 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
                             ),
                           ],
                         ),
+                      ),
+                      _LangButton(
+                        lang: _answerLang,
+                        onPick: (v) => setState(() {
+                          _answerLang = v;
+                          _voiceLang = null;
+                        }),
                       ),
                       PopupMenuButton<String>(
                         tooltip: l.voiceSettings,
@@ -1496,6 +1514,67 @@ class _ModeSwitch extends StatelessWidget {
           tab(Icons.chat_bubble_rounded, l.gModeChat, !call, onChat),
           tab(Icons.graphic_eq_rounded, l.guideCallTitle, call, onCall),
         ],
+      ),
+    );
+  }
+}
+
+/// Languages the guide can answer in: code, own-script name.
+const guideLanguages = <(String, String)>[
+  ('en', 'English'),
+  ('hi', 'हिन्दी'),
+  ('mr', 'मराठी'),
+  ('gu', 'ગુજરાતી'),
+  ('bn', 'বাংলা'),
+  ('pa', 'ਪੰਜਾਬੀ'),
+  ('ta', 'தமிழ்'),
+  ('te', 'తెలుగు'),
+  ('kn', 'ಕನ್ನಡ'),
+  ('ml', 'മലയാളം'),
+  ('or', 'ଓଡ଼ିଆ'),
+];
+
+/// Header pill that picks the answer language.
+class _LangButton extends StatelessWidget {
+  const _LangButton({required this.lang, required this.onPick});
+
+  final String? lang;
+  final ValueChanged<String?> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return PopupMenuButton<String>(
+      tooltip: l.gAnswerLanguage,
+      onSelected: (v) => onPick(v == 'app' ? null : v),
+      itemBuilder: (_) => [
+        CheckedPopupMenuItem(value: 'app', checked: lang == null, child: Text(l.voiceLangApp)),
+        const PopupMenuDivider(),
+        for (final (code, name) in guideLanguages)
+          CheckedPopupMenuItem(value: code, checked: lang == code, child: Text(name)),
+      ],
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: TnColors.navy.withValues(alpha: 0.18)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.translate_rounded, size: 18, color: TnColors.navy),
+            const SizedBox(width: 4),
+            Text(
+              (lang ?? 'app') == 'app' ? 'A/अ' : lang!.toUpperCase(),
+              style: const TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 12,
+                color: TnColors.navy,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

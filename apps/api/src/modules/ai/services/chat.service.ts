@@ -16,7 +16,7 @@ import {
 } from '../../../core/providers';
 import { istDate } from '../../../core/time';
 import { CatalogFacade } from '../../catalog';
-import { type CreateChatSessionDto } from '../dto/ai.dto';
+import { type CreateChatSessionDto, type ReplyLang } from '../dto/ai.dto';
 import { AI_TOOLS, AiToolsService } from './ai-tools';
 import { KnowledgeService, type RetrievedChunk } from './knowledge.service';
 import { localAnswer, localSources } from './local-guide';
@@ -32,7 +32,22 @@ interface Prepared {
   session: ChatSession;
   userMessage: ChatMessage;
   lang: Lang;
+  replyLang?: ReplyLang;
 }
+
+const LANG_NAMES: Record<ReplyLang, string> = {
+  en: 'English',
+  hi: 'Hindi',
+  mr: 'Marathi',
+  gu: 'Gujarati',
+  bn: 'Bengali',
+  pa: 'Punjabi',
+  ta: 'Tamil',
+  te: 'Telugu',
+  kn: 'Kannada',
+  ml: 'Malayalam',
+  or: 'Odia',
+};
 
 const REFUSAL: Record<Lang, string> = {
   en: 'I can help with temples, aarti times, festivals, parikrama, travel and safety in Braj. Could you ask me something about your yatra?',
@@ -125,13 +140,19 @@ export class ChatService {
   // ───────────── a turn ─────────────
 
   /** Checks that must fail as normal HTTP errors, before the SSE stream opens. */
-  async prepare(user: AuthPrincipal, sessionId: string, content: string): Promise<Prepared> {
+  async prepare(
+    user: AuthPrincipal,
+    sessionId: string,
+    content: string,
+    replyLang?: ReplyLang,
+  ): Promise<Prepared> {
     const session = await this.owned(user, sessionId);
     await this.quota.consume(user);
     const userMessage = await this.prisma.chatMessage.create({
       data: { sessionId, role: 'user', content: content.trim() },
     });
-    return { session, userMessage, lang: session.lang === 'hi' ? 'hi' : 'en' };
+    const lang: Lang = session.lang === 'hi' ? 'hi' : 'en';
+    return { session, userMessage, lang, replyLang: replyLang === lang ? undefined : replyLang };
   }
 
   async run(user: AuthPrincipal, p: Prepared, emit: ChatEmit): Promise<void> {
@@ -190,7 +211,7 @@ export class ChatService {
         }),
       ]);
 
-      const key = cacheKey(question, p.session.cityId, p.lang);
+      const key = cacheKey(question, p.session.cityId, p.lang) + (p.replyLang ?? '');
       if (priorCount === 0 && this.config.ai.responseCacheSeconds > 0) {
         const hit = await this.cache.get<CachedAnswer>(key);
         if (hit) {
@@ -220,7 +241,7 @@ export class ChatService {
         }
       }
 
-      const system = await this.systemPrompt(p.session, p.lang, sources);
+      const system = await this.systemPrompt(p.session, p.lang, sources, p.replyLang);
       const messages: LlmMessage[] = [...history, { role: 'user', text: question }];
       const toolLog: { name: string; input: unknown; output: string }[] = [];
       let text = '';
@@ -380,6 +401,7 @@ export class ChatService {
     session: ChatSession,
     lang: Lang,
     sources: RetrievedChunk[],
+    replyLang?: ReplyLang,
   ): Promise<string> {
     const city = session.cityId
       ? (await this.catalog.citySlugs()).find((c) => c.id === session.cityId)
@@ -391,7 +413,7 @@ export class ChatService {
     const parts = [
       `[task:chat]
 You are the Tirth Now guide for pilgrims and travellers visiting temples and tirthas across India, with the most detailed knowledge of Braj: Mathura, Vrindavan, Govardhan, Barsana, Nandgaon and Gokul. For routes, say how to reach by air, train and road from the SOURCES.
-Answer in ${lang === 'hi' ? 'Hindi (Devanagari), or Hinglish if the traveller writes in Hinglish' : 'English, switching to Hindi if the traveller writes in Hindi'}. Talk like a friendly, knowledgeable companion in a natural conversation: warm, direct and practical. Start with the answer in the first sentence, then add only what helps. Use short, natural sentences that sound good read aloud; avoid headings, tables and long lists unless asked. Keep most replies to 2-5 sentences, and offer one short follow-up when useful. Remember what was said earlier in the conversation.
+Answer in ${replyLang ? `${LANG_NAMES[replyLang]}, in its own script, whatever language the question is in` : lang === 'hi' ? 'Hindi (Devanagari), or Hinglish if the traveller writes in Hinglish' : 'English, switching to Hindi if the traveller writes in Hindi'}. Talk like a friendly, knowledgeable companion in a natural conversation: warm, direct and practical. Start with the answer in the first sentence, then add only what helps. Use short, natural sentences that sound good read aloud; avoid headings, tables and long lists unless asked. Keep most replies to 2-5 sentences, and offer one short follow-up when useful. Remember what was said earlier in the conversation.
 
 Aarti and darshan times: state only times returned by get_aarti_schedule for the specific temple and date. If it returns nothing, say the time is not published and suggest checking with the temple. Never estimate or recall times from memory; they change by season and festival.
 Facts about temples, stories and customs: use the SOURCES below and cite them inline as [n]. If the sources do not cover a question, say so briefly rather than guessing.

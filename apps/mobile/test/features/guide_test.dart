@@ -19,7 +19,7 @@ class FakeAi extends AiRepository {
   Future<String> createSession(String lang) async => 'session-1';
 
   @override
-  Stream<GuideEvent> ask(String sessionId, String content) async* {
+  Stream<GuideEvent> ask(String sessionId, String content, {String? replyLang}) async* {
     asked.add(content);
     for (final t in ['From the temple schedule: ', 'Sandhya Arati ', '18:30 IST']) {
       await Future<void>.delayed(const Duration(milliseconds: 10));

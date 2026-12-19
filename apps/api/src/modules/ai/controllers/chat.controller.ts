@@ -64,7 +64,7 @@ export class ChatController {
     @Res() res: Response,
   ): Promise<void> {
     // Not-found and quota errors are ordinary JSON responses (thrown before the stream opens).
-    const prepared = await this.chat.prepare(u, id, dto.content);
+    const prepared = await this.chat.prepare(u, id, dto.content, dto.replyLang);
     res.status(200).set({
       'content-type': 'text/event-stream; charset=utf-8',
       'cache-control': 'no-cache, no-transform',

@@ -87,10 +87,10 @@ class AiRepository {
     ];
   }
 
-  Stream<GuideEvent> ask(String sessionId, String content) => _api
+  Stream<GuideEvent> ask(String sessionId, String content, {String? replyLang}) => _api
       .postSse(
         '/ai/chat/sessions/$sessionId/messages',
-        body: ChatMessageDto(content: content).toJson(),
+        body: ChatMessageDto(content: content, replyLang: replyLang).toJson(),
       )
       .map(guideEventFromSse)
       .where((e) => e != null)
