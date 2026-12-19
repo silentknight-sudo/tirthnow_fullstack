@@ -3098,6 +3098,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get otpTooMany => 'बहुत ज़्यादा कोशिशें। कुछ मिनट बाद फिर कोशिश करें।';
 
   @override
+  String get gModeChat => 'चैट';
+
+  @override
   String get guideCallTitle => 'लाइव बात करें';
 
   @override

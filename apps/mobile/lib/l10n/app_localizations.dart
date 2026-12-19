@@ -5889,6 +5889,12 @@ abstract class AppLocalizations {
   /// **'Too many attempts. Please wait a few minutes and try again.'**
   String get otpTooMany;
 
+  /// No description provided for @gModeChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get gModeChat;
+
   /// No description provided for @guideCallTitle.
   ///
   /// In en, this message translates to:

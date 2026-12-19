@@ -23,6 +23,7 @@ import '../../bookings/presentation/checkout_flow.dart' show requireSignedIn;
 import '../../catalog/data/catalog_repository.dart';
 import '../../safety/data/location_service.dart';
 import '../data/ai_repository.dart';
+import 'guide_call_screen.dart';
 import 'guide_cards.dart';
 
 /// Chat with the Braj guide. Answers stream in token by token; citations
@@ -61,6 +62,9 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   bool _speaking = false;
   bool _paused = false;
   bool _autoSpeak = true;
+
+  /// Live voice call shown inside this screen instead of the chat.
+  bool _callMode = false;
   bool _lastWasVoice = false;
   String? _voiceLang;
   // Speak-as-you-stream: finished sentences are voiced while the rest of the
@@ -787,14 +791,6 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
                           ],
                         ),
                       ),
-                      if (ref.watch(liveAgentProvider).value ?? false)
-                        IconButton(
-                          tooltip: l.guideCallTitle,
-                          icon: const Icon(Icons.call_rounded, color: TnColors.accent),
-                          onPressed: () {
-                            if (requireSignedIn(context, ref)) context.push('/guide/call');
-                          },
-                        ),
                       PopupMenuButton<String>(
                         tooltip: l.voiceSettings,
                         icon: Icon(
@@ -850,203 +846,222 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
                     ],
                   ),
                 ),
-                Expanded(
-                  child: ListView(
-                    controller: _scroll,
-                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                    children: [
-                      _Row(
-                        user: false,
-                        time: null,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l.guideWelcome,
-                              style: const TextStyle(
-                                fontFamily: 'Cormorant',
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                color: TnColors.navy,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(l.gHello, style: const TextStyle(fontSize: 14, height: 1.35)),
-                            const SizedBox(height: 6),
-                            Text(
-                              l.gHelloSub,
-                              style: const TextStyle(
-                                fontFamily: 'Cormorant',
-                                fontStyle: FontStyle.italic,
-                                fontSize: 14,
-                                color: TnColors.muted,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              l.disclaimerAi,
-                              style: const TextStyle(fontSize: 11, color: TnColors.muted),
-                            ),
-                          ],
-                        ),
-                      ),
-                      for (var i = 0; i < _messages.length; i++)
-                        _entry(_messages[i], i < _meta.length ? _meta[i] : const _Meta(null)),
-                      if (_busy)
-                        _streaming.isEmpty
-                            ? const _TypingBubble()
-                            : _Row(
-                                user: false,
-                                time: null,
-                                child: Text(_streaming, style: const TextStyle(height: 1.45)),
-                              ),
-                    ],
+                if (ref.watch(liveAgentProvider).value ?? false)
+                  _ModeSwitch(
+                    call: _callMode,
+                    onChat: () => setState(() => _callMode = false),
+                    onCall: () {
+                      if (!requireSignedIn(context, ref)) return;
+                      unawaited(_stopSpeaking());
+                      setState(() => _callMode = true);
+                    },
                   ),
-                ),
-                if (_recording || _speaking)
-                  Container(
-                    margin: const EdgeInsets.fromLTRB(12, 0, 12, 6),
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: _recording ? const Color(0xFFFDECEA) : const Color(0xFFFFF3E4),
-                      borderRadius: BorderRadius.circular(16),
+                if (_callMode)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+                      child: GuideCallScreen(onClose: () => setState(() => _callMode = false)),
                     ),
-                    child: Row(
+                  )
+                else ...[
+                  Expanded(
+                    child: ListView(
+                      controller: _scroll,
+                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
                       children: [
-                        _Pulse(color: _recording ? TnColors.sos : TnColors.saffron),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            _recording ? l.listening : (_paused ? l.speakingPaused : l.speaking),
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: _recording ? TnColors.sos : TnColors.accent,
-                            ),
+                        _Row(
+                          user: false,
+                          time: null,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l.guideWelcome,
+                                style: const TextStyle(
+                                  fontFamily: 'Cormorant',
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
+                                  color: TnColors.navy,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(l.gHello, style: const TextStyle(fontSize: 14, height: 1.35)),
+                              const SizedBox(height: 6),
+                              Text(
+                                l.gHelloSub,
+                                style: const TextStyle(
+                                  fontFamily: 'Cormorant',
+                                  fontStyle: FontStyle.italic,
+                                  fontSize: 14,
+                                  color: TnColors.muted,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                l.disclaimerAi,
+                                style: const TextStyle(fontSize: 11, color: TnColors.muted),
+                              ),
+                            ],
                           ),
                         ),
-                        if (_recording)
-                          TextButton(onPressed: _stopRecording, child: Text(l.stopListening))
-                        else ...[
-                          IconButton(
-                            tooltip: _paused ? l.play : l.pause,
-                            icon: Icon(_paused ? Icons.play_arrow_rounded : Icons.pause_rounded),
-                            onPressed: _togglePlayback,
-                          ),
-                          IconButton(
-                            tooltip: l.stop,
-                            icon: const Icon(Icons.stop_rounded),
-                            onPressed: _stopSpeaking,
-                          ),
-                        ],
+                        for (var i = 0; i < _messages.length; i++)
+                          _entry(_messages[i], i < _meta.length ? _meta[i] : const _Meta(null)),
+                        if (_busy)
+                          _streaming.isEmpty
+                              ? const _TypingBubble()
+                              : _Row(
+                                  user: false,
+                                  time: null,
+                                  child: Text(_streaming, style: const TextStyle(height: 1.45)),
+                                ),
                       ],
                     ),
                   ),
-                // Quick actions.
-                SizedBox(
-                  height: 40,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    itemCount: chips.length,
-                    separatorBuilder: (_, _) => const SizedBox(width: 8),
-                    itemBuilder: (_, i) {
-                      final (icon, label, onTap) = chips[i];
-                      return Material(
-                        color: Colors.white,
-                        elevation: 1.5,
-                        shadowColor: const Color(0x331C3C6B),
-                        borderRadius: BorderRadius.circular(23),
-                        child: InkWell(
+                  if (_recording || _speaking)
+                    Container(
+                      margin: const EdgeInsets.fromLTRB(12, 0, 12, 6),
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: _recording ? const Color(0xFFFDECEA) : const Color(0xFFFFF3E4),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Row(
+                        children: [
+                          _Pulse(color: _recording ? TnColors.sos : TnColors.saffron),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              _recording ? l.listening : (_paused ? l.speakingPaused : l.speaking),
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: _recording ? TnColors.sos : TnColors.accent,
+                              ),
+                            ),
+                          ),
+                          if (_recording)
+                            TextButton(onPressed: _stopRecording, child: Text(l.stopListening))
+                          else ...[
+                            IconButton(
+                              tooltip: _paused ? l.play : l.pause,
+                              icon: Icon(_paused ? Icons.play_arrow_rounded : Icons.pause_rounded),
+                              onPressed: _togglePlayback,
+                            ),
+                            IconButton(
+                              tooltip: l.stop,
+                              icon: const Icon(Icons.stop_rounded),
+                              onPressed: _stopSpeaking,
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  // Quick actions.
+                  SizedBox(
+                    height: 40,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      itemCount: chips.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      itemBuilder: (_, i) {
+                        final (icon, label, onTap) = chips[i];
+                        return Material(
+                          color: Colors.white,
+                          elevation: 1.5,
+                          shadowColor: const Color(0x331C3C6B),
                           borderRadius: BorderRadius.circular(23),
-                          onTap: _busy ? null : onTap,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 14),
-                            child: Row(
-                              children: [
-                                Icon(
-                                  icon,
-                                  size: 20,
-                                  color: i == 3 ? TnColors.navy : const Color(0xFFE8890C),
-                                ),
-                                const SizedBox(width: 6),
-                                Text(
-                                  label,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    color: TnColors.ink,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(23),
+                            onTap: _busy ? null : onTap,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 14),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    icon,
+                                    size: 20,
+                                    color: i == 3 ? TnColors.navy : const Color(0xFFE8890C),
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    label,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      color: TnColors.ink,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  // Composer.
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                    padding: const EdgeInsets.fromLTRB(4, 4, 6, 4),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(30),
+                      boxShadow: const [
+                        BoxShadow(color: Color(0x1A1C3C6B), blurRadius: 14, offset: Offset(0, 4)),
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        IconButton(
+                          tooltip: l.gAttach,
+                          icon: const Icon(Icons.attach_file_rounded, color: TnColors.navy),
+                          onPressed: _busy ? null : _attachSheet,
+                        ),
+                        Expanded(
+                          child: TextField(
+                            controller: _input,
+                            minLines: 1,
+                            maxLines: 4,
+                            maxLength: 1000,
+                            textInputAction: TextInputAction.send,
+                            decoration: InputDecoration(
+                              hintText: l.gHint,
+                              counterText: '',
+                              border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                              filled: false,
+                              isDense: true,
+                            ),
+                            onSubmitted: (_) => _send(),
+                          ),
+                        ),
+                        Tooltip(
+                          message: l.gTapToSpeak,
+                          child: GestureDetector(
+                            onTap: _toggleMic,
+                            onLongPressStart: (_) => _startRecording(),
+                            onLongPressEnd: (_) => _stopRecording(),
+                            child: CircleAvatar(
+                              radius: 18,
+                              backgroundColor: _recording ? TnColors.sos : TnColors.navy,
+                              child: const Icon(Icons.mic_rounded, color: Colors.white),
                             ),
                           ),
                         ),
-                      );
-                    },
-                  ),
-                ),
-                // Composer.
-                Container(
-                  margin: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                  padding: const EdgeInsets.fromLTRB(4, 4, 6, 4),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(30),
-                    boxShadow: const [
-                      BoxShadow(color: Color(0x1A1C3C6B), blurRadius: 14, offset: Offset(0, 4)),
-                    ],
-                  ),
-                  child: Row(
-                    children: [
-                      IconButton(
-                        tooltip: l.gAttach,
-                        icon: const Icon(Icons.attach_file_rounded, color: TnColors.navy),
-                        onPressed: _busy ? null : _attachSheet,
-                      ),
-                      Expanded(
-                        child: TextField(
-                          controller: _input,
-                          minLines: 1,
-                          maxLines: 4,
-                          maxLength: 1000,
-                          textInputAction: TextInputAction.send,
-                          decoration: InputDecoration(
-                            hintText: l.gHint,
-                            counterText: '',
-                            border: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            focusedBorder: InputBorder.none,
-                            filled: false,
-                            isDense: true,
+                        const SizedBox(width: 6),
+                        IconButton.filled(
+                          tooltip: l.send,
+                          style: IconButton.styleFrom(
+                            backgroundColor: const Color(0xFFEEF0F5),
+                            minimumSize: const Size(40, 40),
                           ),
-                          onSubmitted: (_) => _send(),
+                          onPressed: _busy ? null : _send,
+                          icon: const Icon(Icons.send_rounded, color: TnColors.navy),
                         ),
-                      ),
-                      Tooltip(
-                        message: l.gTapToSpeak,
-                        child: GestureDetector(
-                          onTap: _toggleMic,
-                          onLongPressStart: (_) => _startRecording(),
-                          onLongPressEnd: (_) => _stopRecording(),
-                          child: CircleAvatar(
-                            radius: 18,
-                            backgroundColor: _recording ? TnColors.sos : TnColors.navy,
-                            child: const Icon(Icons.mic_rounded, color: Colors.white),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      IconButton.filled(
-                        tooltip: l.send,
-                        style: IconButton.styleFrom(
-                          backgroundColor: const Color(0xFFEEF0F5),
-                          minimumSize: const Size(40, 40),
-                        ),
-                        onPressed: _busy ? null : _send,
-                        icon: const Icon(Icons.send_rounded, color: TnColors.navy),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ),
@@ -1424,4 +1439,64 @@ class _PulseState extends State<_Pulse> with SingleTickerProviderStateMixin {
     opacity: Tween<double>(begin: 0.35, end: 1).animate(_c),
     child: Icon(Icons.graphic_eq_rounded, color: widget.color),
   );
+}
+
+/// Chat | Live call switch under the Tirth AI header.
+class _ModeSwitch extends StatelessWidget {
+  const _ModeSwitch({required this.call, required this.onChat, required this.onCall});
+
+  final bool call;
+  final VoidCallback onChat;
+  final VoidCallback onCall;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    Widget tab(IconData icon, String label, bool on, VoidCallback tap) => Expanded(
+      child: GestureDetector(
+        onTap: tap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOut,
+          height: 38,
+          decoration: BoxDecoration(
+            gradient: on ? const LinearGradient(colors: [TnColors.navy, Color(0xFF2A3F7A)]) : null,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 18, color: on ? Colors.white : TnColors.navy),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13.5,
+                  color: on ? Colors.white : TnColors.navy,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: const [
+          BoxShadow(color: Color(0x1A1C3C6B), blurRadius: 12, offset: Offset(0, 3)),
+        ],
+      ),
+      child: Row(
+        children: [
+          tab(Icons.chat_bubble_rounded, l.gModeChat, !call, onChat),
+          tab(Icons.graphic_eq_rounded, l.guideCallTitle, call, onCall),
+        ],
+      ),
+    );
+  }
 }

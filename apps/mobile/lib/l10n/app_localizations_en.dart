@@ -3105,6 +3105,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otpTooMany => 'Too many attempts. Please wait a few minutes and try again.';
 
   @override
+  String get gModeChat => 'Chat';
+
+  @override
   String get guideCallTitle => 'Talk live';
 
   @override

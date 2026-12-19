@@ -966,6 +966,7 @@
   "linkSentTo": "{names} को लिंक भेजा गया",
   "locationStale": "आख़िरी लोकेशन {mins} मिनट पहले · पुरानी हो सकती है",
   "otpTooMany": "बहुत ज़्यादा कोशिशें। कुछ मिनट बाद फिर कोशिश करें।",
+  "gModeChat": "चैट",
   "guideCallTitle": "लाइव बात करें",
   "guideCallConnecting": "जुड़ रहे हैं…",
   "guideCallListening": "सुन रही हूँ… कभी भी बोलिए",
