@@ -182,7 +182,7 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 
 ## Admin panel (apps/admin-portal, Nov 2026)
 
-- Static Next.js export like the vendor portal; dev on :3004. Hosted on GitHub Pages by `.github/workflows/admin-pages.yml` (`NEXT_PUBLIC_BASE_PATH=/<repo>`); the API must allow `https://<owner>.github.io` in `CORS_ORIGINS`.
+- Static Next.js export like the vendor portal; dev on :3004. Hosted on GitHub Pages by `.github/workflows/admin-pages.yml` (`NEXT_PUBLIC_BASE_PATH=/<repo>`); the API must allow `https://<owner>.github.io` in `CORS_ORIGINS`. The same workflow publishes the vendor portal at `/<repo>/partners/` (its own `NEXT_PUBLIC_BASE_PATH`; image paths use that prefix).
 - Admin responses the OpenAPI document leaves untyped are described in `lib/types.ts` and read with `as<T>()`; payment, refund, cancel, payout and broadcast calls send `idem()` keys.
 - Keep list `limit` ≤ 50 (API maximum).
 

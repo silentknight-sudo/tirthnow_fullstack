@@ -14,13 +14,13 @@ export function AuthShell({
     <main className="flex min-h-screen">
       <aside className="relative hidden w-[46%] overflow-hidden bg-navy-900 lg:block">
         <img
-          src="/hero.jpg"
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/hero.jpg`}
           alt=""
           className="absolute inset-0 h-full w-full object-cover opacity-80"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/40 to-transparent" />
         <img
-          src="/feather.png"
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/feather.png`}
           alt=""
           className="pointer-events-none absolute -right-8 top-10 w-40 rotate-[20deg] opacity-80"
         />
@@ -43,7 +43,7 @@ export function AuthShell({
         <div className="w-full max-w-md animate-rise">
           <div className="mb-8 flex items-center gap-3">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-card">
-              <img src="/logo.png" alt="" width={34} height={34} />
+              <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/logo.png`} alt="" width={34} height={34} />
             </span>
             <div>
               <p className="font-display text-3xl font-bold leading-none text-navy">

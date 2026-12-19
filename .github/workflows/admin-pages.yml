@@ -1,13 +1,15 @@
-name: Admin panel (GitHub Pages)
+name: Admin panel + partner portal (GitHub Pages)
 
 # Builds the admin panel (apps/admin-portal, static export) and publishes it to
-# GitHub Pages: https://<owner>.github.io/<repo>/
+# GitHub Pages: https://<owner>.github.io/<repo>/ , and the partner (vendor) portal
+# (apps/vendor-portal) under https://<owner>.github.io/<repo>/partners/
 # One-time setup: repo Settings → Pages → Source: "GitHub Actions".
 # The API must list the Pages origin (https://<owner>.github.io) in CORS_ORIGINS.
 on:
   push:
     paths:
       - 'apps/admin-portal/**'
+      - 'apps/vendor-portal/**'
       - 'packages/api-client/**'
       - '.github/workflows/admin-pages.yml'
   workflow_dispatch:
@@ -27,7 +29,6 @@ jobs:
     timeout-minutes: 20
     env:
       NEXT_PUBLIC_API_BASE_URL: ${{ vars.MOBILE_API_BASE_URL || 'https://tirthnow-api.onrender.com' }}
-      NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -35,8 +36,14 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile --filter @tirth-now/admin-portal...
+      - run: pnpm install --frozen-lockfile --filter @tirth-now/admin-portal... --filter @tirth-now/vendor-portal...
       - run: pnpm --filter @tirth-now/admin-portal build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+      - run: pnpm --filter @tirth-now/vendor-portal build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}/partners
+      - run: cp -r apps/vendor-portal/out apps/admin-portal/out/partners
       - run: touch apps/admin-portal/out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

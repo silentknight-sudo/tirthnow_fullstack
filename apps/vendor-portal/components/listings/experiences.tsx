@@ -34,13 +34,23 @@ const KINDS: Experience['kind'][] = [
   'workshop',
   'other',
 ];
-const PANDIT_KINDS: Experience['kind'][] = ['puja', 'path', 'jyotish', 'palmistry', 'astrology'];
+const PANDIT_KINDS: Experience['kind'][] = [
+  'puja',
+  'path',
+  'jyotish',
+  'palmistry',
+  'astrology',
+  'sankalp',
+  'abhishek',
+];
 const KIND_LABEL: Partial<Record<Experience['kind'], string>> = {
   puja: 'Puja',
   path: 'Path',
   jyotish: 'Jyotish (kundli, Vedic astrology)',
   palmistry: 'Palmistry (hast rekha)',
   astrology: 'Astrology & numerology',
+  sankalp: 'Sankalp Seva',
+  abhishek: 'Abhishek Seva',
 };
 const kindLabel = (k: Experience['kind']) => KIND_LABEL[k] ?? titleCase(k);
 
@@ -138,6 +148,8 @@ const expSchema = z.object({
     'jyotish',
     'palmistry',
     'astrology',
+    'sankalp',
+    'abhishek',
   ]),
   cityId: z.string().uuid('Choose a city'),
   durationMin: z.coerce.number().int().min(15).max(1440),

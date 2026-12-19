@@ -147,12 +147,12 @@ export default function DashboardPage() {
     <>
       <section className="animate-rise relative mb-8 overflow-hidden rounded-[32px] bg-[radial-gradient(120%_120%_at_0%_0%,#27508A_0%,#1C3C6B_50%,#0C1A30_100%)] p-8 text-white shadow-lift">
         <img
-          src="/krishna_line.jpg"
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/krishna_line.jpg`}
           alt=""
           className="pointer-events-none absolute -right-4 top-0 h-full w-1/2 object-cover opacity-30 mix-blend-screen [mask-image:linear-gradient(to_left,black,transparent)]"
         />
         <img
-          src="/feather.png"
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/feather.png`}
           alt=""
           className="pointer-events-none absolute -bottom-12 right-10 w-28 rotate-[25deg] opacity-80"
         />

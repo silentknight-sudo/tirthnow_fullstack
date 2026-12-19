@@ -87,7 +87,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-5 pb-5 pt-6">
         <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/95 shadow-lg shadow-black/20">
-          <img src="/logo.png" alt="" width={30} height={30} />
+          <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/logo.png`} alt="" width={30} height={30} />
         </span>
         <div>
           <p className="font-display text-2xl font-bold leading-none text-white">
@@ -162,7 +162,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
       <div className="relative m-3 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-3">
         <img
-          src="/feather.png"
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/feather.png`}
           alt=""
           className="pointer-events-none absolute -right-6 -top-4 w-20 rotate-12 opacity-30"
         />
@@ -200,7 +200,7 @@ function Shell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-30 flex items-center justify-between bg-navy/95 px-4 py-3 backdrop-blur lg:hidden">
         <p className="flex items-center gap-2 font-display text-2xl font-bold text-white">
           <img
-            src="/logo.png"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/logo.png`}
             alt=""
             width={26}
             height={26}
