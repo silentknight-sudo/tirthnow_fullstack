@@ -59,9 +59,9 @@ class TripsScreen extends ConsumerWidget {
                         Text(errorText(context, e), style: const TextStyle(color: TnColors.sos)),
                     data: (t) => t == null ? const _StartTrip() : _ActiveTrip(trip: t),
                   ),
-                  const SizedBox(height: 34),
+                  const SizedBox(height: 26),
                   _SectionTitle(l.tripsMore),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 9),
                   Row(
                     children: [
                       _LinkTile(
@@ -89,7 +89,7 @@ class TripsScreen extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 21),
                   history.when(
                     loading: () => const LinearProgressIndicator(),
                     error: (e, _) =>
@@ -113,10 +113,10 @@ class TripsScreen extends ConsumerWidget {
                                 ),
                             ],
                           ),
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 8),
                           if (past.isEmpty)
                             Container(
-                              padding: const EdgeInsets.all(22),
+                              padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(20),
@@ -133,7 +133,7 @@ class TripsScreen extends ConsumerWidget {
                                       ),
                                       Container(
                                         width: 70,
-                                        height: 70,
+                                        height: 60,
                                         decoration: const BoxDecoration(
                                           shape: BoxShape.circle,
                                           gradient: RadialGradient(
@@ -159,7 +159,7 @@ class TripsScreen extends ConsumerWidget {
                                     textAlign: TextAlign.center,
                                     style: const TextStyle(
                                       fontFamily: 'Cormorant',
-                                      fontSize: 18,
+                                      fontSize: 16,
                                       fontWeight: FontWeight.w600,
                                       color: TnColors.muted,
                                     ),
@@ -196,7 +196,7 @@ class _TripsHeader extends StatelessWidget {
     final l = context.l10n;
     final top = MediaQuery.paddingOf(context).top;
     return SizedBox(
-      height: 250 + top,
+      height: 215 + top,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -254,7 +254,7 @@ class _TripsHeader extends StatelessWidget {
                         'TirthNow',
                         style: TextStyle(
                           fontFamily: 'Cormorant',
-                          fontSize: 22,
+                          fontSize: 19.5,
                           height: 1,
                           fontWeight: FontWeight.w700,
                           color: TnColors.navy,
@@ -284,7 +284,7 @@ class _TripsHeader extends StatelessWidget {
                   l.myTrips,
                   style: const TextStyle(
                     fontFamily: 'Cormorant',
-                    fontSize: 46,
+                    fontSize: 40.5,
                     height: 1,
                     fontWeight: FontWeight.w700,
                     color: TnColors.navy,
@@ -295,7 +295,7 @@ class _TripsHeader extends StatelessWidget {
                   l.tripsHeroSub,
                   style: const TextStyle(
                     fontFamily: 'Cormorant',
-                    fontSize: 19,
+                    fontSize: 16.5,
                     fontWeight: FontWeight.w600,
                     color: TnColors.navy,
                   ),
@@ -365,7 +365,7 @@ class _NavyCard extends StatelessWidget {
               right: -10,
               top: 0,
               width: 150,
-              height: 150,
+              height: 128,
               child: Opacity(
                 opacity: 0.75,
                 child: ShaderMask(
@@ -378,7 +378,7 @@ class _NavyCard extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(padding: const EdgeInsets.all(16), child: child),
+            Padding(padding: const EdgeInsets.all(13), child: child),
           ],
         ),
       ),
@@ -411,7 +411,7 @@ class _SectionTitle extends StatelessWidget {
         text,
         style: const TextStyle(
           fontFamily: 'Cormorant',
-          fontSize: 26,
+          fontSize: 23,
           fontWeight: FontWeight.w700,
           color: TnColors.navy,
         ),
@@ -452,7 +452,7 @@ class _HistoryItem extends StatelessWidget {
             width: 28,
             child: Column(
               children: [
-                const SizedBox(height: 18),
+                const SizedBox(height: 14),
                 Container(
                   width: 14,
                   height: 14,
@@ -474,7 +474,7 @@ class _HistoryItem extends StatelessWidget {
           Expanded(
             child: Container(
               margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(18),
@@ -490,7 +490,7 @@ class _HistoryItem extends StatelessWidget {
                           t.title,
                           style: const TextStyle(
                             fontWeight: FontWeight.w800,
-                            fontSize: 15,
+                            fontSize: 13,
                             color: TnColors.ink,
                           ),
                         ),
@@ -613,7 +613,7 @@ class _StartTripState extends ConsumerState<_StartTrip> {
               style: const TextStyle(
                 fontFamily: 'Cormorant',
                 color: Colors.white,
-                fontSize: 30,
+                fontSize: 26.5,
                 height: 1.05,
                 fontWeight: FontWeight.w700,
               ),
@@ -627,7 +627,7 @@ class _StartTripState extends ConsumerState<_StartTrip> {
               style: const TextStyle(color: Colors.white70, fontSize: 12.5),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 9),
           TextField(
             controller: _title,
             maxLength: 80,
@@ -662,7 +662,7 @@ class _StartTripState extends ConsumerState<_StartTrip> {
               l.startTrip,
               style: const TextStyle(
                 fontFamily: 'Cormorant',
-                fontSize: 20,
+                fontSize: 17.5,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -779,13 +779,13 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Text(
             t.title,
             style: const TextStyle(
               fontFamily: 'Cormorant',
               color: Colors.white,
-              fontSize: 28,
+              fontSize: 24.5,
               height: 1.1,
               fontWeight: FontWeight.w700,
             ),
@@ -804,14 +804,14 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
                   style: const TextStyle(
                     fontFamily: 'Cormorant',
                     color: Colors.white,
-                    fontSize: 14.5,
+                    fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 9),
           Material(
             color: Colors.white,
             clipBehavior: Clip.antiAlias,
@@ -828,7 +828,7 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
                 t.sharingLocation ? l.sharingOn : l.sharingPaused,
                 style: const TextStyle(
                   fontFamily: 'Cormorant',
-                  fontSize: 16,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: TnColors.navy,
                 ),
@@ -840,13 +840,13 @@ class _ActiveTripState extends ConsumerState<_ActiveTrip> {
                   : (v) => _run(() => ref.read(activeTripProvider.notifier).setSharing(v)),
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           _GradientButton(
             onTap: _busy ? null : _sendToFamily,
             icon: Icons.family_restroom_rounded,
             label: l.sendLinkToFamily,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
@@ -944,7 +944,7 @@ class _PickContactsSheetState extends State<_PickContactsSheet> {
           children: [
             Text(
               l.sendLinkToFamily,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 4),
             Text(l.sendLinkHint, style: const TextStyle(color: TnColors.muted, fontSize: 13)),
@@ -972,7 +972,7 @@ class _PickContactsSheetState extends State<_PickContactsSheet> {
   }
 }
 
-const _btnText = TextStyle(fontFamily: 'Cormorant', fontSize: 16, fontWeight: FontWeight.w700);
+const _btnText = TextStyle(fontFamily: 'Cormorant', fontSize: 14, fontWeight: FontWeight.w700);
 
 /// Saffron gradient pill button with a trailing chevron.
 class _GradientButton extends StatelessWidget {
@@ -988,7 +988,7 @@ class _GradientButton extends StatelessWidget {
     child: Material(
       color: Colors.transparent,
       child: Ink(
-        height: 46,
+        height: 42,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(23),
           gradient: const LinearGradient(colors: [Color(0xFFF59F1E), Color(0xFFE27A1F)]),
@@ -1004,7 +1004,7 @@ class _GradientButton extends StatelessWidget {
               const Spacer(),
               Icon(icon, color: Colors.white, size: 20),
               const SizedBox(width: 8),
-              Text(label, style: _btnText.copyWith(color: Colors.white, fontSize: 17)),
+              Text(label, style: _btnText.copyWith(color: Colors.white, fontSize: 15)),
               const Spacer(),
               const Icon(Icons.chevron_right_rounded, color: Colors.white),
               const SizedBox(width: 14),
@@ -1036,7 +1036,7 @@ class _LinkTile extends StatelessWidget {
     child: GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 150,
+        height: 128,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: Colors.white,
@@ -1049,7 +1049,7 @@ class _LinkTile extends StatelessWidget {
               left: 0,
               right: 0,
               bottom: 0,
-              height: 56,
+              height: 50,
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -1077,7 +1077,7 @@ class _LinkTile extends StatelessWidget {
                     ),
                     child: Icon(icon, color: color, size: 24),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   Row(
                     children: [
                       Expanded(
@@ -1088,7 +1088,7 @@ class _LinkTile extends StatelessWidget {
                           style: const TextStyle(
                             fontFamily: 'Cormorant',
                             fontWeight: FontWeight.w700,
-                            fontSize: 16,
+                            fontSize: 14,
                             height: 1.1,
                             color: TnColors.ink,
                           ),
