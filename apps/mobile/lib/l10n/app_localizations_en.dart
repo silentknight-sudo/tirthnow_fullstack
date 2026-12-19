@@ -3108,6 +3108,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gAnswerLanguage => 'Answer language';
 
   @override
+  String get gAnswerAppLang => 'Same as the app';
+
+  @override
   String get gModeChat => 'Chat';
 
   @override

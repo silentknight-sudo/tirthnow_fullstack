@@ -5895,6 +5895,12 @@ abstract class AppLocalizations {
   /// **'Answer language'**
   String get gAnswerLanguage;
 
+  /// No description provided for @gAnswerAppLang.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the app'**
+  String get gAnswerAppLang;
+
   /// No description provided for @gModeChat.
   ///
   /// In en, this message translates to:

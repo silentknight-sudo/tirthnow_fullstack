@@ -3101,6 +3101,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gAnswerLanguage => 'जवाब की भाषा';
 
   @override
+  String get gAnswerAppLang => 'ऐप की भाषा';
+
+  @override
   String get gModeChat => 'चैट';
 
   @override

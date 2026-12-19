@@ -1474,6 +1474,7 @@
   },
   "otpTooMany": "Too many attempts. Please wait a few minutes and try again.",
   "gAnswerLanguage": "Answer language",
+  "gAnswerAppLang": "Same as the app",
   "gModeChat": "Chat",
   "guideCallTitle": "Talk live",
   "guideCallConnecting": "Connecting…",

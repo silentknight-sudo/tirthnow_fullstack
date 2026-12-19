@@ -1548,7 +1548,7 @@ class _LangButton extends StatelessWidget {
       tooltip: l.gAnswerLanguage,
       onSelected: (v) => onPick(v == 'app' ? null : v),
       itemBuilder: (_) => [
-        CheckedPopupMenuItem(value: 'app', checked: lang == null, child: Text(l.voiceLangApp)),
+        CheckedPopupMenuItem(value: 'app', checked: lang == null, child: Text(l.gAnswerAppLang)),
         const PopupMenuDivider(),
         for (final (code, name) in guideLanguages)
           CheckedPopupMenuItem(value: code, checked: lang == code, child: Text(name)),

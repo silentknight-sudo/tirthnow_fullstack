@@ -967,6 +967,7 @@
   "locationStale": "आख़िरी लोकेशन {mins} मिनट पहले · पुरानी हो सकती है",
   "otpTooMany": "बहुत ज़्यादा कोशिशें। कुछ मिनट बाद फिर कोशिश करें।",
   "gAnswerLanguage": "जवाब की भाषा",
+  "gAnswerAppLang": "ऐप की भाषा",
   "gModeChat": "चैट",
   "guideCallTitle": "लाइव बात करें",
   "guideCallConnecting": "जुड़ रहे हैं…",
