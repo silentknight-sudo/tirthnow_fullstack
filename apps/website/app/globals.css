@@ -2755,3 +2755,149 @@ a.store {
 .dl-fab:hover {
   background: var(--saffron);
 }
+
+/* ---------- Talk to the TirthNow Guide (ElevenLabs live agent) ---------- */
+.talk-guide {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.talk-card {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 44px;
+  border-radius: 32px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(232, 137, 12, 0.35), transparent 45%),
+    radial-gradient(circle at 90% 90%, rgba(255, 255, 255, 0.08), transparent 40%),
+    linear-gradient(135deg, #0b1630, var(--navy) 55%, #2a3f7a);
+  box-shadow: 0 24px 60px rgba(28, 60, 107, 0.35);
+}
+.talk-orb {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: grid;
+  place-items: center;
+}
+.talk-orb span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 200, 120, 0.45);
+  animation: talk-ring 2.8s ease-out infinite;
+}
+.talk-orb span:nth-child(2) {
+  animation-delay: 0.9s;
+}
+.talk-orb span:nth-child(3) {
+  animation-delay: 1.8s;
+}
+.talk-orb img {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  padding: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 6px rgba(232, 137, 12, 0.35), 0 0 40px rgba(232, 137, 12, 0.55);
+}
+@keyframes talk-ring {
+  from {
+    transform: scale(0.55);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.05);
+    opacity: 0;
+  }
+}
+.talk-kicker {
+  margin: 0 0 6px;
+  color: #ffc878;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+.talk-body h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: clamp(28px, 4vw, 40px);
+}
+.talk-sub {
+  margin: 0 0 16px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.6;
+}
+.talk-tries {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.talk-tries li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 200, 120, 0.4);
+}
+.talk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.talk-btn {
+  background: linear-gradient(90deg, #e8890c, var(--saffron));
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+.talk-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25);
+}
+.btn.ghost.light {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+}
+.talk-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+@media (max-width: 760px) {
+  .talk-card {
+    grid-template-columns: 1fr;
+    padding: 28px 20px;
+    text-align: center;
+    gap: 16px;
+  }
+  .talk-orb {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto;
+  }
+  .talk-orb img {
+    width: 100px;
+    height: 100px;
+  }
+  .talk-tries,
+  .talk-actions {
+    justify-content: center;
+  }
+}

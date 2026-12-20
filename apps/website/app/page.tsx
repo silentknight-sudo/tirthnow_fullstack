@@ -22,6 +22,7 @@ import {
 } from '@/components/Sections';
 import { AppFeatures, DownloadFab } from '@/components/AppFeatures';
 import { LiveDarshan, YatraPackages } from '@/components/Yatra';
+import { TalkGuide } from '@/components/TalkGuide';
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>('en');
@@ -41,6 +42,7 @@ export default function Home() {
         <Aarti c={c} />
         <Features c={c} />
         <Guide c={c} />
+        <TalkGuide lang={lang} />
         <Planner c={c} />
         <Safety c={c} />
         <Reels c={c} />
