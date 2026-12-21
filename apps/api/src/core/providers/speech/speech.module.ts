@@ -33,9 +33,9 @@ import { STT_PROVIDER, TTS_PROVIDER, VOICE_AGENT_PROVIDER } from './speech.provi
       provide: VOICE_AGENT_PROVIDER,
       inject: [APP_CONFIG],
       useFactory: (c: AppConfig) => {
-        const { apiKey, agentId } = c.ai.elevenlabs;
-        return apiKey && agentId
-          ? new ElevenLabsVoiceAgentAdapter(apiKey, agentId)
+        const { apiKey, agentId, panditAgentId } = c.ai.elevenlabs;
+        return apiKey && (agentId || panditAgentId)
+          ? new ElevenLabsVoiceAgentAdapter(apiKey, { guide: agentId, pandit: panditAgentId })
           : new DisabledVoiceAgentAdapter();
       },
     },

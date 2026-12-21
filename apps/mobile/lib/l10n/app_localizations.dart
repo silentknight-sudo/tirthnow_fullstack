@@ -6908,6 +6908,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Abhishek Seva is not open right now. Please check again soon.'**
   String get abhNone;
+
+  /// No description provided for @aiPandit.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Pandit Ji'**
+  String get aiPandit;
+
+  /// No description provided for @panditCallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Puja · Path · Jyotish · Palmistry'**
+  String get panditCallTitle;
+
+  /// No description provided for @panditCallHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Pandit Ji about puja vidhi, path, kundli, grah dosh, palmistry or which seva suits your wish. You can interrupt any time.'**
+  String get panditCallHint;
+
+  /// No description provided for @panditCallSpeaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit Ji is speaking'**
+  String get panditCallSpeaking;
+
+  /// No description provided for @panditCallQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'Which puja for griha pravesh?'**
+  String get panditCallQ1;
+
+  /// No description provided for @panditCallQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'What does sade sati mean for me?'**
+  String get panditCallQ2;
+
+  /// No description provided for @panditCallQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'Read my heart line'**
+  String get panditCallQ3;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

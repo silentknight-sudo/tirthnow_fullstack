@@ -8651,6 +8651,24 @@ class VerifyPaymentDto {
 }
 
 @immutable
+class VoiceAgentSessionDto {
+  const VoiceAgentSessionDto({
+    this.agent,
+  });
+
+  factory VoiceAgentSessionDto.fromJson(Map<String, dynamic> json) => VoiceAgentSessionDto(
+        agent: json['agent'] == null ? null : json['agent'] as String,
+      );
+
+  /// One of: guide, pandit.
+  final String? agent;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'agent': ?agent,
+      };
+}
+
+@immutable
 class VoiceAgentSessionResponse {
   const VoiceAgentSessionResponse({
     required this.agentId,
@@ -8677,21 +8695,26 @@ class VoiceConfigResponse {
   const VoiceConfigResponse({
     required this.humanVoice,
     required this.liveAgent,
+    required this.panditAgent,
   });
 
   factory VoiceConfigResponse.fromJson(Map<String, dynamic> json) => VoiceConfigResponse(
         humanVoice: json['humanVoice'] as bool,
         liveAgent: json['liveAgent'] as bool,
+        panditAgent: json['panditAgent'] as bool,
       );
 
   /// True when spoken answers use a natural human voice (ElevenLabs)
   final bool humanVoice;
   /// True when the live voice call (ElevenLabs agent) is available
   final bool liveAgent;
+  /// True when the AI Pandit Ji voice agent is available
+  final bool panditAgent;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'humanVoice': humanVoice,
         'liveAgent': liveAgent,
+        'panditAgent': panditAgent,
       };
 }
 

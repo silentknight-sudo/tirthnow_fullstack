@@ -246,6 +246,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/chant/c/:id',
         builder: (_, s) => ChantCounterScreen(chantId: s.pathParameters['id']!),
       ),
+      GoRoute(path: '/pandit-ai', builder: (_, _) => const GuideCallScreen(pandit: true)),
       GoRoute(
         path: '/pandit',
         builder: (_, _) => const PanditScreen(),

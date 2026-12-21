@@ -8540,6 +8540,19 @@
         ],
         "type": "object"
       },
+      "VoiceAgentSessionDto": {
+        "properties": {
+          "agent": {
+            "default": "guide",
+            "enum": [
+              "guide",
+              "pandit"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "VoiceAgentSessionResponse": {
         "properties": {
           "agentId": {
@@ -8565,11 +8578,16 @@
           "liveAgent": {
             "description": "True when the live voice call (ElevenLabs agent) is available",
             "type": "boolean"
+          },
+          "panditAgent": {
+            "description": "True when the AI Pandit Ji voice agent is available",
+            "type": "boolean"
           }
         },
         "required": [
           "humanVoice",
-          "liveAgent"
+          "liveAgent",
+          "panditAgent"
         ],
         "type": "object"
       },
@@ -11972,6 +11990,16 @@
       "post": {
         "operationId": "AiController_agentSession",
         "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VoiceAgentSessionDto"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "content": {
@@ -11989,7 +12017,7 @@
             "bearer": []
           }
         ],
-        "summary": "Start a live voice call with the guide (counts against AI quota)",
+        "summary": "Start a live voice call with the guide or AI Pandit Ji (counts against AI quota)",
         "tags": [
           "ai"
         ]

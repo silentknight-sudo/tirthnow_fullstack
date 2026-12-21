@@ -190,7 +190,7 @@ class _GuideSearch extends StatelessWidget {
               shadowColor: const Color(0x331C3C6B),
               child: InkWell(
                 customBorder: const StadiumBorder(),
-                onTap: () => context.go('/guide'),
+                onTap: () => context.push('/pandit-ai'),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   child: Row(
@@ -232,11 +232,15 @@ class _GuideSearch extends StatelessWidget {
                           color: TnColors.saffron,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.mic, color: Colors.white, size: 20),
+                        child: const Icon(
+                          Icons.self_improvement_rounded,
+                          color: Colors.white,
+                          size: 20,
+                        ),
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        l.aiVoice,
+                        l.aiPandit,
                         style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
                       ),
                     ],
@@ -501,6 +505,13 @@ class _QuickAccessState extends State<_QuickAccess> {
         '/chant',
         const Color(0xFFC9692A),
         const Color(0xFFFFF1E2),
+      ),
+      (
+        Icons.record_voice_over_rounded,
+        l.aiPandit,
+        '/pandit-ai',
+        const Color(0xFF9C36B5),
+        const Color(0xFFF6E8FB),
       ),
       (
         Icons.self_improvement_rounded,

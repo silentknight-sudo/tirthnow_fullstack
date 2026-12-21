@@ -47,7 +47,7 @@ export class MockTextToSpeechAdapter implements TextToSpeechProvider {
 /** Voice agent off (no ElevenLabs agent configured): the app hides the live call. */
 @Injectable()
 export class DisabledVoiceAgentAdapter implements VoiceAgentProvider {
-  conversationToken(): Promise<null> {
+  conversationToken(_agent?: string): Promise<null> {
     return Promise.resolve(null);
   }
 }

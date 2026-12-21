@@ -140,8 +140,11 @@ class AiRepository {
   }
 
   /// A short-lived token to join the live voice call with the guide.
-  Future<VoiceAgentSessionResponse> agentSession() async =>
-      VoiceAgentSessionResponse.fromJson(asJson(await _api.post('/ai/voice/agent-session')));
+  /// [agent] is `guide` (Tirth AI) or `pandit` (AI Pandit Ji).
+  Future<VoiceAgentSessionResponse> agentSession({String agent = 'guide'}) async =>
+      VoiceAgentSessionResponse.fromJson(
+        asJson(await _api.post('/ai/voice/agent-session', body: {'agent': agent})),
+      );
 
   Future<String> speak(String text, String lang) async =>
       asJson(

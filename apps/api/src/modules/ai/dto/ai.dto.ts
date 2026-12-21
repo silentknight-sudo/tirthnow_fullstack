@@ -278,6 +278,16 @@ export class VoiceConfigResponse {
 
   @ApiProperty({ description: 'True when the live voice call (ElevenLabs agent) is available' })
   liveAgent!: boolean;
+
+  @ApiProperty({ description: 'True when the AI Pandit Ji voice agent is available' })
+  panditAgent!: boolean;
+}
+
+export class VoiceAgentSessionDto {
+  @ApiPropertyOptional({ enum: ['guide', 'pandit'], default: 'guide' })
+  @IsOptional()
+  @IsIn(['guide', 'pandit'])
+  agent?: 'guide' | 'pandit';
 }
 
 export class VoiceAgentSessionResponse {

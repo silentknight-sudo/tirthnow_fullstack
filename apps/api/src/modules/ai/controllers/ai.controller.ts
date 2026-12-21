@@ -30,6 +30,7 @@ import {
   TranscribeDto,
   TranslateDto,
   TranslateResponse,
+  VoiceAgentSessionDto,
   VoiceAgentSessionResponse,
   VoiceConfigResponse,
   UpdateItineraryDto,
@@ -158,16 +159,22 @@ export class AiController {
     return {
       humanVoice: this.config.ai.ttsProvider === 'elevenlabs',
       liveAgent: Boolean(e.apiKey && e.agentId),
+      panditAgent: Boolean(e.apiKey && e.panditAgentId),
     };
   }
 
   @Post('voice/agent-session')
   @HttpCode(200)
   @NoGuests()
-  @ApiOperation({ summary: 'Start a live voice call with the guide (counts against AI quota)' })
+  @ApiOperation({
+    summary: 'Start a live voice call with the guide or AI Pandit Ji (counts against AI quota)',
+  })
   @ApiOkResponse({ type: VoiceAgentSessionResponse })
-  async agentSession(@CurrentUser() u: AuthPrincipal): Promise<VoiceAgentSessionResponse> {
-    const session = await this.voiceAgent.conversationToken();
+  async agentSession(
+    @CurrentUser() u: AuthPrincipal,
+    @Body() dto: VoiceAgentSessionDto,
+  ): Promise<VoiceAgentSessionResponse> {
+    const session = await this.voiceAgent.conversationToken(dto.agent ?? 'guide');
     if (!session)
       throw new AppException(
         ERROR_CODES.SERVICE_UNAVAILABLE,

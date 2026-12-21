@@ -3638,4 +3638,26 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get abhNone => 'अभिषेक सेवा अभी उपलब्ध नहीं है। कृपया जल्द फिर देखें।';
+
+  @override
+  String get aiPandit => 'एआई पंडित जी';
+
+  @override
+  String get panditCallTitle => 'पूजा · पाठ · ज्योतिष · हस्तरेखा';
+
+  @override
+  String get panditCallHint =>
+      'पूजा विधि, पाठ, कुंडली, ग्रह दोष, हस्तरेखा या कौन-सी सेवा आपके लिए सही है — पंडित जी से पूछिए। आप कभी भी बीच में बोल सकते हैं।';
+
+  @override
+  String get panditCallSpeaking => 'पंडित जी बोल रहे हैं';
+
+  @override
+  String get panditCallQ1 => 'गृह प्रवेश के लिए कौन-सी पूजा?';
+
+  @override
+  String get panditCallQ2 => 'साढ़े साती का मुझ पर क्या असर?';
+
+  @override
+  String get panditCallQ3 => 'मेरी हृदय रेखा बताइए';
 }

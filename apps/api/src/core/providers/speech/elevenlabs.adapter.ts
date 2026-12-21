@@ -5,6 +5,7 @@ import { ProviderHttpError } from '../http-error';
 import {
   type SpeechLang,
   type TextToSpeechProvider,
+  type VoiceAgentKind,
   type VoiceAgentProvider,
 } from './speech.provider';
 
@@ -55,13 +56,17 @@ export class ElevenLabsTextToSpeechAdapter implements TextToSpeechProvider {
 export class ElevenLabsVoiceAgentAdapter implements VoiceAgentProvider {
   constructor(
     private readonly apiKey: string,
-    private readonly agentId: string,
+    private readonly agentIds: Partial<Record<VoiceAgentKind, string>>,
   ) {}
 
-  conversationToken(): Promise<{ token: string; agentId: string }> {
+  conversationToken(
+    agent: VoiceAgentKind = 'guide',
+  ): Promise<{ token: string; agentId: string } | null> {
+    const agentId = this.agentIds[agent];
+    if (!agentId) return Promise.resolve(null);
     return callWithPolicy('elevenlabs-agent', async () => {
       const res = await fetch(
-        `https://api.elevenlabs.io/v1/convai/conversation/token?agent_id=${encodeURIComponent(this.agentId)}`,
+        `https://api.elevenlabs.io/v1/convai/conversation/token?agent_id=${encodeURIComponent(agentId)}`,
         { headers: { 'xi-api-key': this.apiKey } },
       );
       if (!res.ok) {
@@ -72,7 +77,7 @@ export class ElevenLabsVoiceAgentAdapter implements VoiceAgentProvider {
       if (typeof body.token !== 'string') {
         throw new ProviderHttpError('elevenlabs-agent', 502, 'no token in response');
       }
-      return { token: body.token, agentId: this.agentId };
+      return { token: body.token, agentId };
     });
   }
 }

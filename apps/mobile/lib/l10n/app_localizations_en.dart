@@ -3648,4 +3648,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get abhNone => 'Abhishek Seva is not open right now. Please check again soon.';
+
+  @override
+  String get aiPandit => 'AI Pandit Ji';
+
+  @override
+  String get panditCallTitle => 'Puja · Path · Jyotish · Palmistry';
+
+  @override
+  String get panditCallHint =>
+      'Ask Pandit Ji about puja vidhi, path, kundli, grah dosh, palmistry or which seva suits your wish. You can interrupt any time.';
+
+  @override
+  String get panditCallSpeaking => 'Pandit Ji is speaking';
+
+  @override
+  String get panditCallQ1 => 'Which puja for griha pravesh?';
+
+  @override
+  String get panditCallQ2 => 'What does sade sati mean for me?';
+
+  @override
+  String get panditCallQ3 => 'Read my heart line';
 }

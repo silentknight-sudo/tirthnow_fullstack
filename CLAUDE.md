@@ -281,3 +281,9 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 
 - `GET /v1/ai/guide/places?q=` (public) returns the best local-guide temple match (`GuidePlaceResponse`, with `wikiTitle` from `ai/data/temple-wiki.ts`). The app attaches it to guide answers as `IndiaPlaceCard` (`guide_cards.dart`): photos and map coordinates come from the Wikipedia REST API on the phone (credit line shown), plus reach/best-time highlights, View on Map and Plan Your Trip.
 - Reel video editor is Instagram-style: full-bleed 9:16 preview, right tool rail (Text, Filters, Trim, Speed, Sound), swipe on the video to change the filter, Done pill top right.
+
+## AI Pandit Ji (21 Dec 2026)
+
+- ElevenLabs agent "TirthNow AI Pandit Ji" (puja vidhi, path, jyotish/kundli, palmistry, which TirthNow seva fits; never invents prices or muhurat times; Hindi voice Aman, language detection). API: `ELEVENLABS_PANDIT_AGENT_ID`; `POST /v1/ai/voice/agent-session` takes `{agent: 'guide'|'pandit'}`; `voice/config` → `panditAgent`.
+- App: `/pandit-ai` = `GuideCallScreen(pandit: true)`. Home header pill (top right) is now "AI Pandit Ji" (the AI Voice pill is gone; Tirth AI stays in the bar). Quick access: Jaap · AI Pandit Ji · Sankalp · Chadhava · Panchang; Temples moved under More.
+- Pandit Ji list hides `sankalp` and `abhishek` services (they live in Sankalp Seva).

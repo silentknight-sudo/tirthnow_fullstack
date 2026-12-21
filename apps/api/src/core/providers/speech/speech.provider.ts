@@ -20,8 +20,12 @@ export interface TextToSpeechProvider {
 /** Live voice call with a hosted voice agent (ElevenLabs Conversational AI). */
 export interface VoiceAgentProvider {
   /** A short-lived token the app uses to join a call, or null when the agent is off. */
-  conversationToken(): Promise<{ token: string; agentId: string } | null>;
+  conversationToken(agent?: VoiceAgentKind): Promise<{ token: string; agentId: string } | null>;
 }
+
+/** `guide` = Tirth AI travel guide, `pandit` = AI Pandit Ji (puja, path, jyotish, palmistry). */
+export type VoiceAgentKind = 'guide' | 'pandit';
+export const VOICE_AGENT_KINDS: VoiceAgentKind[] = ['guide', 'pandit'];
 
 export const VOICE_AGENT_PROVIDER = Symbol('VOICE_AGENT_PROVIDER');
 export const STT_PROVIDER = Symbol('STT_PROVIDER');

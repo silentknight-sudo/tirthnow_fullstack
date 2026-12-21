@@ -15,7 +15,10 @@ import '../data/ai_repository.dart';
 /// the pilgrim can interrupt at any time. The API hands out a short-lived
 /// token; the ElevenLabs key never reaches the app.
 class GuideCallScreen extends ConsumerStatefulWidget {
-  const GuideCallScreen({super.key, this.onClose});
+  const GuideCallScreen({super.key, this.onClose, this.pandit = false});
+
+  /// True for AI Pandit Ji (puja, path, jyotish, palmistry) instead of the travel guide.
+  final bool pandit;
 
   /// Set when the call is built into the Tirth AI screen: closing returns to the chat
   /// instead of popping a route, and the call starts only when the pilgrim taps Start.
@@ -110,7 +113,9 @@ class _GuideCallScreenState extends ConsumerState<GuideCallScreen>
         if (mounted) showSnack(context, context.l10n.micPermission);
         return;
       }
-      final session = await ref.read(aiRepositoryProvider).agentSession();
+      final session = await ref
+          .read(aiRepositoryProvider)
+          .agentSession(agent: widget.pandit ? 'pandit' : 'guide');
       await _client.startSession(conversationToken: session.token);
     } on ApiException catch (e) {
       if (mounted) showSnack(context, '${context.l10n.guideCallFailed} (${e.code})');
@@ -162,8 +167,10 @@ class _GuideCallScreenState extends ConsumerState<GuideCallScreen>
     final label = _starting || status == ConversationStatus.connecting
         ? l.guideCallConnecting
         : live
-        ? (_client.isSpeaking ? l.guideCallSpeaking : l.guideCallListening)
-        : l.guideCallHint;
+        ? (_client.isSpeaking
+              ? (widget.pandit ? l.panditCallSpeaking : l.guideCallSpeaking)
+              : l.guideCallListening)
+        : (widget.pandit ? l.panditCallHint : l.guideCallHint);
     final speaking = live && _client.isSpeaking;
     final muted = live && _client.isMuted;
     final connecting = _starting || status == ConversationStatus.connecting;
@@ -201,7 +208,7 @@ class _GuideCallScreenState extends ConsumerState<GuideCallScreen>
                     child: Column(
                       children: [
                         Text(
-                          l.guideCallName,
+                          widget.pandit ? l.aiPandit : l.guideCallName,
                           style: const TextStyle(
                             fontFamily: 'Cormorant',
                             fontSize: 24,
@@ -226,7 +233,9 @@ class _GuideCallScreenState extends ConsumerState<GuideCallScreen>
                               const SizedBox(width: 6),
                             ],
                             Text(
-                              live ? '${l.guideCallLive} · $mins:$secs' : l.guideCallTitle,
+                              live
+                                  ? '${l.guideCallLive} · $mins:$secs'
+                                  : (widget.pandit ? l.panditCallTitle : l.guideCallTitle),
                               style: const TextStyle(color: Colors.white60, fontSize: 13),
                             ),
                           ],
@@ -342,7 +351,7 @@ class _GuideCallScreenState extends ConsumerState<GuideCallScreen>
                         padding: const EdgeInsets.all(18),
                         children: [
                           Text(
-                            l.guideCallHint,
+                            widget.pandit ? l.panditCallHint : l.guideCallHint,
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               color: Colors.white70,
@@ -366,7 +375,10 @@ class _GuideCallScreenState extends ConsumerState<GuideCallScreen>
                             spacing: 8,
                             runSpacing: 8,
                             children: [
-                              for (final q in [l.guideCallQ1, l.guideCallQ2, l.guideCallQ3])
+                              for (final q
+                                  in widget.pandit
+                                      ? [l.panditCallQ1, l.panditCallQ2, l.panditCallQ3]
+                                      : [l.guideCallQ1, l.guideCallQ2, l.guideCallQ3])
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                                   decoration: BoxDecoration(

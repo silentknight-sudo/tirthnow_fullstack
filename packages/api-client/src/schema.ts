@@ -1227,7 +1227,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Start a live voice call with the guide (counts against AI quota) */
+    /** Start a live voice call with the guide or AI Pandit Ji (counts against AI quota) */
     post: operations['AiController_agentSession'];
     delete?: never;
     options?: never;
@@ -6724,6 +6724,13 @@ export interface components {
       providerPaymentId: string;
       signature: string;
     };
+    VoiceAgentSessionDto: {
+      /**
+       * @default guide
+       * @enum {string}
+       */
+      agent: 'guide' | 'pandit';
+    };
     VoiceAgentSessionResponse: {
       agentId: string;
       /** @description Short-lived conversation token for the voice agent */
@@ -6734,6 +6741,8 @@ export interface components {
       humanVoice: boolean;
       /** @description True when the live voice call (ElevenLabs agent) is available */
       liveAgent: boolean;
+      /** @description True when the AI Pandit Ji voice agent is available */
+      panditAgent: boolean;
     };
     WeatherAdvisoryResponse: {
       /** @enum {string} */
@@ -8727,7 +8736,11 @@ export interface operations {
       path?: never;
       cookie?: never;
     };
-    requestBody?: never;
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VoiceAgentSessionDto'];
+      };
+    };
     responses: {
       200: {
         headers: {
