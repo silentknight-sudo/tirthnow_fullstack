@@ -75,13 +75,13 @@ export class ExperienceQueryDto extends LocalizedQueryDto {
   kind?: ExperienceKind;
 
   @ApiPropertyOptional({
-    enum: ['pandit', 'experiences'],
+    enum: ['pandit', 'seva', 'experiences'],
     description:
-      'pandit = Pandit Ji services (puja, path, jyotish, palmistry, astrology, sankalp); experiences = everything else',
+      'pandit = Pandit Ji services (puja, path, jyotish, palmistry, astrology); seva = Sankalp and Abhishek seva; experiences = everything else',
   })
   @IsOptional()
-  @IsIn(['pandit', 'experiences'])
-  group?: 'pandit' | 'experiences';
+  @IsIn(['pandit', 'seva', 'experiences'])
+  group?: 'pandit' | 'seva' | 'experiences';
 }
 
 /** Kinds offered under "Pandit Ji". */
@@ -94,6 +94,9 @@ export const PANDIT_KINDS: ExperienceKind[] = [
   'sankalp',
   'abhishek',
 ];
+
+/** Pandit Ji kinds booked as seva (Sankalp Seva screen), not listed under Pandit Ji. */
+export const SEVA_KINDS: ExperienceKind[] = ['sankalp', 'abhishek'];
 
 export class SlotQueryDto extends LocalizedQueryDto {
   @ApiPropertyOptional({ description: 'From (ISO), default now' })

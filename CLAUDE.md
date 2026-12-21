@@ -287,4 +287,4 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 - ElevenLabs agent "TirthNow AI Pandit Ji" (puja vidhi, path, jyotish/kundli, palmistry, which TirthNow seva fits; never invents prices or muhurat times; Hindi voice Aman, language detection). API: `ELEVENLABS_PANDIT_AGENT_ID`; `POST /v1/ai/voice/agent-session` takes `{agent: 'guide'|'pandit'}`; `voice/config` → `panditAgent`.
 - App: `/pandit-ai` = `GuideCallScreen(pandit: true)`. Home header pill (top right) is now "AI Pandit Ji" (the AI Voice pill is gone; Tirth AI stays in the bar). Quick access: Jaap · AI Pandit Ji · Sankalp · Chadhava · Panchang; Temples moved under More.
 - Website: the Talk section (#talk) has Tirth Guide | AI Pandit Ji tabs; the widget swaps agent (`NEXT_PUBLIC_ELEVENLABS_PANDIT_AGENT_ID`).
-- Pandit Ji list hides `sankalp` and `abhishek` services (they live in Sankalp Seva).
+- Pandit Ji list hides `sankalp` and `abhishek` services: `GET /v1/experiences?group=pandit` leaves them out (`SEVA_KINDS`) and the Sankalp Seva screen reads `group=seva`.

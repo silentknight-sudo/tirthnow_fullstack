@@ -9,7 +9,7 @@ import '../../../core/providers.dart';
 final sankalpServicesProvider = FutureProvider<List<ExperienceResponse>>((ref) async {
   final list = await ref
       .watch(apiClientProvider)
-      .getList('/experiences', query: {'group': 'pandit'});
+      .getList('/experiences', query: {'group': 'seva'});
   return list.map(ExperienceResponse.fromJson).where((x) => x.kind == 'sankalp').toList()
     ..sort((a, b) => a.pricePaise.compareTo(b.pricePaise));
 });
@@ -18,7 +18,7 @@ final sankalpServicesProvider = FutureProvider<List<ExperienceResponse>>((ref) a
 final abhishekServicesProvider = FutureProvider<List<ExperienceResponse>>((ref) async {
   final list = await ref
       .watch(apiClientProvider)
-      .getList('/experiences', query: {'group': 'pandit'});
+      .getList('/experiences', query: {'group': 'seva'});
   return list.map(ExperienceResponse.fromJson).where((x) => x.kind == 'abhishek').toList();
 });
 

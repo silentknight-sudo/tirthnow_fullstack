@@ -12628,13 +12628,14 @@
             }
           },
           {
-            "description": "pandit = Pandit Ji services (puja, path, jyotish, palmistry, astrology, sankalp); experiences = everything else",
+            "description": "pandit = Pandit Ji services (puja, path, jyotish, palmistry, astrology); seva = Sankalp and Abhishek seva; experiences = everything else",
             "in": "query",
             "name": "group",
             "required": false,
             "schema": {
               "enum": [
                 "pandit",
+                "seva",
                 "experiences"
               ],
               "type": "string"

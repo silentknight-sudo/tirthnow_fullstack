@@ -9232,8 +9232,8 @@ export interface operations {
           | 'astrology'
           | 'sankalp'
           | 'abhishek';
-        /** @description pandit = Pandit Ji services (puja, path, jyotish, palmistry, astrology, sankalp); experiences = everything else */
-        group?: 'pandit' | 'experiences';
+        /** @description pandit = Pandit Ji services (puja, path, jyotish, palmistry, astrology); seva = Sankalp and Abhishek seva; experiences = everything else */
+        group?: 'pandit' | 'seva' | 'experiences';
       };
       header?: never;
       path?: never;

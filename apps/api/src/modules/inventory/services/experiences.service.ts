@@ -17,6 +17,7 @@ import {
   type ExperienceQueryDto,
   type ExperienceResponse,
   PANDIT_KINDS,
+  SEVA_KINDS,
   type SlotQueryDto,
   type SlotResponse,
   type UpdateExperienceDto,
@@ -189,7 +190,10 @@ export class ExperiencesService {
         vendorId: { in: await this.vendors.activeVendorIds() },
         ...(cityId ? { cityId } : {}),
         ...(q.kind ? { kind: q.kind } : {}),
-        ...(q.group === 'pandit' ? { kind: { in: PANDIT_KINDS } } : {}),
+        ...(q.group === 'pandit'
+          ? { kind: { in: PANDIT_KINDS.filter((k) => !SEVA_KINDS.includes(k)) } }
+          : {}),
+        ...(q.group === 'seva' ? { kind: { in: SEVA_KINDS } } : {}),
         ...(q.group === 'experiences' && !q.kind ? { kind: { notIn: PANDIT_KINDS } } : {}),
       },
       include: { vendor: { select: { displayName: true, profile: true } } },
