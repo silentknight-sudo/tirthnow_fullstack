@@ -7,6 +7,7 @@ import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../auth/data/session_controller.dart';
+import '../../rewards/data/rewards_repository.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -17,6 +18,7 @@ class ProfileScreen extends ConsumerWidget {
     final session = ref.watch(sessionProvider);
     final user = session.user;
     final locale = ref.watch(localeProvider).languageCode;
+    final wallet = ref.watch(rewardsProvider).value;
     final name = session.isGuest ? l.guestUser : (user?.displayName ?? user?.phoneE164 ?? '');
     final initial = (user?.displayName?.isNotEmpty ?? false) ? user!.displayName![0] : '🙏';
     Future<void> setLang(String v) async {
@@ -38,154 +40,226 @@ class ProfileScreen extends ConsumerWidget {
         padding: EdgeInsets.zero,
         children: [
           // Hero
-          SizedBox(
-            height: 250,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.asset('assets/images/trips/trips_header.jpg', fit: BoxFit.cover),
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Color(0x990C1A30), Color(0xF20C1A30)],
+          ClipRRect(
+            borderRadius: const BorderRadius.vertical(bottom: Radius.circular(32)),
+            child: SizedBox(
+              height: session.isGuest ? 330 : 300,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset('assets/images/trips/trips_header.jpg', fit: BoxFit.cover),
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0xB30C1A30), Color(0xFA0C1A30)],
+                      ),
                     ),
                   ),
-                ),
-                SafeArea(
-                  bottom: false,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 12, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              width: 34,
-                              height: 34,
-                              padding: const EdgeInsets.all(3),
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: TnColors.paper,
-                              ),
-                              child: Image.asset('assets/images/logo.png'),
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
+                  SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 6, 8, 0),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              Text(
                                 l.profile,
                                 style: const TextStyle(
                                   fontFamily: 'Cormorant',
-                                  fontSize: 26,
+                                  fontSize: 24,
                                   fontWeight: FontWeight.w700,
                                   color: TnColors.accentSoft,
                                 ),
                               ),
-                            ),
-                            if (!session.isGuest)
+                              const Spacer(),
                               IconButton(
-                                tooltip: l.displayName,
-                                icon: const Icon(Icons.edit_rounded, color: Colors.white),
-                                onPressed: () => _editName(context, ref),
+                                tooltip: l.notificationPrefs,
+                                icon: const Icon(
+                                  Icons.notifications_none_rounded,
+                                  color: Colors.white,
+                                ),
+                                onPressed: () => context.push('/notifications/settings'),
                               ),
-                          ],
-                        ),
-                        const Spacer(),
-                        Row(
-                          children: [
-                            Container(
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                          Container(
+                            padding: const EdgeInsets.all(3),
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: SweepGradient(
+                                colors: [
+                                  TnColors.accentSoft,
+                                  TnColors.saffron,
+                                  Color(0xFFE85D75),
+                                  TnColors.accentSoft,
+                                ],
+                              ),
+                            ),
+                            child: Container(
                               padding: const EdgeInsets.all(3),
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
-                                gradient: LinearGradient(
-                                  colors: [TnColors.accentSoft, TnColors.saffron],
-                                ),
+                                color: TnColors.night,
                               ),
                               child: CircleAvatar(
-                                radius: 32,
-                                backgroundColor: TnColors.night,
+                                radius: 40,
+                                backgroundColor: const Color(0xFF1C2D4A),
                                 child: Text(
-                                  initial,
+                                  initial.toUpperCase(),
                                   style: const TextStyle(
                                     fontFamily: 'Cormorant',
-                                    fontSize: 32,
+                                    fontSize: 40,
                                     color: TnColors.accentSoft,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    name,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontFamily: 'Cormorant',
-                                      color: Colors.white,
-                                      fontSize: 28,
-                                      height: 1.05,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    session.isGuest ? l.guestNote : (user?.phoneE164 ?? ''),
-                                    style: const TextStyle(color: Colors.white70, fontSize: 13),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        if (session.isGuest) ...[
-                          const SizedBox(height: 10),
-                          FilledButton(
-                            style: FilledButton.styleFrom(
-                              backgroundColor: TnColors.saffron,
-                              foregroundColor: Colors.white,
-                            ),
-                            onPressed: () => ref.read(sessionProvider.notifier).signOut(),
-                            child: Text(l.signIn),
                           ),
+                          const SizedBox(height: 10),
+                          Text(
+                            name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontFamily: 'Cormorant',
+                              color: Colors.white,
+                              fontSize: 28,
+                              height: 1.05,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          if (session.isGuest) ...[
+                            Text(
+                              l.guestNote,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: Colors.white70, fontSize: 13),
+                            ),
+                            const SizedBox(height: 10),
+                            FilledButton(
+                              style: FilledButton.styleFrom(
+                                backgroundColor: TnColors.saffron,
+                                foregroundColor: Colors.white,
+                                shape: const StadiumBorder(),
+                              ),
+                              onPressed: () => ref.read(sessionProvider.notifier).signOut(),
+                              child: Text(l.signIn),
+                            ),
+                          ] else
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                if ((user?.phoneE164 ?? '').isNotEmpty)
+                                  _HeroChip(Icons.phone_rounded, user!.phoneE164!),
+                                const SizedBox(width: 8),
+                                _HeroChip(
+                                  Icons.edit_rounded,
+                                  l.editProfile,
+                                  onTap: () => context.push('/account/edit'),
+                                  highlight: true,
+                                ),
+                              ],
+                            ),
                         ],
-                        const SizedBox(height: 22),
-                      ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-          // Quick tiles overlapping the hero edge
+          // Quick actions card overlapping the hero edge
           Transform.translate(
-            offset: const Offset(0, -14),
+            offset: const Offset(0, -26),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: [
-                  _Tile(
-                    Icons.receipt_long_rounded,
-                    l.myBookings,
-                    () => context.push('/book/orders'),
-                  ),
-                  const SizedBox(width: 10),
-                  _Tile(Icons.luggage_rounded, l.myTrips, () => context.push('/trips')),
-                  const SizedBox(width: 10),
-                  _Tile(
-                    Icons.account_balance_wallet_rounded,
-                    l.walletTitle,
-                    () => context.push('/wallet'),
-                  ),
-                  const SizedBox(width: 10),
-                  _Tile(Icons.bookmark_rounded, l.saved, () => context.push('/reels/saved')),
-                ],
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(8, 12, 8, 10),
+                decoration: BoxDecoration(
+                  color: TnColors.card,
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0x140C1A30), blurRadius: 24, offset: Offset(0, 8)),
+                  ],
+                ),
+                child: Column(
+                  children: [
+                    if (wallet != null)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(6, 0, 6, 10),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(14),
+                          onTap: () => context.push('/wallet'),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(14),
+                              gradient: const LinearGradient(
+                                colors: [Color(0xFFFFF4E0), Color(0xFFFFE7C2)],
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.toll_rounded, color: TnColors.saffron),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    l.walletCoins,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      color: TnColors.ink,
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  '${wallet.balance}',
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w800,
+                                    color: TnColors.saffron,
+                                  ),
+                                ),
+                                const Icon(Icons.chevron_right_rounded, color: TnColors.muted),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    Row(
+                      children: [
+                        _Tile(
+                          Icons.receipt_long_rounded,
+                          l.myBookings,
+                          const Color(0xFF3B6FD8),
+                          () => context.push('/book/orders'),
+                        ),
+                        _Tile(
+                          Icons.luggage_rounded,
+                          l.myTrips,
+                          const Color(0xFF16A085),
+                          () => context.push('/trips'),
+                        ),
+                        _Tile(
+                          Icons.account_balance_wallet_rounded,
+                          l.walletTitle,
+                          TnColors.saffron,
+                          () => context.push('/wallet'),
+                        ),
+                        _Tile(
+                          Icons.bookmark_rounded,
+                          l.saved,
+                          const Color(0xFFD64F7A),
+                          () => context.push('/reels/saved'),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -336,32 +410,6 @@ class ProfileScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _editName(BuildContext context, WidgetRef ref) async {
-    final l = context.l10n;
-    final c = TextEditingController(text: ref.read(sessionProvider).user?.displayName ?? '');
-    final name = await showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l.displayName),
-        content: TextField(controller: c, autofocus: true, maxLength: 60),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(ctx, c.text.trim()), child: Text(l.save)),
-        ],
-      ),
-    );
-    c.dispose();
-    if (name == null || name.isEmpty) return;
-    try {
-      await ref
-          .read(apiClientProvider)
-          .patch('/me/profile', body: UpdateProfileDto(displayName: name).toJson());
-      await ref.read(sessionProvider.notifier).refreshUser();
-    } on Object catch (e) {
-      if (context.mounted) showSnack(context, errorText(context, e));
-    }
-  }
-
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final l = context.l10n;
     final ok = await showDialog<bool>(
@@ -408,52 +456,78 @@ class _Heading extends StatelessWidget {
 }
 
 class _Tile extends StatelessWidget {
-  const _Tile(this.icon, this.label, this.onTap);
+  const _Tile(this.icon, this.label, this.color, this.onTap);
   final IconData icon;
   final String label;
+  final Color color;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) => Expanded(
-    child: Material(
-      color: TnColors.card,
-      borderRadius: BorderRadius.circular(18),
-      elevation: 0,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: onTap,
-        child: Container(
-          height: 84,
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: TnColors.line),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: LinearGradient(colors: [TnColors.accentSoft, TnColors.saffron]),
-                ),
-                child: Icon(icon, color: Colors.white, size: 19),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+        child: Column(
+          children: [
+            Container(
+              width: 46,
+              height: 46,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(15),
               ),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
-                  color: TnColors.ink,
-                ),
+              child: Icon(icon, color: color, size: 23),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w700,
+                color: TnColors.ink,
               ),
-            ],
-          ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _HeroChip extends StatelessWidget {
+  const _HeroChip(this.icon, this.label, {this.onTap, this.highlight = false});
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+  final bool highlight;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: highlight ? TnColors.accentSoft : Colors.white.withValues(alpha: 0.14),
+    shape: const StadiumBorder(),
+    child: InkWell(
+      customBorder: const StadiumBorder(),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 15, color: highlight ? TnColors.night : Colors.white),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: highlight ? TnColors.night : Colors.white,
+              ),
+            ),
+          ],
         ),
       ),
     ),
@@ -511,16 +585,25 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fg = danger ? TnColors.sos : TnColors.navy;
+    Color tint(IconData i) => switch (i) {
+      Icons.translate_rounded => const Color(0xFF7B5CD6),
+      Icons.notifications_rounded => TnColors.saffron,
+      Icons.wb_sunny_rounded => const Color(0xFFE0A21B),
+      Icons.tour_rounded => const Color(0xFF16A085),
+      Icons.contact_phone_rounded => const Color(0xFFD64F7A),
+      Icons.gavel_rounded => const Color(0xFF5A6B85),
+      _ => TnColors.navy,
+    };
     return ListTile(
       onTap: onTap,
       leading: Container(
         width: 38,
         height: 38,
         decoration: BoxDecoration(
-          color: danger ? const Color(0xFFFDECEA) : const Color(0xFFEFF3FA),
+          color: danger ? const Color(0xFFFDECEA) : tint(icon).withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(12),
         ),
-        child: Icon(icon, color: fg, size: 20),
+        child: Icon(icon, color: danger ? fg : tint(icon), size: 20),
       ),
       title: Text(
         label,
