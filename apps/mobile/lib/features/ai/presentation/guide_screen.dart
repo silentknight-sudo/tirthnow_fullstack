@@ -227,7 +227,9 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
         _messages.add(
           ChatMessage(role: 'assistant', content: answer, citations: List.of(_streamCitations)),
         );
-        _meta.add(_Meta(DateTime.now(), place: _placeFor(q, answer)));
+        final place = _placeFor(q, answer);
+        _meta.add(_Meta(DateTime.now(), place: place));
+        if (place == null) unawaited(_attachIndiaPlace(_meta.length - 1, q, answer));
         // Spoken reply after a voice question (or always, if chosen).
         if (_streamSpeak) {
           _feedSpeech(flush: true);
@@ -479,6 +481,13 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     } on Object catch (e) {
       if (mounted) showSnack(context, errorText(context, e));
     }
+  }
+
+  /// Temples outside the catalog (all-India guide): a photo card from Wikipedia.
+  Future<void> _attachIndiaPlace(int i, String q, String answer) async {
+    final p = await _ai.guidePlace(q) ?? await _ai.guidePlace(answer);
+    if (p == null || !mounted || i >= _meta.length) return;
+    setState(() => _meta[i] = _Meta(_meta[i].at, india: p));
   }
 
   GuidePlace? _placeFor(String q, String answer) {
@@ -1099,6 +1108,8 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     final Widget body;
     if (meta.nearby != null) {
       body = NearbyCard(items: meta.nearby!);
+    } else if (meta.india != null) {
+      body = IndiaPlaceCard(place: meta.india!, answer: m.content);
     } else if (meta.place != null) {
       body = PlaceAnswerCard(place: meta.place!, answer: m.content);
     } else {
@@ -1145,9 +1156,10 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
 
 @immutable
 class _Meta {
-  const _Meta(this.at, {this.place, this.nearby});
+  const _Meta(this.at, {this.place, this.nearby, this.india});
   final DateTime? at;
   final GuidePlace? place;
+  final GuidePlaceResponse? india;
   final List<(TempleSummaryResponse, double)>? nearby;
 }
 

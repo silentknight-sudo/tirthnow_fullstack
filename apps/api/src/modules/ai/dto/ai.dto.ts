@@ -287,3 +287,33 @@ export class VoiceAgentSessionResponse {
   @ApiProperty()
   agentId!: string;
 }
+
+export class GuidePlaceQueryDto {
+  @ApiProperty({
+    maxLength: 1000,
+    description: 'The question (and optionally the answer) to match',
+  })
+  @IsString()
+  @MinLength(2)
+  @MaxLength(1000)
+  q!: string;
+}
+
+export class GuidePlaceReachResponse {
+  @ApiProperty() air!: string;
+  @ApiProperty() rail!: string;
+  @ApiProperty() road!: string;
+}
+
+/** A temple from the offline all-India guide, with the Wikipedia article the app loads photos from. */
+export class GuidePlaceResponse {
+  @ApiProperty() name!: string;
+  @ApiProperty() place!: string;
+  @ApiProperty() state!: string;
+  @ApiProperty() deity!: string;
+  @ApiProperty() bestTime!: string;
+  @ApiProperty({ type: GuidePlaceReachResponse }) reach!: GuidePlaceReachResponse;
+  @ApiProperty({ type: [String] }) tags!: string[];
+  @ApiPropertyOptional({ description: 'English Wikipedia article title (photo, map and link)' })
+  wikiTitle?: string;
+}

@@ -122,143 +122,233 @@ class _ReelVideoEditorState extends State<ReelVideoEditor> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final pad = MediaQuery.paddingOf(context);
     return Scaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        title: Text(
-          l.editVideo,
-          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => _set(noEdits),
-            child: Text(l.reset, style: const TextStyle(color: Colors.white70)),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: FilledButton(
-              onPressed: () => Navigator.pop(context, _e),
-              style: FilledButton.styleFrom(minimumSize: const Size(0, 36)),
-              child: Text(l.done),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Full-bleed preview, like Instagram's reel editor.
+          Positioned.fill(child: _preview()),
+          // Top bar: close, reset and Done.
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x99000000), Colors.transparent],
+                ),
+              ),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(8, pad.top + 6, 12, 18),
+                child: Row(
+                  children: [
+                    _RoundIcon(icon: Icons.close_rounded, onTap: () => Navigator.pop(context)),
+                    const Spacer(),
+                    TextButton(
+                      onPressed: () => _set(noEdits),
+                      child: Text(
+                        l.reset,
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    FilledButton(
+                      onPressed: () => Navigator.pop(context, _e),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
+                        minimumSize: const Size(0, 38),
+                        padding: const EdgeInsets.symmetric(horizontal: 18),
+                        shape: const StadiumBorder(),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(l.done, style: const TextStyle(fontWeight: FontWeight.w800)),
+                          const SizedBox(width: 4),
+                          const Icon(Icons.arrow_forward_rounded, size: 18),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
-        ],
-      ),
-      body: Column(
-        children: [
-          Expanded(child: Center(child: _preview())),
-          SizedBox(height: 132, child: _panel(l)),
-          _toolbar(l),
+          // Right-hand tool rail.
+          Positioned(right: 10, top: pad.top + 70, child: _toolbar(l)),
+          // Active tool panel over a soft gradient at the bottom.
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.transparent, Color(0xCC000000), Color(0xEE000000)],
+                ),
+              ),
+              child: Padding(
+                padding: EdgeInsets.only(top: 28, bottom: pad.bottom + 8),
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  child: SizedBox(key: ValueKey(_tool), height: 128, child: _panel(l)),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
 
-  Widget _preview() => AspectRatio(
-    aspectRatio: 9 / 16,
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: LayoutBuilder(
-        builder: (_, box) => Stack(
-          fit: StackFit.expand,
-          children: [
-            GestureDetector(
-              onTap: () => _v.value.isPlaying ? _v.pause() : _v.play(),
+  /// Swipe left / right on the video to change the filter (Instagram gesture).
+  void _swipeFilter(double velocity) {
+    if (velocity.abs() < 200) return;
+    final i = reelFilters.indexOf(_e.filter);
+    final next = (i + (velocity < 0 ? 1 : -1)).clamp(0, reelFilters.length - 1);
+    if (next == i) return;
+    _set(_copy(filter: reelFilters[next]));
+    setState(() => _filterToast = DateTime.now());
+  }
+
+  DateTime? _filterToast;
+
+  Widget _preview() => LayoutBuilder(
+    builder: (_, box) => Stack(
+      fit: StackFit.expand,
+      children: [
+        GestureDetector(
+          onTap: () => _v.value.isPlaying ? _v.pause() : _v.play(),
+          onHorizontalDragEnd: (d) => _swipeFilter(d.primaryVelocity ?? 0),
+          child: FittedBox(
+            fit: BoxFit.cover,
+            clipBehavior: Clip.hardEdge,
+            child: SizedBox(
+              width: box.maxWidth,
+              height: box.maxWidth * 16 / 9,
               child: EditedVideo(
                 controller: _v,
                 edits: _copy(overlays: const []),
               ),
             ),
-            for (var i = 0; i < _e.overlays.length; i++)
-              Align(
-                alignment: Alignment(_e.overlays[i].x * 2 - 1, _e.overlays[i].y * 2 - 1),
-                child: GestureDetector(
-                  onTap: () => _editText(i),
-                  onPanStart: (_) => setState(() => _dragging = i),
-                  onPanEnd: (_) => setState(() => _dragging = null),
-                  onPanUpdate: (d) {
-                    final o = _e.overlays[i];
-                    final list = [..._e.overlays];
-                    list[i] = _moved(
-                      o,
-                      o.x + d.delta.dx / box.maxWidth,
-                      o.y + d.delta.dy / box.maxHeight,
-                    );
-                    _set(_copy(overlays: list));
-                  },
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      border: _dragging == i ? Border.all(color: Colors.white70) : null,
-                    ),
-                    child: OverlayText(_e.overlays[i], scale: box.maxWidth / 390),
-                  ),
+          ),
+        ),
+        for (var i = 0; i < _e.overlays.length; i++)
+          Align(
+            alignment: Alignment(_e.overlays[i].x * 2 - 1, _e.overlays[i].y * 2 - 1),
+            child: GestureDetector(
+              onTap: () => _editText(i),
+              onPanStart: (_) => setState(() => _dragging = i),
+              onPanEnd: (_) => setState(() => _dragging = null),
+              onPanUpdate: (d) {
+                final o = _e.overlays[i];
+                final list = [..._e.overlays];
+                list[i] = _moved(
+                  o,
+                  o.x + d.delta.dx / box.maxWidth,
+                  o.y + d.delta.dy / box.maxHeight,
+                );
+                _set(_copy(overlays: list));
+              },
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: _dragging == i ? Border.all(color: Colors.white70) : null,
                 ),
-              ),
-            if (!_v.value.isPlaying)
-              const IgnorePointer(
-                child: Center(
-                  child: Icon(Icons.play_arrow_rounded, color: Colors.white70, size: 72),
-                ),
-              ),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: LinearProgressIndicator(
-                value: _playback.progress,
-                minHeight: 3,
-                backgroundColor: Colors.white24,
-                color: Colors.white,
+                child: OverlayText(_e.overlays[i], scale: box.maxWidth / 390),
               ),
             ),
-          ],
-        ),
-      ),
+          ),
+        if (!_v.value.isPlaying)
+          const IgnorePointer(
+            child: Center(child: Icon(Icons.play_arrow_rounded, color: Colors.white70, size: 80)),
+          ),
+        if (_filterToast != null &&
+            DateTime.now().difference(_filterToast!) < const Duration(milliseconds: 1200))
+          IgnorePointer(
+            child: Center(
+              child: Text(
+                filterLabel(context.l10n, _e.filter),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 30,
+                  fontWeight: FontWeight.w800,
+                  shadows: [Shadow(blurRadius: 12)],
+                ),
+              ),
+            ),
+          ),
+        if (_dragging != null)
+          const IgnorePointer(
+            child: Align(
+              alignment: Alignment.center,
+              child: SizedBox(
+                width: 1,
+                height: double.infinity,
+                child: ColoredBox(color: Color(0x66FFFFFF)),
+              ),
+            ),
+          ),
+      ],
     ),
   );
 
   Widget _toolbar(AppLocalizations l) {
     Widget item(_Tool t, IconData icon, String label) {
       final on = _tool == t;
-      return Expanded(
-        child: InkWell(
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: GestureDetector(
           onTap: () {
-            if (t == _Tool.text && _tool == _Tool.text) {
-              _editText();
-            }
+            if (t == _Tool.text) _editText();
             setState(() => _tool = t);
           },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, color: on ? TnColors.saffron : Colors.white, size: 24),
-                const SizedBox(height: 4),
-                Text(
-                  label,
-                  style: TextStyle(color: on ? TnColors.saffron : Colors.white70, fontSize: 11),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: on ? Colors.white : const Color(0x59000000),
+                  border: Border.all(color: Colors.white24),
                 ),
-              ],
-            ),
+                child: Icon(icon, color: on ? Colors.black : Colors.white, size: 23),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                label,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  shadows: [Shadow(blurRadius: 6)],
+                ),
+              ),
+            ],
           ),
         ),
       );
     }
 
-    return SafeArea(
-      top: false,
-      child: Row(
-        children: [
-          item(_Tool.trim, Icons.content_cut_rounded, l.trim),
-          item(_Tool.filters, Icons.auto_awesome_rounded, l.filters),
-          item(_Tool.speed, Icons.speed_rounded, l.speed),
-          item(_Tool.text, Icons.text_fields_rounded, l.text),
-          item(_Tool.sound, Icons.volume_up_rounded, l.sound),
-        ],
-      ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        item(_Tool.text, Icons.text_fields_rounded, l.text),
+        item(_Tool.filters, Icons.auto_awesome_rounded, l.filters),
+        item(_Tool.trim, Icons.content_cut_rounded, l.trim),
+        item(_Tool.speed, Icons.speed_rounded, l.speed),
+        item(_Tool.sound, _e.muted ? Icons.volume_off_rounded : Icons.music_note_rounded, l.sound),
+      ],
     );
   }
 
@@ -544,4 +634,24 @@ class _TextSheetState extends State<_TextSheet> {
       ),
     );
   }
+}
+
+class _RoundIcon extends StatelessWidget {
+  const _RoundIcon({required this.icon, required this.onTap});
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: const Color(0x59000000),
+    shape: const CircleBorder(),
+    child: InkWell(
+      customBorder: const CircleBorder(),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(8),
+        child: Icon(icon, color: Colors.white, size: 24),
+      ),
+    ),
+  );
 }

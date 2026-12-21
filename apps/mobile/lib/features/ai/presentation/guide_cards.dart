@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -386,3 +387,172 @@ Widget guideImage(String src) => src.startsWith('assets/')
         width: double.infinity,
         errorBuilder: (_, _, _) => const ColoredBox(color: TnColors.paper2),
       );
+
+/// Photos, coordinates and link of a Wikipedia article, loaded on the phone.
+@immutable
+class WikiPlace {
+  const WikiPlace({required this.images, required this.url, this.lat, this.lng});
+  final List<String> images;
+  final String url;
+  final double? lat;
+  final double? lng;
+}
+
+final _wiki = Dio(
+  BaseOptions(
+    baseUrl: 'https://en.wikipedia.org/api/rest_v1/page/',
+    connectTimeout: const Duration(seconds: 8),
+    receiveTimeout: const Duration(seconds: 10),
+    headers: {'Api-User-Agent': 'TirthNow app (temple guide)'},
+  ),
+);
+
+/// Lead photo plus up to four more photos from the article (no icons, maps or logos).
+final wikiPlaceProvider = FutureProvider.family<WikiPlace?, String>((ref, title) async {
+  try {
+    final t = Uri.encodeComponent(title);
+    final s = (await _wiki.get<Map<String, dynamic>>('summary/$t')).data ?? const {};
+    final images = <String>[];
+    final lead = (s['originalimage'] as Map?)?['source'] ?? (s['thumbnail'] as Map?)?['source'];
+    if (lead is String) images.add(lead);
+    try {
+      final m = (await _wiki.get<Map<String, dynamic>>('media-list/$t')).data ?? const {};
+      for (final it in (m['items'] as List?) ?? const []) {
+        if (images.length >= 5) break;
+        if (it is! Map || it['type'] != 'image') continue;
+        final name = '${it['title']}'.toLowerCase();
+        if (!(name.endsWith('.jpg') || name.endsWith('.jpeg'))) continue;
+        if (RegExp('map|logo|icon|flag|locator|seal').hasMatch(name)) continue;
+        final set = it['srcset'] as List?;
+        final src = set == null || set.isEmpty ? null : (set.last as Map)['src'];
+        if (src is! String) continue;
+        final url = src.startsWith('//') ? 'https:$src' : src;
+        if (!images.any((i) => i.split('/').last == url.split('/').last)) images.add(url);
+      }
+    } on Object {
+      // The lead photo is enough.
+    }
+    final c = s['coordinates'] as Map?;
+    final page = ((s['content_urls'] as Map?)?['mobile'] as Map?)?['page'];
+    return WikiPlace(
+      images: images,
+      url: page is String ? page : 'https://en.wikipedia.org/wiki/$t',
+      lat: (c?['lat'] as num?)?.toDouble(),
+      lng: (c?['lon'] as num?)?.toDouble(),
+    );
+  } on Object {
+    return null;
+  }
+});
+
+/// Answer card for a temple from the all-India guide (outside the app's catalog):
+/// the guide's answer, real photos from Wikipedia, key facts and map / article links.
+class IndiaPlaceCard extends ConsumerWidget {
+  const IndiaPlaceCard({required this.place, required this.answer, super.key});
+
+  final GuidePlaceResponse place;
+  final String answer;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final title = place.wikiTitle;
+    final wiki = title == null ? null : ref.watch(wikiPlaceProvider(title)).value;
+    final images = wiki?.images ?? const <String>[];
+    final highlights = <String>[
+      '${place.deity} · ${place.place}, ${place.state}',
+      place.reach.air,
+      place.reach.rail,
+      place.bestTime,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          place.name,
+          style: const TextStyle(
+            fontFamily: 'Cormorant',
+            fontSize: 21,
+            fontWeight: FontWeight.w800,
+            color: TnColors.navy,
+            height: 1.1,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(answer, style: const TextStyle(color: TnColors.ink, height: 1.45, fontSize: 14.5)),
+        if (images.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          _Carousel(images: images),
+          const SizedBox(height: 4),
+          const Text(
+            'Photos: Wikipedia / Wikimedia Commons',
+            style: TextStyle(fontSize: 10.5, color: TnColors.muted),
+          ),
+        ],
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            const Icon(Icons.auto_awesome, color: TnColors.saffron, size: 18),
+            const SizedBox(width: 6),
+            Text(
+              l.gHighlights,
+              style: const TextStyle(
+                fontFamily: 'Cormorant',
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                color: TnColors.ink,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        for (final h in highlights)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.check_circle_rounded, color: Color(0xFFF2A73B), size: 18),
+                const SizedBox(width: 8),
+                Expanded(child: Text(h, style: const TextStyle(fontSize: 14))),
+              ],
+            ),
+          ),
+        const SizedBox(height: 12),
+        Container(
+          decoration: BoxDecoration(
+            color: const Color(0xFFF6F7FB),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: TnColors.line),
+          ),
+          child: IntrinsicHeight(
+            child: Row(
+              children: [
+                _CardAction(
+                  icon: Icons.location_on_rounded,
+                  label: l.gViewOnMap,
+                  onTap: () => unawaited(
+                    wiki?.lat != null
+                        ? openInMaps(wiki!.lat!, wiki.lng!)
+                        : launchUrl(
+                            Uri.parse(
+                              'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent('${place.name}, ${place.state}')}',
+                            ),
+                            mode: LaunchMode.externalApplication,
+                          ),
+                  ),
+                ),
+                const VerticalDivider(width: 1, indent: 10, endIndent: 10),
+                _CardAction(
+                  icon: Icons.directions_car_rounded,
+                  label: l.heroPlanTrip,
+                  onTap: () => context.push('/guide/planner'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

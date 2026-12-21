@@ -3320,6 +3320,67 @@
         ],
         "type": "object"
       },
+      "GuidePlaceReachResponse": {
+        "properties": {
+          "air": {
+            "type": "string"
+          },
+          "rail": {
+            "type": "string"
+          },
+          "road": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "air",
+          "rail",
+          "road"
+        ],
+        "type": "object"
+      },
+      "GuidePlaceResponse": {
+        "properties": {
+          "bestTime": {
+            "type": "string"
+          },
+          "deity": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "place": {
+            "type": "string"
+          },
+          "reach": {
+            "$ref": "#/components/schemas/GuidePlaceReachResponse"
+          },
+          "state": {
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "wikiTitle": {
+            "description": "English Wikipedia article title (photo, map and link)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "place",
+          "state",
+          "deity",
+          "bestTime",
+          "reach",
+          "tags"
+        ],
+        "type": "object"
+      },
       "HelplineResponse": {
         "properties": {
           "name": {
@@ -11570,6 +11631,47 @@
           }
         ],
         "summary": "Ask the Braj guide (SSE stream)",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/v1/ai/guide/places": {
+      "get": {
+        "operationId": "AiController_guidePlaces",
+        "parameters": [
+          {
+            "description": "The question (and optionally the answer) to match",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "maxLength": 1000,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GuidePlaceResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Temples from the all-India offline guide that a question names (for answer cards)",
         "tags": [
           "ai"
         ]

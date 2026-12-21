@@ -3291,6 +3291,77 @@ class ForgotPasswordDto {
 }
 
 @immutable
+class GuidePlaceReachResponse {
+  const GuidePlaceReachResponse({
+    required this.air,
+    required this.rail,
+    required this.road,
+  });
+
+  factory GuidePlaceReachResponse.fromJson(Map<String, dynamic> json) => GuidePlaceReachResponse(
+        air: json['air'] as String,
+        rail: json['rail'] as String,
+        road: json['road'] as String,
+      );
+
+  final String air;
+  final String rail;
+  final String road;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'air': air,
+        'rail': rail,
+        'road': road,
+      };
+}
+
+@immutable
+class GuidePlaceResponse {
+  const GuidePlaceResponse({
+    required this.bestTime,
+    required this.deity,
+    required this.name,
+    required this.place,
+    required this.reach,
+    required this.state,
+    required this.tags,
+    this.wikiTitle,
+  });
+
+  factory GuidePlaceResponse.fromJson(Map<String, dynamic> json) => GuidePlaceResponse(
+        bestTime: json['bestTime'] as String,
+        deity: json['deity'] as String,
+        name: json['name'] as String,
+        place: json['place'] as String,
+        reach: GuidePlaceReachResponse.fromJson(_map(json['reach'])),
+        state: json['state'] as String,
+        tags: (json['tags'] as List<dynamic>).map((dynamic x) => x as String).toList(),
+        wikiTitle: json['wikiTitle'] == null ? null : json['wikiTitle'] as String,
+      );
+
+  final String bestTime;
+  final String deity;
+  final String name;
+  final String place;
+  final GuidePlaceReachResponse reach;
+  final String state;
+  final List<String> tags;
+  /// English Wikipedia article title (photo, map and link)
+  final String? wikiTitle;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'bestTime': bestTime,
+        'deity': deity,
+        'name': name,
+        'place': place,
+        'reach': reach.toJson(),
+        'state': state,
+        'tags': tags,
+        'wikiTitle': ?wikiTitle,
+      };
+}
+
+@immutable
 class HelpPointResponse {
   const HelpPointResponse({
     required this.category,

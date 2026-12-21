@@ -1087,6 +1087,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/ai/guide/places': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Temples from the all-India offline guide that a question names (for answer cards) */
+    get: operations['AiController_guidePlaces'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/ai/itineraries': {
     parameters: {
       query?: never;
@@ -4978,6 +4995,22 @@ export interface components {
     ForgotPasswordDto: {
       email: string;
     };
+    GuidePlaceReachResponse: {
+      air: string;
+      rail: string;
+      road: string;
+    };
+    GuidePlaceResponse: {
+      bestTime: string;
+      deity: string;
+      name: string;
+      place: string;
+      reach: components['schemas']['GuidePlaceReachResponse'];
+      state: string;
+      tags: string[];
+      /** @description English Wikipedia article title (photo, map and link) */
+      wikiTitle?: string;
+    };
     HelplineResponse: {
       name: string;
       phone: string;
@@ -8464,6 +8497,28 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  AiController_guidePlaces: {
+    parameters: {
+      query: {
+        /** @description The question (and optionally the answer) to match */
+        q: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['GuidePlaceResponse'][];
+        };
       };
     };
   };

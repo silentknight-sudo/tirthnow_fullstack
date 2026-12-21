@@ -23,6 +23,8 @@ import { ReqLang } from '../../../core/i18n';
 import { VOICE_AGENT_PROVIDER, type VoiceAgentProvider } from '../../../core/providers';
 import {
   CreateItineraryDto,
+  GuidePlaceQueryDto,
+  GuidePlaceResponse,
   LandmarkDto,
   SpeakDto,
   TranscribeDto,
@@ -32,6 +34,8 @@ import {
   VoiceConfigResponse,
   UpdateItineraryDto,
 } from '../dto/ai.dto';
+import { TEMPLE_WIKI } from '../data/temple-wiki';
+import { findLocalTemples } from '../services/local-guide';
 import { ItinerariesService } from '../services/itineraries.service';
 import { MediaAiService } from '../services/media-ai.service';
 import { PlannerService } from '../services/planner.service';
@@ -122,6 +126,25 @@ export class AiController {
   @HttpCode(200)
   transcribe(@CurrentUser() u: AuthPrincipal, @Body() dto: TranscribeDto) {
     return this.media.transcribe(u, dto);
+  }
+
+  @Public()
+  @Get('guide/places')
+  @ApiOperation({
+    summary: 'Temples from the all-India offline guide that a question names (for answer cards)',
+  })
+  @ApiOkResponse({ type: [GuidePlaceResponse] })
+  guidePlaces(@Query() dto: GuidePlaceQueryDto): GuidePlaceResponse[] {
+    return findLocalTemples(dto.q, 1).map((t) => ({
+      name: t.name,
+      place: t.place,
+      state: t.state,
+      deity: t.deity,
+      bestTime: t.bestTime,
+      reach: t.reach,
+      tags: t.tags,
+      ...(TEMPLE_WIKI[t.name] ? { wikiTitle: TEMPLE_WIKI[t.name] } : {}),
+    }));
   }
 
   @Public()

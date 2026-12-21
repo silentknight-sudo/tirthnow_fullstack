@@ -102,6 +102,19 @@ class AiRepository {
   Future<Json> createItinerary(CreateItineraryDto dto) async =>
       asJson(await _api.post('/ai/itineraries', body: dto.toJson()));
 
+  /// The all-India guide temple a question names (null when none), for the answer card.
+  Future<GuidePlaceResponse?> guidePlace(String text) async {
+    try {
+      final list = await _api.getList(
+        '/ai/guide/places',
+        query: {'q': text.length > 900 ? text.substring(0, 900) : text},
+      );
+      return list.isEmpty ? null : GuidePlaceResponse.fromJson(list.first);
+    } on Object {
+      return null;
+    }
+  }
+
   Future<List<Json>> itineraries() async => _api.getList('/ai/itineraries');
 
   Future<Json> itinerary(String id) => _api.getJson('/ai/itineraries/$id');

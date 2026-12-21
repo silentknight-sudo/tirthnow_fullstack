@@ -276,3 +276,8 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 - App `/sankalp` (`features/sankalp`): category grid, mantra card, name / gotra / wish (in `notes`), date + time, seva fee → `placeOrder`. Home: the third glance card is Sankalp (replaced My Trip, next to Aarti, above Live Aarti); Quick access shows Jaap · Sankalp · Chadhava (spa icon) · Panchang · Temples. Pandit Ji list hides sankalp services.
 - Partner app: More → Sankalp mantras (`pandit/sankalp_mantras_screen.dart`: stats, All/Active/Archived, search, add/edit sheet, delete); `sankalp` kind + template in Pandit services; order cards show the sankalp and mantra.
 - Giriraj Ji Abhishek Seva: experience kind `abhishek` (migration `abhishek_seva`), seeded for pandit-radheshyam at ₹16,000 pilgrim price (Danghati Mandir, 2 families per slot). App `/abhishek` (`sankalp/presentation/abhishek_screen.dart`: hero, price, what's included, package card, Book now → date/time + name/gotra sheet → `placeOrder`, mode at_temple), opened from a card at the top of `/sankalp`. Partner app: `abhishek` kind + template.
+
+## Guide photos and reels editor (21 Dec 2026)
+
+- `GET /v1/ai/guide/places?q=` (public) returns the best local-guide temple match (`GuidePlaceResponse`, with `wikiTitle` from `ai/data/temple-wiki.ts`). The app attaches it to guide answers as `IndiaPlaceCard` (`guide_cards.dart`): photos and map coordinates come from the Wikipedia REST API on the phone (credit line shown), plus reach/best-time highlights, View on Map and Plan Your Trip.
+- Reel video editor is Instagram-style: full-bleed 9:16 preview, right tool rail (Text, Filters, Trim, Speed, Sound), swipe on the video to change the filter, Done pill top right.
