@@ -1,6 +1,6 @@
 'use client';
 
-import { createElement, useEffect } from 'react';
+import { createElement, useEffect, useState } from 'react';
 import { type Lang } from '@/lib/content';
 import { APK_URL } from '@/lib/download';
 import { Reveal } from '@/components/motion';
@@ -11,6 +11,9 @@ import { Reveal } from '@/components/motion';
  */
 export const AGENT_ID =
   process.env.NEXT_PUBLIC_ELEVENLABS_AGENT_ID ?? 'agent_1601m9j73pwnev2rgr4bqwbhr9pa';
+/** Public agent id of AI Pandit Ji (puja, path, jyotish, palmistry). */
+export const PANDIT_AGENT_ID =
+  process.env.NEXT_PUBLIC_ELEVENLABS_PANDIT_AGENT_ID ?? 'agent_7501mabrq9z6eatts0ysaa6k2b7h';
 const WIDGET_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.30.0/dist/index.js';
 
 const TEXT = {
@@ -22,6 +25,15 @@ const TEXT = {
     app: 'Download the app',
     tries: ['How do I reach Banke Bihari?', 'Best time for Kedarnath?', 'Govardhan parikrama kitni lambi hai?'],
     note: 'Uses your microphone. Exact aarti times are in the app.',
+    tabGuide: 'Tirth Guide',
+    tabPandit: 'AI Pandit Ji',
+    pandit: {
+      kicker: 'AI Pandit Ji · voice',
+      title: 'Ask AI Pandit Ji',
+      sub: 'Puja vidhi, path, jyotish and kundli, palmistry, and which seva suits your wish. Pandit Ji answers like a family priest, in Hindi or English.',
+      tries: ['Satyanarayan katha ki vidhi kya hai?', 'Shani dosh ke liye kya karein?', 'Which seva for a new home?'],
+      note: 'Uses your microphone. Guidance only; book muhurat and seva in the app.',
+    },
   },
   hi: {
     kicker: 'लाइव AI वॉइस गाइड',
@@ -31,6 +43,15 @@ const TEXT = {
     app: 'ऐप डाउनलोड करें',
     tries: ['बांके बिहारी कैसे पहुँचें?', 'केदारनाथ कब जाएँ?', 'गोवर्धन परिक्रमा कितनी लंबी है?'],
     note: 'माइक्रोफ़ोन चाहिए। आरती का सही समय ऐप में मिलेगा।',
+    tabGuide: 'तीर्थ गाइड',
+    tabPandit: 'AI पंडित जी',
+    pandit: {
+      kicker: 'AI पंडित जी · आवाज़',
+      title: 'AI पंडित जी से पूछिए',
+      sub: 'पूजा विधि, पाठ, ज्योतिष और कुंडली, हस्तरेखा, और आपकी मनोकामना के लिए कौन-सी सेवा। पंडित जी कुल-पुरोहित की तरह हिंदी या अंग्रेज़ी में बताते हैं।',
+      tries: ['सत्यनारायण कथा की विधि क्या है?', 'शनि दोष के लिए क्या करें?', 'गृह प्रवेश में कौन-सी पूजा?'],
+      note: 'माइक्रोफ़ोन चाहिए। केवल मार्गदर्शन; मुहूर्त और सेवा ऐप में बुक करें।',
+    },
   },
 } as const;
 
@@ -43,7 +64,11 @@ function openGuide() {
 }
 
 export function TalkGuide({ lang }: { lang: Lang }) {
-  const t = TEXT[lang];
+  const base = TEXT[lang];
+  const [tab, setTab] = useState<'guide' | 'pandit'>('guide');
+  const pandit = tab === 'pandit' && Boolean(PANDIT_AGENT_ID);
+  const t = pandit ? { ...base, ...base.pandit } : base;
+  const agentId = pandit ? PANDIT_AGENT_ID : AGENT_ID;
   useEffect(() => {
     if (!AGENT_ID || document.querySelector(`script[src="${WIDGET_SRC}"]`)) return;
     const s = document.createElement('script');
@@ -65,6 +90,22 @@ export function TalkGuide({ lang }: { lang: Lang }) {
           </div>
         </Reveal>
         <div className="talk-body">
+          {PANDIT_AGENT_ID ? (
+            <div className="talk-tabs" role="tablist">
+              {(['guide', 'pandit'] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === k}
+                  className={tab === k ? 'on' : ''}
+                  onClick={() => setTab(k)}
+                >
+                  {k === 'guide' ? base.tabGuide : `🙏 ${base.tabPandit}`}
+                </button>
+              ))}
+            </div>
+          ) : null}
           <p className="talk-kicker">{t.kicker}</p>
           <h2>{t.title}</h2>
           <p className="talk-sub">{t.sub}</p>
@@ -84,7 +125,7 @@ export function TalkGuide({ lang }: { lang: Lang }) {
           <p className="talk-note">{t.note}</p>
         </div>
       </div>
-      {createElement('elevenlabs-convai', { 'agent-id': AGENT_ID })}
+      {createElement('elevenlabs-convai', { key: agentId, 'agent-id': agentId })}
     </section>
   );
 }
