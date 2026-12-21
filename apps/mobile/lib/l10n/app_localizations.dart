@@ -6950,6 +6950,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read my heart line'**
   String get panditCallQ3;
+
+  /// No description provided for @walletWorth.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth {amount} off at checkout'**
+  String walletWorth(String amount);
+
+  /// No description provided for @walletStreakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Day streak'**
+  String get walletStreakLabel;
+
+  /// No description provided for @walletFriendsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get walletFriendsLabel;
+
+  /// No description provided for @walletEarnedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get walletEarnedLabel;
+
+  /// No description provided for @walletWays.
+  ///
+  /// In en, this message translates to:
+  /// **'Ways to earn'**
+  String get walletWays;
+
+  /// No description provided for @walletWayCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily check-in'**
+  String get walletWayCheckIn;
+
+  /// No description provided for @walletWayInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend'**
+  String get walletWayInvite;
+
+  /// No description provided for @walletWayWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome gift'**
+  String get walletWayWelcome;
+
+  /// No description provided for @walletBonusIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} more days to the +{bonus} bonus'**
+  String walletBonusIn(int days, int bonus);
+
+  /// No description provided for @walletFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get walletFilterAll;
+
+  /// No description provided for @walletFilterIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get walletFilterIn;
+
+  /// No description provided for @walletFilterOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get walletFilterOut;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1142,5 +1142,17 @@
   "panditCallSpeaking": "पंडित जी बोल रहे हैं",
   "panditCallQ1": "गृह प्रवेश के लिए कौन-सी पूजा?",
   "panditCallQ2": "साढ़े साती का मुझ पर क्या असर?",
-  "panditCallQ3": "मेरी हृदय रेखा बताइए"
+  "panditCallQ3": "मेरी हृदय रेखा बताइए",
+  "walletWorth": "चेकआउट पर {amount} की छूट",
+  "walletStreakLabel": "दिन लगातार",
+  "walletFriendsLabel": "मित्र",
+  "walletEarnedLabel": "कमाए",
+  "walletWays": "सिक्के कमाने के तरीके",
+  "walletWayCheckIn": "रोज़ चेक-इन",
+  "walletWayInvite": "मित्र को बुलाएँ",
+  "walletWayWelcome": "स्वागत उपहार",
+  "walletBonusIn": "+{bonus} बोनस में {days} दिन बाकी",
+  "walletFilterAll": "सभी",
+  "walletFilterIn": "कमाए",
+  "walletFilterOut": "खर्च"
 }

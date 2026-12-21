@@ -1719,5 +1719,34 @@
   "panditCallSpeaking": "Pandit Ji is speaking",
   "panditCallQ1": "Which puja for griha pravesh?",
   "panditCallQ2": "What does sade sati mean for me?",
-  "panditCallQ3": "Read my heart line"
+  "panditCallQ3": "Read my heart line",
+  "walletWorth": "Worth {amount} off at checkout",
+  "walletStreakLabel": "Day streak",
+  "walletFriendsLabel": "Friends",
+  "walletEarnedLabel": "Earned",
+  "walletWays": "Ways to earn",
+  "walletWayCheckIn": "Daily check-in",
+  "walletWayInvite": "Invite a friend",
+  "walletWayWelcome": "Welcome gift",
+  "walletBonusIn": "{days} more days to the +{bonus} bonus",
+  "walletFilterAll": "All",
+  "walletFilterIn": "Earned",
+  "walletFilterOut": "Spent",
+  "@walletWorth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@walletBonusIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "bonus": {
+        "type": "int"
+      }
+    }
+  }
 }

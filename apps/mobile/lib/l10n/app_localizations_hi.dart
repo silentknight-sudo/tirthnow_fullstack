@@ -3660,4 +3660,44 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get panditCallQ3 => 'मेरी हृदय रेखा बताइए';
+
+  @override
+  String walletWorth(String amount) {
+    return 'चेकआउट पर $amount की छूट';
+  }
+
+  @override
+  String get walletStreakLabel => 'दिन लगातार';
+
+  @override
+  String get walletFriendsLabel => 'मित्र';
+
+  @override
+  String get walletEarnedLabel => 'कमाए';
+
+  @override
+  String get walletWays => 'सिक्के कमाने के तरीके';
+
+  @override
+  String get walletWayCheckIn => 'रोज़ चेक-इन';
+
+  @override
+  String get walletWayInvite => 'मित्र को बुलाएँ';
+
+  @override
+  String get walletWayWelcome => 'स्वागत उपहार';
+
+  @override
+  String walletBonusIn(int days, int bonus) {
+    return '+$bonus बोनस में $days दिन बाकी';
+  }
+
+  @override
+  String get walletFilterAll => 'सभी';
+
+  @override
+  String get walletFilterIn => 'कमाए';
+
+  @override
+  String get walletFilterOut => 'खर्च';
 }

@@ -3670,4 +3670,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get panditCallQ3 => 'Read my heart line';
+
+  @override
+  String walletWorth(String amount) {
+    return 'Worth $amount off at checkout';
+  }
+
+  @override
+  String get walletStreakLabel => 'Day streak';
+
+  @override
+  String get walletFriendsLabel => 'Friends';
+
+  @override
+  String get walletEarnedLabel => 'Earned';
+
+  @override
+  String get walletWays => 'Ways to earn';
+
+  @override
+  String get walletWayCheckIn => 'Daily check-in';
+
+  @override
+  String get walletWayInvite => 'Invite a friend';
+
+  @override
+  String get walletWayWelcome => 'Welcome gift';
+
+  @override
+  String walletBonusIn(int days, int bonus) {
+    return '$days more days to the +$bonus bonus';
+  }
+
+  @override
+  String get walletFilterAll => 'All';
+
+  @override
+  String get walletFilterIn => 'Earned';
+
+  @override
+  String get walletFilterOut => 'Spent';
 }
