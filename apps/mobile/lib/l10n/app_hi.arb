@@ -201,7 +201,7 @@
   "brandTagline": "हर तीर्थ, आपके साथ",
   "welcomeBack": "फिर से स्वागत है",
   "welcomeBackSub": "अपनी आध्यात्मिक यात्रा जारी रखने के लिए लॉगिन करें",
-  "registerTitle": "स्वागत है",
+  "registerTitle": "अपना खाता बनाएँ",
   "registerSub": "अपनी ब्रज यात्रा शुरू करने के लिए खाता बनाएँ",
   "tabLogin": "लॉगिन",
   "tabRegister": "रजिस्टर",
@@ -1154,5 +1154,10 @@
   "walletBonusIn": "+{bonus} बोनस में {days} दिन बाकी",
   "walletFilterAll": "सभी",
   "walletFilterIn": "कमाए",
-  "walletFilterOut": "खर्च"
+  "walletFilterOut": "खर्च",
+  "regStepDetails": "आपकी जानकारी",
+  "regStepVerify": "सत्यापन",
+  "regPerkCoins": "स्वागत सिक्के",
+  "regPerkSeva": "सेवा और ठहरना बुक करें",
+  "regPerkFamily": "परिवार की सुरक्षा"
 }

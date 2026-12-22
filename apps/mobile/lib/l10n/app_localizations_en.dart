@@ -651,7 +651,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeBackSub => 'Login to continue your spiritual journey';
 
   @override
-  String get registerTitle => 'Welcome';
+  String get registerTitle => 'Create your account';
 
   @override
   String get registerSub => 'Create an account to begin your Braj journey';
@@ -3710,4 +3710,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walletFilterOut => 'Spent';
+
+  @override
+  String get regStepDetails => 'Your details';
+
+  @override
+  String get regStepVerify => 'Verify';
+
+  @override
+  String get regPerkCoins => 'Welcome coins';
+
+  @override
+  String get regPerkSeva => 'Book seva & stays';
+
+  @override
+  String get regPerkFamily => 'Family safety';
 }

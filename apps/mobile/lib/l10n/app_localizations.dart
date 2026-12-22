@@ -1302,7 +1302,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Welcome'**
+  /// **'Create your account'**
   String get registerTitle;
 
   /// No description provided for @registerSub.
@@ -7022,6 +7022,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spent'**
   String get walletFilterOut;
+
+  /// No description provided for @regStepDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get regStepDetails;
+
+  /// No description provided for @regStepVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get regStepVerify;
+
+  /// No description provided for @regPerkCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome coins'**
+  String get regPerkCoins;
+
+  /// No description provided for @regPerkSeva.
+  ///
+  /// In en, this message translates to:
+  /// **'Book seva & stays'**
+  String get regPerkSeva;
+
+  /// No description provided for @regPerkFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family safety'**
+  String get regPerkFamily;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

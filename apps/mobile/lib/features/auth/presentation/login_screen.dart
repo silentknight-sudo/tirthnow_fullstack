@@ -164,6 +164,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   _error = null;
                                 }),
                         ),
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeOutCubic,
+                          child: _register
+                              ? Padding(
+                                  padding: const EdgeInsets.only(top: 16),
+                                  child: Column(
+                                    children: [
+                                      _Steps(verify: _challenge != null),
+                                      if (_challenge == null) ...[
+                                        const SizedBox(height: 14),
+                                        const _Perks(),
+                                      ],
+                                    ],
+                                  ),
+                                )
+                              : const SizedBox(width: double.infinity),
+                        ),
                         const SizedBox(height: 18),
                         AnimatedSwitcher(
                           duration: const Duration(milliseconds: 380),
@@ -656,6 +674,143 @@ class _Ornamented extends StatelessWidget {
         const SizedBox(width: 8),
         orn(true),
       ],
+    );
+  }
+}
+
+/// Register progress: 1 details → 2 verify.
+class _Steps extends StatelessWidget {
+  const _Steps({required this.verify});
+
+  final bool verify;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    Widget dot(int n, String label, bool on, bool done) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 300),
+          width: 26,
+          height: 26,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: on ? TnColors.saffron : const Color(0xFFF3ECE2),
+          ),
+          child: done
+              ? const Icon(Icons.check_rounded, size: 16, color: Colors.white)
+              : Text(
+                  '$n',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13,
+                    color: on ? Colors.white : TnColors.muted,
+                  ),
+                ),
+        ),
+        const SizedBox(width: 6),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 12.5,
+            fontWeight: FontWeight.w700,
+            color: on ? TnColors.navy : TnColors.muted,
+          ),
+        ),
+      ],
+    );
+    return Row(
+      children: [
+        dot(1, l.regStepDetails, true, verify),
+        Expanded(
+          child: Container(
+            height: 3,
+            margin: const EdgeInsets.symmetric(horizontal: 8),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF3ECE2),
+              borderRadius: BorderRadius.circular(2),
+            ),
+            alignment: Alignment.centerLeft,
+            child: AnimatedFractionallySizedBox(
+              duration: const Duration(milliseconds: 450),
+              curve: Curves.easeOutCubic,
+              widthFactor: verify ? 1 : 0.15,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: TnColors.saffron,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+          ),
+        ),
+        dot(2, l.regStepVerify, verify, false),
+      ],
+    );
+  }
+}
+
+/// Three reasons to sign up, popping in one after another.
+class _Perks extends StatelessWidget {
+  const _Perks();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final items = [
+      (Icons.toll_rounded, l.regPerkCoins, const Color(0xFFE07A2E), const Color(0xFFFFF1E2)),
+      (Icons.temple_hindu_rounded, l.regPerkSeva, const Color(0xFF2B59C3), const Color(0xFFE8EEFB)),
+      (
+        Icons.family_restroom_rounded,
+        l.regPerkFamily,
+        const Color(0xFF2F7D5B),
+        const Color(0xFFE6F4EC),
+      ),
+    ];
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, (icon, label, fg, bg)) in items.indexed) ...[
+            if (i > 0) const SizedBox(width: 8),
+            Expanded(
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: 1),
+                duration: Duration(milliseconds: 450 + 140 * i),
+                curve: Curves.easeOutBack,
+                builder: (_, v, c) => Transform.scale(
+                  scale: 0.7 + 0.3 * v,
+                  child: Opacity(opacity: v.clamp(0, 1), child: c),
+                ),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+                  decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(14)),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(icon, color: fg, size: 22),
+                      const SizedBox(height: 4),
+                      Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: fg,
+                          height: 1.2,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

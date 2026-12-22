@@ -283,7 +283,7 @@
   "brandTagline": "हर तीर्थ, आपके साथ",
   "welcomeBack": "Welcome back",
   "welcomeBackSub": "Login to continue your spiritual journey",
-  "registerTitle": "Welcome",
+  "registerTitle": "Create your account",
   "registerSub": "Create an account to begin your Braj journey",
   "tabLogin": "Login",
   "tabRegister": "Register",
@@ -1748,5 +1748,10 @@
         "type": "int"
       }
     }
-  }
+  },
+  "regStepDetails": "Your details",
+  "regStepVerify": "Verify",
+  "regPerkCoins": "Welcome coins",
+  "regPerkSeva": "Book seva & stays",
+  "regPerkFamily": "Family safety"
 }

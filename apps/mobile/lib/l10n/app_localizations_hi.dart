@@ -651,7 +651,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get welcomeBackSub => 'अपनी आध्यात्मिक यात्रा जारी रखने के लिए लॉगिन करें';
 
   @override
-  String get registerTitle => 'स्वागत है';
+  String get registerTitle => 'अपना खाता बनाएँ';
 
   @override
   String get registerSub => 'अपनी ब्रज यात्रा शुरू करने के लिए खाता बनाएँ';
@@ -3700,4 +3700,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get walletFilterOut => 'खर्च';
+
+  @override
+  String get regStepDetails => 'आपकी जानकारी';
+
+  @override
+  String get regStepVerify => 'सत्यापन';
+
+  @override
+  String get regPerkCoins => 'स्वागत सिक्के';
+
+  @override
+  String get regPerkSeva => 'सेवा और ठहरना बुक करें';
+
+  @override
+  String get regPerkFamily => 'परिवार की सुरक्षा';
 }
