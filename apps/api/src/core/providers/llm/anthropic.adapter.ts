@@ -86,7 +86,10 @@ export class AnthropicLlmAdapter implements LlmProvider {
           }
         : {}),
       output_config: {
-        effort: req.effort ?? (req.tier === 'cheap' ? 'low' : 'medium'),
+        effort:
+          req.effort === 'minimal'
+            ? 'low'
+            : (req.effort ?? (req.tier === 'cheap' ? 'low' : 'medium')),
         ...(req.jsonSchema
           ? { format: { type: 'json_schema' as const, schema: req.jsonSchema } }
           : {}),

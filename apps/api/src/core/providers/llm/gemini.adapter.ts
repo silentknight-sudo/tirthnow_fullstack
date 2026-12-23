@@ -42,6 +42,9 @@ const toolName = (id: string): string => id.split('#')[0] ?? id;
 /** Tried after the configured models (both available to new keys in Nov 2026). */
 const FALLBACK_MODELS = ['gemini-3-flash-preview', 'gemini-3.1-flash-lite'];
 
+/** Time allowed for a model to start answering before the next one is tried. */
+const FIRST_BYTE_MS = 20_000;
+
 class ModelUnavailableError extends Error {
   constructor(
     readonly status: number,
@@ -149,16 +152,25 @@ export class GeminiLlmAdapter implements LlmProvider {
 
   private async post(path: string, req: LlmRequest): Promise<Response> {
     let res: Response;
+    // A model that has not started answering in 20 s is overloaded: give up on
+    // it so the next model is tried, instead of the pilgrim waiting two minutes.
+    const firstByte = new AbortController();
+    const timer = setTimeout(() => {
+      firstByte.abort();
+    }, FIRST_BYTE_MS);
     try {
       res = await fetch(`${BASE}/${path}`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-goog-api-key': this.apiKey },
-        body: JSON.stringify(this.body(req)),
-        signal: AbortSignal.timeout(120_000),
+        body: JSON.stringify(this.body(req, path.split(':')[0] ?? '')),
+        signal: AbortSignal.any([firstByte.signal, AbortSignal.timeout(120_000)]),
       });
     } catch (err) {
+      if (firstByte.signal.aborted) throw new ModelUnavailableError(504, 'no response in time');
       this.logger.warn({ err }, 'Gemini API unreachable');
       throw new ProviderUnavailableError('gemini');
+    } finally {
+      clearTimeout(timer);
     }
     // 404: model retired for this key; 429 / 5xx: quota or overload.
     if (res.status === 404 || res.status === 429 || res.status >= 500) {
@@ -168,7 +180,9 @@ export class GeminiLlmAdapter implements LlmProvider {
     return res;
   }
 
-  private body(req: LlmRequest): Record<string, unknown> {
+  private body(req: LlmRequest, model = ''): Record<string, unknown> {
+    // Only the Flash models think at "minimal"; Pro models take "low" instead.
+    const effort = req.effort === 'minimal' && model.includes('pro') ? 'low' : req.effort;
     return {
       systemInstruction: { parts: [{ text: req.system }] },
       contents: req.messages.map(toContent),
@@ -189,7 +203,7 @@ export class GeminiLlmAdapter implements LlmProvider {
         maxOutputTokens: req.maxTokens ?? (req.tier === 'cheap' ? 2_000 : 16_000),
         // Gemini 3 thinks at "high" by default, which adds seconds before the
         // first token. Low is plenty for a travel guide; callers can ask for more.
-        thinkingConfig: { thinkingLevel: req.effort ?? 'low' },
+        thinkingConfig: { thinkingLevel: effort ?? 'low' },
         ...(req.jsonSchema
           ? { responseMimeType: 'application/json', responseJsonSchema: req.jsonSchema }
           : {}),

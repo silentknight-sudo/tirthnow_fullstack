@@ -75,10 +75,59 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
 
   /// The server voice speaks English and Hindi; other languages use the phone's voice.
   static bool _serverVoice(String lang) => lang == 'en' || lang == 'hi';
+
+  /// Phone speech rate: 0.5 is the platform default and sounds rushed for
+  /// Hindi and long temple names, so read a little slower.
+  static const _rate = 0.42;
+
+  /// The language a piece of text is actually written in, from its script, so
+  /// English sentences get an English voice and Hindi ones a Hindi voice even
+  /// when the answer mixes both. Latin text is English; [fallback] breaks ties
+  /// between languages that share a script (Hindi / Marathi).
+  static String _langOf(String text, String fallback) {
+    final counts = <String, int>{};
+    for (final r in text.runes) {
+      final l = switch (r) {
+        >= 0x0900 && <= 0x097F => fallback == 'mr' ? 'mr' : 'hi',
+        >= 0x0980 && <= 0x09FF => 'bn',
+        >= 0x0A00 && <= 0x0A7F => 'pa',
+        >= 0x0A80 && <= 0x0AFF => 'gu',
+        >= 0x0B00 && <= 0x0B7F => 'or',
+        >= 0x0B80 && <= 0x0BFF => 'ta',
+        >= 0x0C00 && <= 0x0C7F => 'te',
+        >= 0x0C80 && <= 0x0CFF => 'kn',
+        >= 0x0D00 && <= 0x0D7F => 'ml',
+        (>= 0x41 && <= 0x5A) || (>= 0x61 && <= 0x7A) => 'en',
+        _ => null,
+      };
+      if (l != null) counts[l] = (counts[l] ?? 0) + 1;
+    }
+    if (counts.isEmpty) return fallback;
+    final native = counts.entries
+        .where((e) => e.key != 'en')
+        .fold<MapEntry<String, int>?>(
+          null,
+          (best, e) => best == null || e.value > best.value ? e : best,
+        );
+    // Any real amount of Indic script wins: names in English inside a Hindi
+    // sentence should not switch the voice to English.
+    if (native != null && native.value >= (counts['en'] ?? 0) * 0.3) return native.key;
+    return 'en';
+  }
+
+  /// Strips what should not be read aloud: markdown, links, citation marks, emoji.
+  static String _speakable(String text) => text
+      .replaceAll(RegExp(r'\(https?://[^)]*\)'), '')
+      .replaceAll(RegExp(r'https?://\S+'), '')
+      .replaceAll(RegExp(r'\[\d+\]'), '')
+      .replaceAll(RegExp(r'[*#_`>\[\]|~]'), '')
+      .replaceAll(RegExp(r'[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]', unicode: true), '')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
   // Speak-as-you-stream: finished sentences are voiced while the rest of the
   // answer is still arriving. Server audio is requested as soon as a
   // sentence is queued, so the next clip is usually ready when one ends.
-  final _speechQueue = <({String text, Future<String>? url})>[];
+  final _speechQueue = <({String text, String lang, Future<String>? url})>[];
   int _spokenUpTo = 0;
   bool _streamSpeak = false;
   bool _queueRunning = false;
@@ -128,10 +177,10 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   /// Speaks with the phone's own voice; false when the device has none.
   Future<bool> _speakOnDevice(String text, String lang) async {
     try {
-      final tag = _langTag(lang);
+      final tag = _langTag(_langOf(text, lang));
       final ok = await _tts.isLanguageAvailable(tag);
       await _tts.setLanguage(ok == true ? tag : 'en-IN');
-      await _tts.setSpeechRate(0.48);
+      await _tts.setSpeechRate(_rate);
       await _tts.awaitSpeakCompletion(false);
       _ttsActive = true;
       _lastSpoken = text;
@@ -182,7 +231,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     });
     _scrollDown();
     // Voice question in the app language: start talking at the first sentence.
-    _streamSpeak = _autoSpeak && _lastWasVoice && _voiceLang == null;
+    _streamSpeak = _autoSpeak && _lastWasVoice;
     _spokenUpTo = 0;
     if (_streamSpeak) {
       _speechGen++;
@@ -193,7 +242,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
       await _ensureSession();
       final done = Completer<void>();
       _sub = _ai
-          .ask(_sessionId!, q, replyLang: _answerLang)
+          .ask(_sessionId!, q, replyLang: _answerLang ?? (_lastWasVoice ? _voiceLang : null))
           .listen(
             (e) {
               switch (e) {
@@ -271,15 +320,12 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     }
     if (cut == 0) return;
     _spokenUpTo += cut;
-    final text = pending
-        .substring(0, cut)
-        .replaceAll(RegExp(r'[*#_`>\[\]]'), '')
-        .replaceAll(RegExp(r'\(https?://[^)]*\)'), '')
-        .trim();
+    final text = _speakable(pending.substring(0, cut));
     if (text.isEmpty) return;
-    final lang = _speechLang;
+    final lang = _langOf(text, _speechLang);
     _speechQueue.add((
       text: text,
+      lang: lang,
       url: _human && _serverVoice(lang) ? _ai.speak(text, lang) : null,
     ));
     _lastSpoken = _streaming;
@@ -289,7 +335,6 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   Future<void> _runSpeechQueue() async {
     _queueRunning = true;
     final gen = _speechGen;
-    final lang = _speechLang;
     if (mounted) setState(() => _speaking = true);
     try {
       Future<bool>? preloaded;
@@ -324,10 +369,10 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
           }
         }
         if (!played && gen == _speechGen) {
-          final tag = _langTag(lang);
+          final tag = _langTag(item.lang);
           final ok = await _tts.isLanguageAvailable(tag);
           await _tts.setLanguage(ok == true ? tag : 'en-IN');
-          await _tts.setSpeechRate(0.5);
+          await _tts.setSpeechRate(_rate);
           await _tts.awaitSpeakCompletion(true);
           _ttsActive = true;
           await _tts.speak(item.text);
@@ -346,22 +391,28 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     setState(() => _speaking = true);
     // Voice translation: hear the answer in the chosen language. If the
     // translation service is unavailable, speak the original answer.
-    var spoken = text;
+    var spoken = _speakable(text);
     try {
-      if (_answerLang == null) spoken = await _ai.translate(text, lang);
+      // Translate only when the answer is not already in the wanted language.
+      if (_answerLang == null && _langOf(spoken, lang) != lang) {
+        spoken = _speakable(await _ai.translate(spoken, lang));
+      }
     } on Object {
-      spoken = text;
+      spoken = _speakable(text);
     }
+    final spokenLang = _langOf(spoken, lang);
     // Human voice (ElevenLabs) when the server has it; otherwise the phone's
     // own voice first, and the server voice only if the phone has none.
     final human = await ref.read(humanVoiceProvider.future);
-    if ((!human || !_serverVoice(lang)) && await _speakOnDevice(spoken, lang)) return;
+    if ((!human || !_serverVoice(spokenLang)) && await _speakOnDevice(spoken, spokenLang)) {
+      return;
+    }
     try {
-      final url = await _ai.speak(spoken, lang);
+      final url = await _ai.speak(spoken, spokenLang);
       _ttsActive = false;
       await _player.play(UrlSource(url));
     } on Object catch (e) {
-      if (human && await _speakOnDevice(spoken, lang)) return;
+      if (human && await _speakOnDevice(spoken, spokenLang)) return;
       if (mounted) {
         setState(() => _speaking = false);
         showSnack(context, errorText(context, e));

@@ -41,7 +41,7 @@ export interface LlmRequest {
   jsonSchema?: Record<string, unknown>;
   maxTokens?: number;
   /** Depth vs. cost; defaults per tier. */
-  effort?: 'low' | 'medium' | 'high';
+  effort?: 'minimal' | 'low' | 'medium' | 'high';
 }
 
 export type LlmStopReason = 'end' | 'tool_use' | 'max_tokens' | 'refusal';

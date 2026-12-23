@@ -86,6 +86,27 @@ interface CachedAnswer {
   citations: AiCitation[];
 }
 
+const KNOWLEDGE_DEADLINE_MS = 1_500;
+
+/** Resolves with [fallback] if [p] fails or takes longer than [ms]. */
+function withDeadline<T>(p: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise((resolve) => {
+    const t = setTimeout(() => {
+      resolve(fallback);
+    }, ms);
+    p.then(
+      (v) => {
+        clearTimeout(t);
+        resolve(v);
+      },
+      () => {
+        clearTimeout(t);
+        resolve(fallback);
+      },
+    );
+  });
+}
+
 @Injectable()
 export class ChatService {
   private readonly logger = new Logger(ChatService.name);
@@ -202,9 +223,13 @@ export class ChatService {
         );
       };
       const [sources, history, priorCount] = await Promise.all([
-        this.knowledge
-          .search(question, { cityId: p.session.cityId })
-          .then((found) => [...localSources(question), ...found].slice(0, 8)),
+        // The knowledge search (embeddings + vector query) gets 1.5 s; after that
+        // the answer starts with the offline guide's sources alone.
+        withDeadline(
+          this.knowledge.search(question, { cityId: p.session.cityId }),
+          KNOWLEDGE_DEADLINE_MS,
+          [],
+        ).then((found) => [...localSources(question), ...found].slice(0, 8)),
         this.history(p.session.id, p.userMessage.id),
         this.prisma.chatMessage.count({
           where: { sessionId: p.session.id, id: { not: p.userMessage.id } },
@@ -255,7 +280,9 @@ export class ChatService {
               system,
               messages,
               tools: round < MAX_TOOL_ROUNDS ? AI_TOOLS : [],
-              maxTokens: 4_000,
+              // Short spoken answers: little thinking, so the first words come quickly.
+              maxTokens: 1_500,
+              effort: 'minimal',
             },
             (delta) => {
               if (g.gate === 'on') emit('token', { text: delta });
