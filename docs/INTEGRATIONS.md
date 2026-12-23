@@ -140,3 +140,8 @@ website (`apps/website/lib/legal.ts`, pages under `/legal/<doc>/`).
 | `REWARD_COIN_VALUE_PAISE` | 1 | Value of one coin at checkout; coins pay at most the platform fee |
 
 Coins cannot yet be spent at checkout; redemption needs a rule for coin value and a ledger entry funded by the platform (see CLIENT_SETUP_TODO).
+
+
+## Guide chat on ElevenLabs (Dec 2026)
+
+`LLM_PROVIDER=elevenlabs` runs the Tirth Guide chat through a text-only ElevenLabs agent (`ELEVENLABS_TEXT_AGENT_ID`, uses `ELEVENLABS_API_KEY`), so no Gemini key is needed. The server sends its own system prompt and sources as a prompt override on each question; tool calls are not used (aarti times only from the sources). Agent: "TirthNow Text Guide (API)", Gemini 3.5 Flash inside ElevenLabs, prompt and text-only overrides allowed.

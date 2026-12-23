@@ -118,6 +118,7 @@ export interface AppConfig {
       model: string;
       agentId: string | undefined;
       panditAgentId: string | undefined;
+      textAgentId: string | undefined;
     };
     visionProvider: Env['VISION_PROVIDER'];
     googleApiKey: string | undefined;
@@ -273,6 +274,7 @@ export function loadConfig(source: NodeJS.ProcessEnv): AppConfig {
         model: e.ELEVENLABS_MODEL,
         agentId: e.ELEVENLABS_AGENT_ID,
         panditAgentId: e.ELEVENLABS_PANDIT_AGENT_ID,
+        textAgentId: e.ELEVENLABS_TEXT_AGENT_ID,
       },
       visionProvider: e.VISION_PROVIDER,
       googleApiKey: e.GOOGLE_CLOUD_API_KEY,

@@ -115,7 +115,7 @@ export const envSchema = z
     MUX_WEBHOOK_SECRET: optionalString,
     MODERATION_PROVIDER: z.enum(['mock', 'llm']).default('mock'),
 
-    LLM_PROVIDER: z.enum(['mock', 'anthropic', 'gemini']).default('mock'),
+    LLM_PROVIDER: z.enum(['mock', 'anthropic', 'gemini', 'elevenlabs']).default('mock'),
     GEMINI_API_KEY: optionalString,
     GEMINI_MODEL_DEFAULT: z.string().default('gemini-3-flash-preview'),
     GEMINI_MODEL_CHEAP: z.string().default('gemini-3.1-flash-lite'),
@@ -140,6 +140,8 @@ export const envSchema = z
     /** ElevenLabs Conversational AI agent for the live voice call; empty = feature off. */
     ELEVENLABS_AGENT_ID: optionalString,
     ELEVENLABS_PANDIT_AGENT_ID: optionalString,
+    /** Text-only agent that answers the Tirth Guide chat when LLM_PROVIDER=elevenlabs. */
+    ELEVENLABS_TEXT_AGENT_ID: optionalString,
     VISION_PROVIDER: z.enum(['mock', 'google']).default('mock'),
     GOOGLE_CLOUD_API_KEY: optionalString,
     AI_DAILY_QUOTA_GUEST: z.coerce.number().int().min(0).default(10),
@@ -241,6 +243,11 @@ export const envSchema = z
     const requires: [boolean, string, (keyof typeof env)[]][] = [
       [env.LLM_PROVIDER === 'anthropic', 'LLM_PROVIDER=anthropic', ['ANTHROPIC_API_KEY']],
       [env.LLM_PROVIDER === 'gemini', 'LLM_PROVIDER=gemini', ['GEMINI_API_KEY']],
+      [
+        env.LLM_PROVIDER === 'elevenlabs',
+        'LLM_PROVIDER=elevenlabs',
+        ['ELEVENLABS_API_KEY', 'ELEVENLABS_TEXT_AGENT_ID'],
+      ],
       [env.EMBEDDING_PROVIDER === 'openai', 'EMBEDDING_PROVIDER=openai', ['OPENAI_API_KEY']],
       [env.STT_PROVIDER === 'google', 'STT_PROVIDER=google', ['GOOGLE_CLOUD_API_KEY']],
       [env.TTS_PROVIDER === 'google', 'TTS_PROVIDER=google', ['GOOGLE_CLOUD_API_KEY']],

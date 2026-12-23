@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { APP_CONFIG, type AppConfig } from '../../config';
 import { AnthropicLlmAdapter } from './anthropic.adapter';
+import { ElevenLabsLlmAdapter } from './elevenlabs.adapter';
 import { GeminiLlmAdapter } from './gemini.adapter';
 import { LLM_PROVIDER } from './llm.provider';
 import { MockLlmAdapter } from './mock.adapter';
@@ -16,7 +17,9 @@ import { MockLlmAdapter } from './mock.adapter';
           ? new AnthropicLlmAdapter(config)
           : config.ai.llmProvider === 'gemini'
             ? new GeminiLlmAdapter(config)
-            : mock,
+            : config.ai.llmProvider === 'elevenlabs'
+              ? new ElevenLabsLlmAdapter(config)
+              : mock,
     },
   ],
   exports: [LLM_PROVIDER, MockLlmAdapter],
