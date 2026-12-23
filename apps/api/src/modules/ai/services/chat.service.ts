@@ -107,6 +107,7 @@ function withDeadline<T>(p: Promise<T>, ms: number, fallback: T): Promise<T> {
   });
 }
 
+// Timing answers change every day, so they are never served from the answer cache.
 const TIMING_RE =
   /aart?i|darshan|timing|time|open|close|khul|band|samay|baje|कब|समय|आरती|दर्शन|खुल|बंद|बजे/i;
 const NAME_STOP = new Set(['shri', 'sri', 'temple', 'mandir', 'the', 'ji', 'श्री', 'मंदिर', 'जी']);
@@ -263,7 +264,11 @@ export class ChatService {
       ]);
 
       const key = cacheKey(question, p.session.cityId, p.lang) + (p.replyLang ?? '');
-      if (priorCount === 0 && this.config.ai.responseCacheSeconds > 0) {
+      if (
+        priorCount === 0 &&
+        !TIMING_RE.test(question) &&
+        this.config.ai.responseCacheSeconds > 0
+      ) {
         const hit = await this.cache.get<CachedAnswer>(key);
         if (hit) {
           await gated;
@@ -370,6 +375,7 @@ export class ChatService {
       await this.finish(user, p, answer, emit, false);
       if (
         priorCount === 0 &&
+        !TIMING_RE.test(question) &&
         toolLog.length === 0 &&
         !flagged &&
         this.config.ai.responseCacheSeconds > 0
