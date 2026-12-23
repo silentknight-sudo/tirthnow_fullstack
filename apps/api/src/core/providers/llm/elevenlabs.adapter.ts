@@ -9,7 +9,7 @@ const FIRST_TOKEN_MS = 20_000;
 const TOTAL_MS = 90_000;
 
 const NO_TOOLS = `
-You have no tools in this chat. Use only the SOURCES above for facts; never invent aarti or darshan times, prices or phone numbers. If a time is not in the SOURCES, say it is on the temple's page in the TirthNow app.`;
+You have no tools in this chat. Use only the SOURCES and TEMPLE TIMINGS above for facts; never invent aarti, darshan or opening times, prices or phone numbers. If a time is not listed there, say it is not published yet and suggest the temple's page in the TirthNow app.`;
 
 /**
  * Text chat through an ElevenLabs agent (ELEVENLABS_TEXT_AGENT_ID) in text-only

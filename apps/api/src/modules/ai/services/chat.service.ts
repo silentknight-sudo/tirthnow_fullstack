@@ -14,7 +14,7 @@ import {
   MODERATION_PROVIDER,
   type ModerationProvider,
 } from '../../../core/providers';
-import { istDate } from '../../../core/time';
+import { addDays, istDate } from '../../../core/time';
 import { CatalogFacade } from '../../catalog';
 import { type CreateChatSessionDto, type ReplyLang } from '../dto/ai.dto';
 import { AI_TOOLS, AiToolsService } from './ai-tools';
@@ -105,6 +105,32 @@ function withDeadline<T>(p: Promise<T>, ms: number, fallback: T): Promise<T> {
       },
     );
   });
+}
+
+const TIMING_RE =
+  /aart?i|darshan|timing|time|open|close|khul|band|samay|baje|कब|समय|आरती|दर्शन|खुल|बंद|बजे/i;
+const NAME_STOP = new Set(['shri', 'sri', 'temple', 'mandir', 'the', 'ji', 'श्री', 'मंदिर', 'जी']);
+
+function norm(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+/** Opening hours JSON ({ daily: [["07:00","12:00"], ...], note }) as one line. */
+function hoursText(h: unknown): string {
+  if (!h || typeof h !== 'object') return 'not published.';
+  const o = h as { daily?: unknown; note?: unknown };
+  const parts: string[] = [];
+  if (Array.isArray(o.daily)) {
+    const ranges = o.daily
+      .filter((r): r is [string, string] => Array.isArray(r) && r.length === 2)
+      .map(([a, b]) => `${a}–${b}`);
+    if (ranges.length) parts.push(`${ranges.join(', ')} IST daily`);
+  }
+  if (typeof o.note === 'string' && o.note) parts.push(o.note);
+  return parts.length ? parts.join('. ') : 'not published.';
 }
 
 @Injectable()
@@ -266,7 +292,9 @@ export class ChatService {
         }
       }
 
-      const system = await this.systemPrompt(p.session, p.lang, sources, p.replyLang);
+      const system =
+        (await this.systemPrompt(p.session, p.lang, sources, p.replyLang)) +
+        (await this.templeTimings(question, p.lang));
       const messages: LlmMessage[] = [...history, { role: 'user', text: question }];
       const toolLog: { name: string; input: unknown; output: string }[] = [];
       let text = '';
@@ -442,7 +470,7 @@ export class ChatService {
 You are the Tirth Now guide for pilgrims and travellers visiting temples and tirthas across India, with the most detailed knowledge of Braj: Mathura, Vrindavan, Govardhan, Barsana, Nandgaon and Gokul. For routes, say how to reach by air, train and road from the SOURCES.
 Answer in ${replyLang ? `${LANG_NAMES[replyLang]}, in its own script, whatever language the question is in` : lang === 'hi' ? 'Hindi (Devanagari), or Hinglish if the traveller writes in Hinglish' : 'English, switching to Hindi if the traveller writes in Hindi'}. Talk like a friendly, knowledgeable companion in a natural conversation: warm, direct and practical. Start with the answer in the first sentence, then add only what helps. Use short, natural sentences that sound good read aloud; avoid headings, tables and long lists unless asked. Keep most replies to 2-5 sentences, and offer one short follow-up when useful. Remember what was said earlier in the conversation.
 
-Aarti and darshan times: state only times returned by get_aarti_schedule for the specific temple and date. If it returns nothing, say the time is not published and suggest checking with the temple. Never estimate or recall times from memory; they change by season and festival.
+Aarti and darshan times: state only times returned by get_aarti_schedule or listed under TEMPLE TIMINGS FROM THE TEMPLE CALENDAR, for the specific temple and date. When TEMPLE TIMINGS are given, answer with them directly. If it returns nothing, say the time is not published and suggest checking with the temple. Never estimate or recall times from memory; they change by season and festival.
 Facts about temples, stories and customs: use the SOURCES below and cite them inline as [n]. If the sources do not cover a question, say so briefly rather than guessing.
 For weather questions use get_weather. In an emergency, tell the traveller to press SOS in the app or call 112.
 Today is ${istDate(new Date())} (IST).${city ? ` The traveller is in or planning ${city.name}.` : ''}`,
@@ -456,6 +484,62 @@ Today is ${istDate(new Date())} (IST).${city ? ` The traveller is in or planning
         : 'SOURCES: none found for this question.',
     );
     return parts.join('\n\n');
+  }
+
+  /**
+   * When the question asks about timings, the matching temples' aarti times
+   * (today, or tomorrow if asked) and opening hours come straight from the
+   * database, so the guide can answer even when the model cannot call tools.
+   */
+  private async templeTimings(question: string, lang: Lang): Promise<string> {
+    if (!TIMING_RE.test(question)) return '';
+    try {
+      const [en, hi] = await Promise.all([
+        this.catalog.temples({}, 'en'),
+        this.catalog.temples({}, 'hi'),
+      ]);
+      const q = norm(question);
+      const scored = en
+        .map((t) => {
+          const names = [t.name, hi.find((h) => h.id === t.id)?.name ?? ''];
+          let best = 0;
+          for (const n of names) {
+            const words = norm(n)
+              .split(' ')
+              .filter((w) => w.length >= 3 && !NAME_STOP.has(w));
+            if (!words.length) continue;
+            const hit = words.filter((w) => q.includes(w)).length / words.length;
+            best = Math.max(best, hit);
+          }
+          return { t, best };
+        })
+        .filter((x) => x.best >= 0.5)
+        .sort((a, b) => b.best - a.best)
+        .slice(0, 2);
+      if (!scored.length) return '';
+      const today = istDate(new Date());
+      const day = /\b(kal|tomorrow)\b|कल/i.test(question) ? addDays(today, 1) : today;
+      const blocks = await Promise.all(
+        scored.map(async ({ t }) => {
+          const [aarti, hours] = await Promise.all([
+            this.catalog.aartiInstances([t.id], day, day, lang),
+            this.catalog.templeHours(t.id),
+          ]);
+          const lines = aarti.map(
+            (a) => `  ${a.name}: ${a.localTime} IST${a.isLiveStreamed ? ' (live-streamed)' : ''}`,
+          );
+          return [
+            `${t.name} (${day}):`,
+            lines.length ? `  Aarti:\n${lines.join('\n')}` : '  Aarti: not published for this day.',
+            `  Opening hours: ${hoursText(hours)}`,
+          ].join('\n');
+        }),
+      );
+      return `\n\nTEMPLE TIMINGS FROM THE TEMPLE CALENDAR (authoritative; times change by season and festival):\n${blocks.join('\n')}`;
+    } catch (err) {
+      this.logger.warn({ err }, 'temple timings lookup failed');
+      return '';
+    }
   }
 
   private async history(sessionId: string, excludeId: string): Promise<LlmMessage[]> {

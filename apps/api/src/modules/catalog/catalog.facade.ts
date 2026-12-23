@@ -55,6 +55,15 @@ export class CatalogFacade {
     return (await this.prisma.temple.count({ where: { id: templeId, deletedAt: null } })) === 1;
   }
 
+  /** Opening hours as stored for the temple ({ daily: [[open, close], ...], note? }), or null. */
+  async templeHours(templeId: string): Promise<unknown> {
+    const t = await this.prisma.temple.findFirst({
+      where: { id: templeId, deletedAt: null },
+      select: { openingHours: true },
+    });
+    return t?.openingHours ?? null;
+  }
+
   /** Authoritative aarti times (IST dates). */
   aartiInstances(
     templeIds: string[],
