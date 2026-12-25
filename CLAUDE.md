@@ -235,7 +235,7 @@ Do not use plain `prisma migrate dev` to create migrations (it will offer to dro
 
 - Crowd is shown only as High / Moderate / Low everywhere (`features/crowd/data/crowd_level.dart`: `crowdBandOf`, `liveCrowdBand` prefers the live feed); live values say Live or Estimate.
 - Temple page: header image unchanged; below it a compact address row, tappable crowd strip, Directions + Share side by side, then next aarti and the alert toggle.
-- Aarti library (`assets/aarti/aartis.json`): 13 aartis with `deity` (temple optional), deity art from `assets/images/chant/`, sung tracks (ElevenLabs Music) in `assets/aarti/`. The reader highlights and scrolls to the verse being sung (time split by verse length, `Aarti.verseAt`).
+- Aarti library (`assets/aarti/aartis.json`): 13 aartis with `deity` (temple optional), deity art from `assets/images/chant/`, sung tracks (ElevenLabs Music, full 3-minute songs since 25 Dec 2026, AAC 64 kbps) in `assets/aarti/`. The reader highlights and scrolls to the verse being sung (time split by verse length, `Aarti.verseAt`).
 - AI Guide: after a voice question in the app language, finished sentences are spoken while the answer streams (`_feedSpeech` queue; server audio prefetched per sentence, phone TTS fallback).
 - Food menu items have photos: seed MediaAssets with `storageKey demo-reels/food/<key>.jpg`, served from `/demo-media/` by `restaurants.service`.
 
