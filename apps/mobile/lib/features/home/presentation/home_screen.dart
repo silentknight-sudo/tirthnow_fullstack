@@ -115,26 +115,30 @@ class _Header extends StatelessWidget {
           Image.asset('assets/images/logo.png', height: 36),
           const SizedBox(width: 8),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: 'Tirth',
-                        style: TextStyle(color: TnColors.navy),
-                      ),
-                      TextSpan(
-                        text: 'Now',
-                        style: TextStyle(color: TnColors.saffron),
-                      ),
-                    ],
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: 'Tirth',
+                          style: TextStyle(color: TnColors.navy),
+                        ),
+                        TextSpan(
+                          text: 'Now',
+                          style: TextStyle(color: TnColors.saffron),
+                        ),
+                      ],
+                    ),
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, height: 1.1),
                   ),
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, height: 1.1),
-                ),
-                Text(l.tagline, style: const TextStyle(color: TnColors.muted, fontSize: 13)),
-              ],
+                  Text(l.tagline, style: const TextStyle(color: TnColors.muted, fontSize: 13)),
+                ],
+              ),
             ),
           ),
           const _PanditPill(),
