@@ -137,6 +137,8 @@ class _Header extends StatelessWidget {
               ],
             ),
           ),
+          const _PanditPill(),
+          const SizedBox(width: 4),
           const CoinChip(),
           Tooltip(
             message: l.sosTitle,
@@ -172,6 +174,49 @@ class _Header extends StatelessWidget {
   }
 }
 
+/// Top-right header pill: opens the AI Pandit Ji voice call.
+class _PanditPill extends StatelessWidget {
+  const _PanditPill();
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      shape: const StadiumBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: Ink(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(colors: [TnColors.navy, Color(0xFF27508A)]),
+        ),
+        child: InkWell(
+          onTap: () => context.push('/pandit-ai'),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(4, 4, 10, 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: const BoxDecoration(color: TnColors.saffron, shape: BoxShape.circle),
+                  child: const Icon(Icons.self_improvement_rounded, color: Colors.white, size: 15),
+                ),
+                const SizedBox(width: 5),
+                Text(
+                  context.l10n.aiPandit,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 11.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _GuideSearch extends StatelessWidget {
   const _GuideSearch();
 
@@ -190,7 +235,7 @@ class _GuideSearch extends StatelessWidget {
               shadowColor: const Color(0x331C3C6B),
               child: InkWell(
                 customBorder: const StadiumBorder(),
-                onTap: () => context.push('/pandit-ai'),
+                onTap: () => context.go('/guide'),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   child: Row(
@@ -206,43 +251,6 @@ class _GuideSearch extends StatelessWidget {
                         ),
                       ),
                       const Icon(Icons.mic_none_rounded, color: TnColors.navy),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Material(
-            shape: const StadiumBorder(),
-            clipBehavior: Clip.antiAlias,
-            child: Ink(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(colors: [TnColors.navy, Color(0xFF27508A)]),
-              ),
-              child: InkWell(
-                onTap: () => context.go('/guide'),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(7),
-                        decoration: const BoxDecoration(
-                          color: TnColors.saffron,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.self_improvement_rounded,
-                          color: Colors.white,
-                          size: 20,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        l.aiPandit,
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
-                      ),
                     ],
                   ),
                 ),
