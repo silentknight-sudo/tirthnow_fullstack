@@ -2036,3 +2036,55 @@ model Referral {
   @@index([inviterUserId])
   @@map("referrals")
 }
+
+enum CmsStatus {
+  draft
+  published
+  archived
+}
+
+/// Job openings listed on the website careers page (cms module).
+model JobOpening {
+  id               String    @id @default(uuid()) @db.Uuid
+  slug             String    @unique
+  title            String
+  department       String
+  location         String
+  employmentType   String    @map("employment_type")
+  experience       String?
+  salaryRange      String?   @map("salary_range")
+  summary          String
+  descriptionHtml  String    @map("description_html")
+  applyEmail       String?   @map("apply_email")
+  applyUrl         String?   @map("apply_url")
+  status           CmsStatus @default(draft)
+  publishedAt      DateTime? @map("published_at") @db.Timestamptz(3)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([status, publishedAt])
+  @@map("job_openings")
+}
+
+/// Blog posts for the website (cms module). Content is sanitised HTML from the admin editor.
+model BlogPost {
+  id            String    @id @default(uuid()) @db.Uuid
+  slug          String    @unique
+  title         String
+  excerpt       String
+  contentHtml   String    @map("content_html")
+  coverImageUrl String?   @map("cover_image_url")
+  authorName    String    @map("author_name")
+  tags          String[]  @default([])
+  language      String    @default("en")
+  readMinutes   Int       @default(1) @map("read_minutes")
+  seoTitle      String?   @map("seo_title")
+  seoDescription String?  @map("seo_description")
+  status        CmsStatus @default(draft)
+  publishedAt   DateTime? @map("published_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([status, publishedAt])
+  @@map("blog_posts")
+}

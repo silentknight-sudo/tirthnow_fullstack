@@ -215,6 +215,70 @@ export interface paths {
     patch: operations['CatalogAdminController_updateCity'];
     trace?: never;
   };
+  '/v1/admin/cms/jobs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['CmsAdminController_jobs'];
+    put?: never;
+    post: operations['CmsAdminController_createJob'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/cms/jobs/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['CmsAdminController_job'];
+    put?: never;
+    post?: never;
+    delete: operations['CmsAdminController_deleteJob'];
+    options?: never;
+    head?: never;
+    patch: operations['CmsAdminController_updateJob'];
+    trace?: never;
+  };
+  '/v1/admin/cms/posts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['CmsAdminController_posts'];
+    put?: never;
+    post: operations['CmsAdminController_createPost'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/cms/posts/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['CmsAdminController_post'];
+    put?: never;
+    post?: never;
+    delete: operations['CmsAdminController_deletePost'];
+    options?: never;
+    head?: never;
+    patch: operations['CmsAdminController_updatePost'];
+    trace?: never;
+  };
   '/v1/admin/commission-rules': {
     parameters: {
       query?: never;
@@ -1495,6 +1559,72 @@ export interface paths {
       cookie?: never;
     };
     get: operations['CatalogController_cities'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/cms/jobs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Published job openings for the website careers page */
+    get: operations['CmsPublicController_jobs'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/cms/jobs/{slug}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['CmsPublicController_job'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/cms/posts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Published blog posts, newest first (filter by tag or search) */
+    get: operations['CmsPublicController_posts'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/cms/posts/{slug}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['CmsPublicController_post'];
     put?: never;
     post?: never;
     delete?: never;
@@ -5088,6 +5218,63 @@ export interface components {
       /** @example +919876543210 */
       phoneE164?: string;
     };
+    JobDto: {
+      applyEmail?: string;
+      applyUrl?: string;
+      department: string;
+      descriptionHtml: string;
+      /** @enum {string} */
+      employmentType: 'full_time' | 'part_time' | 'contract' | 'internship' | 'freelance';
+      experience?: string;
+      location: string;
+      salaryRange?: string;
+      slug?: string;
+      /** @enum {string} */
+      status?: 'draft' | 'published' | 'archived';
+      summary: string;
+      title: string;
+    };
+    JobListResponse: {
+      data: components['schemas']['JobResponse'][];
+      total: number;
+    };
+    JobPatchDto: {
+      applyEmail?: string;
+      applyUrl?: string;
+      department?: string;
+      descriptionHtml?: string;
+      /** @enum {string} */
+      employmentType?: 'full_time' | 'part_time' | 'contract' | 'internship' | 'freelance';
+      experience?: string;
+      location?: string;
+      salaryRange?: string;
+      slug?: string;
+      /** @enum {string} */
+      status?: 'draft' | 'published' | 'archived';
+      summary?: string;
+      title?: string;
+    };
+    JobResponse: {
+      applyEmail: string | null;
+      applyUrl: string | null;
+      /** Format: date-time */
+      createdAt: string;
+      department: string;
+      descriptionHtml: string;
+      employmentType: string;
+      experience: string | null;
+      id: string;
+      location: string;
+      publishedAt: string | null;
+      salaryRange: string | null;
+      slug: string;
+      /** @enum {string} */
+      status: 'draft' | 'published' | 'archived';
+      summary: string;
+      title: string;
+      /** Format: date-time */
+      updatedAt: string;
+    };
     JoinFamilyGroupDto: {
       /** @example K7P2QX */
       code: string;
@@ -5394,6 +5581,61 @@ export interface components {
        * @description Min 10 chars with a letter and a digit
        */
       password: string;
+    };
+    PostDto: {
+      authorName: string;
+      contentHtml: string;
+      coverImageUrl?: string;
+      excerpt: string;
+      /** @enum {string} */
+      language?: 'en' | 'hi';
+      seoDescription?: string;
+      seoTitle?: string;
+      slug?: string;
+      /** @enum {string} */
+      status?: 'draft' | 'published' | 'archived';
+      tags?: string[];
+      title: string;
+    };
+    PostListResponse: {
+      data: components['schemas']['PostResponse'][];
+      total: number;
+    };
+    PostPatchDto: {
+      authorName?: string;
+      contentHtml?: string;
+      coverImageUrl?: string;
+      excerpt?: string;
+      /** @enum {string} */
+      language?: 'en' | 'hi';
+      seoDescription?: string;
+      seoTitle?: string;
+      slug?: string;
+      /** @enum {string} */
+      status?: 'draft' | 'published' | 'archived';
+      tags?: string[];
+      title?: string;
+    };
+    PostResponse: {
+      authorName: string;
+      contentHtml: string;
+      coverImageUrl: string | null;
+      /** Format: date-time */
+      createdAt: string;
+      excerpt: string;
+      id: string;
+      language: string;
+      publishedAt: string | null;
+      readMinutes: number;
+      seoDescription: string | null;
+      seoTitle: string | null;
+      slug: string;
+      /** @enum {string} */
+      status: 'draft' | 'published' | 'archived';
+      tags: string[];
+      title: string;
+      /** Format: date-time */
+      updatedAt: string;
     };
     PresignUploadDto: {
       /** @example image/jpeg */
@@ -7128,6 +7370,232 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  CmsAdminController_jobs: {
+    parameters: {
+      query?: {
+        status?: 'draft' | 'published' | 'archived';
+        q?: string;
+        tag?: string;
+        limit?: number;
+        offset?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['JobListResponse'];
+        };
+      };
+    };
+  };
+  CmsAdminController_createJob: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['JobDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['JobResponse'];
+        };
+      };
+    };
+  };
+  CmsAdminController_job: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['JobResponse'];
+        };
+      };
+    };
+  };
+  CmsAdminController_deleteJob: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  CmsAdminController_updateJob: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['JobPatchDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['JobResponse'];
+        };
+      };
+    };
+  };
+  CmsAdminController_posts: {
+    parameters: {
+      query?: {
+        status?: 'draft' | 'published' | 'archived';
+        q?: string;
+        tag?: string;
+        limit?: number;
+        offset?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PostListResponse'];
+        };
+      };
+    };
+  };
+  CmsAdminController_createPost: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PostDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PostResponse'];
+        };
+      };
+    };
+  };
+  CmsAdminController_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PostResponse'];
+        };
+      };
+    };
+  };
+  CmsAdminController_deletePost: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  CmsAdminController_updatePost: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PostPatchDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PostResponse'];
+        };
       };
     };
   };
@@ -9189,6 +9657,98 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['CityResponse'][];
+        };
+      };
+    };
+  };
+  CmsPublicController_jobs: {
+    parameters: {
+      query?: {
+        status?: 'draft' | 'published' | 'archived';
+        q?: string;
+        tag?: string;
+        limit?: number;
+        offset?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['JobListResponse'];
+        };
+      };
+    };
+  };
+  CmsPublicController_job: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['JobResponse'];
+        };
+      };
+    };
+  };
+  CmsPublicController_posts: {
+    parameters: {
+      query?: {
+        status?: 'draft' | 'published' | 'archived';
+        q?: string;
+        tag?: string;
+        limit?: number;
+        offset?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PostListResponse'];
+        };
+      };
+    };
+  };
+  CmsPublicController_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PostResponse'];
         };
       };
     };

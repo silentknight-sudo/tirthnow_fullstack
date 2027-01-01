@@ -1,7 +1,9 @@
 'use client';
 
 import {
+  BriefcaseBusiness,
   Building2,
+  Newspaper,
   FileClock,
   Gauge,
   IndianRupee,
@@ -32,6 +34,8 @@ const NAV = [
   { href: '/messages/', label: 'Messages', icon: MessageSquare },
   { href: '/moderation/', label: 'Moderation', icon: ShieldAlert },
   { href: '/temples/', label: 'Temples & aarti', icon: Building2 },
+  { href: '/blog/', label: 'Website blog', icon: Newspaper },
+  { href: '/careers/', label: 'Careers', icon: BriefcaseBusiness },
   { href: '/users/', label: 'Users', icon: Users },
   { href: '/settings/', label: 'App settings', icon: Settings },
   { href: '/audit/', label: 'Audit log', icon: FileClock },

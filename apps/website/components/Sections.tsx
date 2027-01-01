@@ -44,6 +44,8 @@ export function Nav({ c, lang, setLang }: { c: Content; lang: Lang; setLang: (l:
         <a href="#safety">{c.nav.safety}</a>
         <a href="#partners">{c.nav.partners}</a>
         <a href="#faq">{c.nav.faq}</a>
+        <a href="/blog/">{lang === 'hi' ? 'ब्लॉग' : 'Blog'}</a>
+        <a href="/careers/">{lang === 'hi' ? 'करियर' : 'Careers'}</a>
       </nav>
       <div className="nav-actions">
         <a href="/journey/" className="nav-journey">
@@ -806,6 +808,7 @@ export function Footer({ c }: { c: Content }) {
         © {new Date().getFullYear()} Tirth Now. {c.footer.rights} · {c.footer.made}
       </p>
       <p className="muted">
+        <a href="blog/">Blog</a> · <a href="careers/">Careers</a> ·{' '}
         <a href="legal/privacy/">Privacy</a> · <a href="legal/terms/">Terms</a> ·{' '}
         <a href="legal/refund/">Refunds</a> · <a href="legal/grievance/">Grievance</a> ·{' '}
         <a href="legal/deletion/">Delete account</a> · Not affiliated with any temple trust.

@@ -3633,6 +3633,231 @@ class InviteStaffDto {
 }
 
 @immutable
+class JobDto {
+  const JobDto({
+    this.applyEmail,
+    this.applyUrl,
+    required this.department,
+    required this.descriptionHtml,
+    required this.employmentType,
+    this.experience,
+    required this.location,
+    this.salaryRange,
+    this.slug,
+    this.status,
+    required this.summary,
+    required this.title,
+  });
+
+  factory JobDto.fromJson(Map<String, dynamic> json) => JobDto(
+        applyEmail: json['applyEmail'] == null ? null : json['applyEmail'] as String,
+        applyUrl: json['applyUrl'] == null ? null : json['applyUrl'] as String,
+        department: json['department'] as String,
+        descriptionHtml: json['descriptionHtml'] as String,
+        employmentType: json['employmentType'] as String,
+        experience: json['experience'] == null ? null : json['experience'] as String,
+        location: json['location'] as String,
+        salaryRange: json['salaryRange'] == null ? null : json['salaryRange'] as String,
+        slug: json['slug'] == null ? null : json['slug'] as String,
+        status: json['status'] == null ? null : json['status'] as String,
+        summary: json['summary'] as String,
+        title: json['title'] as String,
+      );
+
+  final String? applyEmail;
+  final String? applyUrl;
+  final String department;
+  final String descriptionHtml;
+  /// One of: full_time, part_time, contract, internship, freelance.
+  final String employmentType;
+  final String? experience;
+  final String location;
+  final String? salaryRange;
+  final String? slug;
+  /// One of: draft, published, archived.
+  final String? status;
+  final String summary;
+  final String title;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'applyEmail': ?applyEmail,
+        'applyUrl': ?applyUrl,
+        'department': department,
+        'descriptionHtml': descriptionHtml,
+        'employmentType': employmentType,
+        'experience': ?experience,
+        'location': location,
+        'salaryRange': ?salaryRange,
+        'slug': ?slug,
+        'status': ?status,
+        'summary': summary,
+        'title': title,
+      };
+}
+
+@immutable
+class JobListResponse {
+  const JobListResponse({
+    required this.data,
+    required this.total,
+  });
+
+  factory JobListResponse.fromJson(Map<String, dynamic> json) => JobListResponse(
+        data: (json['data'] as List<dynamic>).map((dynamic x) => JobResponse.fromJson(_map(x))).toList(),
+        total: json['total'] as num,
+      );
+
+  final List<JobResponse> data;
+  final num total;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'data': data.map((x) => x.toJson()).toList(),
+        'total': total,
+      };
+}
+
+@immutable
+class JobPatchDto {
+  const JobPatchDto({
+    this.applyEmail,
+    this.applyUrl,
+    this.department,
+    this.descriptionHtml,
+    this.employmentType,
+    this.experience,
+    this.location,
+    this.salaryRange,
+    this.slug,
+    this.status,
+    this.summary,
+    this.title,
+  });
+
+  factory JobPatchDto.fromJson(Map<String, dynamic> json) => JobPatchDto(
+        applyEmail: json['applyEmail'] == null ? null : json['applyEmail'] as String,
+        applyUrl: json['applyUrl'] == null ? null : json['applyUrl'] as String,
+        department: json['department'] == null ? null : json['department'] as String,
+        descriptionHtml: json['descriptionHtml'] == null ? null : json['descriptionHtml'] as String,
+        employmentType: json['employmentType'] == null ? null : json['employmentType'] as String,
+        experience: json['experience'] == null ? null : json['experience'] as String,
+        location: json['location'] == null ? null : json['location'] as String,
+        salaryRange: json['salaryRange'] == null ? null : json['salaryRange'] as String,
+        slug: json['slug'] == null ? null : json['slug'] as String,
+        status: json['status'] == null ? null : json['status'] as String,
+        summary: json['summary'] == null ? null : json['summary'] as String,
+        title: json['title'] == null ? null : json['title'] as String,
+      );
+
+  final String? applyEmail;
+  final String? applyUrl;
+  final String? department;
+  final String? descriptionHtml;
+  /// One of: full_time, part_time, contract, internship, freelance.
+  final String? employmentType;
+  final String? experience;
+  final String? location;
+  final String? salaryRange;
+  final String? slug;
+  /// One of: draft, published, archived.
+  final String? status;
+  final String? summary;
+  final String? title;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'applyEmail': ?applyEmail,
+        'applyUrl': ?applyUrl,
+        'department': ?department,
+        'descriptionHtml': ?descriptionHtml,
+        'employmentType': ?employmentType,
+        'experience': ?experience,
+        'location': ?location,
+        'salaryRange': ?salaryRange,
+        'slug': ?slug,
+        'status': ?status,
+        'summary': ?summary,
+        'title': ?title,
+      };
+}
+
+@immutable
+class JobResponse {
+  const JobResponse({
+    this.applyEmail,
+    this.applyUrl,
+    required this.createdAt,
+    required this.department,
+    required this.descriptionHtml,
+    required this.employmentType,
+    this.experience,
+    required this.id,
+    required this.location,
+    this.publishedAt,
+    this.salaryRange,
+    required this.slug,
+    required this.status,
+    required this.summary,
+    required this.title,
+    required this.updatedAt,
+  });
+
+  factory JobResponse.fromJson(Map<String, dynamic> json) => JobResponse(
+        applyEmail: json['applyEmail'] == null ? null : json['applyEmail'] as String,
+        applyUrl: json['applyUrl'] == null ? null : json['applyUrl'] as String,
+        createdAt: json['createdAt'] as String,
+        department: json['department'] as String,
+        descriptionHtml: json['descriptionHtml'] as String,
+        employmentType: json['employmentType'] as String,
+        experience: json['experience'] == null ? null : json['experience'] as String,
+        id: json['id'] as String,
+        location: json['location'] as String,
+        publishedAt: json['publishedAt'] == null ? null : json['publishedAt'] as String,
+        salaryRange: json['salaryRange'] == null ? null : json['salaryRange'] as String,
+        slug: json['slug'] as String,
+        status: json['status'] as String,
+        summary: json['summary'] as String,
+        title: json['title'] as String,
+        updatedAt: json['updatedAt'] as String,
+      );
+
+  final String? applyEmail;
+  final String? applyUrl;
+  final String createdAt;
+  final String department;
+  final String descriptionHtml;
+  final String employmentType;
+  final String? experience;
+  final String id;
+  final String location;
+  final String? publishedAt;
+  final String? salaryRange;
+  final String slug;
+  /// One of: draft, published, archived.
+  final String status;
+  final String summary;
+  final String title;
+  final String updatedAt;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'applyEmail': ?applyEmail,
+        'applyUrl': ?applyUrl,
+        'createdAt': createdAt,
+        'department': department,
+        'descriptionHtml': descriptionHtml,
+        'employmentType': employmentType,
+        'experience': ?experience,
+        'id': id,
+        'location': location,
+        'publishedAt': ?publishedAt,
+        'salaryRange': ?salaryRange,
+        'slug': slug,
+        'status': status,
+        'summary': summary,
+        'title': title,
+        'updatedAt': updatedAt,
+      };
+}
+
+@immutable
 class JoinFamilyGroupDto {
   const JoinFamilyGroupDto({
     required this.code,
@@ -4757,6 +4982,223 @@ class PortalRegisterDto {
         'displayName': displayName,
         'email': email,
         'password': password,
+      };
+}
+
+@immutable
+class PostDto {
+  const PostDto({
+    required this.authorName,
+    required this.contentHtml,
+    this.coverImageUrl,
+    required this.excerpt,
+    this.language,
+    this.seoDescription,
+    this.seoTitle,
+    this.slug,
+    this.status,
+    this.tags,
+    required this.title,
+  });
+
+  factory PostDto.fromJson(Map<String, dynamic> json) => PostDto(
+        authorName: json['authorName'] as String,
+        contentHtml: json['contentHtml'] as String,
+        coverImageUrl: json['coverImageUrl'] == null ? null : json['coverImageUrl'] as String,
+        excerpt: json['excerpt'] as String,
+        language: json['language'] == null ? null : json['language'] as String,
+        seoDescription: json['seoDescription'] == null ? null : json['seoDescription'] as String,
+        seoTitle: json['seoTitle'] == null ? null : json['seoTitle'] as String,
+        slug: json['slug'] == null ? null : json['slug'] as String,
+        status: json['status'] == null ? null : json['status'] as String,
+        tags: json['tags'] == null ? null : (json['tags'] as List<dynamic>).map((dynamic x) => x as String).toList(),
+        title: json['title'] as String,
+      );
+
+  final String authorName;
+  final String contentHtml;
+  final String? coverImageUrl;
+  final String excerpt;
+  /// One of: en, hi.
+  final String? language;
+  final String? seoDescription;
+  final String? seoTitle;
+  final String? slug;
+  /// One of: draft, published, archived.
+  final String? status;
+  final List<String>? tags;
+  final String title;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'authorName': authorName,
+        'contentHtml': contentHtml,
+        'coverImageUrl': ?coverImageUrl,
+        'excerpt': excerpt,
+        'language': ?language,
+        'seoDescription': ?seoDescription,
+        'seoTitle': ?seoTitle,
+        'slug': ?slug,
+        'status': ?status,
+        'tags': ?tags,
+        'title': title,
+      };
+}
+
+@immutable
+class PostListResponse {
+  const PostListResponse({
+    required this.data,
+    required this.total,
+  });
+
+  factory PostListResponse.fromJson(Map<String, dynamic> json) => PostListResponse(
+        data: (json['data'] as List<dynamic>).map((dynamic x) => PostResponse.fromJson(_map(x))).toList(),
+        total: json['total'] as num,
+      );
+
+  final List<PostResponse> data;
+  final num total;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'data': data.map((x) => x.toJson()).toList(),
+        'total': total,
+      };
+}
+
+@immutable
+class PostPatchDto {
+  const PostPatchDto({
+    this.authorName,
+    this.contentHtml,
+    this.coverImageUrl,
+    this.excerpt,
+    this.language,
+    this.seoDescription,
+    this.seoTitle,
+    this.slug,
+    this.status,
+    this.tags,
+    this.title,
+  });
+
+  factory PostPatchDto.fromJson(Map<String, dynamic> json) => PostPatchDto(
+        authorName: json['authorName'] == null ? null : json['authorName'] as String,
+        contentHtml: json['contentHtml'] == null ? null : json['contentHtml'] as String,
+        coverImageUrl: json['coverImageUrl'] == null ? null : json['coverImageUrl'] as String,
+        excerpt: json['excerpt'] == null ? null : json['excerpt'] as String,
+        language: json['language'] == null ? null : json['language'] as String,
+        seoDescription: json['seoDescription'] == null ? null : json['seoDescription'] as String,
+        seoTitle: json['seoTitle'] == null ? null : json['seoTitle'] as String,
+        slug: json['slug'] == null ? null : json['slug'] as String,
+        status: json['status'] == null ? null : json['status'] as String,
+        tags: json['tags'] == null ? null : (json['tags'] as List<dynamic>).map((dynamic x) => x as String).toList(),
+        title: json['title'] == null ? null : json['title'] as String,
+      );
+
+  final String? authorName;
+  final String? contentHtml;
+  final String? coverImageUrl;
+  final String? excerpt;
+  /// One of: en, hi.
+  final String? language;
+  final String? seoDescription;
+  final String? seoTitle;
+  final String? slug;
+  /// One of: draft, published, archived.
+  final String? status;
+  final List<String>? tags;
+  final String? title;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'authorName': ?authorName,
+        'contentHtml': ?contentHtml,
+        'coverImageUrl': ?coverImageUrl,
+        'excerpt': ?excerpt,
+        'language': ?language,
+        'seoDescription': ?seoDescription,
+        'seoTitle': ?seoTitle,
+        'slug': ?slug,
+        'status': ?status,
+        'tags': ?tags,
+        'title': ?title,
+      };
+}
+
+@immutable
+class PostResponse {
+  const PostResponse({
+    required this.authorName,
+    required this.contentHtml,
+    this.coverImageUrl,
+    required this.createdAt,
+    required this.excerpt,
+    required this.id,
+    required this.language,
+    this.publishedAt,
+    required this.readMinutes,
+    this.seoDescription,
+    this.seoTitle,
+    required this.slug,
+    required this.status,
+    required this.tags,
+    required this.title,
+    required this.updatedAt,
+  });
+
+  factory PostResponse.fromJson(Map<String, dynamic> json) => PostResponse(
+        authorName: json['authorName'] as String,
+        contentHtml: json['contentHtml'] as String,
+        coverImageUrl: json['coverImageUrl'] == null ? null : json['coverImageUrl'] as String,
+        createdAt: json['createdAt'] as String,
+        excerpt: json['excerpt'] as String,
+        id: json['id'] as String,
+        language: json['language'] as String,
+        publishedAt: json['publishedAt'] == null ? null : json['publishedAt'] as String,
+        readMinutes: json['readMinutes'] as num,
+        seoDescription: json['seoDescription'] == null ? null : json['seoDescription'] as String,
+        seoTitle: json['seoTitle'] == null ? null : json['seoTitle'] as String,
+        slug: json['slug'] as String,
+        status: json['status'] as String,
+        tags: (json['tags'] as List<dynamic>).map((dynamic x) => x as String).toList(),
+        title: json['title'] as String,
+        updatedAt: json['updatedAt'] as String,
+      );
+
+  final String authorName;
+  final String contentHtml;
+  final String? coverImageUrl;
+  final String createdAt;
+  final String excerpt;
+  final String id;
+  final String language;
+  final String? publishedAt;
+  final num readMinutes;
+  final String? seoDescription;
+  final String? seoTitle;
+  final String slug;
+  /// One of: draft, published, archived.
+  final String status;
+  final List<String> tags;
+  final String title;
+  final String updatedAt;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'authorName': authorName,
+        'contentHtml': contentHtml,
+        'coverImageUrl': ?coverImageUrl,
+        'createdAt': createdAt,
+        'excerpt': excerpt,
+        'id': id,
+        'language': language,
+        'publishedAt': ?publishedAt,
+        'readMinutes': readMinutes,
+        'seoDescription': ?seoDescription,
+        'seoTitle': ?seoTitle,
+        'slug': slug,
+        'status': status,
+        'tags': tags,
+        'title': title,
+        'updatedAt': updatedAt,
       };
 }
 

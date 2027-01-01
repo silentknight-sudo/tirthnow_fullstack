@@ -9,6 +9,7 @@ import { ThrottleModule } from './core/throttle';
 import { AdminModule } from './modules/admin';
 import { AiModule } from './modules/ai';
 import { CatalogModule } from './modules/catalog';
+import { CmsModule } from './modules/cms';
 import { FilesModule } from './modules/files';
 import { IdentityModule } from './modules/identity';
 import { InventoryModule } from './modules/inventory';
@@ -40,6 +41,7 @@ export class AppModule {
         IdentityModule,
         FilesModule,
         CatalogModule,
+        CmsModule,
         VendorsModule,
         InventoryModule,
         PaymentsModule,
